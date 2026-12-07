@@ -79,7 +79,9 @@ leave in any direction.
         $\gamma'(t)=(2t,3t^2)$ vanishes at $t=0$. Its image is the set
         $y^2=x^3$, which has a sharp point at the origin
         (\cref{curves:fig:regular}). The unit vector
-        $\gamma'(t)/\norm{\gamma'(t)}=(2,3t)/\sqrt{4+9t^2}$, defined for
+        $\gamma'(t)/\norm{\gamma'(t)}=\frac t{\abs t}\,(2,3t)/
+        \sqrt{4+9t^2}$ (since $\norm{\gamma'(t)}=\abs t\sqrt{4+9t^2}$),
+        defined for
         $t\neq0$, tends to $(1,0)$ as $t\to0^+$ but to $(-1,0)$ as
         $t\to0^-$: the point arrives at the origin moving to the left,
         stops, and leaves moving to the right. The direction of motion
@@ -112,8 +114,8 @@ leave in any direction.
     \node at (0.6,-1.9) {\small cusp: $\gamma'(0)=0$};
   \end{scope}
 \end{tikzpicture}
-\caption{Velocity vectors $\gamma'(t)$ (red) drawn at the points
-$\gamma(t)$. Left: the circle of \cref{curves:ex:three}(i) at constant
+\caption{Velocity vectors $\gamma'(t)$ (red, scaled down) drawn at the
+points $\gamma(t)$. Left: the circle of \cref{curves:ex:three}(i) at constant
 speed. Right: the cusp $\gamma(t)=(t^2,t^3)$ of
 \cref{curves:ex:three}(iii). Its velocity shrinks to $0$ at $t=0$, which
 is what allows the sharp point.}
@@ -198,8 +200,8 @@ The polygonal picture can be made into a theorem: the supremum of the
 lengths of inscribed polygons equals $L_a^b(\gamma)$ (Pressley,
 Exercise~1.2.6; Araújo, Section~1.1). We do not need it; the definition
 by the integral is the one we compute with. The polygonal picture
-explains one fact that we shall prove directly: a segment is the
-shortest curve between its end points (\cref{curves:exr:segment}).
+suggests one fact, which \cref{curves:exr:segment} proves directly: a
+segment is the shortest curve between its end points.
 \end{remark}
 
 The length is a property of the path, not of the way it is traced.
@@ -240,8 +242,10 @@ unit-speed parameter is called an \emph{arc-length parameter}.
 \begin{definition}[Unit speed]
 \label{curves:def:unit-speed}
 A parametrised curve $\gamma$ has \emph{unit speed} if
-$\norm{\gamma'(s)}=1$ for every $s$. Then $L_a^b(\gamma)=b-a$.
+$\norm{\gamma'(s)}=1$ for every $s$.
 \end{definition}
+
+For a unit-speed curve, $L_a^b(\gamma)=\int_a^b1\dd s=b-a$.
 
 \begin{proposition}[Arc-length reparametrisation]
 \label{curves:prop:arc-length}
@@ -525,9 +529,26 @@ This defines $\kappa_s$, because $\T'$ is orthogonal to $\T$
 orthogonal to $\T$ are the multiples of $J\T$. Thus
 $\kappa_s=\T'\dotp\Nc_s$ and $\abs{\kappa_s}=\kappa$. The sign is
 positive when the curve turns to the left (anticlockwise), negative
-when it turns to the right. For an arbitrary regular parameter,
-Step~2 of the proof of \cref{curves:prop:curvature-formula} gives
-$\kappa_s=(x'y''-x''y')/(x'^2+y'^2)^{3/2}$, without absolute value.
+when it turns to the right.
+
+For a regular plane curve $\gamma$ in an arbitrary parameter $t$, we
+define $\kappa_s(t)$ as the signed curvature, at $\sigma(t)$, of the
+orientation-preserving unit-speed reparametrisation
+$\tilde\gamma=\gamma\circ\sigma^{-1}$ of \cref{curves:prop:arc-length}.
+This does not depend on the base point $t_0$ of $\sigma$: the other
+orientation-preserving unit-speed reparametrisations are $s\mapsto
+\tilde\gamma(s+c)$, which have the same $\T$ and $\T'$ at corresponding
+parameters. (Reversing the orientation changes the sign: $\T$ becomes
+$-\T$ and $\T'$ is unchanged.) In Step~2 of the proof of
+\cref{curves:prop:curvature-formula}, $\gamma'\cross\gamma''=v^3\,
+\T\cross\T'=v^3\kappa_s\,\T\cross J\T$, and $\T\cross J\T=(0,0,1)$
+because $(a,b,0)\cross(-b,a,0)=(0,0,a^2+b^2)$. Comparing third
+components,
+\[
+  \kappa_s=\frac{x'y''-x''y'}{(x'^2+y'^2)^{3/2}} ,
+\]
+the formula of \cref{curves:prop:curvature-formula} without the absolute
+value.
 
 A unit vector in the plane is $(\cos\theta,\sin\theta)$ for some
 angle $\theta$. Along a curve the angle of $\T$ can be chosen to vary
@@ -663,11 +684,30 @@ $\gamma'=(\cos(s^2/2),\sin(s^2/2))$ numerically in
 
 \subsection*{Closed curves and the rotation index}
 
+\begin{lemma}[Periods]
+\label{curves:lem:period}
+Let $\gamma:\R\to\R^2$ be a regular curve with $\gamma(t+L)=\gamma(t)$
+for all $t$, for some $L>0$. Then the set of such $L>0$ has a smallest
+element.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: the infimum is positive.} If there were periods
+$L_k\to0$, then for every $t$,
+$\gamma'(t)=\lim_k(\gamma(t+L_k)-\gamma(t))/L_k=0$, contradicting
+regularity.
+
+\emph{Step 2: it is attained.} Let $L_*>0$ be the infimum and $L_k$
+periods decreasing to $L_*$. By continuity of $\gamma$,
+$\gamma(t+L_*)=\lim_k\gamma(t+L_k)=\gamma(t)$, so $L_*$ is a period.
+\end{proof}
+
 \begin{definition}[Closed curve, rotation index]
 \label{curves:def:rotation-index}
 A regular curve $\gamma:\R\to\R^2$ is \emph{closed} if there is
-$L>0$ with $\gamma(t+L)=\gamma(t)$ for all $t$; the smallest such $L$ is
-its \emph{period}. It is \emph{simple} if moreover $\gamma$ is
+$L>0$ with $\gamma(t+L)=\gamma(t)$ for all $t$; the smallest such $L$
+(\cref{curves:lem:period}) is its \emph{period}. It is \emph{simple} if moreover
+$\gamma$ is
 injective on $[0,L[$. If $\gamma$ has unit speed and turning angle
 $\theta$, its \emph{rotation index} is
 \[
@@ -676,7 +716,20 @@ $\theta$, its \emph{rotation index} is
 \end{definition}
 
 The rotation index counts how many full turns the tangent makes while
-the curve is traced once.
+the curve is traced once. For a closed regular curve $\gamma$ that does
+not have unit speed, it is defined as the rotation index of the
+unit-speed reparametrisation $\tilde\gamma=\gamma\circ\sigma^{-1}$ of
+\cref{curves:prop:arc-length}. This is a closed curve: since $\norm
+{\gamma'}$ has period $L$, $\sigma(t+L)-\sigma(t)=\int_t^{t+L}
+\norm{\gamma'}=\ell$ does not depend on $t$, so $\sigma^{-1}(s+\ell)=
+\sigma^{-1}(s)+L$ and $\tilde\gamma(s+\ell)=\tilde\gamma(s)$; its period
+is $\ell$, the length of one period (a smaller period of $\tilde\gamma$
+would give a smaller period of $\gamma$). Since
+$\tilde\T(\sigma(t))=\gamma'(t)/\norm{\gamma'(t)}$, a turning angle of
+$\tilde\gamma$ composed with $\sigma$ is a continuous angle of
+$\gamma'/\norm{\gamma'}$: the rotation index is the increment over one
+period of a continuous angle of $\gamma'/\norm{\gamma'}$, which is how
+\cref{curves:fig:limacon} computes it.
 
 \begin{proposition}[Total curvature of a closed curve]
 \label{curves:prop:total-curvature}
@@ -767,7 +820,10 @@ plane through $\gamma(s)$ spanned by $\T$ and $\Nc$ is the
 \emph{osculating plane}.
 \end{definition}
 
-The three vectors are unit vectors and pairwise orthogonal: $\T$ and
+Since $\kappa=\sqrt{\gamma''\dotp\gamma''}$ is positive, it is smooth
+(the square root is smooth on $\left]0,\infty\right[$, as in Step~1 of
+the proof of \cref{curves:prop:arc-length}), hence so are $\Nc$ and
+$\B$. The three vectors are unit vectors and pairwise orthogonal: $\T$ and
 $\Nc$ are unit vectors and orthogonal (\cref{curves:lem:constant-norm}),
 and $\B=\T\cross\Nc$ is then a unit vector orthogonal to both, with
 $\det(\T,\Nc,\B)=1$. So $(\T,\Nc,\B)$ is a positive orthonormal basis of
@@ -797,6 +853,18 @@ $\Nc$, since $(\T,\Nc,\B)$ is an orthonormal basis.
 The \emph{torsion} $\tau(s)$ of $\gamma$ is the number with
 $\B'(s)=-\tau(s)\Nc(s)$.
 \end{definition}
+
+For a regular curve $\gamma$ with $\kappa>0$ in an arbitrary parameter
+$t$, the principal normal $\Nc(t)$ and the torsion $\tau(t)$ are those of
+a unit-speed reparametrisation at the corresponding parameter. They do
+not depend on which one. By \cref{curves:prop:arc-length} the others are
+$\hat\gamma(u)=\tilde\gamma(\pm u+c)$. With the sign $+$ the whole frame
+is the same at corresponding parameters. With the sign $-$, at
+$s=-u+c$: $\hat\T(u)=-\tilde\T(s)$, $\hat\T'(u)=\tilde\T'(s)$, so
+$\hat\Nc=\tilde\Nc$ and $\hat\B=\hat\T\cross\hat\Nc=-\tilde\B$; then
+$\hat\B'(u)=\tilde\B'(s)=-\tilde\tau(s)\tilde\Nc(s)$, so $\hat\tau(u)
+=\tilde\tau(s)$. Reversing the orientation changes the signs of $\T$ and
+$\B$ only.
 
 The minus sign is a convention, chosen so that the right-handed helix
 of \cref{curves:ex:helix-frenet} has positive torsion. The curvature
@@ -977,8 +1045,13 @@ the same torsion, and Frenet frame $(R\T,R\Nc,R\B)$.
 $(M\circ\gamma)'=R\T$ has norm $1$ because $R$ preserves norms, and
 $(R\T)'=R\T'=\kappa R\Nc$ with $\norm{R\Nc}=1$: the curvature is
 $\kappa$ and the principal normal is $R\Nc$. A rotation preserves the
-cross product, $Ru\cross Rv=R(u\cross v)$ (because $\det R=1$; see
-\cref{curves:exr:cross}), so the binormal is $R\T\cross R\Nc=R\B$, and
+cross product: for every $w$, using $(u\cross v)\dotp w=\det(u,v,w)$,
+$R\tp R=I$ and $\det R=1$,
+\[
+  (Ru\cross Rv)\dotp w=\det(Ru,Rv,RR\tp w)=\det R\,\det(u,v,R\tp w)
+  =(u\cross v)\dotp R\tp w=R(u\cross v)\dotp w ,
+\]
+so $Ru\cross Rv=R(u\cross v)$. Hence the binormal is $R\T\cross R\Nc=R\B$, and
 $(R\B)'=R\B'=-\tau R\Nc$: the torsion is $\tau$.
 \end{proof}
 
@@ -1001,7 +1074,8 @@ antisymmetric matrix depending smoothly on $s$.
 \emph{Step 1: solve for the frame.} Consider the linear differential
 equation $F'(s)=F(s)A(s)$ for a $3\times3$ matrix $F$, with $F(s_0)=I$.
 Its right-hand side is linear in $F$; on any bounded open subinterval
-$I'$ with closure in $I$, $A$ is bounded, by $\alpha$ say, and the
+$I'$ containing $s_0$ with closure in $I$, $A$ is bounded, by $\alpha$ say, and
+the
 right-hand side is $\alpha$-Lipschitz in $F$. So there is a unique
 solution on $I'$ (\acml{Corollary~26.7}(iv)), and these solutions agree
 on overlaps by uniqueness (\acml{Corollary~26.7}(i)), so they define a
@@ -1048,7 +1122,8 @@ By the Frenet--Serret equations for both curves (same $k$ and $t$),
 since the terms cancel in pairs. So $f$ is constant, equal to $3$ (its
 value at $s_0$). Each of the three dot products is at most $1$ (unit
 vectors, Cauchy--Schwarz), so each equals $1$, which forces
-$\hat\T=\tilde\T$ (and likewise for the other two). Then
+$\hat\T=\tilde\T$ (as $\norm{a-b}^2=2-2a\dotp b$ for unit vectors) (and likewise
+for the other two). Then
 $(\tilde\gamma-\hat\gamma)'=0$, and $\tilde\gamma=\hat\gamma$ because
 they agree at $s_0$.
 \end{proof}
@@ -1068,11 +1143,18 @@ freedom of a rigid motion.
 If $\kappa$ and $\tau$ are constants with $\kappa>0$, the curve is a
 helix. Indeed, choose $r>0$ and $c$ with $r/(r^2+c^2)=\kappa$ and
 $c/(r^2+c^2)=\tau$, namely $r=\kappa/(\kappa^2+\tau^2)$ and
-$c=\tau/(\kappa^2+\tau^2)$. The helix $(r\cos t,r\sin t,ct)$ has these
-curvature and torsion (\cref{curves:exr:helix-r}), so by the
-uniqueness part of \cref{curves:thm:fundamental} every curve with
-curvature $\kappa$ and torsion $\tau$ is this helix moved by a rigid
-motion (a circle if $\tau=0$).
+$c=\tau/(\kappa^2+\tau^2)$. The helix $\gamma(t)=(r\cos t,r\sin t,ct)$ has
+these curvature and torsion: $\gamma'=(-r\sin t,r\cos t,c)$,
+$\gamma''=(-r\cos t,-r\sin t,0)$, $\gamma'''=(r\sin t,-r\cos t,0)$, so
+$\gamma'\cross\gamma''=(cr\sin t,-cr\cos t,r^2)$, of squared norm
+$r^2(r^2+c^2)$, and $(\gamma'\cross\gamma'')\dotp\gamma'''=cr^2$;
+\cref{curves:prop:curvature-formula,curves:prop:torsion-formula} give
+$\kappa=r\sqrt{r^2+c^2}/(r^2+c^2)^{3/2}=r/(r^2+c^2)$ and
+$\tau=cr^2/(r^2(r^2+c^2))=c/(r^2+c^2)$. By the uniqueness part of
+\cref{curves:thm:fundamental}, every unit-speed curve with curvature
+$\kappa$ and torsion $\tau$ is, up to a rigid motion, an arc of this
+helix parametrised by arc length, $s=t\sqrt{r^2+c^2}$ (a circle if
+$\tau=0$).
 \end{example}
 
 \begin{sources}

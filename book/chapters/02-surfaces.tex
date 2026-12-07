@@ -83,7 +83,8 @@ Why ask for a homeomorphism, and not just an injective map? Because
 otherwise points that are far apart on the surface could come from
 nearby parameters, or the reverse, and the parameters would not
 describe the shape near $p$. \Cref{surfaces:exr:figure-eight} gives an
-injective regular map whose image is not a surface.
+injective regular map that is not a homeomorphism onto its image (and
+whose image is in fact not a surface).
 
 \begin{example}[Graphs and the sphere]
 \label{surfaces:ex:graphs}
@@ -104,9 +105,15 @@ injective regular map whose image is not a surface.
         \cos\theta\sin\varphi,\sin\theta)$ on
         $U=\left]-\pi/2,\pi/2\right[\times\left]-\pi,\pi\right[$
         covers the sphere minus a half great circle (a meridian, with
-        the poles). It is regular there: $\sigma_\theta\cross
-        \sigma_\varphi=\cos\theta\,\sigma$, which is non-zero because
-        $\cos\theta>0$.
+        the poles), the closed set $\{y=0,\ x\le0\}\cap S^2$; so its
+        image is open in $S^2$. It is a bijection onto this image, with
+        inverse $(x,y,z)\mapsto(\arcsin z,\arg(x+\mathrm iy))$, the
+        argument taken in $\left]-\pi,\pi\right[$, which is continuous
+        there. It is regular: $\sigma_\theta\cross\sigma_\varphi
+        =-\cos\theta\,\sigma$, which is non-zero because
+        $\cos\theta>0$. (So the unit normal of this parametrisation
+        points inward; the order $(\varphi,\theta)$ gives the outward
+        normal.)
 \end{enumerate}
 \end{example}
 
@@ -281,14 +288,14 @@ Let $\sigma:U\to S$ be a parametrisation.
         $\cos\alpha=\mathrm I(\gamma_1',\gamma_2')/
         \sqrt{\mathrm I(\gamma_1',\gamma_1')\mathrm I(\gamma_2',
         \gamma_2')}$.
-  \item The \emph{area} of $\sigma(R)$, for a region $R\subset U$
-        whose closure is compact and contained in $U$, is
+  \item For a measurable set $R\subset U$, the integral
         \[
-          A(\sigma(R))=\iint_R\norm{\sigma_u\cross\sigma_v}\dd u\dd v
-          =\iint_R\sqrt{EG-F^2}\dd u\dd v ,
+          \iint_R\norm{\sigma_u\cross\sigma_v}\dd u\dd v
+          =\iint_R\sqrt{EG-F^2}\dd u\dd v\in[0,\infty]
         \]
-        and it does not change if $\sigma$ is replaced by
-        $\tilde\sigma=\sigma\circ\Phi$ and $R$ by $\Phi^{-1}(R)$.
+        does not change if $\sigma$ is replaced by
+        $\tilde\sigma=\sigma\circ\Phi$, for a diffeomorphism $\Phi$
+        between open sets of $\R^2$, and $R$ by $\Phi^{-1}(R)$.
 \end{enumerate}
 \end{proposition}
 
@@ -297,8 +304,7 @@ Let $\sigma:U\to S$ be a parametrisation.
 $\norm{\gamma'}^2=\mathrm I(\gamma',\gamma')=Eu'^2+2Fu'v'+Gv'^2$.
 (ii) is the definition of the angle between two vectors.
 
-(iii) The formula for the area is a definition; what needs proof is the
-independence. \emph{Step 1: the cross product of the new
+(iii) \emph{Step 1: the cross product of the new
 parametrisation.} Write $\Phi(\tilde u,\tilde v)=(u,v)$. By the chain
 rule $\tilde\sigma_{\tilde u}=\sigma_u\partial_{\tilde u}u
 +\sigma_v\partial_{\tilde u}v$ and similarly for $\tilde v$; expanding
@@ -322,6 +328,14 @@ determinant.
 by the change of variables formula (\acml{Theorem~20.1}).
 \end{proof}
 
+\begin{definition}[Area]
+\label{surfaces:def:area}
+The \emph{area} of $\sigma(R)$, for a measurable $R\subset U$, is
+$A(\sigma(R))=\iint_R\norm{\sigma_u\cross\sigma_v}\dd u\dd v$. By
+\cref{surfaces:prop:first}(iii) it depends only on the set $\sigma(R)$,
+not on the parametrisation.
+\end{definition}
+
 \begin{intuition}
 The parallelogram spanned by $\sigma_u\,\Delta u$ and
 $\sigma_v\,\Delta v$ approximates the image of a small rectangle of
@@ -343,24 +357,36 @@ A meridian ($\varphi$ constant) has length $\int\abs{\theta'}$; a
 parallel at latitude $\theta$ has length $2\pi\cos\theta$, shrinking to
 $0$ at the poles. The area of the sphere minus a meridian is
 $\int_{-\pi}^{\pi}\int_{-\pi/2}^{\pi/2}\cos\theta\dd\theta\dd\varphi
-=4\pi$; the meridian has zero area.
+=4\pi$. The meridian is a curve, of area zero in any parametrisation
+that contains it (it is the image of a segment); with the integration
+theory of \cref{ch:integration}, the area of the whole sphere is also
+$4\pi$.
 \end{example}
 
 \begin{definition}[Local isometry]
 \label{surfaces:def:isometry}
 Two parametrisations $\sigma:U\to S$ and $\tilde\sigma:U\to\tilde S$ on
 the same open set $U$ have the \emph{same first fundamental form} if
-$E=\tilde E$, $F=\tilde F$ and $G=\tilde G$ on $U$. Then the map
-$\tilde\sigma\circ\sigma^{-1}$ from $\sigma(U)$ to $\tilde\sigma(U)$
-preserves the lengths of all curves, by
-\cref{surfaces:prop:first}(i): it is a \emph{local isometry}.
+$E=\tilde E$, $F=\tilde F$ and $G=\tilde G$ on $U$. The map
+$\tilde\sigma\circ\sigma^{-1}$ from $\sigma(U)$ to $\tilde\sigma(U)$ is
+then called a \emph{local isometry}, and $\sigma(U)$, $\tilde\sigma(U)$
+are \emph{locally isometric}.
 \end{definition}
+
+A local isometry preserves the lengths of all curves, by
+\cref{surfaces:prop:first}(i), and the angles and areas, by (ii) and
+(iii).
 
 \begin{example}[Rolling up a sheet of paper]
 \label{surfaces:ex:cylinder}
 The plane $\sigma(u,v)=(u,v,0)$ and the cylinder
 $\tilde\sigma(u,v)=(\cos u,\sin u,v)$, on $U=\left]0,2\pi\right[
-\times\R$, both have $E=1$, $F=0$, $G=1$. A sheet of paper can be
+\times\R$, both have $E=1$, $F=0$, $G=1$. ($\tilde\sigma$ is a
+parametrisation of the cylinder minus the line $\{(1,0,z)\}$, which is
+closed: its inverse $(x,y,z)\mapsto(\arg(x+\mathrm iy),z)$, with the
+argument in $\left]0,2\pi\right[$, is continuous there, and
+$\tilde\sigma_u\cross\tilde\sigma_v=(\cos u,\sin u,0)\ne0$.) A sheet of paper
+can be
 rolled into a cylinder without stretching or tearing: curves keep their
 lengths. The two surfaces look different from outside, but an ant
 living on them, measuring only lengths, could not tell them apart
@@ -393,10 +419,42 @@ $\Nsurf$, and we shall see what it does to each quantity. Not every
 surface can be oriented as a whole: the M\"obius band cannot
 (\cref{ch:integration}).
 
-How does the normal change as we move on the surface? Differentiate
-$\Nsurf$ along a curve $\gamma$ in $S$: since $\norm\Nsurf=1$, the
-derivative $(\Nsurf\circ\gamma)'$ is orthogonal to $\Nsurf$
-(\cref{curves:lem:constant-norm}), so it lies in the tangent plane.
+How does the normal change as we move on the surface? To differentiate
+$\Nsurf$ we first check that it is smooth, then that its derivative
+along a curve depends only on the velocity.
+
+\begin{lemma}[The derivative of the Gauss map]
+\label{surfaces:lem:shape}
+Let $S$ be oriented by $\Nsurf$ and $\sigma:U\to S$ a parametrisation
+with $U$ connected.
+\begin{enumerate}
+  \item $\Nsurf\circ\sigma=\eps\,\sigma_u\cross\sigma_v/
+        \norm{\sigma_u\cross\sigma_v}$ with a constant sign
+        $\eps=\pm1$; in particular $\Nsurf\circ\sigma$ is smooth.
+  \item For a smooth curve $\gamma=\sigma(u(t),v(t))$ in $\sigma(U)$
+        with $\gamma(0)=p$, $(\Nsurf\circ\gamma)'(0)=u'(0)\Nsurf_u+
+        v'(0)\Nsurf_v$, where $\Nsurf_u=\partial(\Nsurf\circ\sigma)/
+        \partial u$; it depends only on $\gamma'(0)=u'(0)\sigma_u+
+        v'(0)\sigma_v$, linearly, and it lies in $T_pS$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(i).} At each point the unit normals are $\pm n$, with
+$n=\sigma_u\cross\sigma_v/\norm{\sigma_u\cross\sigma_v}$ (the
+normal line is the orthogonal complement of $T_pS$,
+\cref{surfaces:prop:tangent}). So $\eps=(\Nsurf\circ\sigma)
+\dotp n$ is a continuous function on $U$ with values in $\{\pm1\}$,
+hence constant on the connected set $U$.
+
+\emph{(ii).} Every smooth curve in $\sigma(U)$ is $\sigma(u(t),v(t))$
+with $u,v$ smooth (Step~1 of the proof of
+\cref{surfaces:prop:tangent}). The chain rule applied to the
+smooth map $\Nsurf\circ\sigma$ gives the formula, and $\gamma'(0)$
+determines $(u'(0),v'(0))$ because $\sigma_u,\sigma_v$ are independent.
+Since $\norm\Nsurf=1$, $(\Nsurf\circ\gamma)'$ is orthogonal to
+$\Nsurf$ (\cref{curves:lem:constant-norm}), so it lies in $T_pS$.
+\end{proof}
 
 \begin{definition}[Shape operator]
 \label{surfaces:def:shape}
@@ -408,15 +466,13 @@ defined by
 \]
 for every smooth curve $\gamma$ in $S$ with $\gamma(0)=p$. In a
 parametrisation, $W(\sigma_u)=-\Nsurf_u$ and $W(\sigma_v)=-\Nsurf_v$,
-where $\Nsurf_u=\partial(\Nsurf\circ\sigma)/\partial u$.
+where $\Nsurf_u=\partial(\Nsurf\circ\sigma)/\partial u$. This is a
+well-defined linear map of $T_pS$ by \cref{surfaces:lem:shape}.
 \end{definition}
 
-The definition needs a check: the right-hand side must depend only on
-$\gamma'(0)$, and linearly. Writing $\gamma=\sigma(u(t),v(t))$, the
-chain rule gives $(\Nsurf\circ\gamma)'(0)=u'(0)\Nsurf_u+v'(0)\Nsurf_v$,
-which depends only on $\gamma'(0)=u'(0)\sigma_u+v'(0)\sigma_v$, and
-linearly. The minus sign is a convention that makes the sphere's
-curvatures positive for the outward normal (\cref{surfaces:ex:sphere}).
+The minus sign is a convention that makes the sphere's curvatures
+positive for the inward normal, the one pointing to the side towards
+which the surface bends (\cref{surfaces:ex:sphere}).
 
 \begin{proposition}[The shape operator is self-adjoint]
 \label{surfaces:prop:self-adjoint}
@@ -539,9 +595,14 @@ For example, every curve on the unit sphere with the inward normal has
 $\kappa_n=1$; Meusnier's formula $\kappa\cos\phi=1$ gives back
 $\kappa\ge1$ (\cref{curves:exr:sphere}).
 
-The normal curvature in the direction $w$ is the curvature of the
-\emph{normal section}: the curve cut on $S$ by the plane through $p$
-spanned by $w$ and $\Nsurf(p)$. As $w$ turns around in the tangent
+Up to sign, the normal curvature in the direction $w$ is the curvature
+of the \emph{normal section}, the curve cut on $S$ by the plane $P$
+through $p$ spanned by $w$ and $\Nsurf(p)$ (when this intersection is a
+regular curve near $p$). Indeed, a unit-speed parametrisation of it has
+its acceleration in the direction of $P$ and orthogonal to its tangent
+$\pm w/\norm w$, hence along $\Nsurf(p)$: its principal normal is
+$\pm\Nsurf(p)$, $\cos\phi=\pm1$, and Meusnier's formula gives
+$\kappa_n=\pm\kappa$. As $w$ turns around in the tangent
 plane, how does $\kappa_n(w)$ vary? This is a question about a
 quadratic form on the unit circle, answered by diagonalising the
 self-adjoint operator $W_p$ in an orthonormal basis
@@ -597,8 +658,10 @@ gives
    \begin{pmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{pmatrix},
   \quad\text{so}\quad
   \mathcal W=\begin{pmatrix}E&F\\F&G\end{pmatrix}^{-1}
-  \begin{pmatrix}L&M\\M&N\end{pmatrix}.
+  \begin{pmatrix}L&M\\M&N\end{pmatrix},
 \end{equation}
+where $\mathcal W=(a_{ij})$ is the matrix of $W$ in the basis
+$(\sigma_u,\sigma_v)$.
 The determinant and the trace of a linear map can be computed in any
 basis, so
 \begin{equation}
@@ -701,9 +764,15 @@ with $R>r>0$, about the $z$-axis:
 \[
   \sigma(u,v)=\bigl((R+r\cos v)\cos u,(R+r\cos v)\sin u,r\sin v\bigr).
 \]
-A computation (\cref{surfaces:exr:revolution}) gives $E=(R+r\cos v)^2$,
-$F=0$, $G=r^2$, and, with the outward normal,
-$L=-(R+r\cos v)\cos v$, $M=0$, $N=-r$. Hence
+Write $a=R+r\cos v>0$. Then $\sigma_u=(-a\sin u,a\cos u,0)$ and
+$\sigma_v=(-r\sin v\cos u,-r\sin v\sin u,r\cos v)$, so $E=a^2$,
+$F=0$, $G=r^2$, and $\sigma_u\cross\sigma_v=ar\,(\cos u\cos v,\sin u
+\cos v,\sin v)$, which gives the outward normal $\Nsurf=(\cos u\cos v,
+\sin u\cos v,\sin v)$. With $\sigma_{uu}=(-a\cos u,-a\sin u,0)$,
+$\sigma_{uv}=(r\sin v\sin u,-r\sin v\cos u,0)$ and
+$\sigma_{vv}=-r(\cos v\cos u,\cos v\sin u,\sin v)$:
+$L=-a\cos v$, $M=0$, $N=-r$ (\cref{surfaces:exr:revolution} does the
+same for any surface of revolution). Hence
 \[
   K=\frac{\cos v}{r(R+r\cos v)} .
 \]
@@ -742,8 +811,9 @@ The formula $K=(LN-M^2)/(EG-F^2)$ involves the second fundamental form,
 which depends on how the surface sits in space: on its normal. Gauss
 found, to his own surprise, that the numerator $LN-M^2$ can be
 expressed through $E,F,G$ and their derivatives alone. So $K$ is an
-\emph{intrinsic} quantity: it is unchanged by any bending that
-preserves lengths.
+\emph{intrinsic} quantity: it is the same for two parametrisations
+with the same first fundamental form, that is, unchanged by the local
+isometries of \cref{surfaces:def:isometry}.
 
 The plan of the proof is simple. We express the second derivatives of
 $\sigma$ in the moving basis $(\sigma_u,\sigma_v,\Nsurf)$. Their
@@ -814,7 +884,8 @@ $E\Gamma^1_{11}+F\Gamma^2_{11}=\sigma_{uu}\dotp\sigma_u$ and
 $F\Gamma^1_{11}+G\Gamma^2_{11}=\sigma_{uu}\dotp\sigma_v$. With Step~1
 this is the first system; the other two are obtained in the same way.
 The matrix is invertible ($EG-F^2>0$), so the systems determine the
-$\Gamma^k_{ij}$.
+$\Gamma^k_{ij}$; solving them by Cramer's rule shows that the
+$\Gamma^k_{ij}$ are smooth functions on $U$.
 \end{proof}
 
 \begin{theorem}[Gauss's equation]
@@ -914,15 +985,19 @@ principal curvature non-zero, but the other stays $0$, and the product
 $K$ stays $0$. The deeper reason, which we shall reach in
 \cref{ch:curvature}, is that $K$ measures something an inhabitant can
 detect: carrying a vector around a small loop without turning it, she
-finds it rotated by the integral of $K$ over the enclosed region; and
-the circumference of a small geodesic circle of radius $\rho$ is
-$2\pi\rho-\frac\pi3K\rho^3+O(\rho^4)$ instead of $2\pi\rho$.
+finds it rotated by the integral of $K$ over the enclosed region. (A
+second measurement, which we quote without proof, is the formula of
+Bertrand and Puiseux: the circumference of a small geodesic circle of
+radius $\rho$ is $2\pi\rho-\frac\pi3K\rho^3+O(\rho^4)$ instead of
+$2\pi\rho$; see Needham, Act~III.)
 \end{intuition}
 
 \begin{corollary}[No perfect maps]
 \label{surfaces:cor:maps}
-No open piece of the sphere is locally isometric to an open piece of
-the plane.
+There are no parametrisations, on the same open set $U$, of an open
+piece of a sphere and of an open piece of a plane with the same first
+fundamental form: no piece of the sphere is locally isometric to a
+piece of the plane.
 \end{corollary}
 
 \begin{proof}
@@ -970,7 +1045,8 @@ Chapter~25).
         smooth with smooth inverses.
   \item The first fundamental form $E\,\de u^2+2F\,\de u\,\de v
         +G\,\de v^2$ gives lengths, angles and areas.
-  \item The shape operator $W=-\de\Nsurf$ is self-adjoint; the second
+  \item The shape operator, $W(\gamma')=-(\Nsurf\circ\gamma)'$, is
+        self-adjoint; the second
         fundamental form $\mathrm{II}(w,w)=W(w)\dotp w$ is the normal
         curvature, and to second order the surface is the graph of
         $\frac12\mathrm{II}$ over its tangent plane.
