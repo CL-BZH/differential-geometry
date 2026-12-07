@@ -6,7 +6,7 @@
 \solution{tangent:exr:polar}
 The transition map from polar to Cartesian coordinates is
 $(r,\theta)\mapsto(x,y)=(r\cos\theta,r\sin\theta)$. By
-\eqref{tangent:eq:change} (with the roles: old coordinates $(r,\theta)$,
+(\ref*{book-tangent:eq:change}) (with the roles: old coordinates $(r,\theta)$,
 new coordinates $(x,y)$),
 \begin{align*}
   \pdat r&=\pd xr\pdat x+\pd yr\pdat y=\cos\theta\pdat x+\sin\theta
@@ -14,7 +14,7 @@ new coordinates $(x,y)$),
   \pdat\theta&=\pd x\theta\pdat x+\pd y\theta\pdat y
     =-r\sin\theta\pdat x+r\cos\theta\pdat y=-y\pdat x+x\pdat y .
 \end{align*}
-By \eqref{tangent:eq:df} applied to the functions $x$ and $y$ in the
+By (\ref*{book-tangent:eq:df}) applied to the functions $x$ and $y$ in the
 chart $(r,\theta)$:
 $\de x=\cos\theta\,\de r-r\sin\theta\,\de\theta$ and
 $\de y=\sin\theta\,\de r+r\cos\theta\,\de\theta$. As a check,
@@ -26,11 +26,13 @@ not $1$: coordinate vectors need not be unit vectors.
 \solution{tangent:exr:det}
 $\GL(n)$ is open in $\R^{n\times n}$, so $T_X\GL(n)=\R^{n\times n}$ and
 $\de\det_X$ is the ordinary derivative, computed in the solution of
-\cref{submanifolds:exr:sl}: $\de\det_X(H)=\det X\,\tr(X^{-1}H)$. Since
+Exercise~\ref*{book-submanifolds:exr:sl}: $\de\det_X(H)=\det X\,\tr(X^{-1}H)$.
+Since
 $\de\det_X(X)=n\det X\neq0$, the linear map $\de\det_X:\R^{n\times n}
 \to\R$ is onto at every $X$: $\det$ is a submersion. Every value, in
 particular $1$, is regular, and $\SL(n)=\det^{-1}(1)$ is an embedded
-submanifold of dimension $n^2-1$ by \cref{tangent:thm:embedded}(ii).
+submanifold of dimension $n^2-1$ by
+Theorem~\ref*{book-tangent:thm:embedded}(ii).
 
 % ---------------------------------------------------------------------
 \solution{tangent:exr:second-order}
@@ -52,7 +54,7 @@ sufficient, since then the sum vanishes for all $f,g$). But then
 $D(f)=\sum_{ij}a_{ij}\partial_i\partial_jf(0)=0$ for every $f$, because
 the matrix $(a_{ij})$ is antisymmetric and the Hessian symmetric. So
 the only derivation made of second derivatives is $0$: derivations are
-first-order, as \cref{tangent:thm:derivations} says.
+first-order, as Theorem~\ref*{book-tangent:thm:derivations} says.
 
 % ---------------------------------------------------------------------
 \solution{tangent:exr:projection}
@@ -79,7 +81,7 @@ $\de G_x(v)=vx\tp+xv\tp$ (the restriction of the derivative of
 $x\mapsto xx\tp$). If it vanishes, apply it to $x$:
 $v(x\dotp x)+x(v\dotp x)=v=0$. So $\de G_x$ is injective. Since
 $\de G_x=\de F_{\pi(x)}\circ\de\pi_x$ and $\de\pi_x$ is an isomorphism
-($\pi$ is a local diffeomorphism, \cref{quotients:ex:antipodal}),
+($\pi$ is a local diffeomorphism, Example~\ref*{book-quotients:ex:antipodal}),
 $\de F_{[x]}$ is injective.
 
 \emph{Embedding.} $\RP^n$ is compact and the target Hausdorff, so the
@@ -97,12 +99,13 @@ coordinate vectors of $M$ and $N$ together form a basis); it is
 injective because the first component is $v$. $G$ is a homeomorphism
 onto its image, with inverse the restriction of the projection onto
 $M$. So $G$ is an embedding, and its image, the graph, is an embedded
-submanifold by \cref{tangent:thm:embedded}(i).
+submanifold by Theorem~\ref*{book-tangent:thm:embedded}(i).
 
 % ---------------------------------------------------------------------
 \solution{tangent:exr:open}
 Let $F:M\to N$ be a submersion and $O\subset M$ open, $p\in O$. By
-\cref{tangent:thm:local-forms}(ii) there are charts in which $F$ is the
+Theorem~\ref*{book-tangent:thm:local-forms}(ii) there are charts in which $F$ is
+the
 projection $(x^1,\dots,x^m)\mapsto(x^1,\dots,x^n)$. Shrinking the chart
 domain inside $O$, its image in the chart is an open set of $\R^m$, and
 the projection of an open set is open; so $F(O)$ contains an open
@@ -115,7 +118,7 @@ and non-empty: $F(M)=N$.
 % ---------------------------------------------------------------------
 \solution{tangent:exr:tangent-curve}
 In a chart $(U,\varphi)$ of $M$ and the corresponding chart
-$\tilde\varphi$ of $TM$ (\cref{tangent:thm:bundle}), the velocity
+$\tilde\varphi$ of $TM$ (Theorem~\ref*{book-tangent:thm:bundle}), the velocity
 $\gamma'(t)$ has components $(\varphi\circ\gamma)'(t)$, so the curve
 reads
 \[
@@ -125,5 +128,5 @@ reads
 where $x^i(t)$ are the coordinates of $\gamma(t)$. It is smooth because
 $\varphi\circ\gamma$ is. This is the curve of positions and velocities
 of classical mechanics: second-order differential equations on $M$
-(like the geodesic equation of \cref{ch:geodesics}) are first-order
+(like the geodesic equation of Chapter~\ref*{book-ch:geodesics}) are first-order
 equations on $TM$.

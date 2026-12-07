@@ -5,13 +5,14 @@
 \solution{geodesics:exr:hyperbolic}
 \emph{The vertical line.} For $\gamma(t)=(0,e^t)$: $\dot x=0$,
 $\dot y=\ddot y=e^t$. With the Christoffel symbols of
-\cref{riemannian:exr:hyperbolic}, the $x$-equation is
+Exercise~\ref*{book-riemannian:exr:hyperbolic}, the $x$-equation is
 $\ddot x+2\Gamma^x_{xy}\dot x\dot y=0$, true since $\dot x=0$, and the
 $y$-equation is $\ddot y+\Gamma^y_{xx}\dot x^2+\Gamma^y_{yy}\dot y^2
 =e^t-e^{-t}e^{2t}=0$. The speed is $\abs{\dot y}/y=1$.
 
 \emph{Half-circles.} Isometries map geodesics to geodesics
-(\cref{geodesics:prop:basic}). The maps $z\mapsto az+b$ send the
+(Proposition~\ref*{book-geodesics:prop:basic}). The maps $z\mapsto az+b$ send
+the
 imaginary axis to all vertical half-lines. The isometry $z\mapsto-1/z$
 sends the vertical line $\Re z=c\neq0$ to a circle through $0$ (an
 inversion maps lines not through the centre to circles through it),
@@ -29,13 +30,14 @@ $b\to0$ the distance tends to infinity: the $x$-axis is infinitely far.
 \solution{geodesics:exr:clairaut}
 The energy integrand $L=\frac12(f(v)^2\dot u^2+\dot v^2)$ does not
 depend on $u$, so the Euler--Lagrange equation in $u$
-(\cref{geodesics:exr:euler-lagrange}) reads
+(Exercise~\ref*{book-geodesics:exr:euler-lagrange}) reads
 $\frac{\de}{\de t}(f^2\dot u)=0$. The unit vector along the parallel is
 $\partial_u/f$, so for a unit-speed geodesic
 $\cos\psi=\inner{\gamma'}{\partial_u/f}=f^2\dot u/f=f\dot u$, and
 $f\cos\psi=f^2\dot u$ is constant.
 
-On the torus of \cref{geodesics:fig:torus} the same argument (the metric
+On the torus of Figure~\ref*{book-geodesics:fig:torus} the same argument (the
+metric
 does not depend on $u$) gives $(R+r\cos v)\cos\psi=3\cos\alpha$ for a
 geodesic leaving the outer equator ($R+r=3$) at the angle $\alpha$.
 Since $\cos\psi\le1$, the geodesic stays where $2+\cos v\ge3\cos\alpha$.
@@ -70,20 +72,20 @@ is
 \]
 where we symmetrised $\partial_ig_{kj}\dot x^i\dot x^j$ in $i,j$.
 Multiplying by $g^{lk}$ gives $\ddot x^l+\Gamma^l_{ij}\dot x^i\dot x^j
-=0$ with \eqref{riemannian:eq:christoffel}. For the sphere,
+=0$ with (\ref*{book-riemannian:eq:christoffel}). For the sphere,
 $L=\frac12(\dot\theta^2+\cos^2\theta\,\dot\varphi^2)$; the equations
 are $\ddot\theta+\sin\theta\cos\theta\,\dot\varphi^2=0$ and
 $\frac{\de}{\de t}(\cos^2\theta\,\dot\varphi)=0$, that is
 $\ddot\varphi-2\tan\theta\,\dot\theta\dot\varphi=0$, matching
-\cref{riemannian:ex:sphere-christoffel}.
+Example~\ref*{book-riemannian:ex:sphere-christoffel}.
 
 % ---------------------------------------------------------------------
 \solution{geodesics:exr:so3}
 The velocity of $c(t)=R_0e^{t\sk\omega}$ is
 $R_0e^{t\sk\omega}\sk\omega=\de L_{c(t)}(\sk\omega)$, and the metric is
 left-invariant, so $\norm{c'(t)}=\norm{\sk\omega}=\norm\omega$
-(\cref{riemannian:exr:bi-invariant}). So $L(c)=\norm\omega$. With
-$\omega=\Log(R_0\tp R_1)$ (\cref{lie-groups:prop:log}),
+(Exercise~\ref*{book-riemannian:exr:bi-invariant}). So $L(c)=\norm\omega$. With
+$\omega=\Log(R_0\tp R_1)$ (Proposition~\ref*{book-lie-groups:prop:log}),
 $c(1)=R_0R_0\tp R_1=R_1$, and $\dist(R_0,R_1)\le\norm\omega$, which is
 the rotation angle of $R_0\tp R_1$, at most $\pi$.
 
@@ -92,7 +94,7 @@ the rotation angle of $R_0\tp R_1$, at most $\pi$.
 The great circle through $x$ and $y$ is a geodesic; going from $x$ to
 $y$ the long way has length $2\pi-\theta$ with
 $\theta=\arccos(x\dotp y)<\pi$, larger than $\dist(x,y)=\theta$
-(\cref{geodesics:prop:sphere-distance}). On the flat torus, the
+(Proposition~\ref*{book-geodesics:prop:sphere-distance}). On the flat torus, the
 projection $\pi:\R^2\to T^2$ is a local isometry, so it maps straight
 lines to geodesics; the segments from $(0,0)$ to $(x+k,y+l)$,
 $(k,l)\in\Z^2$, give infinitely many geodesics from $[0,0]$ to $[x,y]$.

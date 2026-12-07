@@ -37,14 +37,15 @@ $t$ near $0$, and they cross along the $z$-axis.
         \[
           L=-fg',\qquad M=0,\qquad N=f''g'-f'g'' .
         \]
-        By \eqref{surfaces:eq:K-H}, $K=LN/(EG)=-g'(f''g'-f'g'')/f$.
+        By (\ref*{book-surfaces:eq:K-H}), $K=LN/(EG)=-g'(f''g'-f'g'')/f$.
         Differentiating $f'^2+g'^2=1$ gives $f'f''+g'g''=0$, so
         $g'(f''g'-f'g'')=f''g'^2-f'(g'g'')=f''g'^2+f'^2f''=f''$, and
         $K=-f''/f$.
   \item The circle of radius $r$ centred at $(R,0)$, at unit speed, is
         $(f(s),g(s))=(R+r\cos(s/r),r\sin(s/r))$, so
         $f''=-\frac1r\cos(s/r)$ and $K=\cos(s/r)/(r(R+r\cos(s/r)))$.
-        With $v=s/r$ this is the formula of \cref{surfaces:ex:torus}.
+        With $v=s/r$ this is the formula of
+        Example~\ref*{book-surfaces:ex:torus}.
         (Here $\Nsurf=(\cos v\cos u,\cos v\sin u,\sin v)$, the outward
         normal.)
 \end{enumerate}
@@ -91,7 +92,7 @@ elliptic point, a non-degenerate saddle point a hyperbolic one.
         $\tilde L=0$, $\tilde M=1$, $\tilde N=0$, and
         $\tilde K=-1/\cosh^4v$. The curvatures agree, as the Theorema
         Egregium predicts.
-  \item By \eqref{surfaces:eq:K-H}, $H=(EN-2FM+GL)/(2(EG-F^2))$. For
+  \item By (\ref*{book-surfaces:eq:K-H}), $H=(EN-2FM+GL)/(2(EG-F^2))$. For
         the catenoid, $EN+GL=\cosh^2v-\cosh^2v=0$; for the helicoid,
         $\tilde E\tilde N-2\tilde F\tilde M+\tilde G\tilde L=0$. Both
         are minimal. The second fundamental forms are
@@ -126,7 +127,7 @@ lies on the sphere of centre $c$ and radius $1/\abs\lambda$.
 
 % ---------------------------------------------------------------------
 \solution{surfaces:exr:cap}
-In the parametrisation of \cref{surfaces:ex:sphere-first},
+In the parametrisation of Example~\ref*{book-surfaces:ex:sphere-first},
 $\sqrt{EG-F^2}=\cos\theta$, and the cap minus a meridian arc is the
 image of $\left]\theta_0,\pi/2\right[\times\left]-\pi,\pi\right[$; the
 arc and the pole have zero area. So
@@ -136,7 +137,7 @@ arc and the pole have zero area. So
 \]
 The cylinder $x^2+y^2=1$, $\sin\theta_0\le z\le1$, unrolls into a
 rectangle of sides $2\pi$ and $1-\sin\theta_0$
-(\cref{surfaces:ex:cylinder}), of the same area. Archimedes was so
+(Example~\ref*{book-surfaces:ex:cylinder}), of the same area. Archimedes was so
 proud of this that he asked for a sphere inscribed in a cylinder on his
 tombstone.
 
@@ -144,7 +145,7 @@ tombstone.
 \solution{surfaces:exr:cylinder-curves}
 For $\sigma(u,v)=(\cos u,\sin u,v)$, $\sigma_u$ and $\sigma_v$ are
 orthonormal, $\sigma_u$ horizontal and $\sigma_v$ vertical. By
-\cref{surfaces:ex:sphere}(iii), with the outward normal,
+Example~\ref*{book-surfaces:ex:sphere}(iii), with the outward normal,
 $W(\sigma_u)=-\sigma_u$ and $W(\sigma_v)=0$. A unit tangent vector
 making the angle $\alpha$ with the horizontal is
 $w=\cos\alpha\,\sigma_u+\sin\alpha\,\sigma_v$, and
@@ -160,10 +161,10 @@ A helix (constant $\alpha$) has constant normal curvature.
 
 % ---------------------------------------------------------------------
 \solution{surfaces:exr:quadric}
-By \cref{surfaces:exr:graph} and its solution, at the origin
+By Exercise~\ref*{book-surfaces:exr:graph} and its solution, at the origin
 $f_u=f_v=0$ gives $E=G=1$, $F=0$ and $D=1$, and
 $L=f_{uu}(0)=a$, $M=b$, $N=c$, with the upward normal
-$\Nsurf=(0,0,1)$. By \eqref{surfaces:eq:weingarten} the matrix of $W$
+$\Nsurf=(0,0,1)$. By (\ref*{book-surfaces:eq:weingarten}) the matrix of $W$
 in the basis $\sigma_u=(1,0,0)$, $\sigma_v=(0,1,0)$, which is
 orthonormal, is the Hessian $\begin{psmallmatrix}a&b\\b&c
 \end{psmallmatrix}$. Its eigenvalues are the principal curvatures, and
@@ -175,7 +176,7 @@ Hessian is the second fundamental form.
 % ---------------------------------------------------------------------
 \solution{surfaces:exr:pseudosphere}
 With $f=e^{-v}$, $f''=e^{-v}=f$, so $K=-f''/f=-1$ by
-\cref{surfaces:exr:revolution}. Unit speed requires
+Exercise~\ref*{book-surfaces:exr:revolution}. Unit speed requires
 $g'^2=1-f'^2=1-e^{-2v}$, which is positive for $v>0$; taking
 $g'=\sqrt{1-e^{-2v}}$ and $g(0)=0$,
 \[

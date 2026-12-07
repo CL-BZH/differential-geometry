@@ -3,7 +3,7 @@
 
 % ---------------------------------------------------------------------
 \solution{forms:exr:vector-calculus}
-By \eqref{forms:eq:d}, $\de f=f_x\,\de x+f_y\,\de y+f_z\,\de z$: the
+By (\ref*{book-forms:eq:d}), $\de f=f_x\,\de x+f_y\,\de y+f_z\,\de z$: the
 $1$-form of $\grad f$. For $\alpha=P\,\de x+Q\,\de y+R\,\de z$,
 \[
   \de\alpha=\de P\wedge\de x+\de Q\wedge\de y+\de R\wedge\de z ,
@@ -28,9 +28,9 @@ At a point $x$, $\mu_x(u,v)=\det(x,u,v)=x\dotp(u\cross v)$ (expand the
 determinant along its first column). So
 $(\sigma^*\mu)(\partial_\theta,\partial_\varphi)=\sigma\dotp(\sigma_\theta
 \cross\sigma_\varphi)=\sigma\dotp\cos\theta\,\sigma=\cos\theta$, using
-\cref{surfaces:ex:graphs}(iii), and
+Example~\ref*{book-surfaces:ex:graphs}(iii), and
 $\sigma^*\mu=\cos\theta\,\de\theta\wedge\de\varphi$: the area form of the
-sphere (\cref{surfaces:prop:first}). Next,
+sphere (Proposition~\ref*{book-surfaces:prop:first}). Next,
 $\de\mu=(\partial_xx+\partial_yy+\partial_zz)\,\de x\wedge\de y\wedge
 \de z=3\,\de x\wedge\de y\wedge\de z$. For the dilation
 $D_\lambda(x)=\lambda x$, $D_\lambda^*\de x=\lambda\,\de x$ and
@@ -38,7 +38,7 @@ $D_\lambda^*x=\lambda x$, so $D_\lambda^*\mu=\lambda^3\mu$, while
 $\norm{\lambda x}^3=\lambda^3\norm x^3$: the form $\mu/\norm x^3$ is
 invariant under dilations. (It is closed, and its integral over a
 surface around the origin measures the solid angle; see
-\cref{ch:integration}.)
+Chapter~\ref*{book-ch:integration}.)
 
 % ---------------------------------------------------------------------
 \solution{forms:exr:angle}
@@ -48,7 +48,7 @@ With $r^2=x^2+y^2$, $\omega=-\frac y{r^2}\de x+\frac x{r^2}\de y$ and
   \de x\wedge\de y=\Bigl(\frac{r^2-2x^2}{r^4}+\frac{r^2-2y^2}{r^4}
   \Bigr)\de x\wedge\de y=0 .
 \]
-With $x=r\cos\theta$, $y=r\sin\theta$ and \cref{forms:ex:polar},
+With $x=r\cos\theta$, $y=r\sin\theta$ and Example~\ref*{book-forms:ex:polar},
 $-y\,\de x+x\,\de y=-r\sin\theta(\cos\theta\,\de r-r\sin\theta\,
 \de\theta)+r\cos\theta(\sin\theta\,\de r+r\cos\theta\,\de\theta)
 =r^2\,\de\theta$, so $P^*\omega=\de\theta$.
@@ -82,7 +82,7 @@ are constants.
 
 % ---------------------------------------------------------------------
 \solution{forms:exr:torus}
-From \cref{surfaces:ex:torus}, $\norm{\sigma_u}=R+r\cos v$,
+From Example~\ref*{book-surfaces:ex:torus}, $\norm{\sigma_u}=R+r\cos v$,
 $\norm{\sigma_v}=r$ and $F=0$, so $(e_1,e_2)$ is orthonormal and the
 coframe is $\vartheta^1=(R+r\cos v)\,\de u$, $\vartheta^2=r\,\de v$.
 Then $\de\vartheta^1=-r\sin v\,\de v\wedge\de u=r\sin v\,\de u\wedge
@@ -95,7 +95,7 @@ $b=0$. So $\omega=\sin v\,\de u$ and
   \de\omega=\cos v\,\de v\wedge\de u=-\cos v\,\de u\wedge\de v
   =-K\,r(R+r\cos v)\,\de u\wedge\de v ,
 \]
-hence $K=\cos v/(r(R+r\cos v))$, as in \cref{surfaces:ex:torus}.
+hence $K=\cos v/(r(R+r\cos v))$, as in Example~\ref*{book-surfaces:ex:torus}.
 
 % ---------------------------------------------------------------------
 \solution{forms:exr:lie-flow}
@@ -106,15 +106,15 @@ at $0$ gives $\frac{\de}{\de t}\theta_t^*\omega=\theta_t^*(\Lie_X\omega)$.
 If $\Lie_X\omega=0$, the derivative vanishes and
 $\theta_t^*\omega=\theta_0^*\omega=\omega$; conversely, differentiating
 $\theta_t^*\omega=\omega$ at $t=0$ gives $\Lie_X\omega=0$. With
-$\Lie_X\mu=(\divg X)\mu$ (\cref{forms:ex:divergence}), the flow
+$\Lie_X\mu=(\divg X)\mu$ (Example~\ref*{book-forms:ex:divergence}), the flow
 preserves $\mu$ if and only if $\divg X=0$, recovering
-\cref{vector-fields:exr:liouville}.
+Exercise~\ref*{book-vector-fields:exr:liouville}.
 
 % ---------------------------------------------------------------------
 \solution{forms:exr:sphere-exact}
 Let $\alpha$ be a closed $1$-form on $S^2$. The stereographic
 projection $\sigma_N$ is a diffeomorphism from $S^2\setminus\{N\}$
-onto $\R^2$ (\cref{manifolds:ex:stereographic}), so
+onto $\R^2$ (Example~\ref*{book-manifolds:ex:stereographic}), so
 $(\sigma_N^{-1})^*\alpha$ is a closed form on the star-shaped set
 $\R^2$, hence $\de g$ by Poincaré's lemma, and
 $\alpha=\de f_N$ on $S^2\setminus\{N\}$ with $f_N=g\circ\sigma_N$
@@ -127,4 +127,4 @@ $f=f_S+c$ on $S^2\setminus\{S\}$: the definitions agree on the overlap,
 $f$ is smooth, and $\de f=\alpha$. The argument fails on the torus,
 which cannot be covered in this way by two sets with a connected
 intersection; the angle form $\de\theta$ of one of its circles is
-closed but not exact (\cref{ch:integration}).
+closed but not exact (Chapter~\ref*{book-ch:integration}).

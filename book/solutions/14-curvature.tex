@@ -9,7 +9,7 @@
 
 \emph{First structure equations.} By torsion-freeness,
 $[e_1,e_2]=\nabla_{e_1}e_2-\nabla_{e_2}e_1=-\omega(e_1)e_1
--\omega(e_2)e_2$. By \cref{forms:prop:invariant}, since
+-\omega(e_2)e_2$. By Proposition~\ref*{book-forms:prop:invariant}, since
 $\vartheta^i(e_j)$ is constant,
 $\de\vartheta^1(e_1,e_2)=-\vartheta^1([e_1,e_2])=\omega(e_1)$, which is
 $(\omega\wedge\vartheta^2)(e_1,e_2)=\omega(e_1)\vartheta^2(e_2)
@@ -28,7 +28,7 @@ e_2])e_2$. So
 \]
 Then $K=\mathrm{Rm}(e_1,e_2,e_2,e_1)=-\inner{R(e_1,e_2)e_1}{e_2}
 =-\de\omega(e_1,e_2)$ (by the antisymmetry (ii) of
-\cref{curvature:prop:symmetries}), that is
+Proposition~\ref*{book-curvature:prop:symmetries}), that is
 $\de\omega=-K\vartheta^1\wedge\vartheta^2$.
 
 % ---------------------------------------------------------------------
@@ -70,7 +70,8 @@ grid), so $\chi=0$, as Gauss--Bonnet requires.
 % ---------------------------------------------------------------------
 \solution{curvature:exr:cap}
 With the outward orientation, $(e_1,e_2)$ = (north, east) is positive
-(\cref{integration:ex:sphere}), and $J(\text{east})=-\text{north}$. So
+(Example~\ref*{book-integration:ex:sphere}), and $J(\text{east})=-\text{north}$.
+So
 the northern cap is on the left of the circle traversed westwards,
 $\gamma'=-e_2$, with left normal $\Nc=J(-e_2)=e_1$. The circle has
 radius $\cos\theta_0$, so at unit speed $\gamma''=h/\cos\theta_0$ with
@@ -80,13 +81,13 @@ $k_g=\inner{D_t\gamma'}{e_1}=\gamma''\dotp e_1=\tan\theta_0$, and
 $\int k_g\dd s=2\pi\cos\theta_0\tan\theta_0=2\pi\sin\theta_0$. The cap
 has area $2\pi(1-\sin\theta_0)$ and $K=1$, so
 $\int K\dd A+\int k_g\dd s=2\pi$, with no corners. The holonomy of
-\cref{riemannian:ex:holonomy} was the same angle $2\pi\sin\theta_0
+Example~\ref*{book-riemannian:ex:holonomy} was the same angle $2\pi\sin\theta_0
 =2\pi-\int_{\text{cap}}K\dd A$.
 
 % ---------------------------------------------------------------------
 \solution{curvature:exr:hyperbolic}
 For a geodesic triangle, $k_g=0$ and $\eps_i=\pi-\alpha_i$, so
-\cref{curvature:thm:gauss-bonnet-local} gives $\int_\Omega K\dd A
+Theorem~\ref*{book-curvature:thm:gauss-bonnet-local} gives $\int_\Omega K\dd A
 =\sum\alpha_i-\pi$. With $K=-1$, the area is
 $\pi-(\alpha_1+\alpha_2+\alpha_3)<\pi$. The area approaches $\pi$ when
 the three angles tend to $0$: triangles whose vertices run off to the

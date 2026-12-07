@@ -4,19 +4,19 @@
 
 % ---------------------------------------------------------------------
 \solution{riemannian:exr:polar}
-With $x=r\cos\theta$, $y=r\sin\theta$ (\cref{forms:ex:polar}),
+With $x=r\cos\theta$, $y=r\sin\theta$ (Example~\ref*{book-forms:ex:polar}),
 $\de x^2+\de y^2=(\cos\theta\,\de r-r\sin\theta\,\de\theta)^2+(\sin\theta
 \,\de r+r\cos\theta\,\de\theta)^2=\de r^2+r^2\de\theta^2$, the cross
 terms cancelling. So $g_{rr}=1$, $g_{r\theta}=0$,
 $g_{\theta\theta}=r^2$, and the only non-zero derivative is
-$\partial_rg_{\theta\theta}=2r$. By \eqref{riemannian:eq:christoffel},
+$\partial_rg_{\theta\theta}=2r$. By (\ref*{book-riemannian:eq:christoffel}),
 \[
   \Gamma^r_{\theta\theta}=-\tfrac12g^{rr}\partial_rg_{\theta\theta}=-r,
   \qquad\Gamma^\theta_{r\theta}=\Gamma^\theta_{\theta r}=\tfrac12
   g^{\theta\theta}\partial_rg_{\theta\theta}=\frac1r ,
 \]
 the others being $0$. A radial line $\gamma(t)=(r,\theta)=(t,\theta_0)$
-has $\dot r=1$, $\dot\theta=0$, so by \eqref{riemannian:eq:along}
+has $\dot r=1$, $\dot\theta=0$, so by (\ref*{book-riemannian:eq:along})
 $D_t\gamma'=(\ddot r+\Gamma^r_{rr}\dot r^2)\partial_r+(\ddot\theta
 +2\Gamma^\theta_{r\theta}\dot r\dot\theta)\partial_\theta=0$. Although
 the components of $\partial_\theta$ in Cartesian coordinates change,
@@ -38,7 +38,7 @@ remains is $\frac{4\sum(\de u^i)^2}{(1+s)^2}$.
 \solution{riemannian:exr:hyperbolic}
 \emph{Christoffel symbols.} $g_{xx}=g_{yy}=y^{-2}$, $g_{xy}=0$; the only
 non-zero derivatives are $\partial_yg_{xx}=\partial_yg_{yy}=-2y^{-3}$.
-By \eqref{riemannian:eq:christoffel},
+By (\ref*{book-riemannian:eq:christoffel}),
 \[
   \Gamma^x_{xy}=\Gamma^x_{yx}=-\frac1y,\qquad\Gamma^y_{xx}=\frac1y,
   \qquad\Gamma^y_{yy}=-\frac1y ,
@@ -64,7 +64,7 @@ $\omega=\de x/y$ and $\de\omega=y^{-2}\de x\wedge\de y=\vartheta^1\wedge
 \solution{riemannian:exr:isometry}
 \emph{Compatible implies isometric transport.} For vector fields $V,W$
 along $\gamma$, compatibility and the coordinate formula
-\eqref{riemannian:eq:along} give
+(\ref*{book-riemannian:eq:along}) give
 $\frac{\de}{\de t}\inner VW=\inner{D_tV}W+\inner V{D_tW}$ (write
 $\inner VW=g_{ij}V^iW^j$, differentiate, and use
 $\partial_kg_{ij}=\Gamma^l_{ki}g_{lj}+\Gamma^l_{kj}g_{il}$, which is
@@ -85,7 +85,8 @@ $Y_{\gamma(t)}=Y^i(t)E_i(t)$. Since parallel transport is linear and
 maps $E_i(t)$ to $E_i(0)$, $P^\gamma_{t\to0}Y_{\gamma(t)}=Y^i(t)E_i(0)$,
 whose derivative at $0$ is $\dot Y^i(0)E_i(0)$. On the other hand
 $D_t(Y\circ\gamma)=\dot Y^iE_i$ (the $E_i$ being parallel), and
-$D_t(Y\circ\gamma)(0)=\nabla_vY$ by \cref{riemannian:prop:along}.
+$D_t(Y\circ\gamma)(0)=\nabla_vY$ by
+Proposition~\ref*{book-riemannian:prop:along}.
 
 % ---------------------------------------------------------------------
 \solution{riemannian:exr:bi-invariant}
@@ -110,4 +111,4 @@ $\inner{[Y,Z]}X=-\inner Z{[Y,X]}=\inner{[X,Y]}Z$ and
 $\inner{[Z,X]}Y=-\inner X{[Z,Y]}=\inner X{[Y,Z]}=\inner{[X,Y]}Z$. So
 $2\inner{\nabla_XY}Z=\inner{[X,Y]}Z$, and $\nabla_{\xi^L}\eta^L
 =\frac12[\xi,\eta]^L$. In particular $\nabla_{\xi^L}\xi^L=0$: the
-one-parameter subgroups are geodesics (\cref{ch:geodesics}).
+one-parameter subgroups are geodesics (Chapter~\ref*{book-ch:geodesics}).

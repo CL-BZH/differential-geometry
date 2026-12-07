@@ -35,7 +35,7 @@ so the length of one arch is
 $\int_0^{2\pi}2\sin(t/2)\dd t=\bigl[-4\cos(t/2)\bigr]_0^{2\pi}=8$.
 For the curvature, $\gamma''=(\sin t,\cos t)$ and
 $x'y''-x''y'=(1-\cos t)\cos t-\sin^2t=\cos t-1$. By
-\cref{curves:prop:curvature-formula},
+Proposition~\ref*{book-curves:prop:curvature-formula},
 \[
   \kappa(t)=\frac{1-\cos t}{(2-2\cos t)^{3/2}}
   =\frac1{2^{3/2}\sqrt{1-\cos t}}=\frac1{4\abs{\sin(t/2)}}.
@@ -62,7 +62,8 @@ $4$ at the flat sides.)
 \solution{curves:exr:graph}
 \begin{enumerate}
   \item With $x(t)=t$ and $y(t)=f(t)$: $x'=1$, $x''=0$, $y'=f'$,
-        $y''=f''$, so the formula after \cref{curves:def:signed} gives
+        $y''=f''$, so the formula after Definition~\ref*{book-curves:def:signed}
+        gives
         $\kappa_s=(1\cdot f''-0\cdot f')/(1+f'^2)^{3/2}$.
   \item Write $g=\nabla F\circ\gamma$. Differentiating $F(\gamma(s))=c$
         gives $g\dotp\T=0$: the gradient is orthogonal to the curve,
@@ -82,7 +83,8 @@ $\kappa=2/(2r)=1/r$.
 
 % ---------------------------------------------------------------------
 \solution{curves:exr:from-curvature}
-By the proof of \cref{curves:thm:plane-fundamental}, with $s_0=0$ and
+By the proof of Theorem~\ref*{book-curves:thm:plane-fundamental}, with $s_0=0$
+and
 initial angle $0$ (because $\gamma'(0)=(1,0)$), the turning angle is
 $\theta(s)=\int_0^s\dd u/(1+u^2)=\arctan s$, and the solution is unique
 (the rotation and translation of the theorem are fixed by
@@ -106,10 +108,10 @@ $\gamma'=(-r\sin t,r\cos t,c)$, $\gamma''=(-r\cos t,-r\sin t,0)$,
 $\gamma'''=(r\sin t,-r\cos t,0)$. Then
 $\gamma'\cross\gamma''=(rc\sin t,-rc\cos t,r^2)$, of norm
 $r\sqrt{r^2+c^2}$, and $\norm{\gamma'}=\sqrt{r^2+c^2}$. By
-\cref{curves:prop:curvature-formula},
+Proposition~\ref*{book-curves:prop:curvature-formula},
 $\kappa=r\sqrt{r^2+c^2}/(r^2+c^2)^{3/2}=r/(r^2+c^2)$. Also
 $(\gamma'\cross\gamma'')\dotp\gamma'''=r^2c\sin^2t+r^2c\cos^2t=r^2c$,
-so by \cref{curves:prop:torsion-formula}
+so by Proposition~\ref*{book-curves:prop:torsion-formula}
 $\tau=r^2c/(r^2(r^2+c^2))=c/(r^2+c^2)$.
 
 % ---------------------------------------------------------------------
@@ -140,7 +142,8 @@ Equality at $s$ means equality in Cauchy--Schwarz, that is
 $\gamma=-r\Nc$ (the sign comes from $\gamma\dotp\Nc=-1/\kappa<0$). If
 this holds on an interval, differentiate: $\T=-r\Nc'=-r(-\kappa\T+\tau
 \B)=r\kappa\T-r\tau\B$, so $r\kappa=1$ and $\tau=0$. By
-\cref{curves:prop:planar} the curve lies in a plane, and this plane
+Proposition~\ref*{book-curves:prop:planar} the curve lies in a plane, and this
+plane
 contains $0$ because $\gamma\dotp\B=-r\Nc\dotp\B=0$ with $\B$
 constant. So the curve is an arc of a great circle, the intersection of
 the sphere with a plane through its centre. Conversely a great circle
@@ -151,11 +154,12 @@ of radius $r$ has curvature $1/r$.
 Let $\gamma$ have unit speed and $\kappa_s(s)=as+b$, $a>0$. The curve
 $\hat\gamma(u)=\gamma(u-b/a)$ (a translation of the parameter) has unit
 speed and signed curvature $a(u-b/a)+b=au$. Let $E$ be the Euler spiral
-of \cref{curves:ex:clothoid}, with $\kappa_s(u)=u$, and
+of Example~\ref*{book-curves:ex:clothoid}, with $\kappa_s(u)=u$, and
 $\lambda=1/\sqrt a$. By the remark in the statement,
 $E_\lambda(u)=\lambda E(u/\lambda)$ has unit speed and signed curvature
 $(u/\lambda)/\lambda=u/\lambda^2=au$. By the uniqueness part of
-\cref{curves:thm:plane-fundamental}, $\hat\gamma=RE_\lambda+c$ for a
+Theorem~\ref*{book-curves:thm:plane-fundamental}, $\hat\gamma=RE_\lambda+c$ for
+a
 rotation $R$ and a vector $c$.
 
 The remark in the statement holds because

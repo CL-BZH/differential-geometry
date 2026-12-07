@@ -31,7 +31,8 @@ and
   \\ t-2\pi&\text{on }\left]\pi,2\pi\right[ ,\end{cases}
 \]
 a diffeomorphism onto $\left]0,\pi\right[\cup\left]-\pi,0\right[$, as
-\cref{submanifolds:prop:transition} predicts. It is not given by one
+Proposition~\ref*{book-submanifolds:prop:transition} predicts. It is not given
+by one
 formula on the whole overlap: the overlap is not connected.
 
 % ---------------------------------------------------------------------
@@ -47,7 +48,7 @@ points $(0,0,\eps)$, $\eps\neq0$, are not in it. Contradiction.
 On $\R^3\setminus\{0\}$, $g(x,y,z)=x^2+y^2-z^2$ has
 $Dg=2(x,y,-z)\neq0$, so $0$ is a regular value of the restriction of $g$
 to this open set, and $C\setminus\{0\}=g^{-1}(0)$ is a submanifold of
-dimension $2$ by \cref{submanifolds:thm:regular-value}.
+dimension $2$ by Theorem~\ref*{book-submanifolds:thm:regular-value}.
 
 % ---------------------------------------------------------------------
 \solution{submanifolds:exr:sl}
@@ -60,11 +61,11 @@ $D\det(X)H=\det X\,\tr(X^{-1}H)$.
 
 \emph{Step 2: $1$ is a regular value.} At $X\in\SL(n)$, $H=X$ gives
 $D\det(X)X=\tr I=n\neq0$, so $D\det(X):\R^{n\times n}\to\R$ is onto. By
-\cref{submanifolds:thm:regular-value}, $\SL(n)$ is a submanifold of
+Theorem~\ref*{book-submanifolds:thm:regular-value}, $\SL(n)$ is a submanifold of
 dimension $n^2-1$.
 
 \emph{Step 3: the tangent space at $I$} is
-$\Ker D\det(I)=\{H:\tr H=0\}$, by \cref{submanifolds:thm:tangent}.
+$\Ker D\det(I)=\{H:\tr H=0\}$, by Theorem~\ref*{book-submanifolds:thm:tangent}.
 
 % ---------------------------------------------------------------------
 \solution{submanifolds:exr:product}
@@ -86,8 +87,9 @@ and the image of its derivative is $\Img D\psi\times\Img D\chi
 The torus $S^1\times S^1=\{(x,y,z,w):x^2+y^2=1,\ z^2+w^2=1\}$ is a
 product of two submanifolds of dimension $1$ of $\R^2$, hence a
 submanifold of dimension $2$ of $\R^4$. (It is diffeomorphic to the
-torus of revolution of \cref{surfaces:ex:torus}, but it is flat: see
-\cref{ch:riemannian}.)
+torus of revolution of Example~\ref*{book-surfaces:ex:torus}, but it is flat:
+see
+Chapter~\ref*{book-ch:riemannian}.)
 
 % ---------------------------------------------------------------------
 \solution{submanifolds:exr:projection}
@@ -101,7 +103,8 @@ because $\mathrm{sym}(A)=0$. Then $\tr(SA)=\tr((SA)\tp)=\tr(A\tp S)
 
 \emph{Step 2: $\mathcal N=T^\perp$.} The map $S\mapsto XS$ is injective
 ($X\tp XS=S$), so $\dim\mathcal N=k(k+1)/2$, and
-$\dim T=nk-k(k+1)/2$ (\cref{submanifolds:ex:stiefel}). The dimensions
+$\dim T=nk-k(k+1)/2$ (Example~\ref*{book-submanifolds:ex:stiefel}). The
+dimensions
 add up to $nk$, and $\mathcal N\subset T^\perp$, so
 $\mathcal N=T^\perp$.
 
@@ -118,7 +121,8 @@ Let $r=\norm x$ and $u=x/r$. Since $D\norm{\cdot}(x)h=x\dotp h/r$,
   Df(x)h=\frac hr-\frac{x(x\dotp h)}{r^3}=\frac1r(I-uu\tp)h .
 \]
 The matrix $I-uu\tp$ is the orthogonal projection onto $u^\perp$, which
-is $T_{f(x)}S^{n-1}$ (\cref{submanifolds:ex:tangent}). So $Df(x)$ maps
+is $T_{f(x)}S^{n-1}$ (Example~\ref*{book-submanifolds:ex:tangent}). So $Df(x)$
+maps
 $\R^n$ onto $T_{f(x)}S^{n-1}$, and its kernel is $\R u=\R x$: moving
 $x$ radially does not change its direction.
 

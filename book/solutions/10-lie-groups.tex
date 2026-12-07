@@ -19,7 +19,7 @@ $\sk{\omega\cross\eta}$.
 % ---------------------------------------------------------------------
 \solution{lie-groups:exr:ad-so3}
 For every $v$, using $R\tp=R^{-1}$ and $Ra\cross Rb=R(a\cross b)$
-(\cref{curves:exr:cross}),
+(Exercise~\ref*{book-curves:exr:cross}),
 \[
   R\sk\omega R\tp v=R(\omega\cross R\tp v)=R\omega\cross RR\tp v
   =(R\omega)\cross v=\sk{R\omega}v .
@@ -36,7 +36,8 @@ so
   +R\rho\\0&0\end{pmatrix}=\begin{pmatrix}\sk{R\omega}&R\rho
   +t\cross R\omega\\0&0\end{pmatrix},
 \]
-using \cref{lie-groups:exr:ad-so3} and $-\sk{R\omega}t=-(R\omega)\cross
+using Exercise~\ref*{book-lie-groups:exr:ad-so3} and
+$-\sk{R\omega}t=-(R\omega)\cross
 t=t\cross R\omega$. The new twist is $(\rho',\omega')=(R\rho+\sk tR
 \omega,R\omega)$, so
 $\Ad_T=\begin{psmallmatrix}R&\sk tR\\0&R\end{psmallmatrix}$ in the
@@ -79,13 +80,15 @@ $vk=v\cross k=-k\cross v$, so $qv=cv+sk\cross v$ and
 where we used $vk=-k\cross v$. Since $k\cross v\perp k$,
 $(k\cross v)k=(k\cross v)\cross k=v$ (for $v\perp k$, $\norm k=1$). So
 $qv\bar q=(c^2-s^2)v+2cs\,k\cross v=\cos\theta\,v+\sin\theta\,k\cross v$.
-By Step~3 of the proof of \cref{lie-groups:thm:rodrigues}, this is the
+By Step~3 of the proof of Theorem~\ref*{book-lie-groups:thm:rodrigues}, this is
+the
 rotation by $\theta$ about $k$.
 
 % ---------------------------------------------------------------------
 \solution{lie-groups:exr:small}
 The first statement is the series truncated after the linear term. By
-\cref{lie-groups:thm:bch} and \cref{lie-groups:exr:cross},
+Theorem~\ref*{book-lie-groups:thm:bch} and
+Exercise~\ref*{book-lie-groups:exr:cross},
 \[
   \log(e^{\sk\omega}e^{\sk\eta})=\sk\omega+\sk\eta+\tfrac12[\sk\omega,
   \sk\eta]+O(3)=\sk{\omega+\eta+\tfrac12\omega\cross\eta}+O(3).
@@ -95,5 +98,6 @@ So two small rotations commute to first order (both give rotation
 vector $\omega+\eta$), and the difference between the two orders is a
 rotation by approximately $\omega\cross\eta$, of second order. This is
 why rotation vectors can be added for small increments, as in the
-updates of the estimators of \cref{ch:estimation}, but not for large
+updates of the estimators of Chapter~\ref*{book-ch:estimation}, but not for
+large
 ones.
