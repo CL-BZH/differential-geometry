@@ -1,9 +1,544 @@
-% Chapter: Estimation on Lie Groups
+% Chapter 18: Estimation on Lie Groups
 \chapter{Estimation on Lie Groups}
 \label{ch:estimation}
-\chaptersubtitle{Uncertainty on SE(3), Gauss--Newton on manifolds and pose
-graphs}
+\chaptersubtitle{Jacobians, uncertainty and Gauss--Newton on groups of
+poses}
 
-\begin{chapterplan}
-See \texttt{PLAN.md}.
-\end{chapterplan}
+\begin{chapterintro}
+A robot, a camera or a drone has a \emph{pose}: an element of $\SE(2)$
+or $\SE(3)$. Estimating poses from noisy measurements, as in odometry,
+visual SLAM and sensor fusion, means doing probability and least squares
+on a Lie group. Three questions arise immediately. How does one
+differentiate a function of a rotation? How does one describe an
+uncertain pose, when a Gaussian lives on a vector space? How does one
+run Gauss--Newton when the unknowns cannot be added?
+
+The answers use the tools of \cref{ch:lie-groups}: the exponential map
+turns small tangent vectors into small motions, the adjoint moves them
+from one frame to another, and the Baker--Campbell--Hausdorff formula
+controls the error of linearisations. This chapter sets up the calculus
+in the form used by robotics software (factor-graph libraries and Kalman
+filters on manifolds), derives the Jacobians, propagates uncertainty,
+and solves a pose-graph problem.
+
+You will learn:
+\begin{itemize}
+  \item the operators $\oplus$, $\ominus$ and Jacobians on Lie groups,
+        with the chain rule;
+  \item the right and left Jacobians of the exponential, in general and
+        for rotations;
+  \item Gaussians on Lie groups, change of frame, compounding of
+        uncertain poses, and why the result is banana-shaped;
+  \item Gauss--Newton on groups, and pose-graph optimisation;
+  \item what Kalman filters on groups add.
+\end{itemize}
+\prerequisites{\cref{ch:lie-groups,ch:optimisation}.}
+\end{chapterintro}
+
+% =====================================================================
+\section{Perturbations and Jacobians}
+\label{estimation:sec:jacobians}
+% =====================================================================
+
+Let $G$ be a matrix Lie group of dimension $m$, with a basis
+$E_1,\dots,E_m$ of $\lie g$. For $\tau\in\R^m$ write $\tau^\wedge=\sum
+\tau_iE_i$, and
+\[
+  \Exp(\tau)=\exp(\tau^\wedge),\qquad\Log=\Exp^{-1}\ \text{near }I .
+\]
+For $\SO(3)$, $\tau^\wedge=\sk\tau$; for $\SE(3)$, $\tau=(\rho,\omega)$
+and $\tau^\wedge=\begin{psmallmatrix}\sk\omega&\rho\\0&0
+\end{psmallmatrix}$ (\cref{lie-groups:prop:se3-exp}). With a
+bi-invariant metric, as on $\SO(3)$, $\Exp$ is the Riemannian
+exponential at $I$ (\cref{ch:geodesics}). We use the same letter $\Ad_X$
+for the $m\times m$ matrix of the adjoint in these coordinates:
+$(\Ad_X\tau)^\wedge=X\tau^\wedge X^{-1}$, so that
+$X\Exp(\tau)X^{-1}=\Exp(\Ad_X\tau)$ (\cref{lie-groups:prop:adjoint}).
+Similarly $\ad_\tau$ is the matrix of $\eta\mapsto[\tau^\wedge,
+\eta^\wedge]$.
+
+\begin{definition}[Plus and minus]
+\label{estimation:def:plus}
+For $X,Y\in G$ and $\tau\in\R^m$,
+$X\oplus\tau=X\Exp(\tau)$ and $Y\ominus X=\Log(X^{-1}Y)$ (for $Y$ near
+$X$).
+\end{definition}
+
+So $\tau$ is a displacement expressed in the frame of $X$ (a
+\emph{right}, or local, perturbation), and $(X\oplus\tau)\ominus X=\tau$.
+The map $\tau\mapsto X\oplus\tau$ is a chart around $X$, and $(X,\tau)
+\mapsto X\oplus\tau$ is a retraction (\cref{optimisation:def:retraction}):
+its velocity at $\tau=0$ in the direction $\tau$ is $X\tau^\wedge$.
+
+\begin{definition}[Jacobian on a Lie group]
+\label{estimation:def:jacobian}
+For a smooth map $f:G\to H$ between Lie groups (or vector spaces, where
+$\oplus$ and $\ominus$ are $+$ and $-$), the \emph{Jacobian} of $f$ at
+$X$ is the matrix $\frac{Df}{DX}$ such that
+\[
+  f(X\oplus\tau)=f(X)\oplus\Bigl(\frac{Df}{DX}\tau+o(\tau)\Bigr) ,
+\]
+that is, the derivative at $0$ of $\tau\mapsto f(X\oplus\tau)\ominus
+f(X)$.
+\end{definition}
+
+It is the matrix of the differential $\de f_X$ in the bases
+$XE_i$ of $T_XG$ and $f(X)E'_j$ of $T_{f(X)}H$. In particular the
+\emph{chain rule} holds: $\frac{D(g\circ f)}{DX}=\frac{Dg}{DY}
+\frac{Df}{DX}$ with $Y=f(X)$, since $\de(g\circ f)=\de g\circ\de f$.
+
+\begin{proposition}[Elementary Jacobians]
+\label{estimation:prop:elementary}
+\leavevmode
+\begin{enumerate}
+  \item Inverse: $\frac{D X^{-1}}{DX}=-\Ad_X$.
+  \item Composition: $\frac{D(XY)}{DX}=\Ad_{Y^{-1}}$ and
+        $\frac{D(XY)}{DY}=I$.
+  \item Rotation of a point, $f(R,p)=Rp$ on $\SO(3)\times\R^3$:
+        $\frac{Df}{DR}=-R\sk p$ and $\frac{Df}{Dp}=R$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(i).} $(X\Exp(\tau))^{-1}=\Exp(-\tau)X^{-1}=X^{-1}\bigl(X
+\Exp(-\tau)X^{-1}\bigr)=X^{-1}\Exp(-\Ad_X\tau)$, exactly.
+
+\emph{(ii).} $X\Exp(\tau)Y=XY\bigl(Y^{-1}\Exp(\tau)Y\bigr)=XY
+\Exp(\Ad_{Y^{-1}}\tau)$, exactly; and $XY\Exp(\tau)=XY\oplus\tau$.
+
+\emph{(iii).} $R\Exp(\tau)p=R(I+\sk\tau+O(\abs\tau^2))p=Rp+R(\tau
+\cross p)+O(\abs\tau^2)$, and $\tau\cross p=-p\cross\tau=-\sk p\tau$.
+The derivative in $p$ is that of a linear map.
+\end{proof}
+
+The one Jacobian that is not elementary is that of $\Exp$ itself: the
+exponential of a sum is not the product of the exponentials.
+
+\begin{definition}[Right and left Jacobians]
+\label{estimation:def:jr}
+The \emph{right Jacobian} $J_r(\tau)$ and the \emph{left Jacobian}
+$J_l(\tau)$ are the matrices with
+\[
+  \Exp(\tau+\delta)=\Exp(\tau)\Exp\bigl(J_r(\tau)\delta+o(\delta)\bigr)
+  =\Exp\bigl(J_l(\tau)\delta+o(\delta)\bigr)\Exp(\tau) .
+\]
+\end{definition}
+
+So $J_r(\tau)=\frac{D\Exp}{D\tau}$ in the sense of
+\cref{estimation:def:jacobian}, and $J_l(\tau)=\Ad_{\Exp(\tau)}J_r(\tau)$
+by the defining property of $\Ad$.
+
+\begin{theorem}[The Jacobian of the exponential]
+\label{estimation:thm:jr}
+\[
+  J_r(\tau)=\sum_{k\ge0}\frac{(-\ad_\tau)^k}{(k+1)!},\qquad
+  J_l(\tau)=\sum_{k\ge0}\frac{\ad_\tau^k}{(k+1)!}=J_r(-\tau) .
+\]
+For $\SO(3)$, with $\theta=\abs\omega>0$,
+\[
+  J_r(\omega)=I-\frac{1-\cos\theta}{\theta^2}\sk\omega+\frac{\theta-
+  \sin\theta}{\theta^3}\sk\omega^2 ,
+\]
+and $J_l(\omega)=J_r(-\omega)$ is the matrix $V$ of
+\cref{lie-groups:prop:se3-exp}.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the derivative of $e^{A(t)}$.} For a smooth curve of
+matrices $A(t)$, let $F(s)=e^{-sA}\partial_t(e^{sA})$. Then $F(0)=0$ and,
+since $\partial_s\partial_t e^{sA}=\partial_t(Ae^{sA})=\dot Ae^{sA}+A
+\partial_te^{sA}$,
+\[
+  \partial_sF=e^{-sA}\bigl(-A\partial_te^{sA}+\dot Ae^{sA}+A\partial_t
+  e^{sA}\bigr)=e^{-sA}\dot Ae^{sA} .
+\]
+Integrating from $0$ to $1$: $e^{-A}\frac{\de}{\de t}e^A=\int_0^1
+e^{-sA}\dot Ae^{sA}\de s$.
+
+\emph{Step 2: sum the series.} By \cref{lie-groups:prop:adjoint}(iii),
+$e^{-sA}\dot Ae^{sA}=\Ad_{e^{-sA}}\dot A=e^{-s\ad_A}\dot A$, and
+$\int_0^1e^{-s\ad_A}\de s=\sum_k(-\ad_A)^k/(k+1)!$ (integrate the series
+term by term).
+
+\emph{Step 3: identify.} Take $A(t)=(\tau+t\delta)^\wedge$. Step~2 gives
+\[
+  \Exp(\tau)^{-1}\frac{\de}{\de t}\Big|_0\Exp(\tau+t\delta)=
+  \Bigl(\sum_k\frac{(-\ad_\tau)^k}{(k+1)!}\delta\Bigr)^\wedge ,
+\]
+while differentiating $\Exp(\tau)\Exp(tJ_r\delta+o(t))$ gives
+$(J_r\delta)^\wedge$ after the same multiplication. This is the formula for
+$J_r$. Then
+$J_l=\Ad_{\Exp\tau}J_r=e^{\ad_\tau}\sum_k(-\ad_\tau)^k/(k+1)!$, and the
+product of the two series is the series of $(e^x-1)/x$ evaluated at
+$\ad_\tau$, because $e^x(1-e^{-x})/x=(e^x-1)/x$.
+
+\emph{Step 4: rotations.} On $\R^3$ with $\tau^\wedge=\sk\tau$,
+$\ad_\omega=\sk\omega$, since $[\sk\omega,\sk\eta]=\sk{\omega\cross
+\eta}$ (\cref{lie-groups:exr:cross}). With $A=\sk\omega$ and $A^3=
+-\theta^2A$, the series $\sum_k(-A)^k/(k+1)!$ is computed exactly as in
+the proof of \cref{lie-groups:prop:se3-exp}: the odd powers give
+$-\frac{1-\cos\theta}{\theta^2}A$ and the even powers $k\ge2$ give
+$\frac{\theta-\sin\theta}{\theta^3}A^2$. Changing $\omega$ into $-\omega$
+changes the sign of the odd terms and gives $V$.
+\end{proof}
+
+\begin{intuition}
+$J_r(\tau)\delta$ answers the question: if I change the parameters of a
+rotation by $\delta$, by how much does the rotation itself change,
+measured in its own frame? For small $\tau$, $J_r\approx I-\frac12\sk
+\tau$: the change is $\delta$, slightly turned. For $\theta=\abs\tau$
+near $2\pi$ the map $\tau\mapsto\Exp(\tau)$ folds back on itself and
+$J_r$ becomes singular (\cref{estimation:exr:det}), which is why
+estimators keep their parameters small by re-centring at every step.
+\end{intuition}
+
+For inverting $J_r$, which is needed below, there is a closed form,
+which one checks by multiplication:
+$J_r(\omega)^{-1}=I+\frac12\sk\omega+\bigl(\frac1{\theta^2}-
+\frac{1+\cos\theta}{2\theta\sin\theta}\bigr)\sk\omega^2$ for
+$0<\theta<2\pi$ (Sol\`a--Deray--Atchuthan, Appendix~B; Barfoot,
+Section~7.1). For $\SE(2)$ and $\SE(3)$ the Jacobians are also explicit
+(the same appendices).
+
+% =====================================================================
+\section{Uncertainty on a Lie group}
+\label{estimation:sec:uncertainty}
+% =====================================================================
+
+A Gaussian is a distribution on a vector space. On a Lie group, the
+standard model puts it in the tangent space of the mean.
+
+\begin{definition}[Concentrated Gaussian]
+\label{estimation:def:gaussian}
+A random element $X$ of $G$ is \emph{Gaussian with mean $\bar X$ and
+covariance $\Sigma$} (in the right convention), written
+$X\sim\mathcal N(\bar X,\Sigma)$, if $X=\bar X\oplus\eps$ with
+$\eps\sim\mathcal N(0,\Sigma)$ in $\R^m$.
+\end{definition}
+
+The covariance is expressed in the frame of the mean: for a pose, the
+uncertainty ``forward, sideways, heading'' of the robot as it sees it.
+The model makes sense when $\Sigma$ is small enough for $\Exp$ to be
+injective on most of the mass.
+
+\begin{proposition}[Change of frame and propagation]
+\label{estimation:prop:propagation}
+Let $X\sim\mathcal N(\bar X,\Sigma)$.
+\begin{enumerate}
+  \item In the left convention, $X=\Exp(\eps_L)\bar X$ with $\eps_L=
+        \Ad_{\bar X}\eps$, of covariance $\Ad_{\bar X}\Sigma
+        \Ad_{\bar X}\tp$.
+  \item For a smooth $f:G\to H$, to first order in $\eps$,
+        $f(X)\sim\mathcal N\bigl(f(\bar X),A\Sigma A\tp\bigr)$ with
+        $A=\frac{Df}{DX}(\bar X)$.
+  \item If $X_1\sim\mathcal N(\bar X_1,\Sigma_1)$ and $X_2\sim
+        \mathcal N(\bar X_2,\Sigma_2)$ are independent, then to first
+        order $X_1X_2\sim\mathcal N(\bar X_1\bar X_2,\,\Ad_{\bar X_2^{-1}}
+        \Sigma_1\Ad_{\bar X_2^{-1}}\tp+\Sigma_2)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(i).} $\bar X\Exp(\eps)=\bigl(\bar X\Exp(\eps)\bar X^{-1}\bigr)
+\bar X=\Exp(\Ad_{\bar X}\eps)\bar X$, and a linear image of a Gaussian
+vector is Gaussian with the transformed covariance.
+
+\emph{(ii).} By the definition of the Jacobian, $f(\bar X\oplus\eps)=
+f(\bar X)\oplus(A\eps+o(\eps))$; drop the $o(\eps)$.
+
+\emph{(iii).} Exactly, by \cref{estimation:prop:elementary}(ii),
+\[
+  \bar X_1\Exp(\eps_1)\bar X_2\Exp(\eps_2)=\bar X_1\bar X_2\Exp(
+  \Ad_{\bar X_2^{-1}}\eps_1)\Exp(\eps_2) .
+\] By the
+Baker--Campbell--Hausdorff formula (\cref{lie-groups:thm:bch}),
+$\Exp(a)\Exp(b)=\Exp(a+b+O(\abs{(a,b)}^2))$. So the perturbation is
+$\Ad_{\bar X_2^{-1}}\eps_1+\eps_2$ to first order, a sum of independent
+Gaussian vectors.
+\end{proof}
+
+Part (iii) is the compounding rule of dead reckoning. A robot that
+applies the motion $\Exp(u+w_k)$ at each step, with noise $w_k\sim
+\mathcal N(0,Q)$, has
+\[
+  X_{k+1}=X_k\Exp(u+w_k)=X_k\Exp(u)\Exp\bigl(J_r(u)w_k+o(w_k)\bigr),
+\]
+hence the recursion
+\[
+  \Sigma_{k+1}=\Ad_{\Exp(u)^{-1}}\Sigma_k\Ad_{\Exp(u)^{-1}}\tp+J_r(u)Q
+  J_r(u)\tp .
+\]
+The heading noise accumulates, and through $\Ad$ it is converted into
+sideways position uncertainty that grows with the distance travelled.
+In the plane of positions the resulting cloud is curved: a heading error
+$\alpha$ after a straight drive of length $L$ puts the robot at $(L\cos
+\alpha,L\sin\alpha)$, on a circle (\cref{estimation:exr:banana}). A
+Gaussian in the coordinates $(x,y,\theta)$ cannot represent this shape;
+a Gaussian in the tangent space, mapped by $\Exp$, can
+(\cref{estimation:fig:banana}).
+
+\input{figures/est}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[width=8cm,height=9cm,axis equal image,axis lines=left,
+      xlabel={$x$},ylabel={$y$},xmin=1.3,xmax=2.3,ymin=-1.4,ymax=1.3,
+      xtick={1.4,1.8,2.2},
+      legend style={font=\small,draw=none,at={(1.05,0.5)},
+      anchor=west}]
+    \addplot[only marks,mark=*,mark size=0.6pt,gray!80]
+      table {figures/est-samples.dat};
+    \addlegendentry{samples of the final position}
+    \addplot[blue!70!black,thick] table {figures/est-banana.dat};
+    \addlegendentry{Gaussian on $\SE(2)$, $2\sigma$}
+    \addplot[red!70!black,thick,dashed] table {figures/est-ellipse.dat};
+    \addlegendentry{Gaussian in $(x,y)$, $2\sigma$}
+  \end{axis}
+\end{tikzpicture}
+\caption{The banana distribution. A robot starting at the origin and
+facing the $x$-axis drives ten steps of length $0.2$ with noisy speed
+and heading (heading noise $0.12$ per step); the grey dots are the final
+positions of \estsamples\
+simulations. The blue curve is the image, under $\tau\mapsto\bar X
+\oplus\tau$, of the two-standard-deviation ellipse of the compounded
+covariance (\cref{estimation:prop:propagation}(iii)) in the plane of its
+two largest principal directions: it follows the curved cloud. The red
+dashed ellipse, a Gaussian fitted to the positions, cannot bend.
+Computed by \texttt{tools/estimation\_data.py}.}
+\label{estimation:fig:banana}
+\end{figure}
+
+% =====================================================================
+\section{Gauss--Newton on a Lie group}
+\label{estimation:sec:gauss-newton}
+% =====================================================================
+
+Estimation problems in robotics are mostly non-linear least squares:
+\begin{equation}
+\label{estimation:eq:ls}
+  \min_{X}\ \frac12\sum_e\norm{W_er_e(X)}^2 ,
+\end{equation}
+where $X=(X_1,\dots,X_n)$ lives in a product of groups, each residual
+$r_e$ compares a measurement with its prediction, and $W_e$ is the
+square root of the information matrix (inverse covariance) of the
+measurement: minimising \eqref{estimation:eq:ls} is maximum likelihood
+for Gaussian noise.
+
+\begin{definition}[Gauss--Newton on a Lie group]
+\label{estimation:def:gauss-newton}
+At the current estimate $X$, linearise $r_e(X\oplus\delta)\approx r_e(X)
++J_e\delta$ with $J_e=\frac{Dr_e}{DX}$, solve the normal equations
+\[
+  \Bigl(\sum_eJ_e\tp W_e\tp W_eJ_e\Bigr)\delta=-\sum_eJ_e\tp W_e\tp W_e
+  r_e(X) ,
+\]
+and set $X\leftarrow X\oplus\delta$ (componentwise $X_i\leftarrow X_i
+\Exp(\delta_i)$).
+\end{definition}
+
+This is the Riemannian Gauss--Newton method of Absil--Mahony--Sepulchre
+(Section~8.4) with the retraction $X\oplus\delta$: the Euclidean
+algorithm applied, at each step, to the pull-back $\delta\mapsto
+r(X\oplus\delta)$ on the vector space $\R^{mn}$, recentred after the
+step so that $\delta$ stays small. As in $\R^n$, it converges locally
+quadratically when the residuals vanish at the solution, and linearly
+when they are small; Levenberg--Marquardt adds a damping term to the
+matrix for robustness. Near the optimum, the inverse of the matrix of
+the normal equations approximates the covariance of the estimate, in
+the frame of the estimate (the \emph{Laplace approximation}).
+
+\paragraph{Pose graphs.} In pose-graph SLAM the unknowns are poses
+$X_1,\dots,X_n\in\SE(2)$ or $\SE(3)$, and each measurement $Z_{ij}$ is a
+noisy relative pose $X_i^{-1}X_j$, from odometry or from recognising a
+place already visited (a \emph{loop closure}). The residual is
+\[
+  r_{ij}=\Log(Z_{ij}^{-1}X_i^{-1}X_j)=(X_i^{-1}X_j)\ominus Z_{ij} .
+\]
+The problem is invariant under $X_k\mapsto X_0'X_k$ for a fixed
+$X_0'$ (the measurements are relative), so one pose is held fixed.
+
+\begin{proposition}[Jacobians of the relative-pose residual]
+\label{estimation:prop:relative}
+With $r=r_{ij}$,
+\[
+  \frac{Dr}{DX_j}=J_r(r)^{-1},\qquad\frac{Dr}{DX_i}=-J_r(r)^{-1}
+  \Ad_{X_j^{-1}X_i} .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the residual is a logarithm.} Let $E=Z_{ij}^{-1}X_i^{-1}
+X_j$, so $r=\Log(E)$. By \cref{estimation:def:jr}, $\Exp(r+J_r(r)^{-1}
+u)=E\Exp(u+o(u))$; so $\Log(E\Exp(u))=r+J_r(r)^{-1}u+o(u)$: the Jacobian
+of $\Log$ at $E$ is $J_r(r)^{-1}$.
+
+\emph{Step 2: perturb $X_j$.} $Z_{ij}^{-1}X_i^{-1}X_j\Exp(\delta)=
+E\Exp(\delta)$, so by Step~1 the Jacobian is $J_r(r)^{-1}$.
+
+\emph{Step 3: perturb $X_i$.} $(X_i\Exp(\delta))^{-1}=\Exp(-\delta)
+X_i^{-1}$, and
+\[
+  Z_{ij}^{-1}\Exp(-\delta)X_i^{-1}X_j=E\,(X_j^{-1}X_i)\Exp(-\delta)
+  (X_j^{-1}X_i)^{-1}=E\Exp(-\Ad_{X_j^{-1}X_i}\delta) .
+\]
+By Step~1, the Jacobian is $-J_r(r)^{-1}\Ad_{X_j^{-1}X_i}$.
+\end{proof}
+
+\Cref{estimation:fig:pose-graph} shows a small example: the odometry
+alone drifts, and one loop closure, through Gauss--Newton, spreads the
+accumulated error over the whole loop.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[width=9cm,height=8cm,axis equal image,axis lines=left,
+      xlabel={$x$},ylabel={$y$},
+      legend style={font=\small,draw=none,at={(1.02,0.5)},
+      anchor=west}]
+    \addplot[black,thick,dotted] table {figures/est-truth.dat};
+    \addlegendentry{true poses}
+    \addplot[red!70!black,thick,mark=*,mark size=1pt] table
+      {figures/est-dead.dat};
+    \addlegendentry{odometry only}
+    \addplot[blue!70!black,thick,mark=*,mark size=1pt] table
+      {figures/est-opt.dat};
+    \addlegendentry{Gauss--Newton}
+  \end{axis}
+\end{tikzpicture}
+\caption{Pose-graph optimisation on $\SE(2)$: $24$ poses on a circle,
+noisy odometry between consecutive poses and one loop closure from the
+last pose to the first. Composing the odometry (red) drifts: the root
+mean square position error is \estdead. Gauss--Newton on $\SE(2)^{23}$
+(the first pose fixed), with the Jacobians of
+\cref{estimation:prop:relative}, converges in \estits\ iterations and
+reduces the error to \estopt. Computed by
+\texttt{tools/estimation\_data.py}, which also checks the Jacobians
+against finite differences.}
+\label{estimation:fig:pose-graph}
+\end{figure}
+
+% =====================================================================
+\section{Filtering on groups}
+\label{estimation:sec:filtering}
+% =====================================================================
+
+A Kalman filter propagates a mean and a covariance in time and corrects
+them with measurements. On a Lie group, the \emph{error-state} filter
+keeps the mean $\bar X$ in $G$ and the covariance $\Sigma$ of the error
+$\eps=X\ominus\bar X$ in $\R^m$. The prediction step is
+\cref{estimation:prop:propagation}(ii)--(iii); the update linearises the
+measurement function $h$ with $\frac{Dh}{DX}$, computes the usual Kalman
+gain $K$ and correction $\delta=K(y\ominus h(\bar X))$ in $\R^m$, and
+sets $\bar X\leftarrow\bar X\oplus\delta$, the covariance being
+transported to the new mean (Sol\`a--Deray--Atchuthan, Section~V-A).
+
+For an important class of systems, the \emph{group-affine} ones, which
+include the kinematics of rigid bodies and inertial navigation, the
+error defined with the group operation evolves independently of the
+trajectory. The resulting \emph{invariant extended Kalman filter} then
+has guarantees that the standard extended Kalman filter lacks, such as
+local stability on any trajectory; we quote this result (Barrau and
+Bonnabel, \emph{The invariant extended Kalman filter as a stable
+observer}, 2017).
+
+\begin{mlthread}[Learning with poses and rotations]
+Rotations appear in learning as outputs (pose regression, camera
+relocalisation), as latent variables (object orientation), and as
+symmetries (equivariant networks). Losses built from $\norm{\Log(
+\hat R\tp R)}$ measure the geodesic distance of \cref{ch:geodesics}
+instead of comparing matrix entries, and parametrising updates as
+$R\oplus\delta$ avoids the singularities and discontinuities of Euler
+angles. Generative models of protein backbones treat each residue as a
+frame in $\SE(3)$ and run diffusion processes on $\SE(3)^N$, with noise
+injected in the tangent spaces through $\Exp$. In robotics, learned
+front-ends (feature matching, place recognition) feed the factor graphs
+of this chapter, which are solved by libraries such as GTSAM, g2o and
+Ceres, all built on the $\oplus$, $\ominus$ and Jacobian calculus.
+\end{mlthread}
+
+\begin{sources}
+\textbf{Sol\`a--Deray--Atchuthan}, \emph{A micro Lie theory for state
+estimation in robotics} (arXiv 1812.01537). Section~II (plus and minus,
+adjoint, derivatives, uncertainty), Section~III (differentiation rules
+and Jacobian blocks), Section~V (error-state Kalman filter, graph-based
+smoothing and mapping), Appendices (Jacobians of $\SO(2)$, $\SO(3)$,
+$\SE(2)$, $\SE(3)$). \textbf{Barfoot}, \emph{State Estimation for
+Robotics}. Chapter~7 (matrix Lie groups: Jacobians, kinematics,
+probability and statistics, compounding poses), Section~8.3 (pose-graph
+relaxation), Chapter~9 (bundle adjustment and SLAM). Barfoot uses left
+perturbations: his formulas follow from ours by
+\cref{estimation:prop:propagation}(i). \textbf{Absil--Mahony--Sepulchre},
+Section~8.4 (Riemannian Gauss--Newton).
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $X\oplus\tau=X\Exp(\tau)$ and $Y\ominus X=\Log(X^{-1}Y)$;
+        Jacobians are defined by $f(X\oplus\tau)=f(X)\oplus(A\tau+
+        o(\tau))$ and obey the chain rule.
+  \item $\frac{DX^{-1}}{DX}=-\Ad_X$, $\frac{D(XY)}{DX}=\Ad_{Y^{-1}}$,
+        $\frac{D(XY)}{DY}=I$, $\frac{D(Rp)}{DR}=-R\sk p$.
+  \item $J_r(\tau)=\sum(-\ad_\tau)^k/(k+1)!$, $J_l=\Ad_{\Exp\tau}J_r$;
+        for rotations they have closed forms, and $J_l$ is the $V$ of
+        the $\SE(3)$ exponential.
+  \item Gaussians on groups live in the tangent space of the mean;
+        covariances change frame by $\Ad$ and compound as
+        $\Ad_{\bar X_2^{-1}}\Sigma_1\Ad\tp+\Sigma_2$, producing curved
+        (banana) clouds.
+  \item Gauss--Newton on groups solves in $\R^m$ and updates by
+        $\oplus$; for relative-pose residuals the Jacobians are
+        $J_r^{-1}$ and $-J_r^{-1}\Ad_{X_j^{-1}X_i}$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+
+\begin{exercise}[Two ways to perturb]
+\label{estimation:exr:left-right}
+Define left Jacobians by $f(\Exp(\tau)X)=\Exp(A_L\tau+o(\tau))f(X)$.
+Show that $A_L=\Ad_{f(X)}A\Ad_X^{-1}$, where $A$ is the (right)
+Jacobian of \cref{estimation:def:jacobian}, and compute the left
+Jacobians of $X\mapsto X^{-1}$ and $(X,Y)\mapsto XY$.
+\end{exercise}
+
+\begin{exercise}[The determinant of $J_r$]
+\label{estimation:exr:det}
+For $\SO(3)$, show that $J_r(\omega)\omega=\omega$, and that on the
+plane orthogonal to $\omega$, $J_r$ acts as multiplication by
+$(1-e^{-\mathrm i\theta})/(\mathrm i\theta)$ in a suitable complex
+structure. Deduce $\det J_r(\omega)=2(1-\cos\theta)/\theta^2$, and
+interpret its zeros.
+\end{exercise}
+
+\begin{exercise}[The banana]
+\label{estimation:exr:banana}
+A robot in $\SE(2)$ starts at the identity with a heading error
+$\alpha\sim\mathcal N(0,s^2)$ and then drives straight for a length $L$
+without further error. Show that its final position lies on the circle
+of radius $L$ centred at the origin. Show that, as a Gaussian on
+$\SE(2)$ in the right convention, the final pose is exactly
+$\bar X\oplus\eps$ with $\bar X=\Exp(L,0,0)$ and $\eps$ Gaussian of rank
+one, and compute $\eps$ in terms of $\alpha$.
+\hint{$\Exp(0,0,\alpha)\Exp(L,0,0)=\Exp(L,0,0)\Exp(\Ad_{\Exp(L,0,0)^{-1}}
+(0,0,\alpha))$.}
+\end{exercise}
+
+\begin{exercise}[Rotation averaging]
+\label{estimation:exr:averaging}
+Given rotations $R_1,\dots,R_N$, consider the residuals
+$r_i(R)=\Log(R_i^{-1}R)$. Compute $\frac{Dr_i}{DR}$, and show that if
+the Jacobians $J_r(r_i)^{-1}$ are replaced by $I$, one Gauss--Newton step
+from $R$ is $R\leftarrow R\Exp\bigl(\frac1N\sum_i\Log(R^{-1}R_i)\bigr)$,
+the Fr\'echet mean iteration of \cref{optimisation:sec:frechet} for the
+bi-invariant metric.
+\end{exercise}
+
+\begin{exercise}[Compounding along a straight line]
+\label{estimation:exr:compound}
+In $\SE(2)$ with $u=(\ell,0,0)$ and $Q=\diag(0,0,q)$ (heading noise
+only), take $J_r(u)Q J_r(u)\tp$ as in the text and show by induction
+that after $k$ steps the variance of the sideways component of the error
+grows like $q\ell^2k^3/3$ for large $k$.
+\hint{Compute $\Ad_{\Exp(u)^{-1}}$ and follow the heading and sideways
+components.}
+\end{exercise}
