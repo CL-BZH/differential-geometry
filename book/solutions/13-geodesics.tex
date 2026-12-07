@@ -1,1 +1,101 @@
-% Solutions to the exercises of the chapter Geodesics (not written yet)
+% Solutions to the exercises of Chapter 13: Geodesics
+\solchapter{ch:geodesics}{Geodesics}
+
+% ---------------------------------------------------------------------
+\solution{geodesics:exr:hyperbolic}
+\emph{The vertical line.} For $\gamma(t)=(0,e^t)$: $\dot x=0$,
+$\dot y=\ddot y=e^t$. With the Christoffel symbols of
+\cref{riemannian:exr:hyperbolic}, the $x$-equation is
+$\ddot x+2\Gamma^x_{xy}\dot x\dot y=0$, true since $\dot x=0$, and the
+$y$-equation is $\ddot y+\Gamma^y_{xx}\dot x^2+\Gamma^y_{yy}\dot y^2
+=e^t-e^{-t}e^{2t}=0$. The speed is $\abs{\dot y}/y=1$.
+
+\emph{Half-circles.} Isometries map geodesics to geodesics
+(\cref{geodesics:prop:basic}). The maps $z\mapsto az+b$ send the
+imaginary axis to all vertical half-lines. The isometry $z\mapsto-1/z$
+sends the vertical line $\Re z=c\neq0$ to a circle through $0$ (an
+inversion maps lines not through the centre to circles through it),
+symmetric with respect to the real axis (because $-1/\bar z=
+\overline{-1/z}$), hence a circle centred on the real axis; its part in
+the upper half-plane is a geodesic. Composing with $z\mapsto az+b$
+gives every half-circle centred on the real axis.
+
+\emph{Distance.} Any curve from $(0,a)$ to $(0,b)$ has length
+$\int\frac{\sqrt{\dot x^2+\dot y^2}}y\dd t\ge\int\frac{\abs{\dot y}}y
+\dd t\ge\abs{\ln(b/a)}$, with equality for the vertical segment. As
+$b\to0$ the distance tends to infinity: the $x$-axis is infinitely far.
+
+% ---------------------------------------------------------------------
+\solution{geodesics:exr:clairaut}
+The energy integrand $L=\frac12(f(v)^2\dot u^2+\dot v^2)$ does not
+depend on $u$, so the Euler--Lagrange equation in $u$
+(\cref{geodesics:exr:euler-lagrange}) reads
+$\frac{\de}{\de t}(f^2\dot u)=0$. The unit vector along the parallel is
+$\partial_u/f$, so for a unit-speed geodesic
+$\cos\psi=\inner{\gamma'}{\partial_u/f}=f^2\dot u/f=f\dot u$, and
+$f\cos\psi=f^2\dot u$ is constant.
+
+On the torus of \cref{geodesics:fig:torus} the same argument (the metric
+does not depend on $u$) gives $(R+r\cos v)\cos\psi=3\cos\alpha$ for a
+geodesic leaving the outer equator ($R+r=3$) at the angle $\alpha$.
+Since $\cos\psi\le1$, the geodesic stays where $2+\cos v\ge3\cos\alpha$.
+For $\alpha=15^\circ$ this is $\cos v\ge0.898$, so $\abs v\le26^\circ$:
+the geodesic oscillates near the outer equator. For $\alpha=80^\circ$
+the condition is empty and the geodesic can go around the tube.
+
+% ---------------------------------------------------------------------
+\solution{geodesics:exr:length-energy}
+By Cauchy--Schwarz,
+$L(\gamma)^2=\bigl(\int_a^b\norm{\gamma'}\cdot1\bigr)^2\le(b-a)
+\int_a^b\norm{\gamma'}^2=2(b-a)E(\gamma)$, with equality if and only if
+$\norm{\gamma'}$ is constant. If $\gamma$ minimises length and has
+constant speed, then for any $c$ with the same end points,
+$2(b-a)E(\gamma)=L(\gamma)^2\le L(c)^2\le2(b-a)E(c)$. Conversely, if
+$\gamma$ minimises energy, reparametrise any competitor $c$ at constant
+speed on $[a,b]$ (which does not change its length) to get
+$L(\gamma)^2\le2(b-a)E(\gamma)\le2(b-a)E(c)=L(c)^2$; and $\gamma$
+itself has constant speed, otherwise its constant-speed
+reparametrisation would have smaller energy.
+
+% ---------------------------------------------------------------------
+\solution{geodesics:exr:euler-lagrange}
+With $L=\frac12g_{ij}\dot x^i\dot x^j$: $\partial L/\partial\dot x^k
+=g_{kj}\dot x^j$, whose time derivative is $g_{kj}\ddot x^j
++\partial_ig_{kj}\dot x^i\dot x^j$, and $\partial L/\partial x^k
+=\frac12\partial_kg_{ij}\dot x^i\dot x^j$. The Euler--Lagrange equation
+is
+\[
+  g_{kj}\ddot x^j+\tfrac12\bigl(\partial_ig_{kj}+\partial_jg_{ki}
+  -\partial_kg_{ij}\bigr)\dot x^i\dot x^j=0 ,
+\]
+where we symmetrised $\partial_ig_{kj}\dot x^i\dot x^j$ in $i,j$.
+Multiplying by $g^{lk}$ gives $\ddot x^l+\Gamma^l_{ij}\dot x^i\dot x^j
+=0$ with \eqref{riemannian:eq:christoffel}. For the sphere,
+$L=\frac12(\dot\theta^2+\cos^2\theta\,\dot\varphi^2)$; the equations
+are $\ddot\theta+\sin\theta\cos\theta\,\dot\varphi^2=0$ and
+$\frac{\de}{\de t}(\cos^2\theta\,\dot\varphi)=0$, that is
+$\ddot\varphi-2\tan\theta\,\dot\theta\dot\varphi=0$, matching
+\cref{riemannian:ex:sphere-christoffel}.
+
+% ---------------------------------------------------------------------
+\solution{geodesics:exr:so3}
+The velocity of $c(t)=R_0e^{t\sk\omega}$ is
+$R_0e^{t\sk\omega}\sk\omega=\de L_{c(t)}(\sk\omega)$, and the metric is
+left-invariant, so $\norm{c'(t)}=\norm{\sk\omega}=\norm\omega$
+(\cref{riemannian:exr:bi-invariant}). So $L(c)=\norm\omega$. With
+$\omega=\Log(R_0\tp R_1)$ (\cref{lie-groups:prop:log}),
+$c(1)=R_0R_0\tp R_1=R_1$, and $\dist(R_0,R_1)\le\norm\omega$, which is
+the rotation angle of $R_0\tp R_1$, at most $\pi$.
+
+% ---------------------------------------------------------------------
+\solution{geodesics:exr:not-minimising}
+The great circle through $x$ and $y$ is a geodesic; going from $x$ to
+$y$ the long way has length $2\pi-\theta$ with
+$\theta=\arccos(x\dotp y)<\pi$, larger than $\dist(x,y)=\theta$
+(\cref{geodesics:prop:sphere-distance}). On the flat torus, the
+projection $\pi:\R^2\to T^2$ is a local isometry, so it maps straight
+lines to geodesics; the segments from $(0,0)$ to $(x+k,y+l)$,
+$(k,l)\in\Z^2$, give infinitely many geodesics from $[0,0]$ to $[x,y]$.
+A curve on $T^2$ lifts to a curve of the same length in $\R^2$ starting
+at $(0,0)$ and ending at some $(x+k,y+l)$, so
+$\dist([0,0],[x,y])=\min_{k,l}\sqrt{(x+k)^2+(y+l)^2}$.

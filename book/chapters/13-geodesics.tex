@@ -1,8 +1,573 @@
-% Chapter: Geodesics
+% Chapter 13: Geodesics
 \chapter{Geodesics}
 \label{ch:geodesics}
 \chaptersubtitle{The exponential map, normal coordinates and distance}
 
-\begin{chapterplan}
-See \texttt{PLAN.md}.
-\end{chapterplan}
+\begin{chapterintro}
+A geodesic is a curve that does not turn: its velocity is parallel
+along itself. On a sphere the geodesics are the great circles, the
+routes of long-distance flights; on a surface they are the paths of a
+car driven with the steering wheel held straight. Geodesics play the
+role of straight lines. Locally they are the shortest curves, and every
+shortest curve is a geodesic. Following the geodesic with initial
+velocity $v$ for unit time defines the \emph{exponential map}
+$\Exp_p(v)$, which gives the best possible coordinates around a point:
+\emph{normal coordinates}, in which the metric agrees with the
+Euclidean one to first order.
+
+For optimisation, the exponential map is the natural way to take a step
+of a given length in a given direction on a curved space; its inverse,
+the logarithm, measures displacements. Both appear in every algorithm
+of \cref{ch:optimisation,ch:estimation}.
+
+You will learn:
+\begin{itemize}
+  \item geodesics and the geodesic equation; geodesics of the sphere, of
+        submanifolds and of Lie groups;
+  \item the exponential map and normal coordinates;
+  \item the Gauss lemma, and why geodesics are locally shortest;
+  \item the first variation formula: geodesics are the critical points
+        of length and energy;
+  \item completeness and the Hopf--Rinow theorem;
+  \item distances on spheres, projective spaces and Grassmannians.
+\end{itemize}
+\prerequisites{\cref{ch:riemannian}.}
+\end{chapterintro}
+
+Throughout, $(M,g)$ is a Riemannian manifold with its Levi-Civita
+connection $\nabla$, and $D_t$ is the covariant derivative along curves.
+
+% =====================================================================
+\section{Geodesics}
+\label{geodesics:sec:geodesics}
+% =====================================================================
+
+\begin{definition}[Geodesic]
+\label{geodesics:def:geodesic}
+A smooth curve $\gamma$ is a \emph{geodesic} if its acceleration
+$D_t\gamma'$ vanishes: its velocity is parallel along it. In
+coordinates this is the \emph{geodesic equation}
+\begin{equation}
+\label{geodesics:eq:geodesic}
+  \ddot x^k+\Gamma^k_{ij}(x)\,\dot x^i\dot x^j=0\qquad(k=1,\dots,n).
+\end{equation}
+\end{definition}
+
+The equation is \eqref{riemannian:eq:along} with $V=\gamma'$, whose
+components are $\dot x^k$. It is a second-order ODE, equivalently a
+first-order ODE for $(x,\dot x)$ on $TM$
+(\cref{tangent:exr:tangent-curve}).
+
+\begin{proposition}[Basic properties]
+\label{geodesics:prop:basic}
+\leavevmode
+\begin{enumerate}
+  \item For every $p\in M$ and $v\in T_pM$ there is a unique maximal
+        geodesic $\gamma_v$ with $\gamma_v(0)=p$ and $\gamma_v'(0)=v$.
+  \item Geodesics have constant speed.
+  \item $\gamma_{av}(t)=\gamma_v(at)$ for $a\in\R$, where defined.
+  \item Isometries map geodesics to geodesics.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The geodesic equation is a smooth ODE; existence and uniqueness of
+maximal solutions are proved as for integral curves
+(\cref{vector-fields:thm:integral}), applying \acml{Corollary~26.7} to
+the first-order system in $(x,\dot x)$. (ii) $\frac{\de}{\de t}
+\inner{\gamma'}{\gamma'}=2\inner{D_t\gamma'}{\gamma'}=0$ by
+compatibility (\cref{riemannian:exr:isometry}). (iii) The curve
+$t\mapsto\gamma_v(at)$ has velocity $a\gamma_v'(at)$ and acceleration
+$a^2(D_t\gamma_v')(at)=0$, and initial velocity $av$; apply uniqueness.
+(iv) An isometry maps the Levi-Civita connection of one metric to that
+of the other (by uniqueness in \cref{riemannian:thm:levi-civita}), hence
+geodesics to geodesics.
+\end{proof}
+
+\begin{proposition}[Geodesics of submanifolds]
+\label{geodesics:prop:submanifold}
+On a submanifold $M\subset\R^N$ with the induced metric, a curve is a
+geodesic if and only if its ordinary acceleration $\gamma''$ in $\R^N$
+is normal to $M$ at every point.
+\end{proposition}
+
+\begin{proof}
+By \cref{riemannian:thm:tangential}, $D_t\gamma'$ is the tangential part
+of $\gamma''$.
+\end{proof}
+
+A car on a hilly landscape whose driver holds the wheel straight feels
+only the forces that keep it on the ground, normal to the surface: it
+follows a geodesic.
+
+\begin{example}[Geodesics of model spaces]
+\label{geodesics:ex:models}
+\leavevmode
+\begin{enumerate}
+  \item In $\R^n$, $\ddot x=0$: straight lines at constant speed.
+  \item On the unit sphere, a great circle at unit speed,
+        $\gamma(t)=\cos t\,p+\sin t\,v$ with $p\perp v$, $\norm v=1$, has
+        $\gamma''=-\gamma$, normal to the sphere: it is a geodesic. By
+        uniqueness, every geodesic of the sphere is a great circle
+        traversed at constant speed.
+  \item On a cylinder, unrolling to the plane is a local isometry, so
+        the geodesics are the images of straight lines: helices,
+        horizontal circles and vertical lines.
+  \item On a Lie group with a bi-invariant metric, the one-parameter
+        subgroups $t\mapsto g\exp(t\xi)$ are geodesics
+        (\cref{riemannian:exr:bi-invariant}: $\nabla_{\xi^L}\xi^L=0$).
+        For $\SO(3)$, the geodesics through $R$ are $Re^{t\sk\omega}$.
+  \item In the hyperbolic half-plane, the geodesics are the vertical
+        half-lines and the half-circles centred on the $x$-axis
+        (\cref{geodesics:exr:hyperbolic}).
+\end{enumerate}
+\end{example}
+
+\input{figures/geo-torus}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  % orthographic view from azimuth 20 and elevation 50 degrees, with
+  % equal scales on the three axes (1.1 cm per unit)
+  \begin{axis}[x={(1.0337cm,-0.2882cm)},y={(0.3762cm,0.7918cm)},
+      z={(0cm,0.7071cm)},axis lines=none,
+      xmin=-3.1,xmax=3.1,ymin=-3.1,ymax=3.1,zmin=-1.2,zmax=1.2]
+    \addplot3[mesh,gray!20,domain=0:360,y domain=0:360,samples=37,
+      samples y=17] ({(2+cos(y))*cos(x)},{(2+cos(y))*sin(x)},{sin(y)});
+    \addplot3[thick,red!70!black] table {figures/geo-torus-1.dat};
+    \addplot3[thick,green!50!black] table {figures/geo-torus-2.dat};
+    \addplot3[thick,blue!70!black] table {figures/geo-torus-3.dat};
+    \addplot3[thick,violet] table {figures/geo-torus-4.dat};
+    \addplot3[only marks,mark=*,mark size=1.5pt] coordinates {(3,0,0)};
+  \end{axis}
+\end{tikzpicture}
+\caption{Geodesics on the torus with $R=2$, $r=1$, all starting at the
+same point of the outer equator (black dot) at unit speed, making the
+angles $\geoalphaA^\circ$ (red), $\geoalphaB^\circ$ (green),
+$\geoalphaC^\circ$ (blue) and $\geoalphaD^\circ$ (violet) with the
+equator, followed for a length $14$. The three flatter ones oscillate
+between two parallels placed symmetrically about the outer equator,
+further apart for steeper starts, and never reach the innermost
+circle; the steepest one winds around the tube. Computed by integrating the
+geodesic equation
+\eqref{geodesics:eq:geodesic} (\texttt{tools/geodesics\_data.py});
+Clairaut's relation of \cref{geodesics:exr:clairaut} is preserved to
+about $10^{-13}$.}
+\label{geodesics:fig:torus}
+\end{figure}
+
+% =====================================================================
+\section{The exponential map and normal coordinates}
+\label{geodesics:sec:exp}
+% =====================================================================
+
+\begin{definition}[Exponential map]
+\label{geodesics:def:exp}
+Let $\mathcal E\subset TM$ be the set of $(p,v)$ for which $\gamma_v$
+is defined on $[0,1]$. The \emph{exponential map} is
+$\Exp:\mathcal E\to M$, $\Exp_p(v)=\gamma_v(1)$.
+\end{definition}
+
+By \cref{geodesics:prop:basic}(iii), $\Exp_p(tv)=\gamma_v(t)$: the
+exponential map sends lines through $0$ in $T_pM$ to geodesics through
+$p$. The set $\mathcal E$ is open, $\Exp$ is smooth on it, and
+$\mathcal E\cap T_pM$ is star-shaped around $0$ (by smooth dependence
+of ODE solutions on initial conditions, applied to the geodesic flow on
+$TM$, as in \cref{vector-fields:thm:flow}). For a Lie group with a
+bi-invariant metric, $\Exp_e=\exp$, which explains the name.
+
+\begin{proposition}[The exponential map is a local diffeomorphism]
+\label{geodesics:prop:exp-local}
+$\de(\Exp_p)_0=\id_{T_pM}$. So there is $\eps>0$ such that $\Exp_p$
+maps the ball $\{v:\norm v<\eps\}$ of $T_pM$ diffeomorphically onto an
+open neighbourhood of $p$, a \emph{normal ball} $B_\eps(p)$.
+\end{proposition}
+
+\begin{proof}
+$\de(\Exp_p)_0(v)=\frac{\de}{\de t}|_0\Exp_p(tv)=\gamma_v'(0)=v$. Apply
+the inverse function theorem (\cref{tangent:thm:inverse}).
+\end{proof}
+
+\begin{definition}[Normal coordinates]
+\label{geodesics:def:normal}
+Choose an orthonormal basis $(e_i)$ of $T_pM$. The \emph{normal
+coordinates} around $p$ are $x=(x^1,\dots,x^n)$ with
+$\Exp_p(x^ie_i)$ the point of coordinates $x$, in a normal ball. The
+inverse of $\Exp_p$ on the normal ball is the \emph{logarithm}
+$\Log_p$.
+\end{definition}
+
+\begin{proposition}[The metric in normal coordinates]
+\label{geodesics:prop:normal}
+In normal coordinates centred at $p$: $g_{ij}(p)=\delta_{ij}$,
+$\Gamma^k_{ij}(p)=0$, and $\partial_kg_{ij}(p)=0$. The geodesics
+through $p$ are the straight lines $t\mapsto tv$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1.} $\partial_i|_p=\de(\Exp_p)_0(e_i)=e_i$, orthonormal.
+\emph{Step 2.} The curve $x(t)=tv$ is the geodesic $\gamma_v$, so
+\eqref{geodesics:eq:geodesic} gives $\Gamma^k_{ij}(tv)v^iv^j=0$; at
+$t=0$, $\Gamma^k_{ij}(p)v^iv^j=0$ for every $v$, and since
+$\Gamma^k_{ij}$ is symmetric in $i,j$, $\Gamma^k_{ij}(p)=0$ (a symmetric
+bilinear form vanishing on the diagonal vanishes, by polarisation).
+\emph{Step 3.} Compatibility in coordinates reads
+$\partial_kg_{ij}=\Gamma^l_{ki}g_{lj}+\Gamma^l_{kj}g_{il}$, which
+vanishes at $p$.
+\end{proof}
+
+\begin{intuition}
+At one point, any Riemannian metric can be made to look Euclidean up to
+first order; the second derivatives of $g_{ij}$ cannot all be removed,
+and what remains is the curvature (\cref{ch:curvature}). This is the
+mathematical form of Einstein's equivalence principle: a freely falling
+observer sees no gravity at first order, only tidal effects at second
+order.
+\end{intuition}
+
+% =====================================================================
+\section{Geodesics are locally shortest}
+\label{geodesics:sec:minimising}
+% =====================================================================
+
+\begin{lemma}[Gauss lemma]
+\label{geodesics:lem:gauss}
+In a normal ball around $p$, the radial geodesics are orthogonal to the
+\emph{geodesic spheres} $\Exp_p(\{\norm v=r\})$. More precisely, if
+$\partial_r$ denotes the unit radial field $\partial_r=\frac{x^i}{r}
+\partial_i$ ($r=\abs x$, in normal coordinates), then
+$\inner{\partial_r}W=0$ for every $W$ tangent to a geodesic sphere, and
+$\norm{\partial_r}=1$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: a variation through geodesics.} Let $v(s)$ be a curve of
+unit vectors in $T_pM$ and $\Gamma(s,t)=\Exp_p(tv(s))$: for each $s$,
+$t\mapsto\Gamma(s,t)$ is a unit-speed geodesic, and
+$S=\partial_s\Gamma$ is tangent to the geodesic sphere of radius $t$.
+Write $T=\partial_t\Gamma$, so $\norm T=1$ and $D_tT=0$.
+
+\emph{Step 2: the symmetry lemma.} For a smooth two-parameter map,
+$D_sT=D_tS$ (in coordinates, both are $\partial_s\partial_tx^k
++\Gamma^k_{ij}\partial_sx^i\partial_tx^j$, symmetric because
+$\Gamma^k_{ij}=\Gamma^k_{ji}$).
+
+\emph{Step 3: compute.} $\partial_t\inner ST=\inner{D_tS}T+\inner S
+{D_tT}=\inner{D_sT}T=\frac12\partial_s\inner TT=0$. So $\inner ST$ does
+not depend on $t$, and at $t=0$, $S=\partial_s\Exp_p(0)=0$. Hence
+$\inner ST=0$ for all $t$: since every tangent vector to a geodesic
+sphere is such an $S$, and $T=\partial_r$, the lemma follows.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.4]
+  \foreach \r in {0.5,1.0,1.5}
+    \draw[blue!60!black] plot[smooth cycle,tension=0.7] coordinates
+      {({\r},0) ({0.75*\r},{0.75*\r}) (0,{1.05*\r}) ({-0.7*\r},{0.7*\r})
+       ({-1.02*\r},0) ({-0.72*\r},{-0.7*\r}) (0,{-0.98*\r})
+       ({0.74*\r},{-0.72*\r})};
+  \foreach \a/\b in {0/0,45/0.75,90/1.05,135/0.7,180/1.02,225/0.71,
+      270/0.98,315/0.73}
+    \draw[red!70!black,thick,->] (0,0) -- ({1.7*cos(\a)},{1.7*sin(\a)});
+  \fill (0,0) circle (1.2pt) node[below right] {$p$};
+  \node[blue!60!black] at (1.85,0.95) {\small geodesic spheres};
+  \node[red!70!black] at (-1.6,1.55) {\small radial geodesics};
+\end{tikzpicture}
+\caption{Geodesic polar coordinates around $p$ (Gauss lemma,
+\cref{geodesics:lem:gauss}). The geodesics from $p$ (red) cross the
+geodesic spheres, the images under $\Exp_p$ of the spheres of $T_pM$
+(blue), at right angles, even though the spheres need not be round in
+any coordinates.}
+\label{geodesics:fig:gauss}
+\end{figure}
+
+\begin{theorem}[Geodesics are locally minimising]
+\label{geodesics:thm:minimising}
+Let $B_\eps(p)$ be a normal ball and $q=\Exp_p(v)$ with $\norm v<\eps$.
+The radial geodesic $\gamma(t)=\Exp_p(tv)$, $0\le t\le1$, has length
+$\norm v$, and every piecewise smooth curve from $p$ to $q$ has length
+at least $\norm v$, with equality only for monotone reparametrisations
+of $\gamma$. In particular $\dist(p,q)=\norm{\Log_p(q)}$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: decompose the velocity.} Let $c:[0,1]\to M$ be a
+piecewise smooth curve from $p$ to $q$. We may assume that $c(t)\neq p$
+for $t>0$ (otherwise start from the last time it is at $p$, which only
+shortens it). As long as $c$ stays in the punctured normal ball, write
+$r(t)$ for the radial coordinate of $c(t)$ and
+$c'=\dot r\,\partial_r+W$, with $W$ tangent to the geodesic sphere. By
+the Gauss lemma, $\norm{c'}^2=\dot r^2+\norm W^2\ge\dot r^2$.
+
+\emph{Step 2: integrate.} If $c$ stays in the ball, then
+$L(c)\ge\int_0^1\abs{\dot r}\dd t\ge r(1)-r(0^+)=\norm v$. If $c$
+leaves the ball, its part before the first exit already has length at
+least $\eps>\norm v$ (by the same estimate up to radius $\eps$).
+
+\emph{Step 3: equality.} Equality forces $W=0$ and $\dot r\ge0$: $c$
+moves only radially and never backwards, so it runs along the radial
+geodesic to $q$, monotonically.
+\end{proof}
+
+Conversely, a curve that minimises length between its end points,
+parametrised at constant speed, is a geodesic: each short piece of it
+lies in a normal ball, where by the theorem the only minimising curves
+are radial geodesics. But geodesics need not minimise globally: going
+around a great circle the long way is a geodesic, longer than the short
+way.
+
+% =====================================================================
+\section{The first variation formula}
+\label{geodesics:sec:variation}
+% =====================================================================
+
+There is a second route to geodesics, through the calculus of
+variations. It explains why geodesics are the critical points of length
+and of energy, which is how they are computed in practice (for
+instance in latent spaces, \cref{riemannian:sec:metrics}).
+
+\begin{definition}[Energy, variation]
+\label{geodesics:def:energy}
+The \emph{energy} of a curve $\gamma:[a,b]\to M$ is
+$E(\gamma)=\frac12\int_a^b\norm{\gamma'}^2\dd t$. A \emph{variation} of
+$\gamma$ with fixed end points is a smooth map
+$\Gamma:\left]-\eps,\eps\right[\times[a,b]\to M$ with
+$\Gamma(0,t)=\gamma(t)$, $\Gamma(s,a)=\gamma(a)$, $\Gamma(s,b)=
+\gamma(b)$; its \emph{variation field} is $V(t)=\partial_s\Gamma(0,t)$,
+which vanishes at $a$ and $b$.
+\end{definition}
+
+\begin{theorem}[First variation of energy]
+\label{geodesics:thm:first-variation}
+For a variation with fixed end points,
+\[
+  \frac{\de}{\de s}\Big|_{s=0}E(\Gamma(s,\cdot))=-\int_a^b
+  \inner V{D_t\gamma'}\dd t .
+\]
+Consequently $\gamma$ is a critical point of $E$ for all such
+variations if and only if it is a geodesic.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: differentiate under the integral.} With $T=\partial_t
+\Gamma$ and $S=\partial_s\Gamma$, $\partial_s\frac12\norm T^2=\inner
+{D_sT}T=\inner{D_tS}T$ (compatibility and the symmetry lemma of the
+proof of \cref{geodesics:lem:gauss}).
+
+\emph{Step 2: integrate by parts.} $\inner{D_tS}T=\partial_t\inner ST
+-\inner S{D_tT}$, so
+$\frac{\de}{\de s}E=\bigl[\inner ST\bigr]_a^b-\int_a^b\inner S{D_tT}
+\dd t$. At $s=0$, $S=V$, $T=\gamma'$, and the boundary term vanishes
+because $V(a)=V(b)=0$.
+
+\emph{Step 3: critical points.} If $D_t\gamma'=0$ the derivative
+vanishes. Conversely, choose $V=\varphi D_t\gamma'$ with $\varphi$ a
+smooth function, positive on $\left]a,b\right[$ and zero at the ends
+(and $\Gamma(s,t)=\Exp_{\gamma(t)}(sV(t))$, a variation with this
+field): the derivative is $-\int\varphi\norm{D_t\gamma'}^2$, which
+vanishes only if $D_t\gamma'=0$.
+\end{proof}
+
+For a curve at constant speed, length and energy have the same critical
+points (\cref{geodesics:exr:length-energy}); energy is preferred in
+computations because it avoids the square root and fixes the
+parametrisation. In a chart, the Euler--Lagrange equation of $E$ is the
+geodesic equation, which gives a third derivation of the Christoffel
+symbols (\cref{geodesics:exr:euler-lagrange}).
+
+% =====================================================================
+\section{Completeness and distance}
+\label{geodesics:sec:completeness}
+% =====================================================================
+
+\begin{definition}[Geodesic completeness]
+\label{geodesics:def:complete}
+$M$ is \emph{geodesically complete} if every geodesic is defined on all
+of $\R$, that is, $\Exp$ is defined on all of $TM$.
+\end{definition}
+
+$\R^n$, spheres, compact manifolds (below) and Lie groups with
+bi-invariant metrics are complete; $\R^n\setminus\{0\}$ is not.
+
+\begin{theorem}[Hopf--Rinow]
+\label{geodesics:thm:hopf-rinow}
+For a connected Riemannian manifold $M$, the following are equivalent:
+$M$ is geodesically complete; $\Exp_p$ is defined on all of $T_pM$ for
+one $p$; $(M,\dist)$ is a complete metric space; closed and bounded
+subsets of $M$ are compact. If they hold, any two points are joined by
+a geodesic of length $\dist(p,q)$, a \emph{minimising geodesic}.
+\end{theorem}
+
+We quote this theorem (Lee, \emph{Introduction to Riemannian
+Manifolds}, Chapter~6; Boumal, Section~10.1). The easiest consequence
+can be proved directly.
+
+\begin{proposition}[Compact manifolds are complete]
+\label{geodesics:prop:compact-complete}
+A compact Riemannian manifold is geodesically complete.
+\end{proposition}
+
+\begin{proof}
+The unit tangent bundle $UM=\{(p,v):\norm v=1\}$ is compact (it is a
+closed and bounded subset of $TM$ over each compact chart domain, and
+finitely many cover $M$). The domain $\mathcal E$ of $\Exp$ is open and
+contains the zero section, so by compactness there is $\eps>0$ with
+$\gamma_v$ defined on $\left]-\eps,\eps\right[$ for every unit $v$. A
+unit-speed geodesic defined up to $b$ can then be continued beyond $b$,
+by the geodesic starting at time $b-\eps/2$ with the current velocity
+(Step~2 of the proof of \cref{vector-fields:thm:complete}). Any geodesic
+has constant speed, so is a reparametrisation of a unit-speed one.
+\end{proof}
+
+\paragraph{Distances on spheres and projective spaces.}
+
+\begin{proposition}[Distance on the sphere]
+\label{geodesics:prop:sphere-distance}
+On the unit sphere $S^{n-1}$, $\dist(x,y)=\arccos(x\dotp y)$, and for
+$\norm v<\pi$, $\Exp_x(v)=\cos\norm v\,x+\sin\norm v\,
+\frac v{\norm v}$; for $y\neq-x$,
+$\Log_x(y)=\theta\,\frac{y-(x\dotp y)x}{\norm{y-(x\dotp y)x}}$ with
+$\theta=\arccos(x\dotp y)$.
+\end{proposition}
+
+\begin{proof}
+The formula for $\Exp$ is \cref{geodesics:ex:models}(ii). It is
+injective on the open ball of radius $\pi$ of $T_xS^{n-1}$ (its value
+determines $\norm v$ by $x\dotp\Exp_x(v)=\cos\norm v$ and then the
+direction), with invertible differential there (it is a diffeomorphism
+onto $S^{n-1}\setminus\{-x\}$, by the inverse given). So this ball is a
+normal ball (with $\eps=\pi$), and \cref{geodesics:thm:minimising} gives
+$\dist(x,y)=\norm{\Log_x(y)}=\arccos(x\dotp y)$ for $y\neq-x$; for
+$y=-x$, by continuity, $\dist=\pi$.
+\end{proof}
+
+For the real projective space $\RP^{n-1}=S^{n-1}/\{\pm1\}$, with the
+metric for which the projection $S^{n-1}\to\RP^{n-1}$ is a local
+isometry, a curve between two lines lifts to a curve on the sphere
+between unit vectors representing them, and conversely; the distance
+between the lines $[x]$ and $[y]$ is therefore the smaller of
+$\arccos(x\dotp y)$ and $\arccos(-x\dotp y)$: the angle
+$\theta\in[0,\pi/2]$ between the lines. This is the principal angle of
+\cref{homogeneous:prop:principal-angles} for $k=1$. The general case is
+the following theorem, which we quote.
+
+\begin{theorem}[Distance on the Grassmannian]
+\label{geodesics:thm:grassmann}
+Give $\Gr(k,n)$ the Riemannian metric for which the projection
+$\St(n,k)\to\Gr(k,n)$ is a Riemannian submersion: the length of a
+tangent vector is the Frobenius norm of its lift $H$ with $Y\tp H=0$.
+For $U,V\in\Gr(k,n)$ with principal angles $\theta_1,\dots,\theta_k$,
+\[
+  \dist(U,V)=\Bigl(\sum_{i=1}^k\theta_i^2\Bigr)^{1/2} .
+\]
+The geodesic from $[Y]$ with horizontal velocity $H=Q\Sigma W\tp$
+(thin SVD) is $[YW\cos(t\Sigma)W\tp+Q\sin(t\Sigma)W\tp]$.
+\end{theorem}
+
+See Boumal, Sections~9.16 and~10.2, and Absil--Mahony--Sepulchre,
+Section~5.4, where the geodesic formula is derived from the geometry of
+the quotient. For $k=1$ the formula is the great circle
+$\cos t\,y+\sin t\,h$ of the sphere.
+
+\begin{mlthread}[Geodesic interpolation and averaging]
+Geodesics replace straight lines whenever data live on a manifold.
+Interpolating between two rotations of a camera along the geodesic
+$R_0\exp(t\Log(R_0\tp R_1))$ is the rotation analogue of linear
+interpolation (``slerp'' for quaternions). The \emph{Fr\'echet mean}
+of points $x_1,\dots,x_N$ is the minimiser of $\sum_i\dist(x,x_i)^2$; it
+generalises the average and is computed by the gradient step
+$x\leftarrow\Exp_x\bigl(\frac\eta N\sum_i\Log_x(x_i)\bigr)$
+(\cref{ch:optimisation}). Principal geodesic analysis generalises PCA in
+the same way, replacing lines by geodesics.
+\end{mlthread}
+
+\begin{sources}
+\textbf{Lee}, \emph{Introduction to Riemannian Manifolds}.
+Chapter~4 (geodesics), Chapter~5 (the exponential map, normal
+neighbourhoods and normal coordinates, geodesics of the model spaces),
+Chapter~6 (geodesics and minimising curves, the Gauss lemma, the first
+variation formula, completeness, the Hopf--Rinow theorem).
+\textbf{Tapp.} Chapter~5, Sections~1--4 and~6 (geodesics on surfaces,
+the exponential map, complete surfaces). \textbf{Pressley.} Chapter~9.
+\textbf{Kobayashi.} Sections~3.5--3.6 (geodesics as shortest curves).
+\textbf{Araújo.} Section~4.6. \textbf{Boumal.} Sections~10.1--10.2
+(distance, geodesics, exponential and logarithmic maps, including the
+sphere and the Grassmannian).
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A geodesic has parallel velocity:
+        $\ddot x^k+\Gamma^k_{ij}\dot x^i\dot x^j=0$. On a submanifold,
+        its acceleration is normal. Examples: lines, great circles,
+        one-parameter subgroups for bi-invariant metrics.
+  \item $\Exp_p(v)=\gamma_v(1)$ is a local diffeomorphism at $0$;
+        normal coordinates have $g_{ij}(p)=\delta_{ij}$ and
+        $\Gamma^k_{ij}(p)=0$.
+  \item Gauss lemma: radial geodesics are orthogonal to geodesic
+        spheres; hence in a normal ball radial geodesics are the unique
+        shortest curves, and $\dist(p,q)=\norm{\Log_p(q)}$.
+  \item First variation: geodesics are the critical points of energy
+        for variations with fixed end points.
+  \item Hopf--Rinow: completeness of the metric and of geodesics are
+        equivalent; compact manifolds are complete. On the sphere
+        $\dist(x,y)=\arccos(x\dotp y)$; on the Grassmannian the distance
+        is the norm of the vector of principal angles.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+
+\begin{exercise}[Geodesics of the hyperbolic plane]
+\label{geodesics:exr:hyperbolic}
+Using the Christoffel symbols of \cref{riemannian:exr:hyperbolic},
+show that $t\mapsto(0,e^t)$ is a unit-speed geodesic of the hyperbolic
+half-plane. Using the isometries of that exercise, deduce that the
+half-circles centred on the $x$-axis are geodesics too. Show that the
+distance from $(0,a)$ to $(0,b)$ is $\abs{\ln(b/a)}$.
+\end{exercise}
+
+\begin{exercise}[Clairaut's relation]
+\label{geodesics:exr:clairaut}
+On a surface of revolution $f(v)^2\de u^2+\de v^2$, show that along a
+geodesic $f(v)^2\dot u$ is constant. If $\psi$ is the angle between the
+geodesic and the parallel $v=\text{const}$, deduce that
+$f(v)\cos\psi$ is constant (for unit speed). Explain with this relation
+the behaviour of the flat geodesics in \cref{geodesics:fig:torus}.
+\end{exercise}
+
+\begin{exercise}[Length and energy]
+\label{geodesics:exr:length-energy}
+Show that $L(\gamma)^2\le2(b-a)E(\gamma)$, with equality if and only if
+$\gamma$ has constant speed. Deduce that a curve minimises energy among
+curves on $[a,b]$ with the same end points if and only if it minimises
+length and has constant speed.
+\end{exercise}
+
+\begin{exercise}[Euler--Lagrange equations]
+\label{geodesics:exr:euler-lagrange}
+Write the Euler--Lagrange equations of the energy
+$\int\frac12g_{ij}(x)\dot x^i\dot x^j\dd t$ and check that they are the geodesic equation with the
+Christoffel symbols \eqref{riemannian:eq:christoffel}. Use this to
+compute the geodesic equations of the sphere in latitude--longitude
+coordinates without computing Christoffel symbols first.
+\end{exercise}
+
+\begin{exercise}[Distance on the rotation group]
+\label{geodesics:exr:so3}
+With the bi-invariant metric of \cref{riemannian:exr:bi-invariant},
+show that the curve $t\mapsto R_0e^{t\sk\omega}$, $0\le t\le1$, has
+length $\norm\omega$, and that the distance between $R_0$ and $R_1$ is
+at most $\norm{\Log(R_0\tp R_1)}$, the angle of the rotation
+$R_0\tp R_1$. (It is in fact equal.)
+\end{exercise}
+
+\begin{exercise}[Not every geodesic minimises]
+\label{geodesics:exr:not-minimising}
+On the unit sphere, show that the great circle arc from $x$ to $y$ of
+length $2\pi-\arccos(x\dotp y)$ is a geodesic that does not minimise
+length when $y\neq-x$. On the flat torus $\R^2/\Z^2$, show that there
+are infinitely many geodesics between two points, and compute the
+distance between $[0,0]$ and $[x,y]$.
+\end{exercise}
