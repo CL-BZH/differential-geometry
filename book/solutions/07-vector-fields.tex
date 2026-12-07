@@ -1,1 +1,101 @@
-% Solutions to the exercises of the chapter Vector Fields and Flows (not written yet)
+% Solutions to the exercises of Chapter 7: Vector Fields and Flows
+\solchapter{ch:vector-fields}{Vector Fields and Flows}
+
+% ---------------------------------------------------------------------
+\solution{vector-fields:exr:flows}
+\emph{Flows.} For $X$, $\dot x=x$, $\dot y=y$: $\theta_t(x,y)=(e^tx,
+e^ty)$ (dilations). For $Y$: $(e^tx,e^{-t}y)$ (hyperbolic rotations).
+For $Z$, $\dot x=1$, $\dot y=x$: $x(t)=x_0+t$, $y(t)=y_0+x_0t+t^2/2$.
+All three are complete.
+
+\emph{Brackets}, with $[A,B]=DB\cdot A-DA\cdot B$ and the fields as
+maps $\R^2\to\R^2$: $X=(x,y)$, $DX=I$; $Y=(x,-y)$,
+$DY=\diag(1,-1)$; $Z=(1,x)$, $DZ=\begin{psmallmatrix}0&0\\1&0
+\end{psmallmatrix}$. Then
+\begin{align*}
+  [X,Y]&=(x,-y)-(x,-y)=0,\\
+  [X,Z]&=(0,x)-(1,x)=(-1,0)=-\partial_x,\\
+  [Y,Z]&=(0,x)-(1,-x)=(-1,2x)=-\partial_x+2x\partial_y .
+\end{align*}
+By \cref{vector-fields:thm:commuting}, only the flows of $X$ and $Y$
+commute: indeed $e^s(e^tx,e^{-t}y)=(e^te^sx,e^{-t}e^sy)$.
+
+% ---------------------------------------------------------------------
+\solution{vector-fields:exr:rotations}
+As maps, $R_1=(0,-z,y)$, $R_2=(z,0,-x)$, $R_3=(-y,x,0)$, that is
+$R_i(v)=e_i\cross v$. Then $DR_2\cdot R_1=(y,0,0)$ and
+$DR_1\cdot R_2=(0,x,0)$, so $[R_1,R_2]=(y,-x,0)=-R_3$. The other two
+brackets follow by the cyclic permutation $x\to y\to z\to x$, which
+maps $R_1\to R_2\to R_3\to R_1$: $[R_2,R_3]=-R_1$ and $[R_3,R_1]=-R_2$.
+Each $R_i(v)=e_i\cross v$ is orthogonal to $v$, so tangent to the
+sphere through $v$. The flow of $R_i$ is $v\mapsto e^{tA_i}v$ with
+$A_i$ the matrix of $v\mapsto e_i\cross v$: the rotation by the angle
+$t$ about the axis $e_i$ (for $R_3$, $e^{tA_3}=\begin{psmallmatrix}
+\cos t&-\sin t&0\\\sin t&\cos t&0\\0&0&1\end{psmallmatrix}$). The sign
+in $[R_1,R_2]=-R_3$ is a convention-dependent artefact: the matrices
+$A_i$ satisfy $[A_1,A_2]=A_1A_2-A_2A_1=A_3$, and the map from matrices
+to linear vector fields reverses brackets (\cref{ch:lie-groups}).
+
+% ---------------------------------------------------------------------
+\solution{vector-fields:exr:incomplete}
+Solve $\dot x=1+x^2$: $\arctan x(t)=\arctan x_0+t$, so
+$\theta_t(x_0)=\tan(t+\arctan x_0)$, defined for
+$-\pi/2<t+\arctan x_0<\pi/2$. The flow domain is
+$\{(t,x_0):\abs{t+\arctan x_0}<\pi/2\}$, and no integral curve is
+defined for all times: every solution reaches infinity, forwards and
+backwards, in time less than $\pi$. With
+$F=\tan:\left]-\pi/2,\pi/2\right[\to\R$, a
+diffeomorphism, $\de F(\partial_t)=F'(t)\partial_x=(1+\tan^2t)\partial_x
+=(1+x^2)\partial_x$ at $x=F(t)$: $F_*\partial_t=X$. The integral curves
+of $\partial_t$ are translations $t\mapsto t+c$, which leave the
+interval in finite time; $F$ maps them to integral curves of $X$.
+
+% ---------------------------------------------------------------------
+\solution{vector-fields:exr:liouville}
+\emph{Step 1.} Differentiating $\partial_t\theta_t(x)=X(\theta_t(x))$
+with respect to $x$ (the flow is smooth, so the derivatives in $t$ and
+$x$ commute) gives $\partial_tD\theta_t(x)=DX(\theta_t(x))\,
+D\theta_t(x)$.
+
+\emph{Step 2.} By the derivative of $\det$ (\cref{tangent:exr:det}),
+with $A(t)=D\theta_t(x)$, which is invertible (\cref{vector-fields:thm:flow}),
+\[
+  \partial_tJ=\det A\,\tr(A^{-1}A')=\det A\,\tr(A^{-1}DX\,A)
+  =J\,\tr DX=J\,\divg X ,
+\]
+evaluated at $\theta_t(x)$, using $\tr(A^{-1}BA)=\tr B$.
+
+\emph{Step 3.} If $\divg X=0$, then $\partial_tJ=0$, so $J(t,x)
+=J(0,x)=\det I=1$, and by the change of variables formula
+(\acml{Theorem~20.1}) $\mathrm{vol}(\theta_t(B))=\int_B\abs J
+=\mathrm{vol}(B)$ for every measurable $B$ in the domain of $\theta_t$.
+For the pendulum, $\divg X=\partial_x(y)+\partial_y(-\sin x)=0$, as
+\cref{vector-fields:fig:pendulum} shows. (In general $J(t,x)
+=\exp\int_0^t\divg X(\theta_s(x))\dd s$: the density of a cloud of
+particles changes with the divergence, which is the formula used by
+continuous normalising flows.)
+
+% ---------------------------------------------------------------------
+\solution{vector-fields:exr:straighten}
+Since the flows commute (\cref{vector-fields:thm:commuting}), we may
+move $\theta^i_{t_i}$ to the front:
+$F(t)=\theta^i_{t_i}(G)$ where $G$ does not depend on $t_i$. Hence
+$\partial F/\partial t_i=X_i(\theta^i_{t_i}(G))=X_i(F(t))$. At $t=0$,
+$DF(0)e_i=X_i(p)$; if $k=n$ these vectors form a basis, so $\de F_0$ is
+invertible, and by the inverse function theorem
+(\cref{tangent:thm:inverse}) $F$ restricts to a diffeomorphism $V\to U$
+from a neighbourhood of $0$ onto a neighbourhood of $p$. Its inverse
+$\varphi=F^{-1}$ is a chart. The equation $\de F(e_i)=X_i\circ F$ says
+$F_*\partial_i=X_i$, that is, $X_i=\partial_i$ in the chart $\varphi$.
+
+% ---------------------------------------------------------------------
+\solution{vector-fields:exr:product}
+\emph{From the definition.} $\de(\theta_{-t})((fY)_{\theta_t(p)})
+=f(\theta_t(p))\,v(t)$ with $v(t)=\de(\theta_{-t})(Y_{\theta_t(p)})$,
+and by the product rule for the derivative of (scalar function) times
+(curve in $T_pM$), at $t=0$:
+$(Xf)(p)\,Y_p+f(p)\,(\Lie_XY)_p$.
+
+\emph{From the bracket.} By \cref{vector-fields:prop:bracket-properties}%
+(iii) with the functions $1$ and $f$: $[X,fY]=f[X,Y]+(Xf)Y$, and
+$\Lie_X=[X,\cdot\,]$ by \cref{vector-fields:thm:lie-bracket}.

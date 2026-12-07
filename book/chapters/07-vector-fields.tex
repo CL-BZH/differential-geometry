@@ -1,8 +1,678 @@
-% Chapter: Vector Fields and Flows
+% Chapter 7: Vector Fields and Flows
 \chapter{Vector Fields and Flows}
 \label{ch:vector-fields}
-\chaptersubtitle{Integral curves, flows, the Lie bracket and the Lie derivative}
+\chaptersubtitle{Integral curves, flows, the Lie bracket and the Lie
+derivative}
 
-\begin{chapterplan}
-See \texttt{PLAN.md}.
-\end{chapterplan}
+\begin{chapterintro}
+A vector field attaches a tangent vector to each point: a velocity
+prescribed everywhere, like the wind on a weather map or the update
+rule of an iterative algorithm. Following the arrows gives curves, the
+integral curves, and moving every point along its integral curve for a
+time $t$ gives a map $\varphi_t$ of the manifold to itself: the flow.
+Flows are the dynamical side of vector fields, and many questions about
+fields are best answered by looking at their flows.
+
+Two vector fields can be combined into a third one, their Lie bracket.
+It measures by how much their flows fail to commute: drive forward, turn,
+drive back, turn back, and you are not where you started. The bracket
+is what makes a car parallel-park, and it is the algebraic structure
+behind the Lie algebras of \cref{ch:lie-groups}.
+
+You will learn:
+\begin{itemize}
+  \item vector fields, as sections of $TM$ and as derivations of
+        $\Cinf M$;
+  \item integral curves, the flow of a vector field, and complete
+        vector fields;
+  \item pushing vector fields forward by diffeomorphisms;
+  \item the Lie bracket, its coordinate formula and its properties;
+  \item the Lie derivative, and why the bracket measures the failure of
+        flows to commute.
+\end{itemize}
+\prerequisites{\cref{ch:tangent}; existence and uniqueness of solutions
+of ordinary differential equations (\acml{Chapter~26}).}
+\end{chapterintro}
+
+% =====================================================================
+\section{Vector fields}
+\label{vector-fields:sec:fields}
+% =====================================================================
+
+\begin{definition}[Vector field]
+\label{vector-fields:def:field}
+A \emph{vector field} on $M$ is a smooth section of the tangent bundle:
+a smooth map $X:M\to TM$ with $X(p)\in T_pM$ for every $p$. We write
+$X_p$ for $X(p)$, and $\VF M$ for the set of vector fields.
+\end{definition}
+
+In a chart, $X_p=\sum_iX^i(p)\,\partial_i|_p$ with component functions
+$X^i$, and $X$ is smooth if and only if the $X^i$ are smooth: in the
+chart $\tilde\varphi$ of $TM$, $X$ reads $x\mapsto(x,X^1,\dots,X^n)$.
+Vector fields can be added and multiplied by smooth functions, so
+$\VF M$ is a vector space and a module over $\Cinf M$.
+
+A vector field acts on functions: $(Xf)(p)=X_p(f)$, the derivative of
+$f$ in the direction $X_p$. In a chart,
+$Xf=\sum_iX^i\,\partial_if$, a smooth function. The map
+$f\mapsto Xf$ is linear and satisfies the product rule
+$X(fg)=f\,Xg+g\,Xf$: it is a \emph{derivation} of the algebra $\Cinf M$.
+Conversely, every derivation $D$ of $\Cinf M$ is a vector field: at
+each $p$, $f\mapsto D(f)(p)$ is a derivation at $p$, hence a tangent
+vector $X_p$ (\cref{tangent:thm:derivations}), and the components
+$X^i=D(x^i)$ are smooth. We shall use both points of view.
+
+\begin{example}[Vector fields]
+\label{vector-fields:ex:fields}
+\leavevmode
+\begin{enumerate}
+  \item The coordinate fields $\partial_1,\dots,\partial_n$ on a chart
+        domain.
+  \item On $\R^2$, the \emph{rotation field} $R=-y\partial_x+x\partial_y$
+        (the field $\partial_\theta$ of polar coordinates,
+        \cref{tangent:exr:polar}).
+  \item On $S^2\subset\R^3$, the field $X_p=e_3\cross p$ is tangent
+        (orthogonal to $p$): it turns the sphere about the vertical
+        axis, and vanishes at the poles.
+  \item A smooth function $f$ on $\R^n$ gives the \emph{gradient field}
+        $\nabla f=\sum_i\partial_if\,\partial_i$. On a general manifold
+        this needs a metric (\cref{ch:riemannian}).
+  \item The \emph{pendulum field} on $\R^2$,
+        $X=y\,\partial_x-\sin x\,\partial_y$: the state $(x,y)$ is an
+        angle and an angular velocity, and $X$ is Newton's law
+        $x''=-\sin x$ written as a first-order system
+        (\cref{vector-fields:fig:pendulum}).
+\end{enumerate}
+\end{example}
+
+% =====================================================================
+\section{Integral curves and flows}
+\label{vector-fields:sec:flows}
+% =====================================================================
+
+\begin{definition}[Integral curve]
+\label{vector-fields:def:integral}
+An \emph{integral curve} of $X$ is a smooth curve $\gamma:J\to M$ on an
+open interval $J$ with $\gamma'(t)=X_{\gamma(t)}$ for every $t\in J$.
+\end{definition}
+
+In a chart, writing $\gamma(t)$ with coordinates $x(t)=(x^1(t),\dots,
+x^n(t))$, the condition reads
+\begin{equation}
+\label{vector-fields:eq:ode}
+  \frac{\de x^i}{\de t}=\hat X^i(x^1,\dots,x^n)\qquad(i=1,\dots,n),
+\end{equation}
+with $\hat X^i=X^i\circ\varphi^{-1}$: a system of ordinary differential
+equations with a smooth right-hand side. So the theory of integral
+curves is the theory of ODEs, read in charts.
+
+\begin{theorem}[Integral curves]
+\label{vector-fields:thm:integral}
+Let $X\in\VF M$ and $p\in M$.
+\begin{enumerate}
+  \item There is an integral curve of $X$ through $p$ ($\gamma(0)=p$).
+  \item Two integral curves through $p$ agree on the intersection of
+        their intervals.
+  \item There is a unique \emph{maximal} integral curve $\gamma_p:
+        J_p\to M$ through $p$, defined on an open interval $J_p\ni0$
+        that contains the interval of every integral curve through $p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) In a chart around $p$, the right-hand side of
+\eqref{vector-fields:eq:ode} is smooth, hence locally Lipschitz, and
+the Picard--Lindel\"of theorem (\acml{Theorem~26.2 and
+Corollary~26.7}) gives a solution with $x(0)=\varphi(p)$; then
+$\gamma=\varphi^{-1}\circ x$. It is smooth, by the bootstrap argument
+of Step~1 of the proof of \cref{curves:thm:fundamental}.
+
+(ii) Let $\gamma_1,\gamma_2$ be integral curves through $p$, defined on
+$J_1\ni0$ and $J_2\ni0$, and $S=\{t\in J_1\cap J_2:\gamma_1(t)
+=\gamma_2(t)\}$. It contains $0$. It is closed in $J_1\cap J_2$, as the
+set where two continuous maps to a Hausdorff space agree. It is open:
+if $\gamma_1(t_0)=\gamma_2(t_0)$, both curves solve the same ODE in a
+chart around this point with the same initial value at $t_0$, so they
+agree near $t_0$ by uniqueness in $\R^n$ (\acml{Corollary~26.7}(i)).
+The interval $J_1\cap J_2$ is connected, so $S=J_1\cap J_2$.
+
+(iii) Let $J_p$ be the union of the intervals of all integral curves
+through $p$, an open interval, and define $\gamma_p(t)$ as the value at
+$t$ of any of them; by (ii) this does not depend on the choice.
+\end{proof}
+
+Here we used that $M$ is Hausdorff: on the line with two origins, the
+field $\partial_x$ has two integral curves through $-1$ that agree for
+$t<1$ and then split, one through each origin.
+
+\begin{definition}[Flow]
+\label{vector-fields:def:flow}
+The \emph{flow domain} of $X$ is $\mathcal D=\{(t,p):t\in J_p\}\subset
+\R\times M$, and the \emph{flow} of $X$ is $\theta:\mathcal D\to M$,
+$\theta(t,p)=\gamma_p(t)$. We write $\theta_t(p)=\theta(t,p)$. The
+field is \emph{complete} if $\mathcal D=\R\times M$.
+\end{definition}
+
+\begin{theorem}[The flow]
+\label{vector-fields:thm:flow}
+Let $X\in\VF M$ with flow $\theta$.
+\begin{enumerate}
+  \item $\mathcal D$ is open and $\theta$ is smooth.
+  \item $\theta_0=\id$, and if $(t,p)\in\mathcal D$ then
+        $J_{\theta_t(p)}=J_p-t$ and $\theta_s(\theta_t(p))
+        =\theta_{s+t}(p)$ for $s\in J_p-t$.
+  \item For each $t$, the set $M_t=\{p:(t,p)\in\mathcal D\}$ is open,
+        and $\theta_t$ is a diffeomorphism from $M_t$ onto $M_{-t}$,
+        with inverse $\theta_{-t}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) is the theorem on smooth dependence of the solutions of an ODE on
+the initial conditions, which we quote: in $\R^n$, for a smooth
+right-hand side, the set of $(t,x_0)$ for which the maximal solution
+starting at $x_0$ is defined at time $t$ is open, and the solution is a
+smooth function of $(t,x_0)$ there (Lafontaine, Sections~1.9 and~3.6;
+\acml{Theorem~26.12} proves the $C^1$ case for globally Lipschitz
+fields). Covering a compact piece of an integral curve by finitely many
+charts carries this over to $M$ (Lafontaine, Section~3.6).
+
+(ii) \emph{The group law.} Fix $(t,p)\in\mathcal D$ and let
+$q=\theta_t(p)$. The curve $s\mapsto\gamma_p(s+t)$, defined for
+$s\in J_p-t$, is an integral curve (its velocity is
+$\gamma_p'(s+t)=X_{\gamma_p(s+t)}$) and passes through $q$ at $s=0$. By
+maximality, $J_p-t\subset J_q$ and $\gamma_q(s)=\gamma_p(s+t)$, which is
+the group law. Applying the same to $q$ and $-t$ (note
+$\gamma_q(-t)=p$) gives $J_q+t\subset J_p$; hence equality.
+
+(iii) $M_t$ is open as a slice of the open set $\mathcal D$. By (ii),
+$\theta_t$ maps $M_t$ into $M_{-t}$ and $\theta_{-t}\circ\theta_t=\id$
+on $M_t$; symmetrically $\theta_t\circ\theta_{-t}=\id$ on $M_{-t}$. Both
+are smooth by (i).
+\end{proof}
+
+\input{figures/vf-pendulum}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[width=12cm,height=8.4cm,axis lines=middle,
+      xmin=-3.7,xmax=3.7,ymin=-3.3,ymax=3.3,
+      xtick={-3.1416,3.1416},xticklabels={$-\pi$,$\pi$},
+      ytick=\empty,xlabel={$x$},ylabel={$y$}]
+    \addplot[gray,quiver={u=\thisrow{u},v=\thisrow{v}},
+      -{Stealth[length=3pt]}] table {figures/vf-pendulum-field.dat};
+    \addplot[thick,blue!70!black]
+      table {figures/vf-pendulum-curves.dat};
+    \addplot[very thick,red!70!black,fill=red!20,fill opacity=0.6]
+      table {figures/vf-pendulum-discs.dat};
+  \end{axis}
+\end{tikzpicture}
+\caption{The pendulum field $X=y\,\partial_x-\sin x\,\partial_y$
+(\cref{vector-fields:ex:fields}(v), grey arrows) with some integral
+curves (blue): closed curves around the origin (oscillations) and open
+curves above and below (rotations). In red, a disc of radius $0.35$
+and its images by the flow $\theta_t$ at $t=1.5$ and $t=3$: the flow
+moves it clockwise and shears it, but preserves its area
+($\pgfmathprintnumber[precision=4]{\pendareaA}$,
+$\pgfmathprintnumber[precision=4]{\pendareaB}$,
+$\pgfmathprintnumber[precision=4]{\pendareaC}$), because the
+divergence $\partial_xy+\partial_y(-\sin x)$ vanishes
+(\cref{vector-fields:exr:liouville}). Computed by a Runge--Kutta method
+in \texttt{tools/vector\_fields\_data.py}.}
+\label{vector-fields:fig:pendulum}
+\end{figure}
+
+\begin{example}[Complete and incomplete fields]
+\label{vector-fields:ex:complete}
+\leavevmode
+\begin{enumerate}
+  \item The linear field $X_x=Ax$ on $\R^n$ is complete, with flow
+        $\theta_t(x)=e^{tA}x$ (\acml{Theorem~26.8}). For the rotation
+        field of \cref{vector-fields:ex:fields}(ii), $e^{tA}$ is the
+        rotation by the angle $t$.
+  \item On $\R$, $X=x^2\partial_x$ has integral curves
+        $\gamma_p(t)=p/(1-pt)$, which reach infinity in finite time:
+        $J_p=\left]-\infty,1/p\right[$ for $p>0$. The flow domain is
+        $\{(t,p):pt<1\}$. The field is not complete.
+  \item On $\R\setminus\{0\}$, the field $\partial_x$ is not complete:
+        the integral curve from $-1$ stops at time $1$, because the
+        point it would reach has been removed.
+\end{enumerate}
+\end{example}
+
+The last two examples show the two ways of escaping: going to infinity,
+or falling into a hole. On a compact manifold neither can happen.
+
+\begin{theorem}[Compact supports give complete fields]
+\label{vector-fields:thm:complete}
+A vector field with compact support is complete. In particular every
+vector field on a compact manifold is complete.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: a uniform time.} Let $K=\supp X$. Each $p\in K$ has a
+neighbourhood $U_p$ and $\eps_p>0$ with
+$\left]-\eps_p,\eps_p\right[\times U_p\subset\mathcal D$, because
+$\mathcal D$ is an open set containing $\{0\}\times M$. Finitely many
+$U_p$ cover $K$; let $\eps$ be the smallest of the corresponding
+$\eps_p$. Then $J_p\supset\left]-\eps,\eps\right[$ for $p\in K$; and for
+$p\notin K$, $X_p=0$, the constant curve is an integral curve and
+$J_p=\R$.
+
+\emph{Step 2: extend.} Suppose some $J_p=\left]a,b\right[$ has $b<\infty$.
+Let $t_0\in\left]b-\eps,b\right[$ and $q=\gamma_p(t_0)$. By Step~1,
+$\gamma_q$ is defined on $\left]-\eps,\eps\right[$, and
+$t\mapsto\gamma_q(t-t_0)$ is an integral curve through $\gamma_p(t_0)$ at
+time $t_0$, defined up to $t_0+\eps>b$. Gluing it to $\gamma_p$ (they
+agree where both are defined, by \cref{vector-fields:thm:integral}(ii))
+gives an integral curve through $p$ beyond $b$: contradiction. Likewise
+$a=-\infty$.
+\end{proof}
+
+For a complete field, (ii) says $\theta_{s+t}=\theta_s\circ\theta_t$ for
+all $s,t$: the flow is a \emph{one-parameter group of diffeomorphisms},
+a group homomorphism $t\mapsto\theta_t$ from $(\R,+)$ to the group of
+diffeomorphisms of $M$.
+
+\begin{mlthread}[Flows in machine learning]
+Gradient flow $\dot x=-\nabla L(x)$ is the continuous-time limit of
+gradient descent; its integral curves descend the loss, and gradient
+descent with step $\eta$ is Euler's method for it. A \emph{neural
+ordinary differential equation} defines a layer as the time-$1$ map
+$\theta_1$ of a learned vector field; since $\theta_1$ is a
+diffeomorphism (\cref{vector-fields:thm:flow}(iii)), such layers are
+invertible, which \emph{continuous normalising flows} exploit to
+transform a simple probability density into a complicated one, with a
+density that changes according to the divergence of the field
+(\cref{vector-fields:exr:liouville}).
+\end{mlthread}
+
+% =====================================================================
+\section{Pushing vector fields forward}
+\label{vector-fields:sec:push}
+% =====================================================================
+
+A map $F:M\to N$ sends tangent vectors to tangent vectors, but not
+vector fields to vector fields in general: if $F$ is not injective, two
+points with the same image may give two different vectors there; if it
+is not surjective, some points get no vector. For a diffeomorphism both
+problems disappear.
+
+\begin{definition}[Push-forward, related fields]
+\label{vector-fields:def:push}
+Let $F:M\to N$ be smooth, $X\in\VF M$ and $Y\in\VF N$. The fields are
+\emph{$F$-related} if $\de F_p(X_p)=Y_{F(p)}$ for every $p\in M$. If
+$F$ is a diffeomorphism, the \emph{push-forward} $F_*X\in\VF N$ is the
+field $(F_*X)_q=\de F_{F^{-1}(q)}(X_{F^{-1}(q)})$, the unique field
+$F$-related to $X$.
+\end{definition}
+
+\begin{proposition}[Related fields have related flows]
+\label{vector-fields:prop:related}
+$X$ and $Y$ are $F$-related if and only if $F$ maps integral curves of
+$X$ to integral curves of $Y$. Then $F\circ\theta^X_t=\theta^Y_t\circ F$
+wherever the left-hand side is defined. In terms of derivations, they
+are $F$-related if and only if $X(g\circ F)=(Yg)\circ F$ for all
+$g\in\Cinf N$.
+\end{proposition}
+
+\begin{proof}
+If $\gamma$ is an integral curve of $X$, then
+$(F\circ\gamma)'(t)=\de F(\gamma'(t))=\de F(X_{\gamma(t)})$, which
+equals $Y_{F(\gamma(t))}$ for all such $\gamma$ if and only if the fields
+are related (every $X_p$ is the velocity of an integral curve). The
+identity of flows follows by uniqueness of integral curves of $Y$.
+The last statement is the definition read with derivations:
+$\de F_p(X_p)(g)=X_p(g\circ F)$.
+\end{proof}
+
+% =====================================================================
+\section{The Lie bracket}
+\label{vector-fields:sec:bracket}
+% =====================================================================
+
+If $X$ and $Y$ are vector fields, is $f\mapsto X(Yf)$ a vector field?
+It is linear, but it is a second-order operator: in coordinates it
+involves the second derivatives of $f$, and it fails the product rule.
+The surprise is that the second-order terms cancel in the commutator.
+
+\begin{proposition}[The bracket is a vector field]
+\label{vector-fields:prop:bracket}
+For $X,Y\in\VF M$, the map $[X,Y]:f\mapsto X(Yf)-Y(Xf)$ is a derivation
+of $\Cinf M$, hence a vector field, the \emph{Lie bracket} of $X$ and
+$Y$. In a chart,
+\[
+  [X,Y]=\sum_j\Bigl(\sum_i\bigl(X^i\partial_iY^j-Y^i\partial_iX^j
+  \bigr)\Bigr)\partial_j .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: product rule.} Expanding with the product rule for $X$
+and $Y$,
+\begin{align*}
+  X(Y(fg))&=X(f\,Yg+g\,Yf)=Xf\,Yg+f\,XYg+Xg\,Yf+g\,XYf ,\\
+  Y(X(fg))&=Yf\,Xg+f\,YXg+Yg\,Xf+g\,YXf .
+\end{align*}
+Subtracting, the four mixed terms cancel and
+$[X,Y](fg)=f\,[X,Y]g+g\,[X,Y]f$.
+
+\emph{Step 2: coordinates.} $Yf=\sum_jY^j\partial_jf$, so
+$X(Yf)=\sum_{i,j}X^i\partial_iY^j\partial_jf+\sum_{i,j}X^iY^j
+\partial_i\partial_jf$. In $X(Yf)-Y(Xf)$ the second sums cancel by
+symmetry of second derivatives, leaving the formula.
+\end{proof}
+
+In $\R^n$, with $X$ and $Y$ seen as maps $\R^n\to\R^n$, the formula
+reads $[X,Y]=DY\cdot X-DX\cdot Y$: the derivative of $Y$ along $X$ minus
+the derivative of $X$ along $Y$.
+
+\begin{example}[Brackets]
+\label{vector-fields:ex:brackets}
+\leavevmode
+\begin{enumerate}
+  \item Coordinate fields commute: $[\partial_i,\partial_j]=0$ (their
+        components are constant).
+  \item On $\R^2$, $[\partial_x,x\partial_y]=\partial_y$: the first
+        field moves right, the second moves up at a speed proportional
+        to $x$; alternating them produces a net upward motion.
+  \item The fields that rotate $\R^3$ about the coordinate axes,
+        $R_1=y\partial_z-z\partial_y$, $R_2=z\partial_x-x\partial_z$,
+        $R_3=x\partial_y-y\partial_x$, satisfy $[R_1,R_2]=-R_3$, and
+        cyclically (\cref{vector-fields:exr:rotations}). Up to sign, the
+        cross product of the axes.
+\end{enumerate}
+\end{example}
+
+\begin{proposition}[Properties of the bracket]
+\label{vector-fields:prop:bracket-properties}
+For $X,Y,Z\in\VF M$ and $f,g\in\Cinf M$:
+\begin{enumerate}
+  \item $[X,Y]$ is bilinear over $\R$ and antisymmetric:
+        $[Y,X]=-[X,Y]$;
+  \item the \emph{Jacobi identity}
+        $[X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]=0$;
+  \item $[fX,gY]=fg[X,Y]+f(Xg)Y-g(Yf)X$;
+  \item if $F:M\to N$ is smooth, $X_i$ is $F$-related to $Y_i$
+        ($i=1,2$), then $[X_1,X_2]$ is $F$-related to $[Y_1,Y_2]$. For a
+        diffeomorphism, $F_*[X,Y]=[F_*X,F_*Y]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) is clear from the definition. (ii) Expand: each of the three
+brackets of brackets is a sum of four terms such as $XYZf$, and the
+twelve terms cancel in pairs. (iii) $[fX,gY]h=fX(gYh)-gY(fXh)
+=f(Xg)Yh+fgXYh-g(Yf)Xh-gfYXh$. (iv) By the last statement of
+\cref{vector-fields:prop:related}, for $g\in\Cinf N$,
+$X_1(X_2(g\circ F))=X_1((Y_2g)\circ F)=(Y_1Y_2g)\circ F$, and the same
+with the indices exchanged; subtract.
+\end{proof}
+
+A vector space with a bilinear, antisymmetric product satisfying the
+Jacobi identity is a \emph{Lie algebra}. So $\VF M$ is a Lie algebra,
+of infinite dimension. The Lie algebras of finite dimension of
+\cref{ch:lie-groups} are sub-algebras of it, such as the
+three-dimensional algebra spanned by $R_1,R_2,R_3$.
+
+% =====================================================================
+\section{The Lie derivative and commuting flows}
+\label{vector-fields:sec:lie-derivative}
+% =====================================================================
+
+The bracket was defined algebraically. Its geometric meaning comes from
+the flows. Here is the most concrete version: alternate the two flows,
+forward and backward, for a time $t$ each.
+
+\begin{proposition}[The bracket as a commutator of flows]
+\label{vector-fields:prop:commutator}
+Let $\theta,\eta$ be the flows of $X,Y$ and $p\in M$. For small $t$ let
+\[
+  c(t)=\eta_{-t}\circ\theta_{-t}\circ\eta_t\circ\theta_t(p) .
+\]
+Then, in any chart, $c(t)=p+t^2[X,Y]_p+O(t^3)$. In particular
+$c'(0)=0$ and $c''(0)=2[X,Y]_p$.
+\end{proposition}
+
+\begin{proof}
+Work in a chart, with $X,Y$ seen as maps to $\R^n$ and the derivatives
+evaluated at $p$. Since $\theta_t(x)$ solves $\dot x=X(x)$, its
+second derivative in $t$ is $DX\cdot X$, and Taylor's formula gives
+$\theta_t(x)=x+tX(x)+\frac{t^2}2DX\,X(x)+O(t^3)$, uniformly for $x$
+near $p$; likewise for $\eta$. We compose, keeping terms up to order
+$2$, and evaluating $X,Y$ and their derivatives at $p$.
+
+\emph{Step 1.} $x_1=\theta_t(p)=p+tX+\frac{t^2}2DX\,X$.
+
+\emph{Step 2.} $x_2=\eta_t(x_1)=x_1+tY(x_1)+\frac{t^2}2DY\,Y$, and
+$Y(x_1)=Y+tDY\,X+O(t^2)$. So
+$x_2=p+t(X+Y)+t^2(\frac12DX\,X+DY\,X+\frac12DY\,Y)$.
+
+\emph{Step 3.} $x_3=\theta_{-t}(x_2)=x_2-tX(x_2)+\frac{t^2}2DX\,X$,
+with $X(x_2)=X+tDX(X+Y)+O(t^2)$. So
+$x_3=p+tY+t^2(DY\,X+\frac12DY\,Y-DX\,Y)$.
+
+\emph{Step 4.} $x_4=\eta_{-t}(x_3)=x_3-tY(x_3)+\frac{t^2}2DY\,Y$, with
+$Y(x_3)=Y+tDY\,Y+O(t^2)$. So
+\[
+  c(t)=x_4=p+t^2(DY\,X-DX\,Y)+O(t^3)=p+t^2[X,Y]_p+O(t^3).
+\]
+\end{proof}
+
+\input{figures/vf-parking}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[width=9cm,height=7cm,axis equal image,axis lines=middle,
+      xmin=-0.4,xmax=1.4,ymin=-0.9,ymax=0.4,xtick={1},ytick=\empty,
+      xlabel={$x$},ylabel={$y$}]
+    \addplot[very thick,blue!70!black] table[x=x,y=y]
+      {figures/vf-parking.dat};
+    \addplot[->,very thick,red!70!black] coordinates
+      {(0,0) (\parkx,\parky)};
+    \addplot[->,thick,green!50!black,dashed] coordinates
+      {(0,0) (0,-\parkts)};
+    \addplot[only marks,mark=*,mark size=1.5pt] coordinates
+      {(0,0) (\parkx,\parky)};
+    \node[left] at (axis cs:0,0.1) {\small start};
+    \node[right] at (axis cs:\parkx,\parky) {\small end};
+    \node[green!50!black,left] at (axis cs:-0.02,-0.55)
+      {\small$ts\,[X,Y]$};
+  \end{axis}
+\end{tikzpicture}
+\caption{Parallel parking with Lie brackets
+(\cref{vector-fields:ex:parking}). A robot at the origin, facing the
+$x$-axis, drives forward a distance
+$t=\pgfmathprintnumber[fixed,precision=1]{\parkt}$ (field $X$), turns on the
+spot by the angle $s=\pgfmathprintnumber[fixed,precision=1]{\parks}$
+(field $Y$), drives back by $t$, and turns
+back. The path (blue) does not close: the robot ends at
+$(\pgfmathprintnumber[precision=3]{\parkx},
+\pgfmathprintnumber[precision=3]{\parky})$ (red), with its initial
+heading, displaced sideways. To second order the displacement is
+$ts\,[X,Y]=(0,-\pgfmathprintnumber[precision=2]{\parkts})$ (dashed
+green), a direction in which the robot cannot drive directly. (Computed
+in \texttt{tools/vector\_fields\_data.py}.)}
+\label{vector-fields:fig:parking}
+\end{figure}
+
+\begin{example}[Parallel parking]
+\label{vector-fields:ex:parking}
+The configuration of a robot on the floor is $(x,y,\vartheta)\in\R^2
+\times S^1$: position and heading. It can drive forward,
+$X=\cos\vartheta\,\partial_x+\sin\vartheta\,\partial_y$, and turn on the
+spot, $Y=\partial_\vartheta$. It cannot move sideways. By the coordinate
+formula,
+\[
+  [X,Y]=-\sum_jY(X^j)\partial_j=\sin\vartheta\,\partial_x
+  -\cos\vartheta\,\partial_y ,
+\]
+the sideways direction (to the right of the heading). Alternating
+driving and turning, as in \cref{vector-fields:prop:commutator}, the
+robot moves sideways (\cref{vector-fields:fig:parking}). This is why a
+car can park in a space parallel to the kerb although it cannot move
+sideways: the bracket of two allowed motions is a new allowed motion.
+\end{example}
+
+The infinitesimal version of this comparison is the Lie derivative: how
+a field $Y$ changes when it is transported back along the flow of $X$.
+
+\begin{definition}[Lie derivative]
+\label{vector-fields:def:lie-derivative}
+Let $\theta$ be the flow of $X$ and $Y\in\VF M$. The \emph{Lie
+derivative} of $Y$ along $X$ is the vector field
+\[
+  (\Lie_XY)_p=\frac{\de}{\de t}\Big|_{t=0}\de(\theta_{-t})_{\theta_t(p)}
+  \bigl(Y_{\theta_t(p)}\bigr) .
+\]
+For a function, $\Lie_Xf=\frac{\de}{\de t}|_{t=0}f\circ\theta_t=Xf$.
+\end{definition}
+
+The expression differentiated is a curve in the single vector space
+$T_pM$: the vector of $Y$ at $\theta_t(p)$, pulled back to $p$ by the
+differential of the flow. That is why it can be differentiated. (It is
+smooth in $t$ because $\theta$ is smooth.)
+
+\begin{theorem}[The Lie derivative is the bracket]
+\label{vector-fields:thm:lie-bracket}
+$\Lie_XY=[X,Y]$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: test on a function.} Fix $p$ and $f$, and let
+$H(t,s)=f(\theta_{-t}(\eta_s(\theta_t(p))))$, where $\eta$ is the flow
+of $Y$. Then $\frac{\partial H}{\partial s}(t,0)=\de(\theta_{-t})
+(Y_{\theta_t(p)})(f)=:v(t)(f)$, the curve of vectors of
+\cref{vector-fields:def:lie-derivative} applied to $f$. So
+$(\Lie_XY)_pf=\partial_t\partial_sH(0,0)$.
+
+\emph{Step 2: compute.} Write $H(t,s)=K(t,s,-t)$ with
+$K(a,s,b)=f(\theta_b(\eta_s(\theta_a(p))))$. By the chain rule,
+$\partial_t\partial_sH(0,0)=\partial_a\partial_sK-\partial_b\partial_sK$
+at $(0,0,0)$. Now $\partial_sK(a,0,0)=(Yf)(\theta_a(p))$, whose
+$a$-derivative at $0$ is $X_p(Yf)$. And $\partial_sK(0,0,b)$ is the
+derivative at $s=0$ of $(f\circ\theta_b)(\eta_s(p))$, that is
+$Y_p(f\circ\theta_b)$; its $b$-derivative at $0$ is
+$Y_p(\partial_b(f\circ\theta_b)|_{b=0})=Y_p(Xf)$ (exchanging the
+derivatives in $b$ and along $Y_p$, legitimate since
+$(b,q)\mapsto f(\theta_b(q))$ is smooth). So $(\Lie_XY)_pf
+=X_p(Yf)-Y_p(Xf)=[X,Y]_pf$.
+\end{proof}
+
+\begin{theorem}[Commuting flows]
+\label{vector-fields:thm:commuting}
+Let $X,Y$ be complete with flows $\theta,\eta$. Then
+$\theta_t\circ\eta_s=\eta_s\circ\theta_t$ for all $s,t$ if and only if
+$[X,Y]=0$.
+\end{theorem}
+
+\begin{proof}
+\emph{If the flows commute,} $c(t)=p$ in
+\cref{vector-fields:prop:commutator}, so $[X,Y]_p=\frac12c''(0)=0$.
+
+\emph{If $[X,Y]=0$.} \emph{Step 1: $Y$ is invariant under $\theta$.} Let
+$v(t)=\de(\theta_{-t})(Y_{\theta_t(p)})\in T_pM$. By the group law,
+$v(t+h)=\de(\theta_{-t})\bigl[\de(\theta_{-h})(Y_{\theta_h(q)})\bigr]$
+with $q=\theta_t(p)$, so differentiating in $h$ at $0$,
+$v'(t)=\de(\theta_{-t})((\Lie_XY)_q)=0$ by
+\cref{vector-fields:thm:lie-bracket}. Hence $v(t)=v(0)=Y_p$: that is,
+$(\theta_t)_*Y=Y$ for all $t$.
+
+\emph{Step 2: flows commute.} By \cref{vector-fields:prop:related},
+$\theta_t$ maps integral curves of $Y$ to integral curves of
+$(\theta_t)_*Y=Y$: $\theta_t(\eta_s(p))=\eta_s(\theta_t(p))$.
+\end{proof}
+
+\begin{intuition}
+Coordinate fields commute, and the theorem has a converse in this
+direction: if $X_1,\dots,X_n$ are independent at $p$ and pairwise
+commute, the map $(t_1,\dots,t_n)\mapsto\theta^1_{t_1}\circ\dots\circ
+\theta^n_{t_n}(p)$ is a chart around $p$ in which $X_i=\partial_i$
+(\cref{vector-fields:exr:straighten}). So commuting fields are exactly
+those that can be straightened simultaneously. When the brackets do not
+vanish, they generate new directions of motion, as in the parking
+example; Chow's theorem in control theory says that a system can reach
+every nearby configuration if the iterated brackets of its allowed
+fields span the tangent space.
+\end{intuition}
+
+\begin{sources}
+\textbf{Tu.} \S14 (vector fields, integral curves, flows, the Lie
+bracket) and \S20.1--20.4 (the Lie derivative of a vector field).
+\textbf{Gross--Meinrenken.} Chapter~6 (vector fields as derivations,
+Lie brackets, related fields, flows, the geometric interpretation of the
+bracket, the Frobenius theorem). \textbf{Lafontaine.} Sections~3.4,
+3.6--3.7 (brackets, flows, time-dependent fields). \textbf{Gorodski.}
+Section~1.6. \textbf{Spivak.} Volume~1, Chapter~5 (vector fields and
+differential equations). For ODEs in $\R^n$, \emph{Advanced Calculus
+for ML}, Chapter~26.
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item Vector fields are smooth sections of $TM$, equivalently
+        derivations of $\Cinf M$; in coordinates $X=\sum X^i\partial_i$.
+  \item Integral curves solve an ODE in charts; there is a unique
+        maximal one through each point; the flow is smooth on an open
+        domain and satisfies $\theta_{s+t}=\theta_s\circ\theta_t$.
+        Compactly supported fields are complete.
+  \item The Lie bracket $[X,Y]=XY-YX$ is a vector field, in
+        coordinates $DY\,X-DX\,Y$; it makes $\VF M$ a Lie algebra and
+        is natural under diffeomorphisms.
+  \item The bracket is the Lie derivative $\Lie_XY$, and the
+        second-order term of the commutator of the flows:
+        $\eta_{-t}\theta_{-t}\eta_t\theta_t(p)=p+t^2[X,Y]_p+O(t^3)$.
+        Flows commute if and only if the bracket vanishes.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+
+\begin{exercise}[Flows in the plane]
+\label{vector-fields:exr:flows}
+Compute the flows of $X=x\partial_x+y\partial_y$, of
+$Y=x\partial_x-y\partial_y$ and of $Z=\partial_x+x\partial_y$ on
+$\R^2$, and their brackets. Which pairs of flows commute?
+\end{exercise}
+
+\begin{exercise}[Rotations]
+\label{vector-fields:exr:rotations}
+Check the brackets of the rotation fields $R_1,R_2,R_3$ of
+\cref{vector-fields:ex:brackets}(iii). Show that they are tangent to
+the spheres $\norm x=r$, and describe their flows.
+\end{exercise}
+
+\begin{exercise}[A field that is not complete]
+\label{vector-fields:exr:incomplete}
+On $\R$, find the flow of $X=(1+x^2)\partial_x$ and its flow domain.
+Show that $X$ is the push-forward of the field $\partial_t$ on
+$\left]-\pi/2,\pi/2\right[$ by a diffeomorphism onto $\R$.
+\end{exercise}
+
+\begin{exercise}[Divergence and volume]
+\label{vector-fields:exr:liouville}
+Let $X$ be a vector field on $\R^n$ with flow $\theta$, and
+$J(t,x)=\det D\theta_t(x)$. Show that
+$\partial_tJ(t,x)=(\divg X)(\theta_t(x))\,J(t,x)$, where
+$\divg X=\sum_i\partial_iX^i$. Deduce that if $\divg X=0$ the flow
+preserves volumes. Check $\divg X=0$ for the pendulum field.
+\hint{$\partial_tD\theta_t=DX(\theta_t)\,D\theta_t$, and the derivative
+of $\det$ (\cref{tangent:exr:det}).}
+\end{exercise}
+
+\begin{exercise}[Straightening commuting fields]
+\label{vector-fields:exr:straighten}
+Let $X_1,\dots,X_k$ be complete vector fields that pairwise commute
+and are linearly independent at $p$. Show that
+$F(t_1,\dots,t_k)=\theta^1_{t_1}\circ\dots\circ\theta^k_{t_k}(p)$ has
+$\partial F/\partial t_i=X_i\circ F$, and deduce that if $k=n$ it is a
+diffeomorphism from a neighbourhood of $0$ onto a neighbourhood of $p$,
+inverse to a chart in which $X_i=\partial_i$.
+\end{exercise}
+
+\begin{exercise}[The Lie derivative of a product]
+\label{vector-fields:exr:product}
+Show that $\Lie_X(fY)=(Xf)Y+f\Lie_XY$, both from the definition of
+$\Lie_X$ and from the bracket formula
+\cref{vector-fields:prop:bracket-properties}(iii).
+\end{exercise}
