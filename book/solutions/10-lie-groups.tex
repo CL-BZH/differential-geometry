@@ -1,1 +1,99 @@
-% Solutions to the exercises of the chapter Lie Groups (not written yet)
+% Solutions to the exercises of Chapter 10: Lie Groups
+\solchapter{ch:lie-groups}{Lie Groups}
+
+% ---------------------------------------------------------------------
+\solution{lie-groups:exr:cross}
+For every $v$, $(\sk\omega\sk\eta-\sk\eta\sk\omega)v=\omega\cross(\eta
+\cross v)-\eta\cross(\omega\cross v)$. By the identity
+$a\cross(b\cross c)=(a\dotp c)b-(a\dotp b)c$, this is
+\[
+  (\omega\dotp v)\eta-(\omega\dotp\eta)v-(\eta\dotp v)\omega
+  +(\eta\dotp\omega)v=(\omega\dotp v)\eta-(\eta\dotp v)\omega
+  =(\omega\cross\eta)\cross v ,
+\]
+the last step by the same identity with $c$ on the left:
+$(\omega\cross\eta)\cross v=-v\cross(\omega\cross\eta)
+=-(v\dotp\eta)\omega+(v\dotp\omega)\eta$. So the commutator is
+$\sk{\omega\cross\eta}$.
+
+% ---------------------------------------------------------------------
+\solution{lie-groups:exr:ad-so3}
+For every $v$, using $R\tp=R^{-1}$ and $Ra\cross Rb=R(a\cross b)$
+(\cref{curves:exr:cross}),
+\[
+  R\sk\omega R\tp v=R(\omega\cross R\tp v)=R\omega\cross RR\tp v
+  =(R\omega)\cross v=\sk{R\omega}v .
+\]
+So $\Ad_R$ is $R$ itself in the coordinates given by the hat map.
+
+% ---------------------------------------------------------------------
+\solution{lie-groups:exr:ad-se3}
+$T^{-1}=\begin{psmallmatrix}R\tp&-R\tp t\\0&1\end{psmallmatrix}$ and
+$T\hat\xi=\begin{psmallmatrix}R\sk\omega&R\rho\\0&0\end{psmallmatrix}$,
+so
+\[
+  T\hat\xi T^{-1}=\begin{pmatrix}R\sk\omega R\tp&-R\sk\omega R\tp t
+  +R\rho\\0&0\end{pmatrix}=\begin{pmatrix}\sk{R\omega}&R\rho
+  +t\cross R\omega\\0&0\end{pmatrix},
+\]
+using \cref{lie-groups:exr:ad-so3} and $-\sk{R\omega}t=-(R\omega)\cross
+t=t\cross R\omega$. The new twist is $(\rho',\omega')=(R\rho+\sk tR
+\omega,R\omega)$, so
+$\Ad_T=\begin{psmallmatrix}R&\sk tR\\0&R\end{psmallmatrix}$ in the
+coordinates $(\rho,\omega)$. (With the other common ordering
+$(\omega,\rho)$, the off-diagonal block moves to the bottom left.)
+
+% ---------------------------------------------------------------------
+\solution{lie-groups:exr:sl2}
+Let $\xi\in\lie{sl}(2)$. Its characteristic polynomial is
+$\lambda^2+\det\xi$ (trace $0$), so its eigenvalues are $\pm\lambda$
+with $\lambda^2=-\det\xi$. If $\det\xi<0$, $\lambda$ is real and
+non-zero, $\xi$ is diagonalisable over $\R$, and the eigenvalues of
+$e^\xi$ are $e^{\pm\lambda}>0$. If $\det\xi>0$, $\lambda=i\beta$ is
+imaginary, and the eigenvalues of $e^\xi$ are $e^{\pm i\beta}$, of
+modulus $1$. If $\det\xi=0$, $\xi^2=0$ (Cayley--Hamilton) and
+$e^\xi=I+\xi$ has both eigenvalues $1$. In no case are the eigenvalues
+$-2$ and $-\frac12$: these are real, negative and not of modulus $1$.
+
+% ---------------------------------------------------------------------
+\solution{lie-groups:exr:quaternions}
+\emph{Inverse.} For $q=a+u$, $\bar q=a-u$, the product formula gives
+$q\bar q=a^2+u\dotp u+(-au+au)-u\cross u=a^2+\norm u^2=\norm q^2$, so
+$q^{-1}=\bar q$ when $\norm q=1$.
+
+\emph{$\rho_q$ preserves $\R^3$ and norms.} For $v\in\R^3$, $\bar v=-v$,
+and $\overline{xy}=\bar y\bar x$ (check on the product formula), so
+$\overline{qv\bar q}=q\bar v\bar q=-qv\bar q$: the real part of
+$qv\bar q$ is zero. The norm is multiplicative ($\norm{xy}^2=xy\,
+\overline{xy}=x y\bar y\bar x=\norm x^2\norm y^2$), so
+$\norm{qv\bar q}=\norm v$.
+
+\emph{The rotation.} Let $q=c+sk$ with $c=\cos\frac\theta2$,
+$s=\sin\frac\theta2$, $\norm k=1$. For $v=k$: $k$ commutes with $q$, so
+$qk\bar q=k$. For $v\perp k$: $kv=-k\dotp v+k\cross v=k\cross v$, and
+$vk=v\cross k=-k\cross v$, so $qv=cv+sk\cross v$ and
+\[
+  qv\bar q=(cv+s\,k\cross v)(c-sk)=c^2v+2cs\,k\cross v-s^2\,(k\cross v)
+  k ,
+\]
+where we used $vk=-k\cross v$. Since $k\cross v\perp k$,
+$(k\cross v)k=(k\cross v)\cross k=v$ (for $v\perp k$, $\norm k=1$). So
+$qv\bar q=(c^2-s^2)v+2cs\,k\cross v=\cos\theta\,v+\sin\theta\,k\cross v$.
+By Step~3 of the proof of \cref{lie-groups:thm:rodrigues}, this is the
+rotation by $\theta$ about $k$.
+
+% ---------------------------------------------------------------------
+\solution{lie-groups:exr:small}
+The first statement is the series truncated after the linear term. By
+\cref{lie-groups:thm:bch} and \cref{lie-groups:exr:cross},
+\[
+  \log(e^{\sk\omega}e^{\sk\eta})=\sk\omega+\sk\eta+\tfrac12[\sk\omega,
+  \sk\eta]+O(3)=\sk{\omega+\eta+\tfrac12\omega\cross\eta}+O(3).
+\]
+Composing in the other order gives $\omega+\eta+\frac12\eta\cross\omega$.
+So two small rotations commute to first order (both give rotation
+vector $\omega+\eta$), and the difference between the two orders is a
+rotation by approximately $\omega\cross\eta$, of second order. This is
+why rotation vectors can be added for small increments, as in the
+updates of the estimators of \cref{ch:estimation}, but not for large
+ones.
