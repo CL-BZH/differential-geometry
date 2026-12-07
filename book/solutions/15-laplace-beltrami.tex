@@ -1,1 +1,137 @@
-% Solutions to the exercises of the chapter The Laplace--Beltrami Operator (not written yet)
+% Solutions to the exercises of Chapter 15: The Laplace--Beltrami Operator
+\solchapter{ch:laplacian}{The Laplace--Beltrami Operator}
+
+% ---------------------------------------------------------------------
+\solution{laplacian:exr:volume}
+\emph{Step 1: the metric.} Write the point as $x=\cos\psi\,y+\sin\psi\,
+e_4$, where
+\[
+  y=(\cos\theta\cos\varphi,\cos\theta\sin\varphi,\sin\theta,0)
+\]
+is a point of the unit sphere $S^2\subset\R^3\times\{0\}$. Then
+$\partial_\psi x=-\sin\psi\,y+\cos\psi\,e_4$ is a unit vector, and
+$\partial_\theta x=\cos\psi\,\partial_\theta y$,
+$\partial_\varphi x=\cos\psi\,\partial_\varphi y$. Since $\inner y
+{\partial y}=0$ (as $\norm y=1$) and $\inner{e_4}{\partial y}=0$, the
+vector $\partial_\psi x$ is orthogonal to the other two. So
+\[
+  g=\de\psi^2+\cos^2\psi\,(\de\theta^2+\cos^2\theta\,\de\varphi^2),
+  \qquad\sqrt{\det g}=\cos^2\psi\cos\theta .
+\]
+
+\emph{Step 2: integrate.} For $(\psi,\theta,\varphi)\in(-\frac\pi2,
+\frac\pi2)^2\times(0,2\pi)$ the map is a parametrisation of an open
+subset of $S^3$ whose complement (where $\cos\psi\cos\theta=0$ or the
+point lies in the half-plane $\varphi=0$) is a closed set of measure
+zero, which does not contribute to the integral. Hence
+\[
+  \vol(S^3)=\int_{-\pi/2}^{\pi/2}\cos^2\psi\,\de\psi
+  \int_{-\pi/2}^{\pi/2}\cos\theta\,\de\theta\int_0^{2\pi}\de\varphi
+  =\frac\pi2\cdot2\cdot2\pi=2\pi^2 .
+\]
+
+% ---------------------------------------------------------------------
+\solution{laplacian:exr:sphere}
+\emph{Step 1: the Laplacian of $\R^{n+1}$ in polar coordinates.} The
+map $(r,y)\mapsto ry$ from $(0,\infty)\times S^n$ pulls the Euclidean
+metric back to $\de r^2+r^2g_{S^n}$ (the same computation as Step~1 of
+the previous solution: $\partial_r$ is a unit vector orthogonal to
+$T_yS^n$, and the sphere of radius $r$ is the unit sphere scaled by
+$r$). In coordinates $(r,u^1,\dots,u^n)$ with $u$ a chart of $S^n$:
+$\sqrt{\det g}=r^n\sqrt{\det g_{S^n}}$, $g^{rr}=1$, $g^{ab}=r^{-2}
+g_{S^n}^{ab}$, and no mixed terms. The formula of
+Definition~\ref*{book-laplacian:def:laplacian} gives
+\[
+  \Delta_{\R^{n+1}}F=\frac1{r^n}\partial_r(r^n\partial_rF)
+  +\frac1{r^2}\Delta_{S^n}F
+  =\partial_r^2F+\frac nr\partial_rF+\frac1{r^2}\Delta_{S^n}F,
+\]
+where $\Delta_{S^n}F$ is the Laplacian of $F$ restricted to the sphere
+through the point. At $r=1$ this is the claimed identity.
+
+\emph{Step 2: homogeneous harmonic polynomials.} If $F$ is homogeneous
+of degree $l$, then $F(ry)=r^lF(y)$, so on $S^n$, $\partial_rF=lF$ and
+$\partial_r^2F=l(l-1)F$. If moreover $\Delta_{\R^{n+1}}F=0$,
+\[
+  \Delta_{S^n}f=-\bigl(l(l-1)+nl\bigr)f=-l(l+n-1)f .
+\]
+
+\emph{Step 3: $n=2$.} The eigenvalue is $l(l+1)$. For $l=1$: $x,y,z$
+(all linear functions are harmonic), eigenvalue $2$. For $l=2$: a
+quadratic form $x\tp Ax$ is harmonic iff $\tr A=0$, a space of
+dimension $6-1=5$, spanned for instance by $xy,yz,zx,x^2-y^2,
+x^2+y^2-2z^2$; eigenvalue $6$. These are the multiplicities $3$ and $5$
+of Figure~\ref*{book-laplacian:fig:sphere}.
+
+% ---------------------------------------------------------------------
+\solution{laplacian:exr:graph}
+\emph{The quadratic form.} $f\tp Lf=\sum_id_if_i^2-\sum_{i,j}w_{ij}
+f_if_j=\sum_{i,j}w_{ij}f_i^2-\sum_{i,j}w_{ij}f_if_j$. By symmetry of
+$w$, $\sum_{i,j}w_{ij}f_i^2=\frac12\sum_{i,j}w_{ij}(f_i^2+f_j^2)$, so
+$f\tp Lf=\frac12\sum_{i,j}w_{ij}(f_i-f_j)^2\ge0$.
+
+\emph{The kernel.} $L$ is symmetric positive semidefinite, so $Lf=0$
+iff $f\tp Lf=0$ (write $L=B\tp B$; then $f\tp Lf=\norm{Bf}^2$, and
+$Bf=0$ implies $Lf=0$). And $f\tp Lf=0$ iff $f_i=f_j$ whenever
+$w_{ij}>0$, that is, iff $f$ is constant along edges, hence on each
+connected component. The indicator functions of the components are a
+basis of this space.
+
+\emph{The cycle.} With unit weights, $(Lf)_j=2f_j-f_{j-1}-f_{j+1}$
+(indices mod $N$). For $f_j=e^{2\pi\mathrm ikj/N}$,
+$Lf=(2-2\cos\frac{2\pi k}N)f=4\sin^2\frac{\pi k}N\,f$,
+$k=0,\dots,N-1$. Place the vertices on the circle of length $2\pi$ with
+spacing $h=2\pi/N$; then $-(Lf)_j/h^2$ is the second difference
+quotient, which approximates $\partial_\theta^2$. Accordingly
+$\lambda_k/h^2=\frac{N^2}{\pi^2}\sin^2\frac{\pi k}N\to k^2$ as
+$N\to\infty$ with $k$ fixed: the eigenvalues of the circle, with the
+same multiplicity $2$ ($k$ and $N-k$ give the same value).
+
+% ---------------------------------------------------------------------
+\solution{laplacian:exr:killing}
+Let $\theta_t$ be the flow. Each $\theta_t$ maps orthonormal bases to
+orthonormal bases, and it preserves the orientation: the sign of
+$\det D\theta_t$ in oriented charts is continuous in $t$ and positive at
+$t=0$. So $\theta_t$ maps positive orthonormal bases to positive
+orthonormal bases, and $\theta_t^*\dd V=\dd V$ by the uniqueness in
+Proposition~\ref*{book-laplacian:prop:volume}. Hence
+$\Lie_X\dd V=\frac{\de}{\de t}\big|_{t=0}\theta_t^*\dd V=0$ and
+$\divg X=0$.
+
+For $-y\partial_x+x\partial_y$: $\partial_x(-y)+\partial_y(x)=0$. For
+$\partial_\varphi$ in the coordinates of
+Example~\ref*{book-laplacian:ex:polar}(ii):
+$\divg\partial_\varphi=\frac1{\cos\theta}\partial_\varphi(\cos\theta)
+=0$; its flow, the rotations about the vertical axis, consists of
+isometries.
+
+% ---------------------------------------------------------------------
+\solution{laplacian:exr:conformal}
+\emph{The formula.} In dimension $2$, $\tilde g_{ij}=e^{2u}g_{ij}$
+gives $\det\tilde g=e^{4u}\det g$, $\sqrt{\tilde g}=e^{2u}\sqrt g$ and
+$\tilde g^{ij}=e^{-2u}g^{ij}$, so $\sqrt{\tilde g}\,\tilde g^{ij}=
+\sqrt g\,g^{ij}$: the factors cancel (only in dimension $2$; in
+dimension $n$ the product is $e^{(n-2)u}\sqrt gg^{ij}$). Hence
+\[
+  \tilde\Delta f=\frac1{e^{2u}\sqrt g}\partial_i\bigl(\sqrt gg^{ij}
+  \partial_jf\bigr)=e^{-2u}\Delta f .
+\]
+
+\emph{Harmonic functions.} $\tilde\Delta f=0$ iff $\Delta f=0$, since
+$e^{-2u}>0$.
+
+\emph{The sphere.} By Exercise~\ref*{book-riemannian:exr:stereographic}, the
+round
+metric of $S^2$ in the stereographic coordinates $v=(v_1,v_2)$ is
+$e^{2u}(\de v_1^2+\de v_2^2)$ with $e^{2u}=4/(1+\abs v^2)^2$. Hence
+\[
+  \Delta_{S^2}f=\frac{(1+\abs v^2)^2}4\,(\partial_{v_1}^2
+  +\partial_{v_2}^2)f .
+\]
+As a check, the height is $z=(\abs v^2-1)/(\abs v^2+1)=1-2/(1+\abs v
+^2)$. With $\rho=\abs v^2$, the flat Laplacian of a function of
+$\rho$ is $4\rho h''(\rho)+4h'(\rho)$; for $h=-2/(1+\rho)$,
+$h'=2/(1+\rho)^2$, $h''=-4/(1+\rho)^3$, so it is
+$\frac{8(1+\rho)-16\rho}{(1+\rho)^3}=\frac{8(1-\rho)}{(1+\rho)^3}$.
+Multiplying by $(1+\rho)^2/4$ gives $\frac{2(1-\rho)}{1+\rho}=-2z$, as
+in Example~\ref*{book-laplacian:ex:polar}(ii).

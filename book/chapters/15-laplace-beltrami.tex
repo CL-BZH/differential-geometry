@@ -1,8 +1,428 @@
-% Chapter: The Laplace--Beltrami Operator
+% Chapter 15: The Laplace--Beltrami Operator
 \chapter{The Laplace--Beltrami Operator}
 \label{ch:laplacian}
-\chaptersubtitle{Gradient, divergence and Laplacian on manifolds, meshes and graphs}
+\chaptersubtitle{Volume, divergence and the Laplacian on manifolds,
+meshes and graphs}
 
-\begin{chapterplan}
-See \texttt{PLAN.md}.
-\end{chapterplan}
+\begin{chapterintro}
+The Laplacian $\Delta f=\sum_i\partial_i^2f$ is the most important
+operator of analysis in $\R^n$: it governs heat flow, waves, electrostatics
+and diffusion, and its eigenfunctions are the Fourier modes. On a
+Riemannian manifold the same operator exists, built from the metric
+alone: $\Delta f=\divg\grad f$, the \emph{Laplace--Beltrami operator}.
+Its eigenfunctions are the ``Fourier modes'' of the manifold (spherical
+harmonics on the sphere), and its spectrum encodes much of the
+geometry.
+
+In machine learning, the Laplacian appears twice. On graphs, the graph
+Laplacian $L=D-W$ underlies spectral clustering, Laplacian eigenmaps
+and graph neural networks. On meshes, the cotangent Laplacian is the
+discrete Laplace--Beltrami operator of a triangulated surface. Both are
+discretisations of the operator of this chapter, and we show how the
+cotangent formula arises from the Dirichlet energy.
+
+You will learn:
+\begin{itemize}
+  \item the Riemannian volume form and the integral of functions;
+  \item the divergence and the divergence theorem on manifolds;
+  \item the Laplace--Beltrami operator, Green's identities, harmonic
+        functions;
+  \item the spectrum of the Laplacian on circles, tori and spheres;
+  \item graph Laplacians and the cotangent Laplacian of a mesh.
+\end{itemize}
+\prerequisites{\cref{ch:integration,ch:riemannian}.}
+\end{chapterintro}
+
+% =====================================================================
+\section{Volume and integration of functions}
+\label{laplacian:sec:volume}
+% =====================================================================
+
+\begin{proposition}[Riemannian volume form]
+\label{laplacian:prop:volume}
+On an oriented Riemannian manifold there is a unique $n$-form $\dd V$
+with $\dd V(e_1,\dots,e_n)=1$ for every positive orthonormal basis. In
+positive coordinates,
+\[
+  \dd V=\sqrt{\det(g_{ij})}\,\de x^1\wedge\dots\wedge\de x^n .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Uniqueness.} An $n$-form is determined by its value on one basis,
+and two positive orthonormal bases differ by a matrix in $\SO(n)$, of
+determinant $1$, which does not change the value
+(\acml{Theorem~22.23}).
+
+\emph{Existence and formula.} Let $(e_i)$ be a positive orthonormal
+basis at $p$, and $\partial_j=A^i_je_i$. Then $g_{jk}=\inner{\partial_j}
+{\partial_k}=(A\tp A)_{jk}$, so $\det A=\sqrt{\det g}$ ($\det A>0$ for
+positive coordinates). The form $\sqrt{\det g}\,\de x^1\wedge\dots
+\wedge\de x^n$ takes the value $\sqrt{\det g}$ on $(\partial_j)$, hence
+$\sqrt{\det g}/\det A=1$ on $(e_i)$; it is smooth, and it does not
+depend on the chart by uniqueness.
+\end{proof}
+
+The integral of a compactly supported continuous function is
+$\int_Mf\dd V$, and $\vol(M)=\int_M\dd V$. On a surface in $\R^3$,
+$\sqrt{EG-F^2}\,\de u\wedge\de v$ is the area element of
+\cref{surfaces:prop:first}. For non-orientable manifolds one uses the
+corresponding \emph{density} $\abs{\dd V}$, defined by the same local
+formula with absolute values (Lee, Chapter~2); everything below
+holds with densities, but we keep orientations for simplicity.
+
+% =====================================================================
+\section{Divergence}
+\label{laplacian:sec:divergence}
+% =====================================================================
+
+\begin{definition}[Divergence]
+\label{laplacian:def:divergence}
+The \emph{divergence} of a vector field $X$ is the function
+$\divg X$ with $\Lie_X\dd V=(\divg X)\dd V$. Equivalently, by Cartan's
+formula, $\de(\intp X\dd V)=(\divg X)\dd V$.
+\end{definition}
+
+The two descriptions agree because $\de\dd V=0$ and
+$\Lie_X=\de\intp X+\intp X\de$ (\cref{forms:thm:cartan}). The first says
+that $\divg X$ is the rate at which the flow of $X$ dilates volumes
+(\cref{vector-fields:exr:liouville}, \cref{forms:ex:divergence}).
+
+\begin{proposition}[Divergence in coordinates]
+\label{laplacian:prop:divergence}
+With $\sqrt g=\sqrt{\det(g_{ij})}$,
+\[
+  \divg X=\frac1{\sqrt g}\,\partial_i\bigl(\sqrt g\,X^i\bigr) .
+\]
+Moreover $\divg(fX)=f\divg X+\inner{\grad f}X$.
+\end{proposition}
+
+\begin{proof}
+$\intp X(\sqrt g\,\de x^1\wedge\dots\wedge\de x^n)=\sum_i(-1)^{i-1}
+\sqrt g\,X^i\de x^1\wedge\dots\widehat{\de x^i}\dots\wedge\de x^n$, and
+its exterior derivative is $\partial_i(\sqrt gX^i)\,\de x^1\wedge\dots
+\wedge\de x^n$ (as in \cref{forms:ex:divergence}). Dividing by
+$\sqrt g$ gives the formula. The product rule follows from it and
+$\inner{\grad f}X=X^i\partial_if$.
+\end{proof}
+
+\begin{theorem}[Divergence theorem]
+\label{laplacian:thm:divergence}
+Let $M$ be a compact oriented Riemannian manifold with boundary, $N$ the
+outward unit normal along $\partial M$, and $\dd A$ the volume form of
+$\partial M$ with the induced metric and the boundary orientation. Then
+\[
+  \int_M\divg X\dd V=\int_{\partial M}\inner XN\dd A .
+\]
+In particular $\int_M\divg X\dd V=0$ if $\partial M=\emptyset$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: Stokes.} $\int_M\divg X\dd V=\int_M\de(\intp X\dd V)=
+\int_{\partial M}\iota^*(\intp X\dd V)$.
+
+\emph{Step 2: on the boundary.} At $p\in\partial M$, write
+$X=\inner XNN+X^\top$ with $X^\top$ tangent to $\partial M$. For
+$v_1,\dots,v_{n-1}\in T_p\partial M$, $(\intp{X^\top}\dd V)(v_1,\dots,
+v_{n-1})=\dd V(X^\top,v_1,\dots)=0$, as $n$ vectors in an
+$(n-1)$-dimensional space are dependent. And $\iota^*(\intp N\dd V)=
+\dd A$: for a positive orthonormal basis $(v_i)$ of $T_p\partial M$,
+$(N,v_1,\dots,v_{n-1})$ is a positive orthonormal basis of $T_pM$
+(boundary orientation, \cref{integration:def:boundary-orientation}), so
+$\dd V(N,v_1,\dots)=1$. Hence $\iota^*(\intp X\dd V)=\inner XN\dd A$.
+\end{proof}
+
+% =====================================================================
+\section{The Laplace--Beltrami operator}
+\label{laplacian:sec:laplacian}
+% =====================================================================
+
+\begin{definition}[Laplace--Beltrami operator]
+\label{laplacian:def:laplacian}
+$\Delta f=\divg(\grad f)$. In coordinates,
+\[
+  \Delta f=\frac1{\sqrt g}\,\partial_i\bigl(\sqrt g\,g^{ij}\partial_jf
+  \bigr) .
+\]
+\end{definition}
+
+The coordinate formula combines \cref{riemannian:def:gradient} and
+\cref{laplacian:prop:divergence}. For the Euclidean metric it is
+$\sum_i\partial_i^2f$. With this sign convention $\Delta$ is a
+\emph{negative} operator (\cref{laplacian:prop:green}); many authors,
+and most of machine learning, use $-\Delta$ instead, a positive
+operator.
+
+\begin{example}[Polar coordinates and the sphere]
+\label{laplacian:ex:polar}
+\leavevmode
+\begin{enumerate}
+  \item For $\de r^2+r^2\de\theta^2$ on the plane: $\sqrt g=r$,
+        $g^{rr}=1$, $g^{\theta\theta}=r^{-2}$, so
+        $\Delta f=\frac1r\partial_r(r\partial_rf)+\frac1{r^2}
+        \partial_\theta^2f$.
+  \item For $\de\theta^2+\cos^2\theta\,\de\varphi^2$ on the unit
+        sphere: $\sqrt g=\cos\theta$, and
+        $\Delta f=\frac1{\cos\theta}\partial_\theta(\cos\theta\,
+        \partial_\theta f)+\frac1{\cos^2\theta}\partial_\varphi^2f$.
+        For $f=\sin\theta$ (the height $z$), $\Delta f=\frac1{\cos\theta}
+        \partial_\theta(\cos^2\theta)=-2\sin\theta$: $\Delta z=-2z$.
+\end{enumerate}
+\end{example}
+
+\begin{proposition}[Green's identities]
+\label{laplacian:prop:green}
+On a compact oriented Riemannian manifold without boundary, for smooth
+$f,h$:
+\[
+  \int_Mf\,\Delta h\dd V=-\int_M\inner{\grad f}{\grad h}\dd V
+  =\int_Mh\,\Delta f\dd V .
+\]
+So $\Delta$ is symmetric for the inner product $\int fh\dd V$, and
+$\int f\Delta f\dd V=-\int\norm{\grad f}^2\dd V\le0$. A function with
+$\Delta f=0$ (a \emph{harmonic} function) on a connected compact
+manifold is constant.
+\end{proposition}
+
+\begin{proof}
+By \cref{laplacian:prop:divergence}, $\divg(f\grad h)=f\Delta h+\inner
+{\grad f}{\grad h}$; integrate and use the divergence theorem with
+$\partial M=\emptyset$. The second equality follows by symmetry. If
+$\Delta f=0$, then $\int\norm{\grad f}^2=0$, so $\grad f=0$, $\de f=0$,
+and $f$ is locally constant.
+\end{proof}
+
+\begin{intuition}
+$-\int f\Delta f\dd V=\int\norm{\grad f}^2\dd V$ is the \emph{Dirichlet
+energy}: how much $f$ varies. The Laplacian is the gradient of
+$-\frac12$ times this energy for the $L^2$ inner product, so the heat
+equation $\partial_tf=\Delta f$ is the gradient flow that smooths $f$
+fastest; harmonic functions are the smoothest possible, and on a
+compact manifold without boundary they are constant.
+\end{intuition}
+
+\paragraph{The spectrum.} On a compact connected manifold without
+boundary, the eigenvalue problem $-\Delta\phi=\lambda\phi$ has a
+sequence of eigenvalues $0=\lambda_0<\lambda_1\le\lambda_2\le\dots\to
+\infty$ with smooth eigenfunctions forming an orthonormal basis of
+$L^2(M)$; we quote this spectral theorem (it is the compact self-adjoint
+operator theory of \emph{Functional Analysis} applied to the inverse of
+$-\Delta+1$). By Green's identity, $\lambda\ge0$, and $\lambda=0$ only
+for constants.
+
+\begin{example}[Spectra]
+\label{laplacian:ex:spectra}
+\leavevmode
+\begin{enumerate}
+  \item On the circle of length $2\pi$, $\Delta=\partial_\theta^2$; the
+        eigenfunctions are $\cos k\theta$, $\sin k\theta$ with
+        $\lambda=k^2$: Fourier series.
+  \item On the flat torus $\R^n/2\pi\Z^n$, $e^{ik\dotp x}$ with
+        $\lambda=\norm k^2$, $k\in\Z^n$.
+  \item On the unit sphere $S^2$, the eigenvalues are $l(l+1)$,
+        $l=0,1,2,\dots$, with multiplicity $2l+1$; the eigenfunctions are
+        the \emph{spherical harmonics}, the restrictions of homogeneous
+        harmonic polynomials of degree $l$ on $\R^3$. For $l=1$ they are
+        $x,y,z$ (\cref{laplacian:ex:polar}(ii) and
+        \cref{laplacian:exr:sphere}).
+\end{enumerate}
+\end{example}
+
+% =====================================================================
+\section{Discrete Laplacians}
+\label{laplacian:sec:discrete}
+% =====================================================================
+
+\paragraph{Graphs.} Let $G$ be a graph with vertices $1,\dots,N$ and
+symmetric weights $w_{ij}\ge0$ ($w_{ij}>0$ if $i$ and $j$ are joined).
+The \emph{graph Laplacian} is $L=D-W$, with $D=\diag(d_i)$,
+$d_i=\sum_jw_{ij}$. For a function $f$ on the vertices,
+\[
+  f\tp Lf=\tfrac12\sum_{i,j}w_{ij}(f_i-f_j)^2 ,
+\]
+a discrete Dirichlet energy, so $L$ is symmetric positive
+semidefinite, and $Lf=0$ exactly for the functions constant on each
+connected component (\cref{laplacian:exr:graph}). It is the discrete
+analogue of $-\Delta$. In the language of forms on graphs
+(\cref{ch:forms}), $L=\de\tp\Lambda\,\de$, where $\de$ is the incidence
+matrix (one row per edge, oriented arbitrarily) and $\Lambda$ the
+diagonal matrix of the edge weights: $f\tp Lf=\norm{\de f}_\Lambda^2$,
+just as $-\int f\Delta f=\int\norm{\de f}^2$.
+
+\paragraph{Meshes.} A surface is approximated by a triangle mesh, and a
+function by its values $f_i$ at the vertices, extended linearly on each
+triangle. The Dirichlet energy of this piecewise linear function gives
+the discrete Laplacian.
+
+\begin{proposition}[Cotangent formula]
+\label{laplacian:prop:cotangent}
+For a piecewise linear function on a triangle $T$ with vertices
+$p_1,p_2,p_3$ and angles $\alpha_1,\alpha_2,\alpha_3$ at them,
+\[
+  \int_T\norm{\grad f}^2\dd A=\frac12\sum_{k=1}^3\cot\alpha_k\,
+  (f_i-f_j)^2 ,
+\]
+where for each $k$, $\{i,j\}$ is the edge opposite to $p_k$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the gradient of a hat function.} Let $\phi_1$ be the
+linear function on $T$ with $\phi_1(p_1)=1$, $\phi_1(p_2)=\phi_1(p_3)=0$.
+Its gradient is orthogonal to the edge $p_2p_3$, of length $1/h_1$
+where $h_1$ is the height from $p_1$, pointing to $p_1$. So
+$\int_T\norm{\grad\phi_1}^2=A/h_1^2$, with $A$ the area.
+
+\emph{Step 2: inner products of gradients.} For $i\neq j$, say $1,2$,
+$\grad\phi_1$ and $\grad\phi_2$ are orthogonal to the edges $p_2p_3$
+and $p_1p_3$, which meet at $p_3$ with angle $\alpha_3$; the gradients
+make the angle $\pi-\alpha_3$. So $\inner{\grad\phi_1}{\grad\phi_2}
+=-\cos\alpha_3/(h_1h_2)$. With $A=\frac12\ell_{23}h_1=\frac12\ell_{13}
+h_2$ and $A=\frac12\ell_{13}\ell_{23}\sin\alpha_3$, this gives
+$A\inner{\grad\phi_1}{\grad\phi_2}=-\frac12\cot\alpha_3$.
+
+\emph{Step 3: assemble.} $f=\sum_if_i\phi_i$ and $\sum_i\phi_i=1$, so
+$\sum_i\grad\phi_i=0$, and therefore
+\[
+  \int_T\norm{\grad\phi_i}^2=-\sum_{j\neq i}\int_T\inner{\grad
+  \phi_i}{\grad\phi_j} .
+\]
+Hence
+\[
+  \int_T\norm{\grad f}^2=\sum_{i,j}f_if_j\int_T\inner{\grad\phi_i}
+  {\grad\phi_j}=-\sum_{i<j}(f_i-f_j)^2\int_T\inner{\grad\phi_i}
+  {\grad\phi_j},
+\]
+and by Step~2 each term is $\frac12\cot\alpha_k(f_i-f_j)^2$.
+\end{proof}
+
+Summing over the triangles of a mesh, the Dirichlet energy is
+$f\tp Lf$ with the \emph{cotangent Laplacian}
+\[
+  L_{ij}=-\tfrac12(\cot\alpha_{ij}+\cot\beta_{ij})\quad(i\neq j
+  \text{ joined}),\qquad L_{ii}=-\sum_{j\neq i}L_{ij},
+\]
+where $\alpha_{ij},\beta_{ij}$ are the two angles opposite to the edge
+$ij$: a graph Laplacian whose weights come from the geometry. The
+eigenvalue problem $Lf=\lambda Mf$, with $M$ the diagonal \emph{mass
+matrix} of vertex areas (a third of the areas of the adjacent
+triangles), approximates $-\Delta\phi=\lambda\phi$
+(\cref{laplacian:fig:sphere}).
+
+\input{figures/lap-sphere}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[width=11cm,height=6cm,axis lines=left,xmin=-0.5,
+      xmax=24.5,ymin=-1,ymax=22,xlabel={index $k$},
+      ylabel={eigenvalue},ytick={0,2,6,12,20},ymajorgrids,
+      legend pos=south east,legend style={font=\small,draw=none}]
+    \addplot[only marks,mark=*,mark size=1.6pt,blue!70!black]
+      table[x=k,y=discrete] {figures/lap-sphere.dat};
+    \addlegendentry{cotangent Laplacian, \lapvertices\ vertices}
+    \addplot[const plot,thick,red!70!black] table[x=k,y=exact]
+      {figures/lap-sphere.dat};
+    \addlegendentry{exact: $l(l+1)$, multiplicity $2l+1$}
+  \end{axis}
+\end{tikzpicture}
+\caption{The first $25$ eigenvalues of the cotangent Laplacian of a
+triangulated unit sphere (an icosahedron subdivided four times, with
+the lumped mass matrix), compared with the eigenvalues $l(l+1)$ of the
+Laplace--Beltrami operator of the sphere
+(\cref{laplacian:ex:spectra}(iii)): $0$ once, $2$ three times, $6$ five
+times, $12$ seven times, $20$ nine times. The largest relative error is
+$\laperror\%$. Computed by \texttt{tools/laplacian\_data.py}.}
+\label{laplacian:fig:sphere}
+\end{figure}
+
+\begin{mlthread}[Laplacians in machine learning]
+Given data points $x_1,\dots,x_N$ sampled from a submanifold of
+$\R^D$, the graph Laplacian with weights $w_{ij}=e^{-\norm{x_i-x_j}^2/
+\eps}$ converges, suitably normalised, to the Laplace--Beltrami operator
+of the submanifold as $N\to\infty$ and $\eps\to0$ (Belkin and Niyogi).
+This is why its eigenvectors make good coordinates for the data:
+\emph{Laplacian eigenmaps} and \emph{diffusion maps} embed the points
+using the first eigenvectors, the ``low-frequency'' functions on the
+data manifold; \emph{spectral clustering} uses them to cut the graph
+where it is thin. Graph convolutional networks filter signals on a
+graph by polynomials in a normalised Laplacian, the analogue of Fourier
+filtering, and mesh networks use the cotangent Laplacian and its
+eigenfunctions (heat kernel signatures, spectral convolutions on
+surfaces).
+\end{mlthread}
+
+\begin{sources}
+\textbf{Lee}, \emph{Introduction to Riemannian Manifolds}. Chapter~2
+(the Riemannian volume form, the divergence and the Laplacian, the
+divergence theorem and Green's identities). \textbf{Gross--Meinrenken.}
+Section~8.4 (volume forms). \textbf{Fortney.} Chapter~9 (divergence,
+curl and gradient with forms and the musical isomorphisms).
+\textbf{Gorodski.} Appendix~B (Hodge theory, the Laplacian on forms).
+\emph{Advanced Calculus for ML}, Chapter~25 (gradient, curl, divergence
+and the Laplacian in $\R^3$ and with forms).
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item The volume form is $\sqrt{\det g}\,\de x^1\wedge\dots\wedge
+        \de x^n$; it integrates functions.
+  \item $\divg X$ is defined by $\Lie_X\dd V=(\divg X)\dd V$, in
+        coordinates $\frac1{\sqrt g}\partial_i(\sqrt gX^i)$; the
+        divergence theorem is Stokes' theorem for $\intp X\dd V$.
+  \item $\Delta f=\divg\grad f=\frac1{\sqrt g}\partial_i(\sqrt g\,
+        g^{ij}\partial_jf)$; it is symmetric and non-positive, harmonic
+        functions on compact manifolds are constant, and $-\Delta$ has
+        a discrete spectrum $0=\lambda_0<\lambda_1\le\dots$.
+  \item Graph Laplacians $L=D-W$ have quadratic form
+        $\frac12\sum w_{ij}(f_i-f_j)^2$; the Dirichlet energy of
+        piecewise linear functions on a mesh gives the cotangent
+        Laplacian, whose spectrum approximates that of $\Delta$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+
+\begin{exercise}[Volume of the sphere]
+\label{laplacian:exr:volume}
+Using \cref{laplacian:prop:volume}, compute the volume of the unit
+sphere $S^3$ with the coordinates
+$(\cos\psi\cos\theta\cos\varphi,\cos\psi\cos\theta\sin\varphi,
+\cos\psi\sin\theta,\sin\psi)$.
+\end{exercise}
+
+\begin{exercise}[Eigenfunctions of the sphere]
+\label{laplacian:exr:sphere}
+Let $S^n\subset\R^{n+1}$ be the unit sphere. For a smooth function $F$
+on $\R^{n+1}$ and $f=F|_{S^n}$, show that
+$\Delta_{S^n}f=\Delta_{\R^{n+1}}F-\partial_r^2F-n\,\partial_rF$ on
+$S^n$, where $\partial_r$ is the radial derivative. Deduce that the
+restriction of a homogeneous harmonic polynomial of degree $l$ is an
+eigenfunction with eigenvalue $l(l+n-1)$. For $n=2$, which are the
+eigenfunctions of degree $1$ and $2$?
+\hint{In polar coordinates of $\R^{n+1}$,
+$\Delta=\partial_r^2+\frac nr\partial_r+\frac1{r^2}\Delta_{S^n}$.}
+\end{exercise}
+
+\begin{exercise}[Graph Laplacians]
+\label{laplacian:exr:graph}
+Prove that $f\tp Lf=\frac12\sum_{i,j}w_{ij}(f_i-f_j)^2$, and that the
+kernel of $L$ is spanned by the indicator functions of the connected
+components. For the cycle graph with $N$ vertices and unit weights,
+find the eigenvalues of $L$ and compare with those of the circle.
+\end{exercise}
+
+\begin{exercise}[Divergence of a Killing field]
+\label{laplacian:exr:killing}
+A vector field whose flow consists of isometries is a \emph{Killing
+field}. Show that it has divergence zero. Check it for the rotation
+field $-y\partial_x+x\partial_y$ on $\R^2$ and for
+$\partial_\varphi$ on the sphere.
+\end{exercise}
+
+\begin{exercise}[A conformal change in dimension $2$]
+\label{laplacian:exr:conformal}
+On a surface, let $\tilde g=e^{2u}g$. Show that
+$\tilde\Delta f=e^{-2u}\Delta f$. Deduce that harmonic functions on a
+surface depend only on the conformal class of the metric, and compute
+the Laplacian of the round sphere in stereographic coordinates
+(\cref{riemannian:exr:stereographic}).
+\end{exercise}
