@@ -1,8 +1,607 @@
-% Chapter: Riemannian Metrics and Connections
+% Chapter 12: Riemannian Metrics and Connections
 \chapter{Riemannian Metrics and Connections}
 \label{ch:riemannian}
-\chaptersubtitle{Lengths, the Levi-Civita connection and parallel transport}
+\chaptersubtitle{Lengths, the Levi-Civita connection and parallel
+transport}
 
-\begin{chapterplan}
-See \texttt{PLAN.md}.
-\end{chapterplan}
+\begin{chapterintro}
+A smooth manifold has no notion of length, angle or straightness. A
+\emph{Riemannian metric} supplies the first two: an inner product on
+each tangent space, varying smoothly. It is exactly what the first
+fundamental form was for a surface, but now given abstractly, without
+an ambient space. With it come lengths of curves, a distance, and a
+way to turn covectors into vectors (the gradient).
+
+Straightness needs one more ingredient: a way to differentiate a vector
+field along a curve, so that ``constant velocity'' makes sense. On
+$\R^n$ we differentiate components; on a manifold, components depend
+on the chart, and their derivatives are not tensorial. A
+\emph{connection} fixes this. Among all connections there is exactly
+one that is compatible with the metric and torsion-free: the
+\emph{Levi-Civita connection}. For a submanifold of $\R^n$ it is simply
+``differentiate in $\R^n$ and project onto the tangent space''. With it
+we can \emph{parallel transport} vectors along curves, and we discover
+that transport around a closed loop can rotate a vector: the first
+sign of curvature.
+
+You will learn:
+\begin{itemize}
+  \item Riemannian metrics, their existence, induced and pull-back
+        metrics, the round sphere, the hyperbolic plane;
+  \item lengths of curves and the Riemannian distance;
+  \item the gradient and the musical isomorphisms;
+  \item connections, covariant derivatives along curves, parallel
+        transport;
+  \item the Levi-Civita connection, its Christoffel symbols, and the
+        tangential connection of a submanifold;
+  \item holonomy on the sphere.
+\end{itemize}
+\prerequisites{\cref{ch:surfaces,ch:tangent,ch:vector-fields,ch:forms};
+inner products (\linalg{Chapter~9}).}
+\end{chapterintro}
+
+\paragraph{The summation convention.} From this chapter on, an index
+appearing once up and once down in a term is summed over its range:
+$v^i\partial_i$ means $\sum_iv^i\partial_i$, and $g_{ij}v^iw^j$ means
+$\sum_{i,j}g_{ij}v^iw^j$. Coordinates and vector components carry upper
+indices, covector components and coordinate vectors lower indices, so
+that summed indices always come in pairs. This is only a shorthand;
+whenever in doubt, write the sums.
+
+% =====================================================================
+\section{Riemannian metrics}
+\label{riemannian:sec:metrics}
+% =====================================================================
+
+\begin{definition}[Riemannian metric]
+\label{riemannian:def:metric}
+A \emph{Riemannian metric} on $M$ is a symmetric $2$-tensor field $g$
+that is positive definite at each point: $g_p$ is an inner product on
+$T_pM$. We write $\inner vw=g_p(v,w)$ and $\norm v=\sqrt{\inner vv}$.
+A manifold with a Riemannian metric is a \emph{Riemannian manifold}.
+In a chart, $g=g_{ij}\,\de x^i\de x^j$, with $g_{ij}=\inner{\partial_i}
+{\partial_j}$ a symmetric positive definite matrix of smooth functions;
+its inverse matrix is written $(g^{ij})$, so $g^{ik}g_{kj}=\delta^i_j$.
+\end{definition}
+
+Here $\de x^i\de x^j$ is the symmetric product
+$\frac12(\de x^i\otimes\de x^j+\de x^j\otimes\de x^i)$, so that
+$g(v,w)=g_{ij}v^iw^j$. Under a change of coordinates, by
+\eqref{tangent:eq:change}, $\tilde g_{kl}=g_{ij}\frac{\partial x^i}
+{\partial y^k}\frac{\partial x^j}{\partial y^l}$: in matrix form
+$\tilde G=J\tp GJ$ with $J$ the Jacobian of $y\mapsto x$.
+
+\begin{example}[Riemannian metrics]
+\label{riemannian:ex:metrics}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Euclidean space}: $\R^n$ with $g_{ij}=\delta_{ij}$,
+        $\bar g=(\de x^1)^2+\dots+(\de x^n)^2$.
+  \item \emph{Induced metric.} A submanifold $M\subset\R^N$ (or an
+        immersed manifold) inherits $g_p(v,w)=v\dotp w$ for
+        $v,w\in T_pM\subset\R^N$. For a surface this is the first
+        fundamental form $E\,\de u^2+2F\,\de u\,\de v+G\,\de v^2$.
+  \item \emph{Pull-back metric.} If $F:M\to(N,h)$ is an immersion,
+        $F^*h(v,w)=h(\de F(v),\de F(w))$ is a metric on $M$; in
+        coordinates its matrix is $J\tp HJ$, with $J$ the Jacobian of
+        $F$. For $N=\R^N$ it is $J\tp J$.
+  \item \emph{Polar coordinates.} The Euclidean metric of $\R^2$ in
+        polar coordinates is $\de r^2+r^2\de\theta^2$
+        (\cref{riemannian:exr:polar}).
+  \item \emph{The round sphere}: the induced metric on $S^n\subset
+        \R^{n+1}$. In the stereographic chart of
+        \cref{manifolds:ex:stereographic} it is
+        \[
+          g=\frac4{(1+\norm u^2)^2}\bigl((\de u^1)^2+\dots+(\de u^n)^2
+          \bigr)
+        \]
+        (\cref{riemannian:exr:stereographic}): a multiple of the
+        Euclidean metric, so stereographic projection preserves angles.
+  \item \emph{The hyperbolic plane}: the upper half-plane
+        $\mathbb H^2=\{(x,y):y>0\}$ with $g=(\de x^2+\de y^2)/y^2$. Near
+        the $x$-axis, lengths are hugely magnified; it has constant
+        curvature $-1$ (\cref{riemannian:exr:hyperbolic}).
+  \item \emph{Flat tori}: the Euclidean metric of $\R^n$ is invariant by
+        integer translations, so it defines a metric on $T^n=\R^n/\Z^n$
+        (\cref{quotients:thm:discrete}).
+  \item \emph{Left-invariant metrics} on a Lie group: any inner product
+        on $\lie g$, transported by the left translations,
+        $\inner vw_g=\inner{\de L_{g^{-1}}v}{\de L_{g^{-1}}w}_e$.
+\end{enumerate}
+\end{example}
+
+\begin{theorem}[Existence of metrics]
+\label{riemannian:thm:existence}
+Every manifold has a Riemannian metric.
+\end{theorem}
+
+\begin{proof}
+Cover $M$ by charts $(U_\alpha,\varphi_\alpha)$ with a subordinate
+partition of unity $(\psi_\alpha)$ (\cref{manifolds:thm:partition}). On
+$U_\alpha$, $g_\alpha=\varphi_\alpha^*\bar g$ (the Euclidean metric in
+the chart) is a metric. Let $g=\sum_\alpha\psi_\alpha g_\alpha$, each
+term extended by $0$. It is a smooth symmetric $2$-tensor field
+(locally a finite sum). At $p$, for $v\neq0$, $g_p(v,v)=\sum_\alpha
+\psi_\alpha(p)g_\alpha(v,v)$ is a sum of non-negative terms, one of
+which is positive. Positive definite forms are a convex cone, which is
+why averaging works.
+\end{proof}
+
+\begin{definition}[Isometry]
+\label{riemannian:def:isometry}
+A diffeomorphism $F:(M,g)\to(N,h)$ is an \emph{isometry} if $F^*h=g$:
+$h(\de F(v),\de F(w))=g(v,w)$.
+\end{definition}
+
+The isometries of $\R^n$ are the rigid motions and reflections; those
+of $S^n$ the orthogonal maps; those of a Lie group with a
+left-invariant metric include the left translations.
+
+\paragraph{Lengths and distance.} The \emph{length} of a piecewise
+smooth curve $\gamma:[a,b]\to M$ is $L(\gamma)=\int_a^b\norm{\gamma'(t)}
+\dd t$; it does not depend on the parametrisation (the proof of
+\cref{curves:prop:length-invariant} applies). For $M$ connected, the
+\emph{Riemannian distance} is
+\[
+  \dist(p,q)=\inf\{L(\gamma):\gamma\text{ piecewise smooth from }p
+  \text{ to }q\} .
+\]
+
+\begin{theorem}[The Riemannian distance]
+\label{riemannian:thm:distance}
+On a connected Riemannian manifold, $\dist$ is a metric (in the sense
+of metric spaces) whose topology is the manifold topology.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: symmetry and triangle inequality.} Reversing a curve keeps
+its length, and concatenating curves adds lengths. Any two points are
+joined by a piecewise smooth curve (\cref{manifolds:exr:path}), so
+$\dist$ is finite.
+
+\emph{Step 2: comparison with a chart.} Let $p\in M$ and $\varphi$ a
+chart with $\varphi(p)=0$, whose image contains the closed Euclidean
+ball $\bar B(0,\eps)$. The function $(x,v)\mapsto\norm v_g$ is
+continuous and positive on the compact set $\bar B(0,\eps)\times
+S^{n-1}$, so there are $0<c\le C$ with
+\[
+  c\abs v\le\norm v_g\le C\abs v
+\]
+for all $x\in\bar B(0,\eps)$ and $v\in\R^n$, where $\abs v$ is the
+Euclidean norm of the components and $\norm v_g$ the length for $g$.
+
+\emph{Step 3: positivity.} Let $q\neq p$. A curve from $p$ to $q$
+either leaves the coordinate ball $\varphi^{-1}(B(0,\eps))$, and then
+its part inside the ball has Euclidean length at least $\eps$, hence
+$g$-length at least $c\eps$; or it stays inside, and its $g$-length is
+at least $c$ times the Euclidean distance $\abs{\varphi(q)}>0$. So
+$\dist(p,q)\ge c\min(\eps,\abs{\varphi(q)})>0$.
+
+\emph{Step 4: same topology.} The same estimates give, for
+$\delta<\eps$, the inclusions
+$\varphi^{-1}(B(0,\delta/C))\subset B_{\dist}(p,\delta)$ (join $p$ to
+$q$ by a segment in the chart, of length $\le C\abs{\varphi(q)}$) and
+$B_{\dist}(p,c\delta)\subset\varphi^{-1}(B(0,\delta))$ (by Step~3). So
+every metric ball around $p$ contains a coordinate ball and conversely:
+the two topologies have the same neighbourhoods of each point.
+\end{proof}
+
+\paragraph{Gradient and musical isomorphisms.} The metric identifies
+each tangent space with its dual: $v\mapsto v^\flat=\inner v\cdot$, in
+coordinates $v_i=g_{ij}v^j$ (``lowering the index''), with inverse
+$\alpha\mapsto\alpha^\sharp$, $\alpha^i=g^{ij}\alpha_j$.
+
+\begin{definition}[Gradient]
+\label{riemannian:def:gradient}
+The \emph{gradient} of $f\in\Cinf M$ is the vector field
+$\grad f=(\de f)^\sharp$, characterised by $\inner{\grad f}v=\de f(v)$
+for all $v$. In coordinates, $\grad f=g^{ij}\partial_jf\,\partial_i$.
+\end{definition}
+
+The gradient depends on the metric, while $\de f$ does not. Among unit
+vectors $v$, $\de f(v)=\inner{\grad f}v$ is largest for
+$v=\grad f/\norm{\grad f}$ (Cauchy--Schwarz): the gradient is the
+direction of steepest ascent \emph{for this metric}. Changing the metric
+changes the direction of steepest ascent, which is the whole point of
+the natural gradient (\cref{ch:information}).
+
+\begin{mlthread}[The pull-back metric of a decoder]
+A generative model with decoder $f:\R^k\to\R^N$ (latent space to data
+space) induces on the latent space the pull-back metric
+$g_z=Df(z)\tp Df(z)$ (\cref{riemannian:ex:metrics}(iii)). Distances and
+interpolations measured with $g$ follow the generated data instead of
+the arbitrary Euclidean coordinates of the latent space: a straight
+line in latent space may cross a region where the decoder changes
+abruptly, while a short path for $g$ avoids it. Computing such paths is
+computing geodesics (\cref{ch:geodesics}); a Riemannian metric learned
+from data in this way is the basis of \emph{latent space geometry}.
+\end{mlthread}
+
+% =====================================================================
+\section{Connections}
+\label{riemannian:sec:connections}
+% =====================================================================
+
+How should we differentiate a vector field $Y$ in the direction of a
+vector $v$? In $\R^n$, $\bar\nabla_vY=\frac{\de}{\de t}Y(p+tv)|_0$,
+componentwise. On a manifold, two problems arise. The vectors
+$Y_{\gamma(t)}$ live in different tangent spaces, so their difference
+quotient means nothing. And in a chart, differentiating the components
+$Y^j$ gives a result that is not a tangent vector: under a change of
+coordinates the second derivatives of the transition map appear. A
+connection is a rule that removes these problems, by decree.
+
+\begin{definition}[Connection]
+\label{riemannian:def:connection}
+A \emph{connection} (or \emph{affine connection}) on $M$ is a map
+$\nabla:\VF M\times\VF M\to\VF M$, $(X,Y)\mapsto\nabla_XY$, such that
+\begin{enumerate}
+  \item $\nabla_XY$ is $\Cinf M$-linear in $X$:
+        $\nabla_{fX_1+X_2}Y=f\nabla_{X_1}Y+\nabla_{X_2}Y$;
+  \item $\nabla_XY$ is $\R$-linear in $Y$;
+  \item the product rule $\nabla_X(fY)=(Xf)Y+f\nabla_XY$.
+\end{enumerate}
+\end{definition}
+
+Condition (i) makes $(\nabla_XY)_p$ depend only on $X_p$ (the argument
+of the proof of \cref{forms:prop:invariant}), so $\nabla_vY$ makes sense
+for a single vector $v\in T_pM$. Condition (iii) makes it depend on $Y$
+near $p$ only. In a chart, the \emph{Christoffel symbols} are the
+functions defined by $\nabla_{\partial_i}\partial_j=\Gamma^k_{ij}
+\partial_k$, and the rules give
+\begin{equation}
+\label{riemannian:eq:connection}
+  \nabla_XY=\bigl(X(Y^k)+\Gamma^k_{ij}X^iY^j\bigr)\partial_k .
+\end{equation}
+The first term is the naive derivative of the components; the second
+corrects for the turning of the coordinate basis.
+
+\begin{example}[Connections]
+\label{riemannian:ex:connections}
+\leavevmode
+\begin{enumerate}
+  \item On $\R^n$, the \emph{Euclidean connection}
+        $\bar\nabla_XY=X(Y^k)\partial_k$: all $\Gamma^k_{ij}=0$ in
+        Cartesian coordinates.
+  \item On a submanifold $M\subset\R^N$, the \emph{tangential
+        connection} $\nabla_XY=P(\bar\nabla_X\tilde Y)$, where
+        $\tilde Y$ is any extension of $Y$ to an open set of $\R^N$
+        and $P:\R^N\to T_pM$ is the orthogonal projection. It does not
+        depend on the extension, because $\bar\nabla_X\tilde Y$ at $p$
+        only involves the derivative of $\tilde Y$ along a curve in $M$
+        with velocity $X_p$, on which $\tilde Y=Y$.
+  \item For a surface, the Christoffel symbols of the tangential
+        connection in a parametrisation are those of
+        \cref{surfaces:def:christoffel}: the tangential part of
+        $\sigma_{uu}=\bar\nabla_{\sigma_u}\sigma_u$ is
+        $\Gamma^1_{11}\sigma_u+\Gamma^2_{11}\sigma_v$.
+\end{enumerate}
+\end{example}
+
+\paragraph{Along curves.} Velocity fields of curves are not vector
+fields on $M$ (a curve may cross itself), so we need to differentiate
+vector fields \emph{along} a curve $\gamma:I\to M$: smooth maps $V$ with
+$V(t)\in T_{\gamma(t)}M$.
+
+\begin{proposition}[Covariant derivative along a curve]
+\label{riemannian:prop:along}
+There is a unique operator $D_t$ on vector fields along $\gamma$ such
+that $D_t$ is $\R$-linear, $D_t(fV)=f'V+fD_tV$ for $f\in\Cinf I$, and
+$D_tV(t)=\nabla_{\gamma'(t)}Y$ whenever $V$ is the restriction of a
+vector field $Y$ to $\gamma$. In coordinates, with $V=V^k\partial_k$ and
+$\gamma(t)=(x^1(t),\dots,x^n(t))$,
+\begin{equation}
+\label{riemannian:eq:along}
+  D_tV=\bigl(\dot V^k+\Gamma^k_{ij}(x(t))\,\dot x^iV^j\bigr)\partial_k .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Uniqueness.} In a chart, $V=V^j\partial_j$ along $\gamma$, and the
+rules force $D_tV=\dot V^j\partial_j+V^j\nabla_{\gamma'}\partial_j
+=\dot V^k\partial_k+V^j\dot x^i\Gamma^k_{ij}\partial_k$.
+\emph{Existence.} Define $D_tV$ by this formula in each chart; it
+satisfies the rules, so by uniqueness two charts give the same result.
+\end{proof}
+
+\begin{definition}[Parallel transport]
+\label{riemannian:def:parallel}
+A vector field $V$ along $\gamma$ is \emph{parallel} if $D_tV=0$.
+\end{definition}
+
+\begin{theorem}[Parallel transport]
+\label{riemannian:thm:parallel}
+For every curve $\gamma:[a,b]\to M$ and $v\in T_{\gamma(a)}M$ there is a
+unique parallel vector field $V$ along $\gamma$ with $V(a)=v$. The map
+$P_{a\to b}^\gamma:v\mapsto V(b)$ is a linear isomorphism
+$T_{\gamma(a)}M\to T_{\gamma(b)}M$, the \emph{parallel transport}.
+\end{theorem}
+
+\begin{proof}
+In a chart, $D_tV=0$ is the linear system $\dot V^k=-\Gamma^k_{ij}
+(x(t))\dot x^iV^j$, with continuous coefficients on the interval: it
+has a unique solution defined as long as the curve stays in the chart
+(linear equations have global solutions,
+\acml{Corollary~26.7}(iv)). Covering the compact $\gamma([a,b])$ by
+finitely many charts and restarting at each change of chart gives the
+solution on $[a,b]$; it is unique by uniqueness in each chart.
+Linearity in $v$ follows from linearity of the equation; the inverse is
+transport along the reversed curve.
+\end{proof}
+
+Parallel transport depends on the curve. The connection is recovered
+from it: $\nabla_vY=\frac{\de}{\de t}|_0P^\gamma_{t\to0}Y_{\gamma(t)}$
+for a curve with $\gamma'(0)=v$ (\cref{riemannian:exr:transport}), so
+the connection is exactly ``infinitesimal parallel transport'': the
+missing rule for comparing vectors at nearby points.
+
+% =====================================================================
+\section{The Levi-Civita connection}
+\label{riemannian:sec:levi-civita}
+% =====================================================================
+
+There are many connections on a manifold. A metric singles out one,
+determined by two natural requirements.
+
+\begin{definition}[Compatible, symmetric]
+\label{riemannian:def:compatible}
+A connection $\nabla$ on a Riemannian manifold is \emph{compatible with
+the metric} if $X\inner YZ=\inner{\nabla_XY}Z+\inner Y{\nabla_XZ}$, and
+\emph{symmetric} (or torsion-free) if
+$\nabla_XY-\nabla_YX=[X,Y]$.
+\end{definition}
+
+Compatibility says that the product rule holds for inner products;
+equivalently, parallel transport preserves inner products
+(\cref{riemannian:exr:isometry}). Symmetry says, in coordinates,
+$\Gamma^k_{ij}=\Gamma^k_{ji}$ (since $[\partial_i,\partial_j]=0$); it
+is the analogue of the symmetry of second derivatives.
+
+\begin{theorem}[Fundamental theorem of Riemannian geometry]
+\label{riemannian:thm:levi-civita}
+A Riemannian manifold has exactly one connection that is compatible
+with the metric and symmetric, the \emph{Levi-Civita connection}. It is
+given by the \emph{Koszul formula}
+\begin{align*}
+  2\inner{\nabla_XY}Z&=X\inner YZ+Y\inner ZX-Z\inner XY\\
+  &\quad+\inner{[X,Y]}Z-\inner{[Y,Z]}X+\inner{[Z,X]}Y ,
+\end{align*}
+and in coordinates by
+\begin{equation}
+\label{riemannian:eq:christoffel}
+  \Gamma^k_{ij}=\tfrac12g^{kl}\bigl(\partial_ig_{jl}+\partial_jg_{il}
+  -\partial_lg_{ij}\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: uniqueness (the Koszul formula is forced).} Suppose
+$\nabla$ is compatible and symmetric. Write compatibility three times,
+with the roles of $X,Y,Z$ permuted:
+\begin{align*}
+  X\inner YZ&=\inner{\nabla_XY}Z+\inner Y{\nabla_XZ},\\
+  Y\inner ZX&=\inner{\nabla_YZ}X+\inner Z{\nabla_YX},\\
+  Z\inner XY&=\inner{\nabla_ZX}Y+\inner X{\nabla_ZY}.
+\end{align*}
+Add the first two and subtract the third. Using symmetry to replace
+$\nabla_XZ=\nabla_ZX+[X,Z]$, $\nabla_YX=\nabla_XY-[X,Y]$ and
+$\nabla_YZ=\nabla_ZY+[Y,Z]$, the terms pair up:
+\[
+  X\inner YZ+Y\inner ZX-Z\inner XY=2\inner{\nabla_XY}Z
+  +\inner Y{[X,Z]}-\inner Z{[X,Y]}+\inner X{[Y,Z]} ,
+\]
+which rearranges to the Koszul formula. Its right-hand side does not
+involve $\nabla$, and $Z$ is arbitrary, so $\nabla_XY$ is determined.
+
+\emph{Step 2: existence.} Define $\nabla_XY$ by the Koszul formula: for
+fixed $X,Y$, the right-hand side is $\Cinf M$-linear in $Z$ (check as in
+the proof of \cref{forms:prop:invariant}: the terms with $Zf$ cancel),
+so it is $\inner WZ$ for a unique vector field $W$, and we set
+$\nabla_XY=W$. One checks in the same way that $W$ is
+$\Cinf M$-linear in $X$ and satisfies the product rule in $Y$, and that
+the resulting connection is compatible and symmetric (add the Koszul
+formula to itself with $Y$ and $Z$ exchanged, respectively with $X$ and
+$Y$ exchanged).
+
+\emph{Step 3: coordinates.} Take $X=\partial_i$, $Y=\partial_j$,
+$Z=\partial_l$: brackets vanish and
+$2\Gamma^k_{ij}g_{kl}=\partial_ig_{jl}+\partial_jg_{il}-\partial_lg_{ij}$.
+Multiply by $g^{lm}$ and sum over $l$.
+\end{proof}
+
+Compare with \cref{surfaces:lem:christoffel}: for a surface, the
+Christoffel symbols were expressed through $E,F,G$ and their
+derivatives in exactly this way. The theorem says that this was not an
+accident of surfaces in $\R^3$.
+
+\begin{theorem}[The tangential connection is Levi-Civita]
+\label{riemannian:thm:tangential}
+On a submanifold $M\subset\R^N$ with the induced metric, the
+Levi-Civita connection is the tangential connection
+$\nabla_XY=P(\bar\nabla_X\tilde Y)$.
+\end{theorem}
+
+\begin{proof}
+By uniqueness it suffices to check the two properties.
+\emph{Compatibility:} for $Y,Z$ tangent, $X\inner YZ=\inner{\bar\nabla_X
+\tilde Y}Z+\inner Y{\bar\nabla_X\tilde Z}$ (the product rule in
+$\R^N$), and since $Z$ is tangent, $\inner{\bar\nabla_X\tilde Y}Z
+=\inner{P\bar\nabla_X\tilde Y}Z$; likewise for the second term.
+\emph{Symmetry:} $\bar\nabla_X\tilde Y-\bar\nabla_Y\tilde X=[\tilde X,
+\tilde Y]$ in $\R^N$, and on $M$ the bracket of the extensions is the
+bracket of $X,Y$, which is tangent (\cref{vector-fields:prop:%
+bracket-properties}(iv) with the inclusion), so projecting gives
+$\nabla_XY-\nabla_YX=[X,Y]$.
+\end{proof}
+
+\begin{intuition}
+An ant on a surface that wants to carry a vector ``without turning
+it'' can only remove the part of the change that it perceives: the
+tangential part. The normal part is forced on it by the bending of the
+surface, and the ant does not see it. The Levi-Civita connection is the
+ant's derivative; the Koszul formula says that the ant can compute it
+from lengths alone, with no knowledge of the surrounding space.
+\end{intuition}
+
+\begin{example}[Christoffel symbols of the sphere]
+\label{riemannian:ex:sphere-christoffel}
+For $g=\de\theta^2+\cos^2\theta\,\de\varphi^2$ on the sphere
+(\cref{surfaces:ex:sphere-first}), the only non-zero derivative of the
+metric is $\partial_\theta g_{\varphi\varphi}=-2\sin\theta\cos\theta$,
+and \eqref{riemannian:eq:christoffel} gives
+\[
+  \Gamma^\theta_{\varphi\varphi}=\sin\theta\cos\theta,\qquad
+  \Gamma^\varphi_{\theta\varphi}=\Gamma^\varphi_{\varphi\theta}
+  =-\tan\theta ,
+\]
+all others zero. So, for instance, $\nabla_{\partial_\varphi}
+\partial_\varphi=\sin\theta\cos\theta\,\partial_\theta$: moving along a
+parallel, the vector $\partial_\varphi$ turns towards the pole as seen
+by the ant, because a parallel (other than the equator) is not a
+``straight line'' of the sphere.
+\end{example}
+
+\input{figures/rm-transport}
+\begin{figure}[ht]
+\centering
+\resizebox{7.5cm}{!}{%
+\begin{tikzpicture}
+  \begin{axis}[width=9cm,height=9cm,view={30}{40},axis lines=none,
+      xmin=-1.1,xmax=1.1,ymin=-1.1,ymax=1.1,zmin=-1.1,zmax=1.1,
+      unit vector ratio=1 1 1]
+    \addplot3[mesh,gray!25,domain=-90:90,y domain=0:360,samples=13,
+      samples y=25] ({cos(x)*cos(y)},{cos(x)*sin(y)},{sin(x)});
+    \addplot3[very thick,blue!70!black] table
+      {figures/rm-circle.dat};
+    \addplot3[red!70!black,very thick,
+      quiver={u=\thisrow{u},v=\thisrow{v},w=\thisrow{w}},
+      -{Stealth[length=4pt]}] table {figures/rm-transport.dat};
+  \end{axis}
+\end{tikzpicture}}
+\caption{Parallel transport around the circle of latitude
+$\theta_0=\rmlatitude^\circ$ on the unit sphere
+(\cref{riemannian:ex:holonomy}). The red vectors are the parallel
+field $V(t)$, starting from the north-pointing vector at $t=0$ and
+computed by integrating $V'=-(V\dotp\gamma')\gamma$ numerically
+(\texttt{tools/riemannian\_data.py}); the starting point carries two
+arrows, the initial one and the final one. After one turn the vector has
+rotated, with respect to the north direction, by
+$\pgfmathprintnumber[precision=2]{\rmholonomy}^\circ$, which is
+$2\pi\sin\theta_0$ reduced to $\left]-\pi,\pi\right]$
+($\pgfmathprintnumber[precision=2]{\rmpredicted}^\circ$).}
+\label{riemannian:fig:holonomy}
+\end{figure}
+
+\begin{example}[Holonomy on the sphere]
+\label{riemannian:ex:holonomy}
+Transport a vector around the circle of latitude $\theta_0$ on the unit
+sphere. Use the orthonormal frame $e_1=\partial_\theta$ (north),
+$e_2=\partial_\varphi/\cos\theta$ (east). Its connection form, from
+\cref{forms:ex:sphere-frame}, is $\omega=-\sin\theta\,\de\varphi$,
+meaning $\nabla e_1=\omega\,e_2$ and $\nabla e_2=-\omega\,e_1$ (the
+tangential parts of $\de e_1$ and $\de e_2$, \cref{forms:def:coframe}
+and \cref{riemannian:thm:tangential}). Along the circle
+$\varphi=t$, $\omega(\gamma')=-\sin\theta_0$. For $V=ae_1+be_2$,
+\[
+  D_tV=(\dot a+b\sin\theta_0)e_1+(\dot b-a\sin\theta_0)e_2 ,
+\]
+so $V$ is parallel when $(a,b)$ rotates at angular speed $\sin\theta_0$
+from $e_1$ towards $e_2$. After one turn the frame is back to its
+initial position, but $V$ has turned by $2\pi\sin\theta_0$ with respect
+to it (\cref{riemannian:fig:holonomy}). Only on the equator
+($\theta_0=0$), a great circle, does the vector come back unchanged. The
+angle is related to the enclosed area: the cap above the circle has
+area $2\pi(1-\sin\theta_0)$, and $2\pi\sin\theta_0=2\pi-\text{area}$.
+Modulo $2\pi$, the rotation is minus the integral of the curvature
+$K=1$ over the cap: the theme of the Gauss--Bonnet theorem
+(\cref{ch:curvature}).
+\end{example}
+
+\begin{sources}
+\textbf{Lee}, \emph{Introduction to Riemannian Manifolds}. Chapter~2
+(metrics, examples, lengths and distances, the musical isomorphisms,
+the gradient), Chapter~3 (model spaces: spheres, hyperbolic spaces,
+invariant metrics on Lie groups), Chapter~4 (connections, vector fields
+along curves, parallel transport), Chapter~5 (the Levi-Civita
+connection, the tangential connection). \textbf{Needham.} Act~IV,
+Chapters~21--24 (parallel transport and holonomy, extrinsically and
+intrinsically). \textbf{Tapp.} Chapter~5, Sections~5--7 (parallel
+transport on surfaces and holonomy). \textbf{Amari.} Sections~5.2--5.9
+(the same notions in the notation of information geometry).
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A Riemannian metric is a smoothly varying inner product
+        $g_{ij}\,\de x^i\de x^j$; every manifold has one (partition of
+        unity); induced and pull-back metrics are the main sources.
+  \item Lengths of curves define a distance whose topology is that of
+        the manifold. The gradient is $(\de f)^\sharp$, with components
+        $g^{ij}\partial_jf$.
+  \item A connection differentiates vector fields:
+        $\nabla_XY=(X(Y^k)+\Gamma^k_{ij}X^iY^j)\partial_k$. Along curves
+        it gives $D_t$ and parallel transport, a linear isomorphism
+        between tangent spaces depending on the path.
+  \item The Levi-Civita connection is the unique compatible symmetric
+        connection; $\Gamma^k_{ij}=\frac12g^{kl}(\partial_ig_{jl}
+        +\partial_jg_{il}-\partial_lg_{ij})$. For a submanifold it is
+        the tangential projection of the Euclidean derivative.
+  \item Parallel transport around a loop can rotate vectors: on the
+        sphere, around a latitude circle, by $2\pi\sin\theta_0$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+
+\begin{exercise}[Polar coordinates]
+\label{riemannian:exr:polar}
+Show that the Euclidean metric of $\R^2$ is $\de r^2+r^2\de\theta^2$ in
+polar coordinates, and compute its Christoffel symbols. Check that the
+radial lines $\theta=\text{const}$, traversed at unit speed, have
+$D_t\gamma'=0$.
+\end{exercise}
+
+\begin{exercise}[The sphere in stereographic coordinates]
+\label{riemannian:exr:stereographic}
+Show that the round metric of $S^n$ in the stereographic chart is
+$4\abs{\de u}^2/(1+\abs u^2)^2$.
+\hint{Pull back $\sum(\de x^i)^2$ by $\sigma_N^{-1}(u)=(2u,\abs u^2-1)/
+(\abs u^2+1)$.}
+\end{exercise}
+
+\begin{exercise}[The hyperbolic plane]
+\label{riemannian:exr:hyperbolic}
+For $g=(\de x^2+\de y^2)/y^2$ on the upper half-plane, compute the
+Christoffel symbols. Show that the maps $z\mapsto az+b$ ($a>0$,
+$b\in\R$) and $z\mapsto-1/z$, with $z=x+iy$, are isometries. Using the
+orthonormal coframe $\vartheta^1=\de x/y$, $\vartheta^2=\de y/y$ and
+the structure equations of \cref{forms:thm:structure} (which hold for
+abstract metrics, \cref{ch:curvature}), show that the curvature is $-1$.
+\end{exercise}
+
+\begin{exercise}[Compatibility and isometry]
+\label{riemannian:exr:isometry}
+Show that a connection is compatible with the metric if and only if
+parallel transport preserves inner products:
+$\inner{P^\gamma v}{P^\gamma w}=\inner vw$ for all curves.
+\end{exercise}
+
+\begin{exercise}[The connection from parallel transport]
+\label{riemannian:exr:transport}
+Show that $\nabla_vY=\frac{\de}{\de t}\big|_{t=0}P^\gamma_{t\to0}
+Y_{\gamma(t)}$ for any curve $\gamma$ with $\gamma(0)=p$,
+$\gamma'(0)=v$.
+\hint{Use a parallel frame along $\gamma$.}
+\end{exercise}
+
+\begin{exercise}[A bi-invariant metric]
+\label{riemannian:exr:bi-invariant}
+Show that $\inner\xi\eta=-\frac12\tr(\xi\eta)$ is an inner product on
+$\lie{so}(3)$ for which $\inner{\sk\omega}{\sk\eta}=\omega\dotp\eta$,
+and that the corresponding left-invariant metric on $\SO(3)$ is also
+right-invariant. Show that for this metric
+$\nabla_{\xi^L}\eta^L=\frac12[\xi,\eta]^L$.
+\hint{For the last part, use the Koszul formula with left-invariant
+fields, for which $\inner{\xi^L}{\eta^L}$ is constant, and
+$\inner{[\xi,\eta]}\zeta=-\inner\eta{[\xi,\zeta]}$.}
+\end{exercise}

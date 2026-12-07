@@ -1,1 +1,113 @@
-% Solutions to the exercises of the chapter Riemannian Metrics and Connections (not written yet)
+% Solutions to the exercises of Chapter 12: Riemannian Metrics and
+% Connections
+\solchapter{ch:riemannian}{Riemannian Metrics and Connections}
+
+% ---------------------------------------------------------------------
+\solution{riemannian:exr:polar}
+With $x=r\cos\theta$, $y=r\sin\theta$ (\cref{forms:ex:polar}),
+$\de x^2+\de y^2=(\cos\theta\,\de r-r\sin\theta\,\de\theta)^2+(\sin\theta
+\,\de r+r\cos\theta\,\de\theta)^2=\de r^2+r^2\de\theta^2$, the cross
+terms cancelling. So $g_{rr}=1$, $g_{r\theta}=0$,
+$g_{\theta\theta}=r^2$, and the only non-zero derivative is
+$\partial_rg_{\theta\theta}=2r$. By \eqref{riemannian:eq:christoffel},
+\[
+  \Gamma^r_{\theta\theta}=-\tfrac12g^{rr}\partial_rg_{\theta\theta}=-r,
+  \qquad\Gamma^\theta_{r\theta}=\Gamma^\theta_{\theta r}=\tfrac12
+  g^{\theta\theta}\partial_rg_{\theta\theta}=\frac1r ,
+\]
+the others being $0$. A radial line $\gamma(t)=(r,\theta)=(t,\theta_0)$
+has $\dot r=1$, $\dot\theta=0$, so by \eqref{riemannian:eq:along}
+$D_t\gamma'=(\ddot r+\Gamma^r_{rr}\dot r^2)\partial_r+(\ddot\theta
++2\Gamma^\theta_{r\theta}\dot r\dot\theta)\partial_\theta=0$. Although
+the components of $\partial_\theta$ in Cartesian coordinates change,
+the Christoffel symbols account exactly for this.
+
+% ---------------------------------------------------------------------
+\solution{riemannian:exr:stereographic}
+Write $s=\abs u^2$ and $u\dotp\de u=\sum_iu^i\de u^i$. From
+$x^i=2u^i/(1+s)$ and $x^{n+1}=(s-1)/(s+1)$, with $\de s=2u\dotp\de u$,
+\[
+  \de x^i=\frac{2\de u^i}{1+s}-\frac{4u^i(u\dotp\de u)}{(1+s)^2},\qquad
+  \de x^{n+1}=\frac{4(u\dotp\de u)}{(1+s)^2}.
+\]
+Squaring and adding, the terms in $(u\dotp\de u)^2$ are
+$-\frac{16}{(1+s)^3}+\frac{16s}{(1+s)^4}+\frac{16}{(1+s)^4}=0$, and what
+remains is $\frac{4\sum(\de u^i)^2}{(1+s)^2}$.
+
+% ---------------------------------------------------------------------
+\solution{riemannian:exr:hyperbolic}
+\emph{Christoffel symbols.} $g_{xx}=g_{yy}=y^{-2}$, $g_{xy}=0$; the only
+non-zero derivatives are $\partial_yg_{xx}=\partial_yg_{yy}=-2y^{-3}$.
+By \eqref{riemannian:eq:christoffel},
+\[
+  \Gamma^x_{xy}=\Gamma^x_{yx}=-\frac1y,\qquad\Gamma^y_{xx}=\frac1y,
+  \qquad\Gamma^y_{yy}=-\frac1y ,
+\]
+and the others vanish.
+
+\emph{Isometries.} For $w=az+b$, $\de w=a\,\de z$ and $\Im w=a\Im z$, so
+$\abs{\de w}^2/(\Im w)^2=\abs{\de z}^2/(\Im z)^2$. For $w=-1/z$,
+$\de w=\de z/z^2$ and $\Im w=\Im z/\abs z^2$, so again
+$\abs{\de w}^2/(\Im w)^2=\abs{\de z}^2/(\Im z)^2$. (They map the upper
+half-plane to itself.)
+
+\emph{Curvature.} With $\vartheta^1=\de x/y$, $\vartheta^2=\de y/y$:
+$\de\vartheta^1=-y^{-2}\de y\wedge\de x=y^{-2}\de x\wedge\de y$ and
+$\de\vartheta^2=0$. Writing $\omega=a\,\de x+b\,\de y$, the first
+structure equation $\de\vartheta^1=\omega\wedge\vartheta^2=(a/y)\,
+\de x\wedge\de y$ gives $a=1/y$, and the second,
+$0=-\omega\wedge\vartheta^1=(b/y)\,\de x\wedge\de y$, gives $b=0$. So
+$\omega=\de x/y$ and $\de\omega=y^{-2}\de x\wedge\de y=\vartheta^1\wedge
+\vartheta^2=-K\vartheta^1\wedge\vartheta^2$ with $K=-1$.
+
+% ---------------------------------------------------------------------
+\solution{riemannian:exr:isometry}
+\emph{Compatible implies isometric transport.} For vector fields $V,W$
+along $\gamma$, compatibility and the coordinate formula
+\eqref{riemannian:eq:along} give
+$\frac{\de}{\de t}\inner VW=\inner{D_tV}W+\inner V{D_tW}$ (write
+$\inner VW=g_{ij}V^iW^j$, differentiate, and use
+$\partial_kg_{ij}=\Gamma^l_{ki}g_{lj}+\Gamma^l_{kj}g_{il}$, which is
+compatibility for coordinate fields). For parallel $V,W$ the
+derivative vanishes.
+
+\emph{Conversely}, let $E_1,\dots,E_n$ be parallel along $\gamma$,
+orthonormal at $t=0$, hence orthonormal for all $t$. For $V=V^iE_i$,
+$D_tV=\dot V^iE_i$, and $\inner VW=\sum_iV^iW^i$, so
+$\frac{\de}{\de t}\inner VW=\inner{D_tV}W+\inner V{D_tW}$. Applying this
+to $V=Y\circ\gamma$, $W=Z\circ\gamma$ with $\gamma'(0)=X_p$ gives
+$X_p\inner YZ=\inner{\nabla_XY}Z+\inner Y{\nabla_XZ}$ at $p$.
+
+% ---------------------------------------------------------------------
+\solution{riemannian:exr:transport}
+Let $E_i$ be a parallel frame along $\gamma$ and write
+$Y_{\gamma(t)}=Y^i(t)E_i(t)$. Since parallel transport is linear and
+maps $E_i(t)$ to $E_i(0)$, $P^\gamma_{t\to0}Y_{\gamma(t)}=Y^i(t)E_i(0)$,
+whose derivative at $0$ is $\dot Y^i(0)E_i(0)$. On the other hand
+$D_t(Y\circ\gamma)=\dot Y^iE_i$ (the $E_i$ being parallel), and
+$D_t(Y\circ\gamma)(0)=\nabla_vY$ by \cref{riemannian:prop:along}.
+
+% ---------------------------------------------------------------------
+\solution{riemannian:exr:bi-invariant}
+\emph{Inner product.} By the identity $a\cross(b\cross v)=b(a\dotp v)
+-(a\dotp b)v$, $\sk\omega\sk\eta=\eta\omega\tp-(\omega\dotp\eta)I$, of
+trace $\omega\dotp\eta-3\omega\dotp\eta=-2\omega\dotp\eta$. So
+$-\frac12\tr(\sk\omega\sk\eta)=\omega\dotp\eta$: through the hat map it
+is the dot product of $\R^3$, an inner product.
+
+\emph{Right-invariance.} The inner product is $\Ad$-invariant:
+$-\frac12\tr(R\xi R\tp R\eta R\tp)=-\frac12\tr(\xi\eta)$. For a
+left-invariant metric, right translation $R_h$ maps $\xi^L_g=g\xi$ to
+$g\xi h=gh(h^{-1}\xi h)=(\Ad_{h^{-1}}\xi)^L_{gh}$, and
+$\Ad$-invariance shows that lengths are preserved.
+
+\emph{Connection.} For left-invariant fields the inner products are
+constant, so the first three terms of the Koszul formula vanish:
+$2\inner{\nabla_XY}Z=\inner{[X,Y]}Z-\inner{[Y,Z]}X+\inner{[Z,X]}Y$.
+Differentiating $\Ad$-invariance gives
+$\inner{[\zeta,\xi]}\eta=-\inner\xi{[\zeta,\eta]}$. Hence
+$\inner{[Y,Z]}X=-\inner Z{[Y,X]}=\inner{[X,Y]}Z$ and
+$\inner{[Z,X]}Y=-\inner X{[Z,Y]}=\inner X{[Y,Z]}=\inner{[X,Y]}Z$. So
+$2\inner{\nabla_XY}Z=\inner{[X,Y]}Z$, and $\nabla_{\xi^L}\eta^L
+=\frac12[\xi,\eta]^L$. In particular $\nabla_{\xi^L}\xi^L=0$: the
+one-parameter subgroups are geodesics (\cref{ch:geodesics}).
