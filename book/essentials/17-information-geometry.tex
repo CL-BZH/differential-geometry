@@ -1,0 +1,236 @@
+% Essentials of Chapter 17: Information Geometry
+\esschapter{ch:information}{Information Geometry}{A family of
+probability distributions is a manifold, and the Fisher information is a
+Riemannian metric on it, the Hessian of the Kullback--Leibler divergence;
+its gradient is the natural gradient. The Fisher metric of the simplex is
+a piece of sphere, and it decreases under any statistic, strictly unless
+the statistic is sufficient. Dual connections, the exponential and
+mixture connections, make exponential and mixture families flat; on a
+dually flat manifold the canonical divergence satisfies a Pythagorean
+theorem, and projections minimise it. Maximum likelihood is such a
+projection, characterised by moment matching.}
+
+Throughout, $\mathcal Y$ is a set of outcomes (finite where stated), $M$
+a statistical model, $\ell_y(p)=\ln\rho(y;p)$, and $\partial_i=\partial/
+\partial\theta^i$ in a chart $\theta$.
+
+\esssection{The Fisher metric}
+
+\begin{essdef}[3]{Statistical model, Fisher metric}{information:def:fisher}
+A statistical model is a manifold $M$ with, for each $p\in M$, a positive
+mass function $\rho(y;p)$ on $\mathcal Y$ depending smoothly on $p$
+(\bk{information:def:model}). Its Fisher metric is $g_p(u,v)=\mathbb E_p
+[\de\ell(u)\,\de\ell(v)]$; in a chart $g_{ij}=\mathbb E[\partial_i\ell\,
+\partial_j\ell]=-\mathbb E[\partial_i\partial_j\ell]$. The model is
+regular if $g_p$ is positive definite for every $p$.
+\end{essdef}
+
+\begin{essthm}[3]{The score}{information:lem:score}
+In a statistical model, the score has mean zero, $\mathbb E_p[\partial_i
+\ell]=0$, and $\mathbb E_p[\partial_i\partial_j\ell]=-\mathbb E_p[
+\partial_i\ell\,\partial_j\ell]$ (differentiate $\sum_y\rho=1$ twice).
+\end{essthm}
+
+\begin{essdef}[3]{Kullback--Leibler divergence, natural gradient}{information:def:kl}
+The Kullback--Leibler divergence of $p,q\in M$ is $D(p\,\|\,q)=\mathbb E_p
+[\ell_y(p)-\ell_y(q)]$. The natural gradient of a function $L$ on a regular
+model is its Riemannian gradient for the Fisher metric, with components
+$F^{-1}\nabla_\theta L$ for the Fisher matrix $F=(g_{ij})$.
+\end{essdef}
+
+\begin{essthm}[3]{The divergence and the metric}{information:prop:kl}
+$D(p\,\|\,q)\ge0$, with equality if and only if the distributions at $p$
+and $q$ coincide. For fixed $p$, $q\mapsto D(p\,\|\,q)$ has zero
+differential at $q=p$, and in a chart its Hessian there is $(g_{ij}(p))$.
+\end{essthm}
+
+\begin{essdef}[3]{Exponential family}{information:def:exponential}
+An exponential family is $\rho(y;\theta)=h(y)\exp(\theta\tp T(y)-A(\theta
+))$, $\theta$ in an open set of $\R^d$, with $h>0$, sufficient statistic
+$T$ and log-partition function $A(\theta)=\ln\sum_yh(y)e^{\theta\tp T(y)}
+$; $\theta$ are the natural parameters.
+\end{essdef}
+
+\begin{essthm}[3]{Exponential families}{information:prop:exponential}
+In an exponential family, $\nabla A(\theta)=\mathbb E_\theta[T]$, and the
+Fisher matrix is $g_{ij}=\partial_i\partial_jA$, the covariance matrix of
+$T$; the model is regular when no non-zero $u$ makes $u\tp T$ constant;
+and $D(\theta_1\,\|\,\theta_2)=A(\theta_2)-A(\theta_1)-\nabla A(\theta_1)
+\tp(\theta_2-\theta_1)$.
+\end{essthm}
+
+\begin{essthm}[2]{The simplex is a piece of sphere}{information:prop:simplex}
+On the open simplex of positive distributions on a finite $\mathcal Y$,
+the Fisher metric is $g_p(u,v)=\sum_yu_yv_y/p_y$ for tangent vectors
+($\sum_yu_y=0$), and $p\mapsto(2\sqrt{p_y})_y$ is an isometry onto the
+part of the sphere of radius $2$ with all coordinates positive.
+\end{essthm}
+
+\begin{essthm}[2]{Information monotonicity}{information:thm:monotonicity}
+Let $\mathcal Y$ be finite, $S:\mathcal Y\to\mathcal Z$ a map, and $g^S$
+the Fisher metric of the induced model $\rho_S(z;p)=\sum_{S(y)=z}\rho(y;
+p)$. Then $g^S_p(v,v)\le g_p(v,v)$, with equality for all $p$ and $v$ if
+and only if $\rho(y\mid z;p)$ does not depend on $p$ ($M$ connected): $S$
+is sufficient. Chentsov's theorem (quoted): up to a constant factor, the
+Fisher metric is the only family of metrics on the simplices for which
+all Markov embeddings are isometries.
+\end{essthm}
+
+\esssection{Dual connections}
+
+\begin{essdef}[2]{Dual connections}{information:def:dual}
+Two connections $\nabla$, $\nabla^*$ on a Riemannian manifold are dual if
+$X\inner YZ=\inner{\nabla_XY}Z+\inner Y{\nabla^*_XZ}$ for all vector
+fields. Then $\frac12(\nabla+\nabla^*)$ is compatible with $g$, and
+Levi-Civita if both are symmetric; a $\nabla$-parallel and a
+$\nabla^*$-parallel field have constant inner product; and $\nabla$ is
+flat if and only if $\nabla^*$ is (\bk{information:prop:dual}).
+\end{essdef}
+
+\begin{essdef}[2]{$\alpha$-connections}{information:def:alpha}
+In a regular statistical model, the Amari--Chentsov tensor is $T(u,v,w)=\mathbb
+E[\de\ell(u)\de\ell(v)\de
+\ell(w)]$, and the $\alpha$-connection is $\inner{\nabla^{(\alpha)}_XY}Z
+=\inner{\nabla_XY}Z-\frac\alpha2T(X,Y,Z)$, with $\nabla$ the Levi-Civita
+connection of the Fisher metric; $\nabla^{(1)}$ is the exponential ($e$-)
+connection, $\nabla^{(-1)}$ the mixture ($m$-) connection. In
+coordinates, with $\Gamma_{ij,k}=\inner{\nabla_{\partial_i}\partial_j}
+{\partial_k}$, $\Gamma^{(\alpha)}_{ij,k}=\mathbb E[(\partial_i\partial_j\ell+
+\frac{1-\alpha}2\partial_i\ell\,\partial_j\ell)\partial_k\ell]$, and
+$\nabla^{(\alpha)}$, $\nabla^{(-\alpha)}$ are dual
+(\bk{information:prop:alpha}).
+\end{essdef}
+
+\begin{essthm}[3]{Exponential and mixture families are flat}{information:prop:e-flat}
+In an exponential family, the Christoffel symbols of $\nabla^{(1)}$
+vanish in the natural parameters: $e$-geodesics are straight lines
+$\theta_0+tu$. In a mixture family $\rho=\sum_i\eta_iq_i+(1-\sum_i\eta_i)
+q_0$, those of $\nabla^{(-1)}$ vanish in $\eta$: $m$-geodesics are
+$(1-t)\rho_0+t\rho_1$ (\bk{information:prop:m-flat}).
+\end{essthm}
+
+\begin{essex}[3]{The simplex}{information:ex:simplex}
+The positive distributions on $n$ outcomes form both families: $\eta_i=
+\rho(i)$ as a mixture family, and $\theta^i=\ln(\rho(i)/\rho(0))$ with
+$A(\theta)=\ln(1+\sum_ie^{\theta^i})$ as an exponential family. Its
+$e$-geodesics are $\rho_t\propto\rho_0^{1-t}\rho_1^t$, its $m$-geodesics
+straight segments; neither is a Fisher geodesic, which is a great circle
+in the coordinates $2\sqrt\rho$.
+\end{essex}
+
+\esssection{Dually flat manifolds}
+
+\begin{essthm}[3]{Dually flat structure}{information:thm:dually-flat}
+Let $(M,g)$ carry dual symmetric connections $\nabla$, $\nabla^*$, and
+$\theta$ a chart with convex image in which the Christoffel symbols of
+$\nabla$ vanish. Then $g_{ij}=\partial_i\partial_j\psi$ for a strictly
+convex $\psi$; $\eta_i=\partial_i\psi$ is a chart in which those of
+$\nabla^*$ vanish; $\inner{\partial/\partial\theta^i}{\partial/\partial
+\eta_j}=\delta_i^j$; and $\varphi=\theta^i\eta_i-\psi$, as a function of
+$\eta$, has $\partial\varphi/\partial\eta_i=\theta^i$ and $\partial^2
+\varphi/\partial\eta_i\partial\eta_j=g^{ij}$: $\psi$ and $\varphi$ are
+Legendre transforms of each other. For an exponential family, $\psi=A$,
+the dual coordinates are the expectation parameters $\eta=\nabla A(\theta)
+=\mathbb E_\theta[T]$, and $\nabla^*=\nabla^{(-1)}$; for the Gaussians,
+$\theta=(\mu/\sigma^2,-1/(2\sigma^2))$ and $\eta=(\mu,\mu^2+\sigma^2)$.
+\end{essthm}
+
+\begin{essdef}[2]{Canonical divergence}{information:def:canonical}
+A dually flat manifold is a Riemannian manifold with dual symmetric
+connections $\nabla$, $\nabla^*$ and a chart $\theta$ on all of $M$, with
+convex image, in which the Christoffel symbols of $\nabla$ vanish (an
+affine chart). With $\psi$, $\eta_i=\partial_i\psi$ and $\varphi=\theta^i
+\eta_i-\psi$ as in the dually flat structure, its canonical divergence is
+$D(p\,\|\,q)=\psi(\theta_q)+\varphi(\eta_p)-\theta_q^i\eta_{p,i}$,
+independent of the choices (\bk{information:lem:canonical}). It is the
+Bregman divergence $\psi(\theta_q)-\psi(\theta_p)-\partial_i\psi(\theta_p)
+(\theta_q-\theta_p)^i\ge0$, zero only for $p=q$; for an exponential family
+it is the Kullback--Leibler divergence.
+\end{essdef}
+
+\begin{essthm}[3]{Generalised Pythagorean theorem}{information:thm:pythagoras}
+For $p,q,r$ in a dually flat manifold, $D(p\,\|\,r)=D(p\,\|\,q)+D(q\,\|\,
+r)-\inner uw$, where $u\in T_qM$ has components $\theta_r-\theta_q$ in the
+chart $\theta$ (the $\nabla$-geodesic from $q$ to $r$) and $w$ has
+components $\eta_p-\eta_q$ in the chart $\eta$ (the $\nabla^*$-geodesic
+from $q$ to $p$, when it stays in the domain). If $u\perp w$, $D(p\,\|\,
+r)=D(p\,\|\,q)+D(q\,\|\,r)$.
+\end{essthm}
+
+\begin{essthm}[3]{Projection theorem}{information:thm:projection}
+Let $M$ be dually flat with $\theta$ ranging over a convex set, $S\subset
+M$ $\nabla$-flat (an affine subspace in the chart $\theta$), and $p\in M$.
+A point $q^*\in S$ minimises $D(p\,\|\,\cdot)$ on $S$ if and only if the
+$\nabla^*$-geodesic direction $w$ from $q^*$ to $p$, the vector of $T_{q^*}
+M$ with components $\eta_p-\eta_{q^*}$ in the chart $\eta$, is orthogonal
+to $T_{q^*}S$; such a minimiser is unique.
+\end{essthm}
+
+\begin{essex}[3]{Maximum likelihood is a projection}{information:sec:mle}
+On a finite $\mathcal Y$, for an exponential family $S$ in the simplex and
+data in which every outcome occurs, with empirical distribution $\hat p$, the
+log-likelihood is $-N(D(
+\hat p\,\|\,\rho_\theta)-\sum\hat p\ln\hat p)$: the maximum likelihood
+estimate is the $m$-projection of $\hat p$ on the $e$-flat $S$, and the
+orthogonality is moment matching, $\mathbb E_{\hat\theta}[T]=\mathbb E_{
+\hat p}[T]$.
+\end{essex}
+
+\esssection{Gaussians and the natural gradient}
+
+\begin{essthm}[2]{The Gaussians form a hyperbolic plane}{information:prop:gaussian}
+For $\mathcal N(\mu,\sigma^2)$, $\sigma>0$, the Fisher metric is $(\de\mu
+^2+2\,\de\sigma^2)/\sigma^2$, twice the hyperbolic metric in $(\mu/\sqrt2,
+\sigma)$: constant curvature $-\frac12$.
+\end{essthm}
+
+\begin{essthm}[2]{Natural gradient and expectation parameters}{information:prop:natural}
+On an exponential family, for a smooth $L$, $F(\theta)^{-1}\nabla_\theta L
+=\nabla_\eta L$: the natural gradient in the natural parameters is the
+ordinary gradient in the expectation parameters $\eta=\nabla A(\theta)$;
+natural gradient descent $\theta\leftarrow\theta-\eps\nabla_\eta L$ is
+mirror descent with the dual potential $\varphi$.
+\end{essthm}
+
+\begin{essmethod}[3]{compute a Fisher metric}
+\begin{steps}
+  \item Write $\ell=\ln\rho(y;\theta)$ and its second derivatives.
+  \item $g_{ij}=-\mathbb E[\partial_i\partial_j\ell]$, often easier than
+        $\mathbb E[\partial_i\ell\,\partial_j\ell]$.
+  \item For an exponential family, $g=\nabla^2A$, the covariance of $T$.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item The two flat structures differ, and neither gives the Fisher
+        geodesics: on the simplex, $\rho_0^{1-t}\rho_1^t$ (normalised),
+        $(1-t)\rho_0+t\rho_1$ and great circles in $2\sqrt\rho$.
+  \item The Fisher distance is not the naive one: between $\mathcal N(
+        \mu_1,\sigma^2)$ and $\mathcal N(\mu_2,\sigma^2)$, with $\delta=\abs
+        {\mu_1-\mu_2}/\sigma$, it is $\sqrt2\operatorname{arcosh}(1+\delta^2
+        /4)$, for $\delta=6$ about $4.23<6$, the length of the path at
+        fixed $\sigma$: going through wider distributions is shorter
+        (\exr{information:exr:gaussian}).
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{information:exr:coins}: two coin tosses carry Fisher
+        information $2/(\theta(1-\theta))$; the number of heads is
+        sufficient, one toss is not (\stars{2}).
+  \item \exr{information:exr:alpha-exp}: in natural parameters $T_{ijk}=
+        \partial_i\partial_j\partial_kA$ and $\Gamma^{(\alpha)}_{ij,k}=
+        \frac{1-\alpha}2\partial_i\partial_j\partial_kA$ (\stars{2}).
+  \item \exr{information:exr:simplex}: the canonical divergence of the
+        simplex is the Kullback--Leibler divergence (\stars{2}).
+  \item \exr{information:exr:mle}: moment matching from the derivative of
+        $D(\hat p\,\|\,\rho_\theta)$ (\stars{2}).
+  \item \exr{information:exr:gaussian}: Fisher distances between
+        Gaussians, $\sqrt2\abs{\ln(\tau/\sigma)}$ for equal means, and
+        $\sqrt2\operatorname{arcosh}(1+\frac{\delta^2}4)$ with $\delta=
+        \abs{\mu_1-\mu_2}/\sigma$ for equal variances, about $2\sqrt2\ln
+        \delta$, much less than $\delta$, for large $\delta$ (\stars{2}).
+\end{tight}
+\end{essexercises}

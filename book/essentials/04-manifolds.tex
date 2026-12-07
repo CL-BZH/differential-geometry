@@ -1,0 +1,204 @@
+% Essentials of Chapter 4: Smooth Manifolds
+\esschapter{ch:manifolds}{Smooth Manifolds}{A smooth manifold is a
+Hausdorff, second countable space covered by charts whose transition
+maps are diffeomorphisms; the smooth structure is a maximal atlas, given
+by any atlas in it. The chart lemma builds manifolds such as projective
+spaces directly from charts on a set. Smooth maps are those whose local
+representatives are smooth. Partitions of unity, built from bump
+functions and second countability, glue local constructions into global
+ones.}
+
+\esssection{Charts and atlases}
+
+\begin{essdef}[3]{Topological manifold}{manifolds:def:topological}
+A topological manifold of dimension $n$ is a topological space $M$ that
+is Hausdorff, second countable (its topology has a countable base) and
+locally Euclidean of dimension $n$: every point has an open
+neighbourhood $U$ with a homeomorphism $\varphi$ from $U$ onto an open
+subset of $\R^n$. The pair $(U,\varphi)$ is a chart, the components
+$x^1,\dots,x^n$ of $\varphi$ local coordinates.
+\end{essdef}
+
+\begin{essdef}[3]{Atlas, smooth manifold}{manifolds:def:smooth}
+Two charts $(U,\varphi)$, $(V,\psi)$ of a topological manifold are
+smoothly compatible if $U\cap V=\emptyset$ or the transition map $\psi
+\circ\varphi^{-1}:\varphi(U\cap V)\to\psi(U\cap V)$ is a diffeomorphism
+(\bk{manifolds:def:atlas}). A smooth atlas is a family of pairwise
+compatible charts covering $M$; every smooth atlas lies in a unique
+maximal one, made of all the charts compatible with it
+(\bk{manifolds:prop:maximal}). A smooth manifold is a topological
+manifold with a maximal smooth atlas, its smooth structure.
+\end{essdef}
+
+\begin{essex}[2]{The line with two origins}{manifolds:ex:two-origins}
+Glue two copies of $\R$ along $\R\setminus\{0\}$. The space is locally
+Euclidean and second countable, but the two origins have no disjoint
+neighbourhoods: $1/k$ tends to both, and a differential equation can
+have two solutions with the same initial value. The Hausdorff condition
+excludes it.
+\end{essex}
+
+\begin{essex}[2]{First examples}{manifolds:ex:first}
+$\R^n$, and every finite-dimensional real vector space through linear
+coordinates; an open subset of a manifold, for instance $\GL(n)$, open in
+$\R^{n\times n}$ and of dimension $n^2$; a $k$-dimensional submanifold of
+$\R^n$, with the inverses of its parametrisations as charts; products
+$M\times N$, of dimension $m+n$ (\bk{manifolds:ex:products}).
+\end{essex}
+
+\begin{essex}[3]{Spheres by stereographic projection}{manifolds:ex:stereographic}
+On $S^n\subset\R^{n+1}$, with north pole $N$ and south pole $S$, the
+charts $\sigma_N(p)=(p^1,\dots,p^n)/(1-p^{n+1})$ on $S^n\setminus\{N\}$
+and $\sigma_S(p)=(p^1,\dots,p^n)/(1+p^{n+1})$ on $S^n\setminus\{S\}$ are
+bijections onto $\R^n$, with $\sigma_N^{-1}(u)=(2u,\norm u^2-1)/(\norm
+u^2+1)$, and transition map $\sigma_S\circ\sigma_N^{-1}(u)=u/\norm u^2$
+on $\R^n\setminus\{0\}$: two charts form an atlas.
+\end{essex}
+
+\begin{essex}[2]{Different structures, same manifold}{manifolds:ex:cube}
+On $\R$, the chart $\psi(x)=x^3$ is not compatible with $\id$, because
+$y\mapsto y^{1/3}$ is not differentiable at $0$: two smooth structures.
+They are diffeomorphic, through $\psi$, though $\id$ is not a
+diffeomorphism between them (\exr{manifolds:exr:cube}).
+\end{essex}
+
+\begin{essthm}[3]{Manifolds from charts}{manifolds:thm:chart-lemma}
+Let $M$ be a set and $(U_\alpha,\varphi_\alpha)_{\alpha\in A}$ subsets
+$U_\alpha\subset M$ with injective maps $\varphi_\alpha:U_\alpha\to\R^n$
+such that: each $\varphi_\alpha(U_\alpha)$ and each $\varphi_\alpha(
+U_\alpha\cap U_\beta)$ is open in $\R^n$; each $\varphi_\beta\circ
+\varphi_\alpha^{-1}$ is smooth on $\varphi_\alpha(U_\alpha\cap
+U_\beta)$; countably many $U_\alpha$ cover $M$; and two distinct points
+lie in a common $U_\alpha$ or in disjoint $U_\alpha$, $U_\beta$. Then $M$
+has a unique topology and smooth structure for which the
+$(U_\alpha,\varphi_\alpha)$ are charts.
+\end{essthm}
+
+\begin{essex}[3]{Real projective space}{manifolds:ex:projective}
+$\RP^n$ is the set of lines through $0$ in $\R^{n+1}$, with homogeneous
+coordinates $[x^0:\dots:x^n]=[\lambda x]$, $\lambda\ne0$. On $U_i=\{x^i
+\ne0\}$ the chart $\varphi_i[x]=(x^0/x^i,\dots,\widehat{x^i/x^i},\dots,
+x^n/x^i)$ records where the line meets $x^i=1$. Two points need not lie
+in a common $U_i$, so the chart lemma is applied to the same charts
+built from all bases of $\R^{n+1}$: $\RP^n$ is a manifold of dimension
+$n$.
+\end{essex}
+
+\esssection{Smooth maps}
+
+\begin{essdef}[3]{Smooth map, diffeomorphism}{manifolds:def:smooth-map}
+Let $M$, $N$ be manifolds. A map $F:M\to N$ is smooth if every $p\in M$
+has charts $(U,\varphi)$ around $p$ and $(V,\psi)$ around $F(p)$ with
+$F(U)\subset V$ and the local representative $\hat F=\psi\circ F\circ
+\varphi^{-1}$ smooth. A smooth $F$ is continuous, and its local
+representatives in every such pair of charts are smooth
+(\bk{manifolds:prop:smooth-map}); composites of smooth maps are smooth.
+$\Cinf M$ is the set of smooth
+functions $M\to\R$; a diffeomorphism is a smooth bijection with smooth
+inverse.
+\end{essdef}
+
+\begin{essex}[1]{Smooth maps}{manifolds:ex:maps}
+A chart $\varphi:U\to\varphi(U)$ is a diffeomorphism, and conversely a
+diffeomorphism from an open set of $M$ onto an open set of $\R^n$ is a
+chart of the maximal atlas.
+\end{essex}
+
+\esssection{Partitions of unity}
+
+\begin{essthm}[2]{Bump functions}{manifolds:lem:bump}
+The function $h(t)=e^{-1/t}$ for $t>0$, $h(t)=0$ for $t\le0$, is smooth
+on $\R$ (\bk{manifolds:lem:flat}). For $0<r<R$ there is a smooth $H:\R^n
+\to[0,1]$ equal to $1$ on $\bar B(0,r)$ and $>0$ exactly on $B(0,R)$.
+\end{essthm}
+
+\begin{essdef}[3]{Partition of unity}{manifolds:def:partition}
+The support $\supp f$ of $f:M\to\R$ is the closure of $\{f\ne0\}$. A
+family of subsets is locally finite if every point has a neighbourhood
+meeting only finitely many of them. A smooth partition of unity
+subordinate to an open cover $(U_\alpha)$ of $M$ is a family of smooth
+$\psi_\alpha:M\to[0,1]$ with $\supp\psi_\alpha\subset U_\alpha$, the
+supports locally finite, and $\sum_\alpha\psi_\alpha=1$.
+\end{essdef}
+
+\begin{essthm}[3]{Existence of partitions of unity}{manifolds:thm:partition}
+For every open cover of a manifold $M$ there is a smooth partition of
+unity subordinate to it.
+\end{essthm}
+
+\begin{essproof}[2]{Countably many bumps on a compact exhaustion, then normalise}{manifolds:thm:partition}
+\emph{Step 1.} Regular coordinate balls have compact closures and form a
+base. \emph{Step 2.} By second countability, $M$ is the union of compact
+sets $K_1\subset\operatorname{int}K_2\subset K_2\subset\cdots$.
+\emph{Step 3.} Cover each compact ring $K_j\setminus\operatorname{int}
+K_{j-1}$ by finitely many bumps supported in some $U_\alpha$ and in
+$\operatorname{int}K_{j+1}\setminus K_{j-2}$: a countable, locally finite
+family. \emph{Step 4.} Divide by the sum, which is smooth and positive.
+\emph{Step 5.} Group the functions by the open set assigned to them.
+\end{essproof}
+
+\begin{essthm}[3]{Smooth Urysohn functions and extensions}{manifolds:cor:urysohn}
+Let $M$ be a manifold, $A\subset M$ closed and $U\supset A$ open. There is
+a smooth $\psi:M\to[0,1]$ with $\psi=1$ on $A$ and $\supp\psi\subset U$.
+If $f$ is smooth on $U$, then $\psi f$, extended by $0$ outside $U$, is
+smooth on $M$ and equals $f$ on $A$.
+\end{essthm}
+
+\begin{essthm}[2]{Paths; Whitney's embedding theorem}{manifolds:lem:path}
+Any two points of a connected manifold are joined by a smooth curve.
+Every manifold of dimension $n\ge1$ is diffeomorphic to a closed
+submanifold of $\R^{2n}$ (Whitney, quoted, \bk{manifolds:thm:whitney}).
+\end{essthm}
+
+\begin{essmethod}[3]{show that a set is a smooth manifold}
+\begin{steps}
+  \item If it sits in $\R^N$, try the regular value theorem
+        (Chapter~\bk{ch:submanifolds}).
+  \item Otherwise give injective maps $\varphi_\alpha:U_\alpha\to\R^n$
+        with open images, and compute the transition maps
+        $\varphi_\beta\circ\varphi_\alpha^{-1}$ on $\varphi_\alpha(
+        U_\alpha\cap U_\beta)$: they must be smooth.
+  \item Check countably many $U_\alpha$ cover, and the separation
+        condition of the chart lemma; then the chart lemma gives the
+        topology and the structure.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Locally Euclidean does not imply Hausdorff: the line with two
+        origins.
+  \item A homeomorphism need not be a diffeomorphism, and one space may
+        carry several smooth structures: $\id:\R_\psi\to\R$, with $\psi(x)
+        =x^3$, is a homeomorphism but not a diffeomorphism.
+  \item The standard charts $U_i$ of $\RP^n$ alone do not satisfy the
+        separation condition of the chart lemma: $[1:0:\dots:0]$ and
+        $[0:1:0:\dots:0]$ lie in no common $U_i$, and the $U_i$ are never
+        disjoint.
+  \item A partition of unity may have infinitely many non-zero
+        functions: on $\R$, $\psi_k=f_k/\sum_jf_j$ with $f_k$ smooth and
+        positive exactly on $\left]k-1,k+1\right[$, $k\in\Z$; but on a compact
+        manifold a locally
+        finite family of non-empty supports is finite
+        (\exr{manifolds:exr:locally-finite}).
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{manifolds:exr:cube}: $\psi(x)=x^3$ is a diffeomorphism from
+        $\R_\psi$ onto $\R$, but $\id$ is not (\stars{2}).
+  \item \exr{manifolds:exr:projective}: the transition maps between the
+        standard charts of $\RP^n$ are smooth: for $i<j$ their entries are
+        $1/u^j$ and $u^k/u^j$ on $\{u^j\ne0\}$ (\stars{2}).
+  \item \exr{manifolds:exr:rp1}: $\RP^1$ is diffeomorphic to $S^1$
+        through $[\cos\theta:\sin\theta]\mapsto(\cos2\theta,\sin2\theta)$
+        (\stars{2}).
+  \item \exr{manifolds:exr:graph}: the graph of a smooth map is a manifold
+        diffeomorphic to its domain (\stars{1}).
+  \item \exr{manifolds:exr:locally-finite}: locally finite families on a
+        compact manifold are finite (\stars{1}).
+  \item \exr{manifolds:exr:zero-set}: every closed set of $\R^n$ is the
+        zero set of a smooth function (\stars{1}).
+\end{tight}
+\end{essexercises}

@@ -1,0 +1,145 @@
+% Essentials of Chapter 11: Group Actions and Homogeneous Spaces
+\esschapter{ch:homogeneous}{Group Actions and Homogeneous Spaces}{A Lie
+group acting freely and properly on a manifold has a quotient manifold,
+of dimension $\dim M-\dim G$, onto which the projection is a submersion.
+Quotients $G/H$ by closed subgroups are homogeneous spaces, and every
+manifold with a transitive action is one: spheres, Stiefel manifolds and
+Grassmannians are quotients of orthogonal groups. Matrices of fixed rank
+are a quotient of pairs of full-rank factors, and principal angles
+classify pairs of subspaces.}
+
+Throughout, $G$ is a Lie group and $M$ a smooth manifold.
+
+\esssection{Actions and quotients}
+
+\begin{essdef}[3]{Smooth action}{homogeneous:def:action}
+A left action of $G$ on $M$ is a smooth map $(g,p)\mapsto g\cdot p$ with
+$e\cdot p=p$ and $g\cdot(h\cdot p)=(gh)\cdot p$. The orbit of $p$ is
+$G\cdot p$, its stabiliser $G_p=\{g:g\cdot p=p\}$, its orbit map
+$\theta_p(g)=g\cdot p$. The action is free if all stabilisers are
+trivial, transitive if there is one orbit. A right action satisfies $(p
+\cdot g)\cdot h=p\cdot(gh)$.
+\end{essdef}
+
+\begin{essex}[2]{Actions}{homogeneous:ex:actions}
+$\SO(n)$ acts transitively on $S^{n-1}$, with stabiliser of $e_n$ a copy
+of $\SO(n-1)$. $\Orth(n)$ acts transitively on $\St(n,k)$ by $Y\mapsto QY$;
+$\Orth(k)$ acts freely on $\St(n,k)$ on the right, its orbits being the
+orthonormal bases of a subspace. $\SO(2)$ acts on $\R^2$ with orbits the
+circles and $\{0\}$; the action is not free at $0$, and the orbit space
+$[0,\infty[$ is not a manifold without boundary. $\SE(3)$ acts
+transitively on $\R^3$ with stabiliser $\SO(3)$.
+\end{essex}
+
+\begin{essthm}[2]{Orbit maps}{homogeneous:lem:orbit}
+Let $G$ act on $M$ and $p\in M$. For $\xi\in\lie g$, $\de(\theta_p)_e(\xi)
+=0$ if and only if $\exp(t\xi)\in G_p$ for all $t$; if the action is
+free, $\theta_p$ is an immersion.
+\end{essthm}
+
+\begin{essdef}[3]{Proper action}{homogeneous:def:proper}
+An action of $G$ on $M$ is proper if, whenever $p_i\to p$ and $g_i\cdot
+p_i\to q$ in $M$, the sequence $(g_i)$ has a convergent subsequence in
+$G$. Every action of a compact Lie group is proper
+(\exr{homogeneous:exr:compact}).
+\end{essdef}
+
+\begin{essthm}[3]{Quotient manifold theorem}{homogeneous:thm:quotient}
+Let a Lie group $G$ of dimension $k$ act smoothly, freely and properly
+on a manifold $M$ of dimension $m$. Then $M/G$ with the quotient
+topology is a manifold of dimension $m-k$, with a unique smooth structure
+for which $\pi:M\to M/G$ is a submersion. Every orbit is a closed
+embedded submanifold of dimension $k$.
+\end{essthm}
+
+\begin{essex}[2]{Projective space and Grassmannians again}{homogeneous:ex:grassmann-quotient}
+$\R^*$ acts freely and properly on $\R^{n+1}\setminus\{0\}$ by scaling,
+with quotient $\RP^n$. $\GL(k)$ acts on the right on the full-rank $n
+\times k$ matrices, freely and properly ($A_i=(Y_i\tp Y_i)^{-1}Y_i\tp(Y_i
+A_i)$), with quotient $\Gr(k,n)$ of dimension $k(n-k)$, the same
+structure as in Chapter~\bk{ch:quotients}.
+\end{essex}
+
+\esssection{Homogeneous spaces}
+
+\begin{essthm}[3]{Homogeneous spaces}{homogeneous:thm:homogeneous}
+Let $H$ be a closed subgroup of $G$ that is an embedded Lie subgroup (for
+instance any closed subgroup of $\GL(n)$). Then $H$ acts on $G$ on the
+right freely and properly, $G/H=\{gH\}$ is a manifold of dimension $\dim
+G-\dim H$, and $G$ acts smoothly and transitively on it by $g\cdot(g'H)=
+gg'H$. The Lie algebra of $H$ is $T_eH=\{\xi\in\lie g:\exp(t\xi)\in H$
+for all $t\}$ (\bk{homogeneous:lem:subalgebra}).
+\end{essthm}
+
+\begin{essthm}[3]{Transitive actions}{homogeneous:thm:transitive}
+If $G$ acts smoothly and transitively on $M$ and $p\in M$, then $F(gG_p)=
+g\cdot p$ is a diffeomorphism $G/G_p\to M$.
+\end{essthm}
+
+\begin{essex}[3]{Homogeneous spaces}{homogeneous:ex:homogeneous}
+For $n\ge2$, $S^{n-1}\cong\SO(n)/\SO(n-1)$ (dimensions
+$\frac{n(n-1)}2-\frac{(n-1)
+(n-2)}2=n-1$); $\St(n,k)\cong\Orth(n)/\Orth(n-k)$; $\Gr(k,n)\cong\Orth(n)
+/(\Orth(k)\times\Orth(n-k))\cong\St(n,k)/\Orth(k)$; $\R^3\cong\SE(3)/
+\SO(3)$; the oriented lines of the plane are $\SE(2)/\R$.
+\end{essex}
+
+\esssection{Fixed-rank matrices and principal angles}
+
+\begin{essthm}[2]{Fixed-rank matrices}{homogeneous:thm:fixed-rank}
+$\GL(r)$ acts on pairs of full-rank matrices $(L,R)\in\R^{m\times r}_*
+\times\R^{n\times r}_*$ by $G\cdot(L,R)=(LG^{-1},RG\tp)$, freely and
+properly; $(L,R)\mapsto LR\tp$ induces a bijection from the quotient onto
+the $m\times n$ matrices of rank $r$, a manifold of dimension $(m+n)r-r^2
+=r(m+n-r)$.
+\end{essthm}
+
+\begin{essthm}[2]{Principal angles}{homogeneous:prop:principal-angles}
+Let $Y_U,Y_V\in\St(n,k)$ be orthonormal bases of $U,V\in\Gr(k,n)$. The
+singular values $\sigma_1\ge\dots\ge\sigma_k$ of $Y_U\tp Y_V$ lie in
+$[0,1]$ and do not depend on the bases; the principal angles are $\theta_i
+=\arccos\sigma_i\in[0,\pi/2]$. Two pairs $(U,V)$, $(U',V')$ are related by
+an orthogonal map of $\R^n$ if and only if they have the same principal
+angles.
+\end{essthm}
+
+\begin{essmethod}[3]{identify a manifold as a homogeneous space}
+\begin{steps}
+  \item Find a Lie group acting smoothly and transitively on it.
+  \item Compute the stabiliser of a convenient point.
+  \item Conclude $M\cong G/G_p$; check $\dim M=\dim G-\dim G_p$.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Without freeness the orbit space need not be a manifold: $\SO(2)$
+        acting on $\R^2$ gives $[0,\infty[$.
+  \item Without properness the orbit space may not be Hausdorff: $\R$
+        acting on $T^2$ along an irrational line is free but not proper
+        (an orbit comes back arbitrarily close to its starting point at
+        arbitrarily large times), and its orbits are dense.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{homogeneous:exr:compact}: actions of compact Lie groups are
+        proper (\stars{2}).
+  \item \exr{homogeneous:exr:rpn}: $\RP^n\cong\Orth(n+1)/(\Orth(1)\times
+        \Orth(n))$ (\stars{2}).
+  \item \exr{homogeneous:exr:lines}: the oriented lines of the plane are
+        $\SE(2)/\R$, a cylinder (\stars{1}).
+  \item \exr{homogeneous:exr:principal}: the planes $\spn(e_1,e_2)$ and
+        $\spn(e_1,\cos\alpha\,e_2+\sin\alpha\,e_3)$ have principal angles
+        $0$ and $\alpha$, for $0\le\alpha\le\pi/2$ (\stars{2}).
+  \item \exr{homogeneous:exr:fixed-rank}: $(L,R)\mapsto LR\tp$ has
+        differential $(\dot L,\dot R)\mapsto\dot LR\tp+L\dot R\tp$, of rank
+        $r(m+n-r)$ and kernel the tangent space of the orbit, so the
+        bijection of \bk{homogeneous:thm:fixed-rank} is a diffeomorphism
+        onto the submanifold $\mathcal M_r$ (\stars{1}).
+  \item \exr{homogeneous:exr:hopf}: $S^1$ acts freely and properly on
+        $S^3$, and $(z,w)\mapsto(2z\bar w,\abs z^2-\abs w^2)$ induces a
+        bijection $S^3/S^1\to S^2$, the Hopf fibration (\stars{1}).
+\end{tight}
+\end{essexercises}

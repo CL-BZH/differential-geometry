@@ -1,0 +1,182 @@
+% Essentials of Chapter 13: Geodesics
+\esschapter{ch:geodesics}{Geodesics}{Geodesics are the curves with zero
+covariant acceleration: on a submanifold, their ordinary acceleration is
+normal. They exist and are unique for given initial velocity, have
+constant speed, and give the exponential map, a local diffeomorphism at
+$0$ whose inverse gives normal coordinates. By the Gauss lemma, radial
+geodesics are orthogonal to geodesic spheres, so short geodesics
+minimise length; geodesics are the critical points of energy. On the
+sphere and the Grassmannian, distances and geodesics are explicit.}
+
+Throughout, $M$ is a Riemannian manifold with its Levi-Civita connection,
+and $D_t$ is the covariant derivative along curves.
+
+\esssection{The geodesic equation}
+
+\begin{essdef}[3]{Geodesic}{geodesics:def:geodesic}
+A smooth curve $\gamma$ in $M$ is a geodesic if $D_t\gamma'=0$. In
+coordinates, $\ddot x^k+\Gamma^k_{ij}(x)\,\dot x^i\dot x^j=0$ for
+$k=1,\dots,n$. The pairs $(\gamma,\gamma')$ are the integral curves of a
+vector field on $TM$, the geodesic field (\bk{geodesics:lem:geodesic-field}).
+\end{essdef}
+
+\begin{essthm}[3]{Basic properties}{geodesics:prop:basic}
+For every $p\in M$ and $v\in T_pM$ there is a unique maximal geodesic
+$\gamma_v$ with $\gamma_v(0)=p$ and $\gamma_v'(0)=v$. Geodesics have
+constant speed. $\gamma_{av}(t)=\gamma_v(at)$ for $a\in\R$, where
+defined. Local isometries map geodesics to geodesics.
+\end{essthm}
+
+\begin{essthm}[3]{Geodesics of submanifolds}{geodesics:prop:submanifold}
+On a submanifold $M\subset\R^N$ with the induced metric, a curve is a
+geodesic if and only if its ordinary acceleration $\gamma''$ is normal to
+$M$ at every point (since $D_t\gamma'=P(\gamma'')$, $P$ the orthogonal
+projection onto $T_{\gamma(t)}M$).
+\end{essthm}
+
+\begin{essex}[3]{Geodesics of model spaces}{geodesics:ex:models}
+In $\R^n$: straight lines at constant speed. On the unit sphere: great
+circles $\cos t\,p+\sin t\,v$ ($p\perp v$, $\norm v=1$), with $\gamma''=
+-\gamma$ normal, and no others. On a cylinder: helices, horizontal
+circles and vertical lines, images of straight lines under unrolling. On
+a Lie group with a bi-invariant metric: $g\exp(t\xi)$, for instance $R
+e^{t\sk\omega}$ on $\SO(3)$. In the hyperbolic half-plane: vertical
+half-lines and half-circles centred on the $x$-axis.
+\end{essex}
+
+\esssection{The exponential map}
+
+\begin{essdef}[3]{Exponential map, normal coordinates}{geodesics:def:exp}
+Let $\mathcal E\subset TM$ be the set of $(p,v)$ with $\gamma_v$ defined
+on $[0,1]$. The exponential map is $\Exp_p(v)=\gamma_v(1)$; $\mathcal E$
+is open, $\Exp$ is smooth, and for a Lie group with a bi-invariant metric
+$\Exp_e=\exp$. Since
+$\de(\Exp_p)_0=\id$, $\Exp_p$ maps a ball $\{\norm v<\eps\}$
+diffeomorphically onto a normal ball $B_\eps(p)$
+(\bk{geodesics:prop:exp-local}); its inverse there is the logarithm
+$\Log_p$, and an orthonormal basis of $T_pM$ gives normal coordinates
+(\bk{geodesics:def:normal}).
+\end{essdef}
+
+\begin{essthm}[2]{The metric in normal coordinates}{geodesics:prop:normal}
+In normal coordinates centred at $p$, $g_{ij}(p)=\delta_{ij}$,
+$\Gamma^k_{ij}(p)=0$ and $\partial_kg_{ij}(p)=0$; the geodesics through
+$p$ are the straight lines $t\mapsto tv$.
+\end{essthm}
+
+\begin{essthm}[3]{Gauss lemma}{geodesics:lem:gauss}
+In a normal ball around $p$, the radial geodesics are orthogonal to the
+geodesic spheres $\Exp_p(\{\norm v=r\})$: with $r=\abs x$ and $\partial_r
+=\frac{x^i}r\partial_i$ in normal coordinates, $\norm{\partial_r}=1$ and $\inner
+{\partial_r}W=0$ for every $W$ tangent to a geodesic sphere.
+\end{essthm}
+
+\begin{essthm}[3]{Geodesics are locally minimising}{geodesics:thm:minimising}
+Let $B_\eps(p)$ be a normal ball and $q=\Exp_p(v)$ with $\norm v<\eps$.
+The radial geodesic $\Exp_p(tv)$, $0\le t\le1$, has length $\norm v$, and
+every piecewise smooth curve from $p$ to $q$ has length at least $\norm
+v$, with equality only for monotone reparametrisations of it. So
+$\dist(p,q)=\norm{\Log_p(q)}$. Conversely, a curve that minimises length
+between its end points, at constant speed, is a geodesic.
+\end{essthm}
+
+\begin{essproof}[3]{Only the radial part of the velocity counts}{geodesics:thm:minimising}
+\emph{Step 1.} Write the velocity of a curve $c$ from $p$ to $q$ as $c'=
+\dot r\,\partial_r+W$ with $W$ tangent to the geodesic sphere; by the
+Gauss lemma, $\norm{c'}^2=\dot r^2+\norm W^2\ge\dot r^2$. \emph{Step 2.}
+If $c$ stays in the ball, $L(c)\ge\int\abs{\dot r}\ge\norm v$; if it
+leaves, its part before the exit already has length at least $\eps>\norm
+v$.
+\emph{Step 3.} Equality forces $W=0$ and $\dot r\ge0$.
+\end{essproof}
+
+\begin{essthm}[2]{First variation of energy}{geodesics:thm:first-variation}
+The energy of $\gamma:[a,b]\to M$ is $E(\gamma)=\frac12\int_a^b\norm
+{\gamma'}^2$ (\bk{geodesics:def:energy}). Let $\Gamma:\left]-\eps,\eps
+\right[\times[a,b]\to M$ be a variation with fixed end points: smooth,
+with $\Gamma(0,t)=\gamma(t)$, $\Gamma(s,a)=\gamma(a)$, $\Gamma(s,b)=
+\gamma(b)$, and variation field $V=\partial_s\Gamma(0,\cdot)$. Then
+$\frac{\de}{\de s}\big|_0E(\Gamma(s,\cdot))=-\int_a^b\inner V{D_t
+\gamma'}\dd t$. So $\gamma$ is a critical point of $E$ for all such
+variations if and only if it is a geodesic. The proof uses the symmetry
+lemma $D_s\partial_t\Gamma=D_t\partial_s\Gamma$.
+\end{essthm}
+
+\begin{essthm}[2]{Hopf--Rinow (quoted)}{geodesics:thm:hopf-rinow}
+For a connected Riemannian manifold the following are equivalent: every
+geodesic is defined on $\R$ (geodesic completeness,
+\bk{geodesics:def:complete}); $\Exp_p$ is defined on all of $T_pM$ for one
+$p$; $(M,\dist)$ is complete; closed bounded sets are compact. Then any
+two points are joined by a minimising geodesic. Compact manifolds are
+complete (\bk{geodesics:prop:compact-complete}).
+\end{essthm}
+
+\esssection{Examples}
+
+\begin{essthm}[3]{Distance on the sphere}{geodesics:prop:sphere-distance}
+On the unit sphere $S^{n-1}$, $\dist(x,y)=\arccos(x\dotp y)$; for $0<
+\norm v<\pi$, $\Exp_x(v)=\cos\norm v\,x+\sin\norm v\,\frac v{\norm v}$;
+for $y\ne\pm x$, $\Log_x(y)=\theta\frac{y-(x\dotp y)x}{\norm{y-(x\dotp
+y)x}}$ with $\theta=\arccos(x\dotp y)$.
+\end{essthm}
+
+\begin{essthm}[2]{Distance on the Grassmannian (quoted)}{geodesics:thm:grassmann}
+Give $\Gr(k,n)$ the metric for which the length of a tangent vector at
+$[Y]$ is the Frobenius norm of its horizontal lift, the tangent vector
+$H$ to $\St(n,k)$ at $Y$ with $Y\tp H=0$ projecting onto it. For $U,V
+\in\Gr(k,n)$ with principal angles $\theta_1,\dots,\theta_k$, $\dist(U,V)
+=(\sum_i\theta_i^2)^{1/2}$. The geodesic from $[Y]$ with horizontal
+velocity $H=Q\Sigma W\tp$ (thin SVD) is $[YW\cos(t\Sigma)W\tp+Q\sin(t
+\Sigma)W\tp]$.
+\end{essthm}
+
+\begin{essmethod}[3]{find geodesics}
+\begin{steps}
+  \item On a submanifold of $\R^N$: look for curves with $\gamma''$
+        normal (great circles, helices).
+  \item In coordinates: write the Euler--Lagrange equations of $\frac12
+        g_{ij}\dot x^i\dot x^j$, which are the geodesic equations
+        (\exr{geodesics:exr:euler-lagrange}).
+  \item Use symmetries: isometries map geodesics to geodesics; on a
+        surface of revolution $f(v)^2\de u^2+\de v^2$, $f(v)^2\dot u$ is
+        constant along geodesics (Clairaut, \exr{geodesics:exr:clairaut}).
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Geodesics need not minimise beyond a normal ball: on the sphere,
+        the long great-circle arc from $x$ to $y$, of length $2\pi-\arccos(
+        x\dotp y)$, is a geodesic but not minimising when $y\ne-x$; on the
+        flat torus there are infinitely many geodesics between two points
+        (\exr{geodesics:exr:not-minimising}).
+  \item Geodesics have constant speed: a great circle traversed at
+        non-constant speed is not a geodesic.
+  \item $\Exp_x$ maps the ball of radius $\pi$ diffeomorphically only onto
+        $S^{n-1}\setminus\{-x\}$: the logarithm of the sphere is given for
+        $y\ne-x$ (\bk{geodesics:prop:sphere-distance}).
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{geodesics:exr:hyperbolic}: geodesics of the hyperbolic plane,
+        and $\dist((0,a),(0,b))=\abs{\ln(b/a)}$ (\stars{3}).
+  \item \exr{geodesics:exr:clairaut}: on a surface of revolution $f(v)^2
+        \de u^2+\de v^2$, $f(v)^2\dot u$ is constant along geodesics; at
+        unit speed $f(v)\cos\psi$ is constant, $\psi$ being the angle with
+        the parallel (\stars{2}).
+  \item \exr{geodesics:exr:length-energy}: $L^2\le2(b-a)E$, with equality
+        for constant speed; minimising energy means minimising length at
+        constant speed (\stars{2}).
+  \item \exr{geodesics:exr:euler-lagrange}: the Euler--Lagrange equations
+        of the energy are the geodesic equations (\stars{3}).
+  \item \exr{geodesics:exr:so3}: on $\SO(3)$ with the bi-invariant metric,
+        $\dist(R_0,R_1)\le\norm{\Log(R_0\tp R_1)}$, the angle of $R_0\tp R_1$
+        (\stars{2}).
+  \item \exr{geodesics:exr:not-minimising}: the long arc of length $2\pi-
+        \arccos(x\dotp y)$ is a non-minimising geodesic; on $\R^2/\Z^2$
+        there are infinitely many geodesics from $[0,0]$ to $[x,y]$, and
+        $\dist=\min_{k,l\in\Z}\sqrt{(x+k)^2+(y+l)^2}$ (\stars{2}).
+\end{tight}
+\end{essexercises}

@@ -14,6 +14,12 @@ statements, proofs, examples and exercises are written for this book.
 - **The book** (`book/`) explains each topic once, with step-by-step
   proofs and a figure wherever a picture helps. Each chapter ends with
   exercises; the solutions are in a separate volume.
+- **The Essentials** (`book/essentials.tex`), a revision volume: for each
+  chapter of the book, the definitions, statements, methods, proofs worth
+  knowing, classic examples, pitfalls and typical exercises, ranked by
+  stars (0 to 3), without the full proofs. Every box can be read on its
+  own; its corner gives the number and page of the result in the book.
+  Appendix A has no Essentials.
 
 **Prerequisites.** The geometry does not depend on the other books of
 the series: differential forms, Poincaré's lemma, flows, Riemannian
@@ -42,6 +48,7 @@ The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
 - [the book](https://github.com/CL-BZH/differential-geometry/releases/download/latest/Differential_Geometry.pdf)
 - [solutions to the exercises](https://github.com/CL-BZH/differential-geometry/releases/download/latest/Differential_Geometry_Solutions.pdf)
+- [the Essentials](https://github.com/CL-BZH/differential-geometry/releases/download/latest/Differential_Geometry_Essentials.pdf) (revision volume)
 
 ## Contents and main sources
 
@@ -91,14 +98,16 @@ Lie theory for state estimation in robotics* (arXiv 1812.01537).
 ```
 book/main.tex            the book            book/chapters/NN-slug.tex
 book/solutions.tex       the solutions       book/solutions/NN-slug.tex
+book/essentials.tex      the Essentials      book/essentials/NN-slug.tex
 tex/                     packages and style shared by all documents
 tools/                   scripts that compute the data of figures
 STYLE.md                 conventions (environments, notation, writing)
 PLAN.md                  plan of the book and state of the work
 ```
 
-Build with `make` in `book/` (`make solutions` for the solutions volume),
-or `latexmk -pdf main.tex`. The figure data are produced by
+Build with `make` in `book/` (`make solutions` for the solutions volume,
+`make essentials` for the Essentials; both read their numbers from
+`book/main.aux`), or `latexmk -pdf main.tex`. The figure data are produced by
 `python3 tools/<name>_data.py` from the repository root (NumPy); the
 continuous integration reruns every script and checks that the committed
 data are unchanged.

@@ -1,0 +1,255 @@
+% Essentials of Chapter 8: Differential Forms
+\esschapter{ch:forms}{Differential Forms}{A $k$-form is a smooth
+alternating $k$-linear form on each tangent space. Forms pull back along
+smooth maps, top-degree forms by the Jacobian determinant. The exterior
+derivative $\de$ is the unique local antiderivation extending the
+differential of functions with $\de\de=0$; in $\R^3$ it contains
+gradient, curl and divergence. Cartan's formula $\Lie_X=\de\,\iota_X+
+\iota_X\de$ relates it to flows, and Poincar\'e's lemma says that closed
+forms are exact on star-shaped sets, though not on $\R^2\setminus\{0\}$.
+Moving frames give the curvature of a surface from $\de$.}
+
+Throughout, $M$, $N$, $P$ are smooth manifolds, $\Forms kM$ is the space
+of $k$-forms, and $\de x^I=\de x^{i_1}\wedge\dots\wedge\de x^{i_k}$ for
+$i_1<\dots<i_k$.
+
+\esssection{Forms and pull-backs}
+
+\begin{essdef}[3]{Differential form}{forms:def:form}
+A covariant $k$-tensor field on $M$ assigns to each $p$ a $k$-linear form
+$T_p$ on $T_pM$ whose components $T(\partial_{i_1},\dots,
+\partial_{i_k})$ are smooth in every chart (\bk{forms:def:tensor}). A
+differential $k$-form is an alternating one; $\Forms0M=\Cinf M$, and
+$1$-forms are covector fields (\bk{forms:def:one-form}). For a real
+vector space $V$ of dimension $n$, alternating $k$-forms on $V$ are
+identified with $\Ext^kV^*$ by $\alpha^1\wedge\dots\wedge\alpha^k\mapsto
+\det[\alpha^i(v_j)]$ (\bk{forms:lem:alternating}).
+\end{essdef}
+
+\begin{essthm}[3]{Wedge product, forms in a chart}{}
+The wedge product of forms is bilinear, associative and graded
+commutative: $\eta\wedge\omega=(-1)^{kl}\omega\wedge\eta$ for $\omega$ of
+degree $k$ and $\eta$ of degree $l$. In a chart, every $k$-form is $\omega
+=\sum_I\omega_I\,\de x^I$ with smooth $\omega_I=\omega(\partial_{i_1},
+\dots,\partial_{i_k})$; there are no non-zero $k$-forms for $k>n$, and an
+$n$-form is $f\,\de x^1\wedge\dots\wedge\de x^n$ (book, after
+\bk{forms:def:form}).
+\end{essthm}
+
+\begin{essdef}[3]{Pull-back}{forms:def:pullback}
+Let $F:M\to N$ be smooth and $\omega\in\Forms kN$. The pull-back is
+$(F^*\omega)_p(v_1,\dots,v_k)=\omega_{F(p)}(\de F_p(v_1),\dots,\de F_p
+(v_k))$, and $F^*f=f\circ F$ for a function.
+\end{essdef}
+
+\begin{essthm}[3]{Pulling back alternating forms}{forms:lem:linear}
+Let $L:V\to W$ be linear between finite-dimensional real vector spaces.
+Then $L^*(\omega\wedge\eta)=L^*\omega\wedge L^*\eta$, and $L^*(\alpha^1
+\wedge\dots\wedge\alpha^k)=(\alpha^1\circ L)\wedge\dots\wedge(\alpha^k
+\circ L)$. If $W=V$ has dimension $n$ and $\omega\in\Ext^nV^*$, then $L^*
+\omega=(\det L)\,\omega$.
+\end{essthm}
+
+\begin{essthm}[3]{Rules for the pull-back}{forms:prop:pullback}
+Let $F:M\to N$ and $G:N\to P$ be smooth. Then $F^*$ is linear, $F^*(
+\omega\wedge\eta)=F^*\omega\wedge F^*\eta$, $(G\circ F)^*=F^*\circ G^*$,
+$F^*\de f=\de(f\circ F)$, and $F^*\omega$ is a $k$-form. In coordinates,
+with $y=\hat F(x)$, $F^*\de y^j=\sum_i\partial_i\hat F^j\,\de x^i$:
+substitute and expand.
+\end{essthm}
+
+\begin{essex}[3]{Polar coordinates}{forms:ex:polar}
+For $P(r,\theta)=(r\cos\theta,r\sin\theta)$, $P^*\de x=\cos\theta\,\de r-
+r\sin\theta\,\de\theta$, $P^*\de y=\sin\theta\,\de r+r\cos\theta\,\de
+\theta$, and $P^*(\de x\wedge\de y)=r\,\de r\wedge\de\theta$: the factor
+is the Jacobian determinant.
+\end{essex}
+
+\esssection{The exterior derivative}
+
+\begin{essthm}[3]{Exterior derivative}{forms:thm:d}
+There is a unique family of linear maps $\de:\Forms kM\to\Forms{k+1}M$,
+for all manifolds $M$ and $k\ge0$, such that $\de f$ is the differential
+on functions; $\de(\omega\wedge\eta)=\de\omega\wedge\eta+(-1)^k\omega
+\wedge\de\eta$ for $\omega$ of degree $k$; $\de\circ\de=0$; and $\de$ is
+local. In a chart, $\de(\sum_I\omega_I\,\de x^I)=\sum_I\de\omega_I\wedge
+\de x^I$. It commutes with pull-backs: $F^*\de\omega=\de F^*\omega$.
+\end{essthm}
+
+\begin{essex}[3]{Vector calculus}{forms:ex:vector-calculus}
+In $\R^3$, identify $(P,Q,R)$ with the $1$-form $P\,\de x+Q\,\de y+R\,
+\de z$ and with the $2$-form $P\,\de y\wedge\de z+Q\,\de z\wedge\de x+
+R\,\de x\wedge\de y$, and $f$ with $f\,\de x\wedge\de y\wedge\de z$. Then
+$\de$ is the gradient on functions, the curl on $1$-forms and the
+divergence on $2$-forms; $\de\de=0$ contains $\operatorname{curl}\grad=0$
+and $\divg\operatorname{curl}=0$.
+\end{essex}
+
+\begin{essthm}[3]{Tensoriality}{forms:lem:tensorial}
+Let $A$ take $k$ vector fields and $l$ $1$-forms on $M$ and return a
+smooth function, or a vector field, $\Cinf M$-linear in each argument.
+Then its value at $p$ depends only on the values of the arguments at
+$p$.
+\end{essthm}
+
+\begin{essthm}[3]{Invariant formula for $\de$ of a $1$-form}{forms:prop:invariant}
+For $\alpha\in\Forms1M$ and $X,Y\in\VF M$, $\de\alpha(X,Y)=X(\alpha(Y))-
+Y(\alpha(X))-\alpha([X,Y])$.
+\end{essthm}
+
+\begin{essproof}[3]{Both sides are tensorial, so check on coordinate fields}{forms:prop:invariant}
+\emph{Step 1.} Replacing $X$ by $fX$ and using $[fX,Y]=f[X,Y]-(Yf)X$, the
+right side is $\Cinf M$-linear in $X$, and in $Y$ by antisymmetry.
+\emph{Step 2.} By tensoriality it suffices to take $X=\partial_i$, $Y=
+\partial_j$, which commute, and $\alpha=\sum_k\alpha_k\de x^k$: both
+sides equal $\partial_i\alpha_j-\partial_j\alpha_i$.
+\end{essproof}
+
+\begin{essdef}[3]{Closed and exact forms}{forms:def:closed}
+A form $\omega$ is closed if $\de\omega=0$, exact if $\omega=\de\eta$ for
+some form $\eta$, a potential. Exact forms are closed, and closed forms
+are locally exact (by Poincar\'e's lemma).
+\end{essdef}
+
+\begin{essex}[3]{The angle form}{forms:ex:angle}
+On $\R^2\setminus\{0\}$, $\omega=(-y\,\de x+x\,\de y)/(x^2+y^2)$ is closed
+and $P^*\omega=\de\theta$ for polar coordinates $P(r,\theta)=(r\cos\theta,
+r\sin\theta)$; but it is not exact: if $\omega=\de f$, then along $\gamma(
+t)=(\cos t,\sin t)$, $(f\circ\gamma)'=1$, so $f$ would increase by $2\pi$
+around a closed loop.
+\end{essex}
+
+\esssection{Interior product, Lie derivative, Poincar\'e's lemma}
+
+\begin{essthm}[3]{The interior product is an antiderivation}{forms:lem:interior}
+For $X\in\VF M$, $(\iota_X\omega)(X_2,\dots,X_k)=\omega(X,X_2,\dots,X_k)$
+lowers the degree by one, with $\iota_Xf=0$ on functions; $\iota_v(
+\alpha^1\wedge\dots\wedge\alpha^k)=\sum_j(-1)^{j-1}\alpha^j(v)\,\alpha^1
+\wedge\dots\widehat{\alpha^j}\dots\wedge\alpha^k$ for covectors, and
+$\iota_X(\omega\wedge\eta)=\iota_X\omega\wedge\eta+(-1)^k\omega\wedge
+\iota_X\eta$ for $\omega$ of degree $k$.
+\end{essthm}
+
+\begin{essdef}[2]{Lie derivative of a form}{forms:def:lie}
+Let $X\in\VF M$ have flow $\theta$. The Lie derivative of $\omega\in\Forms
+kM$ is $(\Lie_X\omega)_p=\frac{\de}{\de t}\big|_{t=0}(\theta_t^*\omega)
+_p$.
+\end{essdef}
+
+\begin{essthm}[2]{Cartan's formula}{forms:thm:cartan}
+For $X\in\VF M$ and $\omega\in\Forms kM$, $\Lie_X\omega=\de(\iota_X
+\omega)+\iota_X(\de\omega)$.
+\end{essthm}
+
+\begin{essex}[2]{Divergence}{forms:ex:divergence}
+On $\R^n$ with $\mu=\de x^1\wedge\dots\wedge\de x^n$, $\Lie_X\mu=\de(
+\iota_X\mu)=(\sum_i\partial_iX^i)\mu=(\divg X)\mu$: the divergence is the
+rate at which the flow changes volumes.
+\end{essex}
+
+\begin{essthm}[3]{Poincar\'e's lemma}{forms:thm:poincare}
+Let $U\subset\R^n$ be open and star-shaped with respect to $0$ ($tx\in U$
+for $x\in U$, $t\in[0,1]$), and $\omega=\sum_I\omega_I\,\de x^I$ a
+closed $k$-form on $U$, $k\ge1$. Then $\omega=\de\eta$ with
+\[
+\eta=\sum_I\sum_{r=1}^k(-1)^{r-1}\Bigl(\int_0^1t^{k-1}\omega_I(tx)\dd t
+\Bigr)x^{i_r}\,\de x^{i_1}\wedge\dots\wedge\widehat{\de x^{i_r}}\wedge
+\dots\wedge\de x^{i_k} .
+\]
+\end{essthm}
+
+\begin{essproof}[2]{Shrink to $0$ along the radial field}{forms:thm:poincare}
+\emph{Step 1.} With $\rho_t(x)=tx$, $\frac{\de}{\de t}\rho_t^*\omega=
+\frac1t\rho_t^*\beta$ with $\beta=\Lie_E\omega$ for the radial field $E=
+\sum_jx^j\partial_j$. \emph{Step 2.} By Cartan's formula and $\de\omega=0$,
+$\beta=\de(\iota_E\omega)$. \emph{Step 3.} Integrate from $t=0$ to $1$:
+$\omega=\rho_1^*\omega-\rho_0^*\omega=\de\int_0^1\frac1t\rho_t^*(\iota_E
+\omega)\dd t$, which is $\de\eta$.
+\end{essproof}
+
+\esssection{Moving frames on a surface}
+
+\begin{essdef}[2]{Coframe and connection forms}{forms:def:coframe}
+Let $S\subset\R^3$ be a surface, $U\subset S$ open, $e_1,e_2$ smooth
+orthonormal tangent fields on $U$ and $e_3=e_1\cross e_2$. The coframe is
+the pair of $1$-forms $\vartheta^1,\vartheta^2$ with $\vartheta^i(e_j)=
+\delta^i_j$; the connection forms are $\omega_i^j=\de e_i\dotp e_j$, so
+that $\de e_i=\sum_j\omega_i^je_j$; $\omega_i^j=-\omega_j^i$. When $e_1,
+e_2$ come from a parametrisation by Gram--Schmidt, $\sigma^*\vartheta^1=
+\sqrt E\,\de u+\frac F{\sqrt E}\de v$ and $\sigma^*\vartheta^2=\sqrt{(EG-
+F^2)/E}\,\de v$ involve only $E,F,G$ (\bk{forms:eq:coframe}).
+\end{essdef}
+
+\begin{essthm}[2]{Structure equations of a surface}{forms:thm:structure}
+Let $S\subset\R^3$ be a surface, $U\subset S$ open, $(e_1,e_2)$ a smooth
+orthonormal tangent frame on $U$, $e_3=e_1\cross e_2$, $(\vartheta^1,
+\vartheta^2)$ the dual coframe and $\omega=\omega_1^2=\de e_1\dotp e_2$.
+Then $\de\vartheta^1=\omega\wedge
+\vartheta^2$ and $\de\vartheta^2=-\omega\wedge\vartheta^1$, and $\omega$
+is the only $1$-form with these properties; and $\de\omega=-K\,
+\vartheta^1\wedge\vartheta^2$, where $K$ is the Gaussian curvature. So
+$K$ is determined by the coframe: it is intrinsic.
+\end{essthm}
+
+\begin{essex}[2]{The sphere by moving frames}{forms:ex:sphere-frame}
+On the unit sphere in latitude--longitude $\sigma(\theta,\varphi)$, with
+$e_1=\sigma_\theta$, $e_2=\sigma_\varphi/\cos\theta$: $\vartheta^1=\de
+\theta$,
+$\vartheta^2=\cos\theta\,\de\varphi$; then $\omega=-\sin\theta\,\de
+\varphi$ and $\de\omega=-\vartheta^1\wedge\vartheta^2$: $K=1$, without
+using the normal.
+\end{essex}
+
+\begin{essmethod}[3]{compute with forms}
+\begin{steps}
+  \item Pull-back: substitute $y=\hat F(x)$, $\de y^j=\sum_i\partial_i
+        \hat F^j\de x^i$, expand with $\de x^i\wedge\de x^i=0$ and
+        antisymmetry.
+  \item Exterior derivative: $\de(f\,\de x^I)=\sum_j\partial_jf\,\de x^j
+        \wedge\de x^I$, then reorder.
+  \item Lie derivative: use Cartan's formula rather than the flow.
+  \item To find a potential of a closed form on a star-shaped set, use
+        the formula of Poincar\'e's lemma, or integrate by hand.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Closed does not imply exact: the angle form on $\R^2\setminus
+        \{0\}$. Poincar\'e's lemma needs a star-shaped
+        domain. On $S^2$, however, every closed $1$-form is exact
+        (\exr{forms:exr:sphere-exact}).
+  \item Sign rules: $\de x\wedge\de y=-\de y\wedge\de x$; $\de(\omega
+        \wedge\eta)$ carries $(-1)^k$; so does $\iota_X(\omega\wedge
+        \eta)$.
+  \item $\Lie_X$ on forms is not $\iota_X\de$ alone: for a function
+        $\Lie_Xf=\iota_X\de f$, but for $\mu$ on $\R^n$, $\iota_X\de\mu=0$
+        while $\Lie_X\mu=(\divg X)\mu$.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{forms:exr:vector-calculus}: $\de$ is gradient, curl and
+        divergence in $\R^3$ (\stars{3}).
+  \item \exr{forms:exr:sphere}: $\mu=x\,\de y\wedge\de z+\cdots$ pulled
+        back to the sphere is $\cos\theta\,\de\varphi\wedge\de\theta=-\cos
+        \theta\,\de\theta\wedge\de\varphi$, the area form for the outward
+        normal; $\de\mu=3\,\de x\wedge\de y\wedge\de z$; $\mu/\norm x^3$ is
+        invariant under dilations (\stars{2}).
+  \item \exr{forms:exr:angle}: the angle form is closed and pulls back
+        to $\de\theta$ (\stars{2}).
+  \item \exr{forms:exr:invariant-k}: for a $2$-form, $\de\omega(X,Y,Z)=X
+        \omega(Y,Z)-Y\omega(X,Z)+Z\omega(X,Y)-\omega([X,Y],Z)+\omega([X,Z],
+        Y)-\omega([Y,Z],X)$ (\stars{2}).
+  \item \exr{forms:exr:torus}: for the torus, $\vartheta^1=(R+r\cos v)\,
+        \de u$, $\vartheta^2=r\,\de v$, $\omega=\sin v\,\de u$, and $K=\cos
+        v/(r(R+r\cos v))$ (\stars{2}).
+  \item \exr{forms:exr:lie-flow}: $\frac{\de}{\de t}\theta_t^*\omega=
+        \theta_t^*\Lie_X\omega$, so a flow preserves $\omega$ if and only
+        if $\Lie_X\omega=0$; it preserves volume if and only if $\divg X=0$
+        (\stars{2}).
+  \item \exr{forms:exr:sphere-exact}: closed $1$-forms on $S^2$ are exact
+        (\stars{2}).
+\end{tight}
+\end{essexercises}

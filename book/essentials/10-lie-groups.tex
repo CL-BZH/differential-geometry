@@ -1,0 +1,233 @@
+% Essentials of Chapter 10: Lie Groups
+\esschapter{ch:lie-groups}{Lie Groups}{A Lie group is a group and a
+manifold with smooth operations. Its Lie algebra is the tangent space at
+the identity, with the bracket of left-invariant fields; for matrix
+groups it is the commutator. Integral curves of left-invariant fields are
+the one-parameter subgroups, and the exponential map, the matrix
+exponential for matrix groups, is a local diffeomorphism at $0$. Closed
+subgroups of $\GL(n)$ are Lie groups. For rotations and rigid motions,
+Rodrigues' formula and its analogue for twists give the exponential in
+closed form, and the adjoint representation moves Lie algebra elements
+between frames.}
+
+Throughout, $\sk\omega$ is the antisymmetric $3\times3$ matrix with $\sk
+\omega v=\omega\cross v$, and $e^\xi=\sum_k\xi^k/k!$ for a square matrix
+$\xi$.
+
+\esssection{Lie groups and Lie algebras}
+
+\begin{essdef}[3]{Lie group}{lie-groups:def:lie-group}
+A Lie group is a group $G$ that is also a manifold, with smooth
+multiplication $(g,h)\mapsto gh$ and inversion $g\mapsto g^{-1}$; $e$ is
+its identity. The translations $L_g(h)=gh$, $R_g(h)=hg$ are
+diffeomorphisms. A subgroup that is an embedded submanifold is a Lie
+subgroup, itself a Lie group.
+\end{essdef}
+
+\begin{essex}[3]{Lie groups}{lie-groups:ex:groups}
+$(\R^n,+)$, $S^1$, $T^n$; $\GL(n)$, open in $\R^{n\times n}$; $\Orth(n)$,
+$\SO(n)$, $\SL(n)$; the special Euclidean group $\SE(n)$ of rigid motions
+$x\mapsto Rx+t$, as matrices $\begin{psmallmatrix}R&t\\0&1
+\end{psmallmatrix}$ with $R\in\SO(n)$, $t\in\R^n$.
+\end{essex}
+
+\begin{essdef}[3]{Left-invariant fields, Lie algebra}{lie-groups:def:algebra}
+A vector field $X$ on a Lie group $G$ is left-invariant if $\de(L_g)_h(
+X_h)=X_{gh}$ for all $g,h$ (\bk{lie-groups:def:left-invariant}). For
+$\xi\in T_eG$, $\xi^L_g=\de(L_g)_e(\xi)$ is the unique left-invariant
+field with value $\xi$ at $e$, and brackets of left-invariant fields are
+left-invariant (\bk{lie-groups:prop:left-invariant}). The Lie algebra of
+$G$ is $\lie g=T_eG$ with $[\xi,\eta]=[\xi^L,\eta^L]_e$: bilinear,
+antisymmetric, satisfying the Jacobi identity.
+\end{essdef}
+
+\begin{essthm}[2]{Parallelisability}{lie-groups:prop:parallelisable}
+Let $G$ be a Lie group. If $\xi_1,\dots,\xi_n$ is a basis of $\lie g$,
+then $\xi_1^L,\dots,\xi_n^L$ is a basis of $T_gG$ at every $g$, and $TG
+\cong G\times\lie g$ through $(g,v)\mapsto(g,\de(L_{g^{-1}})_g(v))$.
+\end{essthm}
+
+\begin{essthm}[3]{Matrix groups}{lie-groups:prop:matrix}
+Let $G\subset\GL(n)$ be a Lie subgroup, so $\lie g=T_IG\subset\R^{n
+\times n}$. Then $\xi^L_g=g\xi$ and the bracket is the commutator $[\xi,
+\eta]=\xi\eta-\eta\xi$.
+\end{essthm}
+
+\begin{essex}[3]{Lie algebras of matrix groups}{lie-groups:ex:algebras}
+$\lie{gl}(n)=\R^{n\times n}$; $\lie{so}(n)=\{\xi\tp=-\xi\}$; $\lie{sl}(
+n)=\{\tr\xi=0\}$; $\lie{se}(n)=\{\begin{psmallmatrix}\Omega&v\\0&0
+\end{psmallmatrix}:\Omega\in\lie{so}(n),v\in\R^n\}$. For $\lie{so}(3)$,
+$\xi=\sk\omega$, and $[\sk\omega,\sk\eta]=\sk{\omega\cross\eta}$
+(\exr{lie-groups:exr:cross}).
+\end{essex}
+
+\esssection{The exponential map}
+
+\begin{essthm}[3]{One-parameter subgroups and the exponential}{lie-groups:thm:exp}
+Let $G$ be a Lie group. A one-parameter subgroup is a smooth homomorphism
+$\gamma:(\R,+)\to G$ (\bk{lie-groups:def:one-parameter}). Left-invariant
+fields are complete. For $\xi\in\lie g$ the integral curve $\gamma_\xi$
+of $\xi^L$ through $e$ is a one-parameter subgroup with $\gamma_\xi'(0)=
+\xi$, and every one-parameter subgroup is of this form. The exponential
+map $\exp(\xi)=\gamma_\xi(1)$ is smooth, $\exp(t\xi)=\gamma_\xi(t)$, and
+$\de\exp_0=\id$, so $\exp$ is a diffeomorphism from a neighbourhood of $0$
+onto a neighbourhood of $e$. The flow of $\xi^L$ is $g\mapsto g\exp(t
+\xi)$.
+\end{essthm}
+
+\begin{essproof}[2]{Left translates of integral curves are integral curves}{lie-groups:thm:exp}
+\emph{Step 1.} If $\gamma$ is an integral curve of $\xi^L$, so is $L_g
+\circ\gamma$, by left-invariance. \emph{Step 2.} If $\gamma_\xi$ stopped
+at $b<\infty$, the curve $u\mapsto\gamma_\xi(s)\gamma_\xi(u-s)$ would
+extend it beyond $b$; so it is complete. \emph{Step 3.} By uniqueness,
+$\gamma_\xi(s+t)=\gamma_\xi(s)\gamma_\xi(t)$; conversely a one-parameter
+subgroup with velocity $\xi$ is an integral curve of $\xi^L$.
+\emph{Step 4.} $s\mapsto\gamma_\xi(ts)$ is $\gamma_{t\xi}$, so $\exp(t
+\xi)=\gamma_\xi(t)$. \emph{Step 5.} $\exp$ is smooth as part of the flow
+of $(\xi^L_g,0)$ on $G\times\lie g$, and $\de\exp_0(\xi)=\gamma_\xi'(0)=
+\xi$.
+\end{essproof}
+
+\begin{essthm}[3]{The exponential of a matrix group}{lie-groups:prop:matrix-exp}
+For $\GL(n)$ and its Lie subgroups, $\exp(\xi)=e^\xi$. Moreover $e^{\xi+
+\eta}=e^\xi e^\eta$ when $\xi\eta=\eta\xi$, and $\det e^\xi=e^{\tr\xi}$.
+\end{essthm}
+
+\begin{essthm}[3]{Closed subgroups of $\GL(n)$}{lie-groups:thm:closed}
+Let $G$ be a subgroup of $\GL(n)$, closed in $\GL(n)$, and $\lie g=\{\xi:
+e^{t\xi}\in G$ for all $t\in\R\}$. Then $\lie g$ is a linear subspace
+closed under the commutator, and $G$ is an embedded submanifold of
+$\GL(n)$, hence a Lie group, with $T_IG=\lie g$. For instance the unitary
+group $\mathrm U(n)$ has Lie algebra $\{\xi^*=-\xi\}$
+(\bk{lie-groups:ex:unitary}).
+\end{essthm}
+
+\esssection{Rotations and rigid motions}
+
+\begin{essthm}[2]{Rodrigues' formula}{lie-groups:thm:rodrigues}
+For $\omega\in\R^3$ with $\theta=\norm\omega>0$, let $k=\omega/\theta$
+and $K=\sk k$. Then $e^{\sk\omega}=I+\sin\theta\,K+(1-\cos\theta)K^2$,
+the rotation about the axis $k$ by the angle $\theta$.
+\end{essthm}
+
+\begin{essproof}[2]{Sum the series with $K^3=-K$}{lie-groups:thm:rodrigues}
+\emph{Step 1.} $K^2=kk\tp-I$ and $K^3=-K$, so $K^{2m+1}=(-1)^mK$ and
+$K^{2m}=(-1)^{m-1}K^2$ for $m\ge1$. \emph{Step 2.} Grouping odd and even
+powers in $e^{\theta K}$ gives the series of $\sin\theta$ and $1-\cos
+\theta$. \emph{Step 3.} With $v=v_\parallel+v_\perp$ along and across
+$k$, $e^{\theta K}v=v_\parallel+\cos\theta\,v_\perp+\sin\theta\,k\cross
+v_\perp$: a rotation by $\theta$ about $k$.
+\end{essproof}
+
+\begin{essthm}[3]{Exponential and logarithm of $\SO(3)$}{lie-groups:prop:log}
+$\exp:\lie{so}(3)\to\SO(3)$ is onto. For $R\in\SO(3)$ with $R\ne I$ and
+$\tr R\ne-1$, let $\theta=\arccos\frac{\tr R-1}2\in\left]0,\pi\right[$;
+then $R=e^{\sk\omega}$ with $\sk\omega=\frac\theta{2\sin\theta}(R-R\tp)$,
+the only $\omega$ with $\norm\omega<\pi$. If $\tr R=-1$, $R=e^{\pm\pi\sk
+k}$ for the unit vectors spanning $\Ker(R-I)$. The logarithm $\Log R=
+\omega$ is smooth on $\{\tr R\ne-1\}$, with values in the open ball of
+radius $\pi$.
+\end{essthm}
+
+\begin{essthm}[3]{Exponential of a twist}{lie-groups:prop:se3-exp}
+For $\xi=(\rho,\omega)\in\R^3\times\R^3$, let $\hat\xi=\begin{psmallmatrix}
+\sk\omega&\rho\\0&0\end{psmallmatrix}\in\lie{se}(3)$ and $\theta=\norm
+\omega>0$. Then
+\[
+e^{\hat\xi}=\begin{pmatrix}e^{\sk\omega}&V\rho\\0&1\end{pmatrix},\qquad
+V=I+\frac{1-\cos\theta}{\theta^2}\sk\omega+\frac{\theta-\sin\theta}
+{\theta^3}\sk\omega^2 ;
+\]
+for $\omega=0$, $e^{\hat\xi}=\begin{psmallmatrix}I&\rho\\0&1
+\end{psmallmatrix}$.
+\end{essthm}
+
+\begin{essex}[2]{Planar motions}{lie-groups:ex:se2}
+In $\SE(2)$, a twist is $(v,\omega)\in\R^2\times\R$; for $\omega\ne0$,
+$\exp(v,\omega)=(R_\omega,V_\omega v)$, with $R_\omega$ the rotation by the
+angle $\omega$ and $V_\omega=\frac1
+\omega\begin{psmallmatrix}\sin\omega&-(1-\cos\omega)\\1-\cos\omega&\sin
+\omega\end{psmallmatrix}$: the path $s\mapsto\exp(s\xi)$ is an arc of a
+circle of radius $\norm v/\abs\omega$, the motion of a differential-drive
+robot with constant wheel speeds.
+\end{essex}
+
+\esssection{The adjoint representation}
+
+\begin{essdef}[3]{Adjoint representation}{lie-groups:def:adjoint}
+Let $G$ be a Lie group and $C_g(h)=ghg^{-1}$. Then $\Ad_g=\de(C_g)_e:
+\lie g\to\lie g$, and $\ad_\xi=\frac{\de}{\de t}\big|_0\Ad_{\exp(t\xi)}$.
+\end{essdef}
+
+\begin{essthm}[3]{Properties of the adjoint}{lie-groups:prop:adjoint}
+Let $G$ be a Lie group. Then $(g,\eta)\mapsto\Ad_g\eta$ is smooth, and
+$\Ad_g\eta=g\eta g^{-1}$ for matrix groups; $\Ad_{gh}=\Ad_g\Ad_h$ and
+$g\exp(\eta)g^{-1}=\exp(\Ad_g\eta)$; $\ad_\xi\eta=[\xi,\eta]$; and
+$\Ad_{\exp\xi}=e^{\ad_\xi}$. For $\SO(3)$, $R\sk\omega R\tp=\sk{R\omega}$
+(\exr{lie-groups:exr:ad-so3}).
+\end{essthm}
+
+\begin{essthm}[2]{Baker--Campbell--Hausdorff to second order}{lie-groups:thm:bch}
+For a matrix Lie group and small $\xi$, $\eta$, $\log(e^\xi e^\eta)=\xi+
+\eta+\frac12[\xi,\eta]+O(\norm{(\xi,\eta)}^3)$.
+\end{essthm}
+
+\begin{essex}[3]{Quaternions and rotations}{lie-groups:ex:quaternions}
+Write a quaternion as $q=a+u$, $a\in\R$, $u\in\R^3$, with $\bar q=a-u$
+and $(a+u)(b+v)=ab-u\dotp v+av+bu+u\cross v$. Unit quaternions form the
+Lie group $S^3$, with $q^{-1}=\bar q$. The map $\rho_q(v)=qvq^{-1}$ is the
+rotation by $\theta$ about $k$ for $q=\cos\frac\theta2+\sin\frac\theta2
+\,k$, and $\rho:S^3\to\SO(3)$ is a surjective homomorphism with kernel
+$\{\pm1\}$,
+so $\SO(3)$ is in bijection with $S^3/\{\pm1\}=\RP^3$.
+\end{essex}
+
+\begin{essmethod}[3]{work with $\SO(3)$ and $\SE(3)$}
+\begin{steps}
+  \item Lie algebra elements are vectors $\omega$ (or twists $(\rho,
+        \omega)$) through $\omega\mapsto\sk\omega$; brackets are cross
+        products.
+  \item $\exp$: Rodrigues, or the twist formula with $V$.
+  \item $\Log$: $\theta=\arccos\frac{\tr R-1}2$, then $\sk\omega=\frac
+        \theta{2\sin\theta}(R-R\tp)$; treat $\theta=0$ and $\theta=\pi$
+        apart.
+  \item Change of frame: $R\exp(\sk\omega)R\tp=\exp(\sk{R\omega})$.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item The exponential need not be onto: $\begin{psmallmatrix}-2&0\\0&
+        -1/2\end{psmallmatrix}\in\SL(2)$ is not $e^\xi$, since the
+        eigenvalues of $e^\xi$, $\xi\in\lie{sl}(2)$, are $e^{\pm\lambda}$
+        with $\lambda$ real or imaginary (\exr{lie-groups:exr:sl2}).
+  \item $e^{\xi+\eta}\ne e^\xi e^\eta$ unless $\xi$ and $\eta$ commute:
+        composing two small rotations in the two orders gives rotation
+        vectors $\omega+\eta\pm\frac12\omega\cross\eta$, which differ at
+        second order by $\omega\cross\eta$ (\exr{lie-groups:exr:small}).
+  \item The logarithm of $\SO(3)$ is defined only where $\tr R\ne-1$: a
+        rotation by $\pi$ is $e^{\pm\pi\sk k}$, its axis being determined
+        only up to sign.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{lie-groups:exr:cross}: $[\sk\omega,\sk\eta]=\sk{\omega\cross
+        \eta}$ (\stars{3}).
+  \item \exr{lie-groups:exr:ad-so3}: $R\sk\omega R\tp=\sk{R\omega}$
+        (\stars{3}).
+  \item \exr{lie-groups:exr:ad-se3}: for $T=\begin{psmallmatrix}R&t\\0&1
+        \end{psmallmatrix}$, in the coordinates $(\rho,\omega)$, $\Ad_T$ is
+        $\begin{psmallmatrix}R&\sk tR\\0&R\end{psmallmatrix}$
+        (\stars{2}).
+  \item \exr{lie-groups:exr:sl2}: an element of $\SL(2)$ that is not an
+        exponential (\stars{2}).
+  \item \exr{lie-groups:exr:quaternions}: unit quaternions act on $\R^3$
+        by rotations, $q=\cos\frac\theta2+\sin\frac\theta2\,k$ giving the
+        rotation by $\theta$ about $k$ (\stars{2}).
+  \item \exr{lie-groups:exr:small}: $e^{\sk\omega}e^{\sk\eta}=e^{\sk{
+        \omega+\eta+\frac12\omega\cross\eta}}$ up to third order
+        (\stars{2}).
+\end{tight}
+\end{essexercises}
