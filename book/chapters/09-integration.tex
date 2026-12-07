@@ -63,7 +63,11 @@ Two positive charts have a transition map with positive Jacobian
 determinant: by \eqref{tangent:eq:change}, the Jacobian matrix is the
 matrix passing between two positive coordinate bases. Conversely, an
 atlas whose transition maps all have positive Jacobian determinant
-defines an orientation. Forms give the most convenient description.
+defines an orientation: declare positive the coordinate bases of its
+charts; two of them at the same point differ by a matrix of positive
+determinant, so this is a well-defined orientation of each $T_pM$, and
+the charts of the atlas are positive. Forms give the most convenient
+description.
 
 \begin{proposition}[Orientations and volume forms]
 \label{integration:prop:volume-form}
@@ -103,14 +107,22 @@ define the same orientation where $f>0$.
 \leavevmode
 \begin{enumerate}
   \item $\R^n$, with $\de x^1\wedge\dots\wedge\de x^n$; open subsets of
-        oriented manifolds; products of oriented manifolds.
+        oriented manifolds (restrict the volume form); products
+        $M\times N$ of oriented manifolds, with $\pi_M^*\mu\wedge
+        \pi_N^*\nu$, which is non-zero on a basis made of a basis of
+        $T_pM$ and a basis of $T_qN$.
   \item A level set $M=g^{-1}(c)\subset\R^{n+1}$ of a regular value:
         $\mu=\intp N(\de x^1\wedge\dots\wedge\de x^{n+1})$ restricted to
-        $M$, with $N=\nabla g$, is a volume form, because $\nabla g(p)$
-        is transverse to $T_pM$ (\cref{integration:exr:hypersurface}).
-        In particular spheres are orientable.
-  \item A Lie group (\cref{ch:lie-groups}) is orientable: a volume form
-        at the identity can be transported by left translations.
+        $M$, with $N=\nabla g$, is a volume form. Indeed
+        $\mu_p(v_1,\dots,v_n)=\det(N(p),v_1,\dots,v_n)$, and for a basis
+        $(v_i)$ of $T_pM=\Ker Dg(p)=N(p)^\perp$ the vectors $N(p),v_1,
+        \dots,v_n$ form a basis of $\R^{n+1}$, since $N(p)\neq0$ is
+        orthogonal to the $v_i$. In particular spheres are orientable.
+  \item A Lie group $G$ (\cref{ch:lie-groups}) is orientable: take a
+        basis $\xi_1,\dots,\xi_n$ of $\lie g$ and the $n$-form $\mu$ with
+        $\mu(\xi_1^L,\dots,\xi_n^L)=1$; it is smooth because the
+        left-invariant fields $\xi_i^L$ form a smooth frame
+        (\cref{lie-groups:prop:parallelisable}), and non-zero.
 \end{enumerate}
 \end{example}
 
@@ -129,8 +141,10 @@ $\pi\circ g=\pi$. But
 \]
 so $f\circ g=-f$: $f$ takes both signs on the connected strip, and
 vanishes somewhere by the intermediate value theorem. Contradiction. The
-same argument, with the glide reflection $b$, shows that the Klein
-bottle of \cref{quotients:ex:klein} is not orientable.
+same argument shows that the Klein bottle of \cref{quotients:ex:klein} is
+not orientable: for the glide reflection $b(x,y)=(-x,y+1)$,
+$b^*(f\,\de x\wedge\de y)=(f\circ b)\,(-\de x)\wedge\de y=-(f\circ b)\,
+\de x\wedge\de y$, so again $f\circ b=-f$ on the connected plane.
 \end{example}
 
 \begin{figure}[ht]
@@ -138,8 +152,8 @@ bottle of \cref{quotients:ex:klein} is not orientable.
 \begin{tikzpicture}
   \begin{axis}[width=11cm,height=9cm,view={25}{40},axis lines=none,
       xmin=-1.5,xmax=1.5,ymin=-1.5,ymax=1.5,zmin=-0.7,zmax=0.7,
-      colormap/blackwhite,z buffer=sort]
-    \addplot3[surf,shader=faceted,draw=blue!50!black,
+      colormap/blackwhite]
+    \addplot3[surf,shader=faceted,draw=blue!50!black,z buffer=sort,
       colormap={pale}{rgb255=(200,215,245) rgb255=(235,240,250)},
       domain=0:360,y domain=-0.4:0.4,samples=49,samples y=5]
       ({(1+y*cos(x/2))*cos(x)},{(1+y*cos(x/2))*sin(x)},{y*sin(x/2)});
@@ -203,12 +217,35 @@ neighbourhood of $a$ in $\R^n$ contains points with $x^n<0$.
 Contradiction.
 \end{proof}
 
-All the notions of the previous chapters (smooth maps, tangent spaces of
-dimension $n$, also at boundary points, vector fields, forms, partitions
-of unity) carry over with the same definitions. The boundary $\partial
-M$ is a manifold of dimension $n-1$, without boundary: the restrictions
-of the boundary charts to $\partial M$, followed by
-$(x^1,\dots,x^{n-1},0)\mapsto(x^1,\dots,x^{n-1})$, form an atlas.
+The notions of the previous chapters carry over, with one adaptation at
+boundary points.
+\begin{itemize}
+  \item Smooth maps, vector fields, forms and partitions of unity are
+        defined as before, with ``smooth on a subset of $\mathbb H^n$''
+        meaning ``locally the restriction of a smooth map on an open
+        set of $\R^n$''. The derivative at a point of $\partial\mathbb
+        H^n$ of such a restriction does not depend on the extension: it
+        is the limit of the derivatives at nearby interior points.
+  \item At a boundary point, curves defined on an open interval only
+        produce the vectors tangent to the boundary, so we define
+        $T_pM$ through charts: a tangent vector is given in each chart
+        by its components $(v^1,\dots,v^n)\in\R^n$, the components in
+        two charts being related by the Jacobian matrix of the
+        transition map, as in \eqref{tangent:eq:change}. So $T_pM$ has
+        dimension $n$ at every point, and the coordinate fields
+        $\partial_i$, the differentials and the formulas in charts are
+        as before.
+  \item By \cref{integration:lem:boundary}, a transition map $\tau$
+        between boundary charts maps $\partial\mathbb H^n$ to $\partial
+        \mathbb H^n$. So the boundary $\partial M$ is a manifold of
+        dimension $n-1$, without boundary: the restrictions of the
+        boundary charts to $\partial M$, followed by $(x^1,\dots,x^{n-1},
+        0)\mapsto(x^1,\dots,x^{n-1})$, form an atlas, whose transition
+        maps are the restrictions of the $\tau$ to $\{x^n=0\}$, smooth.
+        The inclusion $\iota:\partial M\to M$ is smooth, and
+        $\de\iota_p$ identifies $T_p\partial M$ with the vectors of
+        $T_pM$ whose $n$-th component vanishes in a boundary chart.
+\end{itemize}
 
 \begin{definition}[Outward vectors, boundary orientation]
 \label{integration:def:boundary-orientation}
@@ -220,10 +257,48 @@ $(N,v_1,\dots,v_{n-1})$ is a positive basis of $T_pM$ for an outward
 vector $N$.
 \end{definition}
 
-The definition does not depend on the outward vector $N$: two outward
-vectors differ by a positive multiple plus a vector tangent to
-$\partial M$, which does not change the sign of the determinant. The
-rule is ``outward normal first''.
+\begin{lemma}[Outward vectors and the boundary orientation]
+\label{integration:lem:outward}
+\leavevmode
+\begin{enumerate}
+  \item Whether a vector is outward does not depend on the boundary
+        chart.
+  \item For $n\ge2$, the boundary orientation does not depend on the
+        outward vector $N$, and it is an orientation of $\partial M$:
+        the restrictions
+        of positive boundary charts of $M$ (composed with $x^1\mapsto
+        -x^1$ when $n$ is odd) are positive charts of $\partial M$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(i).} Let $\tau$ be a transition map between boundary charts,
+at a point $a$ with $a^n=0$. Since $\tau^n(x',0)=0$ for all $x'$,
+$\partial_j\tau^n(a)=0$ for $j<n$; since $\tau^n\ge0$ and
+$\tau^n(a)=0$, $\partial_n\tau^n(a)\ge0$, and it is non-zero because
+$D\tau(a)$ is invertible. So the $n$-th component of the image of $v$
+is $\partial_n\tau^n(a)\,v^n$, with the same sign as $v^n$.
+
+\emph{(ii).} Two outward vectors differ by a positive multiple plus a
+vector tangent to $\partial M$, which does not change the sign of the
+determinant. In a positive boundary chart, $-\partial_n$ is outward, and
+$\det(-e_n,e_1,\dots,e_{n-1})=(-1)^n$; so the coordinate basis
+$(\partial_1,\dots,\partial_{n-1})$ of $\partial M$ is positive for $n$
+even, and becomes positive after replacing $x^1$ by $-x^1$ for $n$
+odd. These charts cover $\partial M$, so the boundary orientation is an
+orientation.
+\end{proof}
+
+The rule is ``outward normal first''. In dimension $n=1$ the boundary
+is a discrete set of points, and we use the following convention: an
+orientation of a $0$-dimensional manifold is a choice of sign
+$\eps(p)=\pm1$ at each point, the integral of a function with finite
+support is $\sum_p\eps(p)f(p)$, and the boundary orientation gives
+$\eps(p)=+1$ when the outward vectors at $p$ are positive for the
+orientation of $M$, $-1$ otherwise. Also, for $n=1$ we allow boundary
+charts with values in $\left]-\infty,0\right]$ as well as in $\mathbb
+H^1=[0,\infty[$ (composing with $x\mapsto-x$), so that every point has a
+positive chart.
 
 \begin{figure}[ht]
 \centering
@@ -294,14 +369,17 @@ $(\psi^{-1})^*\omega=g\,\de y^1\wedge\dots\wedge\de y^n$. Let
 $\tau=\psi\circ\varphi^{-1}$ on $\varphi(U\cap V)$. Then
 $(\varphi^{-1})^*\omega=\tau^*(\psi^{-1})^*\omega$, and the pull-back of
 a top-degree form multiplies by the Jacobian determinant
-(\acml{Theorem~22.23}):
+(\acml{Definition~22.22 and Theorem~22.23}):
 \[
   f=(g\circ\tau)\det D\tau\qquad\text{on }\varphi(U\cap V).
 \]
 Since both charts are positive, $\det D\tau>0$, so
 $f=(g\circ\tau)\abs{\det D\tau}$, and the change of variables formula
 (\acml{Theorem~20.1}) gives $\int f=\int g$ (both integrands vanish
-outside the images of $U\cap V$, which contain the support).
+outside the images of $U\cap V$, which contain the support). For
+boundary charts, apply it to the interiors, which $\tau$ exchanges by
+\cref{integration:lem:boundary}; the hyperplane $x^n=0$ has measure
+zero.
 \end{proof}
 
 This is where the orientation is needed: the change of variables
@@ -352,19 +430,48 @@ diffeomorphism, the charts $\varphi\circ F$ are positive charts of $N$,
 and $((\varphi\circ F)^{-1})^*F^*\omega=(\varphi^{-1})^*\omega$.
 \end{proof}
 
+In practice one integrates with a single chart that misses a
+negligible set.
+
+\begin{proposition}[Integrating with one chart]
+\label{integration:prop:one-chart}
+Let $(U,\varphi)$ be a positive chart of $M$ such that, for every chart
+$(V,\psi)$, the set $\psi(V\setminus U)$ has measure zero. Then, for an
+$n$-form $\omega$ with compact support, $\int_M\omega=\int_{\varphi(U)}f
+\dd x$, where $(\varphi^{-1})^*\omega=f\,\de x^1\wedge\dots\wedge\de x^n$
+(the integral being absolutely convergent).
+\end{proposition}
+
+\begin{proof}
+By definition, $\int_M\omega$ is the finite sum of the integrals
+$\int_{\varphi_\alpha(U_\alpha)}f_\alpha$, where $f_\alpha$ is the
+coefficient of $(\varphi_\alpha^{-1})^*(\psi_\alpha\omega)$. Since
+$\varphi_\alpha(U_\alpha\setminus U)$ has measure zero, each term is an
+integral over $\varphi_\alpha(U_\alpha\cap U)$; by the change of
+variables $\varphi\circ\varphi_\alpha^{-1}$ between positive charts (as
+in \cref{integration:lem:chart}), it equals
+\[
+  \int_{\varphi(U_\alpha\cap U)}(\psi_\alpha\circ\varphi^{-1})f .
+\] Summing the finitely many terms that
+are not zero, and using $\sum_\alpha\psi_\alpha=1$, gives
+$\int_{\varphi(U)}f$.
+\end{proof}
+
 \begin{example}[Integrals on the sphere]
 \label{integration:ex:sphere}
 Orient $S^2$ as the boundary of the closed unit ball: by ``outward
 normal first'', a basis $(v_1,v_2)$ of $T_pS^2$ is positive when
 $(p,v_1,v_2)$ is a positive basis of $\R^3$. For the
-latitude--longitude parametrisation $\sigma(\theta,\varphi)$,
-$\det(\sigma,\sigma_\theta,\sigma_\varphi)=\sigma\dotp(\sigma_\theta
-\cross\sigma_\varphi)=\cos\theta>0$ (\cref{surfaces:ex:graphs}), so the
-inverse of $\sigma$ is a positive chart. It misses a meridian, which
-does not contribute to integrals (it is contained in the image of a
-chart as a set of measure zero).
-For the form $\mu$ of \cref{forms:exr:sphere},
-$\sigma^*\mu=\cos\theta\,\de\theta\wedge\de\varphi$ and
+latitude--longitude parametrisation, $\sigma_\theta\cross\sigma_\varphi=
+-\cos\theta\,\sigma$ (\cref{surfaces:ex:graphs}), so
+$\det(\sigma,\sigma_\varphi,\sigma_\theta)=\sigma\dotp(\sigma_\varphi\cross
+\sigma_\theta)=\cos\theta>0$: with the coordinates in the order
+$(\varphi,\theta)$, the inverse of $\sigma$ is a positive chart. It
+misses a meridian, the image of the smooth curve $t\mapsto(-\cos t,0,
+\sin t)$, whose image in any chart is a smooth curve of $\R^2$, of
+measure zero; so \cref{integration:prop:one-chart} applies. For the
+form $\mu$ of \cref{forms:exr:sphere},
+$\sigma^*\mu=\cos\theta\,\de\varphi\wedge\de\theta$ and
 \[
   \int_{S^2}\mu=\int_{-\pi}^{\pi}\int_{-\pi/2}^{\pi/2}\cos\theta\dd\theta
   \dd\varphi=4\pi ,
@@ -399,8 +506,12 @@ time.
 $M$ and a subordinate partition of unity $(\psi_\alpha)$. Then
 $\omega=\sum_\alpha\psi_\alpha\omega$, a finite sum on the support of
 $\omega$, and both sides are linear. So we may assume $\omega$ has
-compact support in the domain of a positive chart $\varphi$, and,
-transporting by $\varphi$ (both sides are invariant by
+compact support in the domain of a positive chart $\varphi$. (For
+$n=1$, with a positive chart into $\left]-\infty,0\right]$, the
+computation of Step~3 is $\int_{-R}^0\omega'=\omega(0)$, the boundary
+point having positive outward direction, so $\eps=+1$; with a positive
+chart into $[0,\infty[$ it is $-\omega(0)$, with $\eps=-1$.)
+Transporting by $\varphi$ (both sides are invariant by
 \cref{integration:prop:integral} and the commutation of $\de$ with
 pull-backs), that $M$ is $\R^n$ or $\mathbb H^n$ and $\omega$ has
 compact support in it. Write
@@ -454,7 +565,8 @@ outer walls remain. Stokes' theorem is this telescoping, made exact.
 \begin{enumerate}
   \item $n=1$, $M=[a,b]$, $\omega=f$: $\partial M=\{a,b\}$ with $b$
         positive and $a$ negative (the outward direction at $b$ is $+1$,
-        at $a$ it is $-1$), and the theorem says
+        at $a$ it is $-1$; see the convention for $n=1$ above), and the
+        theorem says
         $\int_a^bf'=f(b)-f(a)$.
   \item $n=2$, $M\subset\R^2$ a compact domain, $\omega=P\,\de x
         +Q\,\de y$: Green's theorem $\iint_M(Q_x-P_y)\dd x\dd y
@@ -506,7 +618,12 @@ $H_t=H(t,\cdot)$.
 
 \begin{proof}
 The product $[0,1]\times M$ is a compact oriented manifold with
-boundary $\{0,1\}\times M$ (product orientation, $\partial_t$ first).
+boundary $\{0,1\}\times M$: its charts are $(t,x)\mapsto(\varphi(x),t)$
+near $t=0$ and $(t,x)\mapsto(\varphi(x),1-t)$ near $t=1$ (boundary
+charts, with the last coordinate the distance to the boundary), and
+$(t,x)\mapsto(t,\varphi(x))$ on $\left]0,1\right[\times U$, for the charts
+$\varphi$ of $M$; it is oriented by the volume form $\de t\wedge\mu$
+for a volume form $\mu$ of $M$ ($\partial_t$ first).
 At $\{1\}\times M$ the outward vector is $\partial_t$, so the boundary
 orientation of $\{1\}\times M$ is that of $M$; at $\{0\}\times M$ the
 outward vector is $-\partial_t$, and the orientation is the opposite.
@@ -539,9 +656,19 @@ since $\de\mu$ is an $n$-form on the $(n-1)$-manifold $S^{n-1}$, hence
 zero. Contradiction.
 
 \emph{Fixed points.} If $f(x)\neq x$ for all $x$, send $x$ to the point
-$r(x)$ where the ray from $f(x)$ through $x$ leaves the ball. This $r$
-is smooth (solving a quadratic equation with positive discriminant,
-\cref{integration:exr:brouwer}) and is a retraction: contradiction.
+$r(x)$ where the ray from $f(x)$ through $x$ leaves the ball:
+$r(x)=x+t\,u$ with $u=x-f(x)\neq0$ and $t\ge0$ the larger root of
+$\norm{x+tu}^2=1$, that is $\norm u^2t^2+2(x\dotp u)t+\norm x^2-1=0$:
+\[
+  t=\frac{-x\dotp u+\sqrt\Delta}{\norm u^2},\qquad
+  \Delta=(x\dotp u)^2+\norm u^2(1-\norm x^2) .
+\]
+For $\norm x<1$, $\Delta>0$. For $\norm x=1$, $x\dotp u=1-x\dotp f(x)>0$
+(since $\norm{f(x)}\le1$, $x\dotp f(x)=1$ would force $f(x)=x$), so again
+$\Delta>0$, and the roots are $0$ and $-2x\dotp u/\norm u^2<0$: $t=0$ and
+$r(x)=x$. So $r$ is given by a smooth expression in $x$ and $f(x)$ where
+$\Delta>0$; local smooth extensions of $f$ give local smooth extensions
+of $r$, so $r$ is smooth, and it is a retraction: contradiction.
 \end{proof}
 
 (The theorem holds for continuous maps too, by approximating them by
@@ -550,8 +677,9 @@ smooth ones; we do not need it.)
 \begin{theorem}[Hairy ball theorem]
 \label{integration:thm:hairy-ball}
 Every vector field on an even-dimensional sphere $S^{n}$ ($n$ even)
-vanishes somewhere. In particular $TS^2$ is not diffeomorphic to
-$S^2\times\R^2$ by a diffeomorphism that is linear on the fibres.
+vanishes somewhere. In particular there is no diffeomorphism
+$TS^2\to S^2\times\R^2$ mapping each $T_pS^2$ linearly onto
+$\{p\}\times\R^2$.
 \end{theorem}
 
 \begin{proof}
@@ -566,20 +694,23 @@ $[0,1]\times S^n\to S^n$ with $H_0=\id$ and $H_1=A$, the antipodal map
 $A(p)=-p$.
 
 \emph{Step 3: the antipodal map reverses the orientation when $n$ is
-even.} With the volume form $\mu=\iota^*\intp x(\de x^0\wedge\dots
-\wedge\de x^n)$ of $S^n$ (where $x$ is the position field), the linear
-map $-I$ of $\R^{n+1}$ pulls $\de x^0\wedge\dots\wedge\de x^n$ back to
-$(-1)^{n+1}$ times itself and preserves the position field (it maps the
-vector $p$ at the point $p$ to the vector $-p$ at the point $-p$), so
-$A^*\mu=(-1)^{n+1}\mu$ (\cref{integration:exr:antipodal}).
+even.} Take the volume form $\mu=\iota^*\intp x(\de x^0\wedge\dots
+\wedge\de x^n)$ of $S^n$, where $x$ is the position field: $\mu_p(v_1,
+\dots,v_n)=\det(p,v_1,\dots,v_n)$, non-zero on a basis of $T_pS^n=p^\perp$
+(\cref{integration:ex:orientable}(ii)). Since $\de A_p(v)=-v$,
+\[
+  (A^*\mu)_p(v_1,\dots,v_n)=\det(-p,-v_1,\dots,-v_n)
+  =(-1)^{n+1}\mu_p(v_1,\dots,v_n) ,
+\]
+so $A^*\mu=(-1)^{n+1}\mu$.
 
 \emph{Step 4: contradiction.} By \cref{integration:lem:homotopy},
 $\int_{S^n}\mu=\int A^*\mu=(-1)^{n+1}\int_{S^n}\mu=-\int_{S^n}\mu$ for
 $n$ even, but $\int\mu>0$.
 
-\emph{Step 5: the tangent bundle.} A diffeomorphism $TS^2\to S^2\times
-\R^2$, linear on each fibre, would turn the section $p\mapsto(p,e_1)$
-into a vector field on $S^2$ vanishing nowhere.
+\emph{Step 5: the tangent bundle.} Such a diffeomorphism $\Phi$ would give
+the vector field $X_p=\Phi^{-1}(p,e_1)$, smooth and nowhere zero on
+$S^2$.
 \end{proof}
 
 On odd spheres there are nowhere vanishing fields: on $S^1$, the

@@ -125,8 +125,11 @@ $G$.
 \end{definition}
 
 (This is equivalent to the map $(g,p)\mapsto(g\cdot p,p)$ being proper,
-preimages of compact sets being compact; we use the sequential form.)
-Every action of a compact group is proper. The action of $\R$ on the
+preimages of compact sets being compact, a fact we quote from Lee,
+\emph{Introduction to Smooth Manifolds}, Chapter~21; we use the
+sequential form.) Every action of a compact group is proper: every
+sequence in a compact manifold has a convergent subsequence. The action of $\R$
+on the
 torus by an irrational line is not: the orbit of a point comes back
 arbitrarily close to it at arbitrarily large times.
 
@@ -196,10 +199,17 @@ g$ along a subsequence, and $q=g\cdot p$. So $M/G$ is Hausdorff
 
 \emph{Step 7: $\pi$ is a submersion.} In the coordinates
 $(g,s)\in G\times S_0$ of Step~4 and the chart $\pi(S_0)\cong S_0$,
-$\pi$ reads $(g,s)\mapsto s$, a projection. Uniqueness of the smooth
-structure follows as in \cref{quotients:thm:discrete}: a smooth
-structure for which $\pi$ is a submersion makes $\pi|_{S_0}$ a
-diffeomorphism.
+$\pi$ reads $(g,s)\mapsto s$, a projection. \emph{Uniqueness of the
+smooth structure.} For another smooth structure on $M/G$ for which
+$\pi$ is a submersion, $\de\pi_s$ is onto and vanishes on the tangent
+space of the orbit $G\cdot s$ (since $\pi$ is constant on it), which is
+complementary to $T_sS_0$ (Step~4); so $\de(\pi|_{S_0})_s$ is onto, hence
+an isomorphism (the dimensions are equal). Then $\pi|_{S_0}$ is an
+injective local diffeomorphism (\cref{tangent:thm:inverse}), so a
+diffeomorphism onto the open set $\pi(S_0)$, for both structures. The
+charts of $\pi(S_0)$ obtained from charts of $S_0$ are therefore common
+to both maximal atlases, which are equal
+(\cref{manifolds:prop:maximal}).
 \end{proof}
 
 \begin{intuition}
@@ -239,12 +249,20 @@ The group $\R^*=\GL(1)$ acts freely on $\R^{n+1}\setminus\{0\}$ by
 scaling; the action is proper (if $p_i\to p\neq0$ and $\lambda_ip_i\to
 q\neq0$, then $\abs{\lambda_i}\to\norm q/\norm p$, so a subsequence
 converges in $\R^*$). The quotient is $\RP^n$. Similarly $\GL(k)$ acts
-on the right on the full-rank matrices $\R^{n\times k}_*$, freely and
-properly, with quotient $\Gr(k,n)$, of dimension $nk-k^2=k(n-k)$. By
-the uniqueness parts of the theorems, these structures agree with those
-of \cref{ch:quotients} (\cref{quotients:exr:quotient-grassmannian} shows
-that the topologies agree, and the projections are submersions for
-both structures).
+on the right on the full-rank matrices $\R^{n\times k}_*$ by $Y\cdot A=
+YA$: freely ($YA=Y$ gives $A=I$, multiplying by a left inverse of $Y$),
+and properly: if $Y_i\to Y$ and $Y_iA_i\to Z$, all of rank $k$, then
+$A_i=(Y_i\tp Y_i)^{-1}Y_i\tp(Y_iA_i)\to(Y\tp Y)^{-1}Y\tp Z$, which is
+invertible since $Z=YA$ has rank $k$. The quotient is $\Gr(k,n)$, of
+dimension $nk-k^2=k(n-k)$. This structure agrees with that of
+\cref{ch:quotients}, by the uniqueness in \cref{homogeneous:thm:quotient},
+once we know that $\pi:Y\mapsto\spn(Y)$ is a submersion for the
+structure of \cref{ch:quotients}. In the graph chart of $\Gr(k,n)$ for
+$\R^n=\R^k\oplus\R^{n-k}$, writing $Y=\begin{psmallmatrix}Y_1\\Y_2
+\end{psmallmatrix}$ with $Y_1$ invertible, $\pi$ reads $Y\mapsto Y_2
+Y_1^{-1}$; its differential $\dot Y\mapsto\dot Y_2Y_1^{-1}-Y_2Y_1^{-1}\dot
+Y_1Y_1^{-1}$ is onto (take $\dot Y_1=0$). Other graph charts are
+obtained by permuting coordinates; the same holds for $\RP^n$.
 \end{example}
 
 % =====================================================================
@@ -257,7 +275,8 @@ both structures).
 Let $H$ be a closed subgroup of a Lie group $G$ which is an embedded
 Lie subgroup (for instance any closed subgroup of $\GL(n)$, by
 \cref{lie-groups:thm:closed}). Then $H$ acts on $G$ on the right,
-freely and properly, and $G/H=\{gH\}$ is a manifold of dimension
+$g\cdot h=gh$ (as a left action: $h\cdot g=gh^{-1}$), freely and
+properly, and $G/H=\{gH\}$ is a manifold of dimension
 $\dim G-\dim H$. The group $G$ acts smoothly and transitively on $G/H$
 by $g\cdot(g'H)=gg'H$.
 \end{theorem}
@@ -279,6 +298,23 @@ subgroup. We proved it for subgroups of $\GL(n)$
 (\cref{lie-groups:thm:closed}); the general case is in Gorodski,
 Section~3.3. In particular stabilisers $G_p$ are embedded Lie subgroups.
 
+\begin{lemma}[Lie algebra of a subgroup]
+\label{homogeneous:lem:subalgebra}
+If $H$ is an embedded Lie subgroup of $G$, then $T_eH=\{\xi\in\lie g:
+\exp(t\xi)\in H\text{ for all }t\}$.
+\end{lemma}
+
+\begin{proof}
+($\subset$) For $\xi\in T_eH$, the integral curve of the left-invariant
+field of $H$ defined by $\xi$ is a curve in $H$; it is also an integral
+curve of $\xi^L$ in $G$ (left translations of $H$ are restrictions of
+those of $G$), so it is $t\mapsto\exp(t\xi)$, which therefore stays in
+$H$. ($\supset$) If $\exp(t\xi)\in H$ for all $t$, then $t\mapsto\exp(t
+\xi)$ is a smooth curve in $G$ with values in the embedded submanifold
+$H$, hence a smooth curve in $H$, and its velocity at $0$, $\xi$, lies in
+$T_eH$.
+\end{proof}
+
 \begin{theorem}[Transitive actions]
 \label{homogeneous:thm:transitive}
 If $G$ acts smoothly and transitively on $M$, and $p\in M$, then
@@ -292,9 +328,12 @@ injective; transitivity gives surjectivity. It is smooth because
 $F\circ\pi=\theta_p$ is smooth (\cref{homogeneous:thm:homogeneous}).
 
 \emph{Step 2: $F$ is an immersion.} At $[e]=G_p$, the kernel of
-$\de(\theta_p)_e$ is the Lie algebra $\lie g_p$ of $G_p$
-(\cref{homogeneous:lem:orbit}), which is also the kernel of
-$\de\pi_e$ (the fibre of $\pi$ through $e$ is $G_p$). Since
+$\de(\theta_p)_e$ is $\{\xi:\exp(t\xi)\in G_p\ \forall t\}$
+(\cref{homogeneous:lem:orbit}), which is $T_eG_p$
+(\cref{homogeneous:lem:subalgebra}), and this is also the kernel of
+$\de\pi_e$: the fibre of $\pi$ through $e$ is $G_p$, and in the
+coordinates of Step~7 of the proof of \cref{homogeneous:thm:quotient}
+$\pi$ is a projection whose kernel is the tangent space of the fibre. Since
 $\de(\theta_p)_e=\de F_{[e]}\circ\de\pi_e$ and $\de\pi_e$ is onto,
 $\de F_{[e]}$ is injective. By equivariance, $F(g\cdot x)=g\cdot F(x)$,
 $F$ is an immersion everywhere.
@@ -314,15 +353,23 @@ diffeomorphism.
 \label{homogeneous:ex:homogeneous}
 \leavevmode
 \begin{enumerate}
-  \item $S^{n-1}\cong\SO(n)/\SO(n-1)$, by
+  \item $S^{n-1}\cong\SO(n)/\SO(n-1)$ for $n\ge2$, by
         \cref{homogeneous:ex:actions}(i). Dimension check:
         $\frac{n(n-1)}2-\frac{(n-1)(n-2)}2=n-1$.
   \item $\St(n,k)\cong\Orth(n)/\Orth(n-k)$.
   \item $\Gr(k,n)\cong\Orth(n)/(\Orth(k)\times\Orth(n-k))$: $\Orth(n)$ acts
         transitively on subspaces, and the stabiliser of
-        $\spn(e_1,\dots,e_k)$ is the block-diagonal group. Also
-        $\Gr(k,n)\cong\St(n,k)/\Orth(k)$ (\cref{homogeneous:ex:actions}%
-        (iii)).
+        $\spn(e_1,\dots,e_k)$ is the block-diagonal group. The action is
+        smooth, because $(Q,Y)\mapsto\pi(QY)$ is smooth on
+        $\Orth(n)\times\R^{n\times k}_*$ and $\id\times\pi$ is a
+        submersion (\cref{homogeneous:ex:grassmann-quotient}). Also
+        $\Gr(k,n)\cong\St(n,k)/\Orth(k)$: the right action of the compact
+        group $\Orth(k)$ (\cref{homogeneous:ex:actions}(iii)) is free and
+        proper, so the quotient is a manifold; the map
+        $[Y]\mapsto\spn(Y)$ is a smooth bijection onto $\Gr(k,n)$,
+        equivariant for the transitive actions of $\Orth(n)$, so both
+        sides are $\Orth(n)/(\Orth(k)\times\Orth(n-k))$ by
+        \cref{homogeneous:thm:transitive}, and it is a diffeomorphism.
   \item $\R^3\cong\SE(3)/\SO(3)$, and the set of \emph{oriented lines}
         in the plane is $\SE(2)/\R$ (\cref{homogeneous:exr:lines}).
 \end{enumerate}
@@ -397,7 +444,8 @@ $mr+nr-r^2$.
 
 The bijection is in fact a diffeomorphism onto $\mathcal M_r$ with the
 submanifold structure of \acml{Theorem~12.14}, which has the same
-dimension (\cref{homogeneous:exr:fixed-rank}). The quotient description
+dimension (\cref{homogeneous:exr:fixed-rank}; nothing below depends on
+this fact). The quotient description
 is the one used by optimisation algorithms that work with the factors
 $L$, $R$ (low-rank adaptation, alternating least squares): they move in
 the total space and must account for the fact that moving along an
@@ -433,13 +481,25 @@ projection followed by an isometry).
 \emph{Invariance.} Replacing $(U,V)$ by $(QU,QV)$ replaces the bases by
 $QY_U,QY_V$ and leaves $Y_U\tp Y_V$ unchanged.
 
-\emph{Converse (sketch).} With an SVD $Y_U\tp Y_V=P\Sigma Q\tp$, the
-bases $u_i=Y_UPe_i$ and $v_i=Y_VQe_i$ satisfy $u_i\dotp v_j=
-\delta_{ij}\cos\theta_i$: each pair $(u_i,v_i)$ spans a plane (or a
-line) in which $v_i$ is obtained from $u_i$ by turning by $\theta_i$,
-and these planes are pairwise orthogonal. This normal form depends only
-on the angles; mapping one normal form to the other gives the
-orthogonal map (\cref{homogeneous:exr:principal}).
+\emph{Converse, Step 1: a normal form.} With an SVD $Y_U\tp Y_V=P\Sigma
+Q\tp$, the orthonormal bases $u_i=Y_UPe_i$ of $U$ and $v_i=Y_VQe_i$ of
+$V$ satisfy $u_i\dotp v_j=e_i\tp P\tp Y_U\tp Y_VQe_j=e_i\tp\Sigma e_j=
+\delta_{ij}\cos\theta_i$.
+
+\emph{Step 2: an adapted orthonormal family.} For each $i$ with
+$\theta_i>0$ let $w_i=(v_i-\cos\theta_i\,u_i)/\sin\theta_i$. Then
+$w_i\dotp u_j=(\delta_{ij}\cos\theta_i-\cos\theta_i\,\delta_{ij})/\sin
+\theta_i=0$, $\norm{w_i}^2=(1-2\cos^2\theta_i+\cos^2\theta_i)/\sin^2
+\theta_i=1$, and $w_i\dotp w_j=0$ for $i\neq j$ (the four products of
+$u$'s and $v$'s with different indices vanish). So the $u_i$ and the
+$w_i$ form an orthonormal family, and $v_i=\cos\theta_i\,u_i+\sin
+\theta_i\,w_i$ (also when $\theta_i=0$: then $v_i=u_i$).
+
+\emph{Step 3: the orthogonal map.} For $(U',V')$ with the same angles,
+build $u_i',w_i'$ in the same way: the two families have the same
+number of elements. Complete both to orthonormal bases of $\R^n$, and
+let $Q$ map one basis to the other, with $u_i\mapsto u_i'$, $w_i\mapsto
+w_i'$. Then $Qv_i=v_i'$, so $QU=U'$ and $QV=V'$.
 \end{proof}
 
 For two lines ($k=1$) the principal angle is the angle between them, in
@@ -513,10 +573,7 @@ dimension $2$, diffeomorphic to a cylinder $S^1\times\R$.
 
 \begin{exercise}[Principal angles in a normal form]
 \label{homogeneous:exr:principal}
-Complete the proof of \cref{homogeneous:prop:principal-angles}: show
-that $u_i\dotp v_j=\delta_{ij}\cos\theta_i$, and that two pairs of
-subspaces with the same principal angles are related by an orthogonal
-map. Compute the principal angles between the planes
+Compute the principal angles between the planes
 $\spn(e_1,e_2)$ and $\spn(e_1,\cos\alpha\,e_2+\sin\alpha\,e_3)$ of
 $\R^3$.
 \end{exercise}

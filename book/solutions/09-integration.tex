@@ -19,8 +19,9 @@ $\{g\le c\}$ when this is a manifold with boundary.
 
 % ---------------------------------------------------------------------
 \solution{integration:exr:sphere}
-In the positive chart of Example~\ref*{book-integration:ex:sphere},
-$\sigma^*\mu=\cos\theta\,\de\theta\wedge\de\varphi$ and $z=\sin\theta$,
+In the positive chart $(\varphi,\theta)$ of
+Example~\ref*{book-integration:ex:sphere},
+$\sigma^*\mu=\cos\theta\,\de\varphi\wedge\de\theta$ and $z=\sin\theta$,
 so
 \[
   \int_{S^2}z^2\mu=\int_{-\pi}^{\pi}\int_{-\pi/2}^{\pi/2}\sin^2\theta
@@ -73,9 +74,12 @@ $x$, are on the sphere when
 The reduced discriminant is $\Delta=(x\dotp u)^2-\norm u^2(\norm x^2-1)$.
 If $\norm x<1$, $\Delta\ge-\norm u^2(\norm x^2-1)>0$. If $\norm x=1$,
 $x\dotp u=1-x\dotp f(x)>0$, because $\abs{x\dotp f(x)}\le\norm{f(x)}
-\le1$ with equality only if $f(x)=x$; so $\Delta>0$. By continuity
-$\Delta>0$ on a neighbourhood of $\bar B$, and the larger root
-$t(x)=(-x\dotp u+\sqrt\Delta)/\norm u^2$ is smooth there. It is $\ge0$
+\le1$ with equality only if $f(x)=x$; so $\Delta>0$. The larger root
+$t(x)=(-x\dotp u+\sqrt\Delta)/\norm u^2$ is given on $\bar B$ by a smooth
+expression in $x$ and $f(x)$ where $\Delta>0$ and $u\neq0$; a local
+smooth extension of $f$ near a point of $\bar B$ gives a local smooth
+extension of $t$ (the two conditions are open), so $t$ is smooth on
+$\bar B$. It is $\ge0$
 (for $\norm x<1$ the product of the roots, $(\norm x^2-1)/\norm u^2$,
 is negative). Then $r(x)=x+t(x)u(x)$ is smooth with $\norm{r(x)}=1$. If
 $\norm x=1$, the roots are $0$ and $-2x\dotp u/\norm u^2<0$, so

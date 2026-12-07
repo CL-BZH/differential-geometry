@@ -33,36 +33,24 @@ $x\mapsto R_\theta x+p$, where $R_\theta e_1=u$, maps the $x$-axis
 transitive. A motion $x\mapsto Rx+t$ maps the oriented $x$-axis to
 itself if and only if $Re_1=e_1$ (so $R=I$) and $t\in\R e_1$: the
 stabiliser is the group of translations along the axis, isomorphic to
-$\R$. By Theorem~\ref*{book-homogeneous:thm:transitive}, the set of oriented
-lines is
-a manifold of dimension $3-1=2$. Explicitly, $\ell\mapsto(u,
-\inner p{Ju})$, where $J$ is the rotation by $\pi/2$ and
-$\inner p{Ju}$ the signed distance from $0$ to $\ell$ (it does not
-depend on the point $p$ of $\ell$), is a bijection onto $S^1\times\R$,
-smooth with smooth inverse $(u,d)\mapsto dJu+\R u$.
+$\R$. By Theorem~\ref*{book-homogeneous:thm:homogeneous}, $\SE(2)/\R$ is
+a manifold of dimension $3-1=2$, in bijection with the oriented lines
+(through $g\R\mapsto g(\text{$x$-axis})$). To identify it, describe the
+oriented line $\ell=p+\R u$ by $(u,d)\in S^1\times\R$, with
+$d=\inner p{Ju}$, where $J$ is the rotation by $\pi/2$: the signed
+distance from $0$ to $\ell$, which does not depend on the point $p$ of
+$\ell$; this is a bijection, with inverse $(u,d)\mapsto dJu+\R u$. The
+motion $x\mapsto Rx+t$ sends $\ell$ to the line through $Rp+t$ with
+direction $Ru$, and $\inner{Rp+t}{JRu}=\inner{Rp}{RJu}+\inner t{JRu}=d+
+\inner t{JRu}$ ($R$ commutes with $J$). So $\SE(2)$ acts on $S^1\times
+\R$ by $(R,t)\cdot(u,d)=(Ru,d+\inner t{JRu})$, smoothly and transitively,
+and the stabiliser of $(e_1,0)$ is again the group of translations along
+the axis. By Theorem~\ref*{book-homogeneous:thm:transitive}, $\SE(2)/\R$
+is diffeomorphic to $S^1\times\R$, compatibly with the bijections above.
 
 % ---------------------------------------------------------------------
 \solution{homogeneous:exr:principal}
-\emph{Normal form.} With $Y_U\tp Y_V=P\Sigma Q\tp$,
-$u_i\dotp v_j=e_i\tp P\tp Y_U\tp Y_VQe_j=e_i\tp\Sigma e_j=\delta_{ij}
-\cos\theta_i$. The $u_i$ are orthonormal, as are the $v_j$.
-
-\emph{An adapted basis.} For each $i$ with $\theta_i>0$ let
-$w_i=(v_i-\cos\theta_i\,u_i)/\sin\theta_i$. Then $w_i\dotp u_j=
-(\delta_{ij}\cos\theta_i-\cos\theta_i\delta_{ij})/\sin\theta_i=0$,
-$\norm{w_i}^2=(1-2\cos^2\theta_i+\cos^2\theta_i)/\sin^2\theta_i=1$,
-and for $i\neq j$, $w_i\dotp w_j=0$ (all four products vanish). So the
-$u_i$ and the $w_i$ form an orthonormal family, and
-$v_i=\cos\theta_i\,u_i+\sin\theta_i\,w_i$ (also when $\theta_i=0$, with
-$v_i=u_i$).
-
-\emph{The orthogonal map.} For $(U',V')$ with the same angles, build
-$u_i',w_i'$ the same way. Complete both families to orthonormal bases of
-$\R^n$ (they have the same number of elements) and let $Q$ map one
-basis to the other, sending $u_i\mapsto u_i'$, $w_i\mapsto w_i'$. Then
-$Qv_i=v_i'$, so $QU=U'$ and $QV=V'$.
-
-\emph{Example.} $Y_U=(e_1\;e_2)$, $Y_V=(e_1\;\cos\alpha\,e_2+\sin\alpha
+$Y_U=(e_1\;e_2)$, $Y_V=(e_1\;\cos\alpha\,e_2+\sin\alpha
 \,e_3)$, $Y_U\tp Y_V=\diag(1,\cos\alpha)$: principal angles $0$ and
 $\alpha$ (for $0\le\alpha\le\pi/2$). The planes share a line, and turn
 by $\alpha$ about it.
