@@ -1,1 +1,109 @@
-% Solutions to the exercises of the chapter Information Geometry (not written yet)
+% Solutions to the exercises of Chapter 17: Information Geometry
+\solchapter{ch:information}{Information Geometry}
+
+% ---------------------------------------------------------------------
+\solution{information:exr:coins}
+Write $s=y_1+y_2$. The model is $\rho(y;\theta)=\theta^s(1-\theta)^{2-s}$
+on $\{0,1\}^2$, with $\theta\in(0,1)$.
+
+\emph{The pair.} $\partial_\theta\ell=\frac s\theta-\frac{2-s}{1-\theta}
+=\frac{s-2\theta}{\theta(1-\theta)}$, and $\operatorname{Var}(s)=
+2\theta(1-\theta)$, so $g=\frac{2\theta(1-\theta)}{\theta^2(1-\theta)^2}
+=\frac2{\theta(1-\theta)}$.
+
+\emph{The number of heads.} $s$ is binomial, $\rho_S(s;\theta)=
+\binom2s\theta^s(1-\theta)^{2-s}$; the binomial coefficient does not
+depend on $\theta$, so the score is the same, and $g^S=\frac2{\theta
+(1-\theta)}$. Equality: $s$ is sufficient. Indeed, given $s=1$ the two
+outcomes $(1,0)$ and $(0,1)$ have probability $\frac12$ each, whatever
+$\theta$ (and given $s=0$ or $s=2$ there is a single outcome).
+
+\emph{One toss.} $y_1$ is a Bernoulli variable: score
+$\frac{y_1-\theta}{\theta(1-\theta)}$, information $\frac1{\theta
+(1-\theta)}$, half of the total. It is not sufficient: given $y_1=1$,
+the probability of $y=(1,1)$ is $\theta$.
+
+% ---------------------------------------------------------------------
+\solution{information:exr:alpha-exp}
+\emph{The cubic tensor.} In natural parameters $\partial_i\partial_j\ell
+=-\partial_i\partial_jA$ does not depend on $y$, so in Step~1 of the
+proof of Proposition~\ref*{book-information:prop:alpha}, the first two
+terms have expectation $-\partial_k\partial_iA\,\mathbb E[\partial_j\ell]
+=0$ and $-\partial_k\partial_jA\,\mathbb E[\partial_i\ell]=0$. Hence
+$\partial_kg_{ij}=T_{ijk}$; and $g_{ij}=\partial_i\partial_jA$
+(Proposition~\ref*{book-information:prop:e-flat}), so $T_{ijk}=
+\partial_i\partial_j\partial_kA$.
+
+\emph{The connections.} By
+Proposition~\ref*{book-information:prop:alpha}(i),
+$\Gamma^{(\alpha)}_{ij,k}=\mathbb E[\partial_i\partial_j\ell\,\partial_k
+\ell]+\frac{1-\alpha}2T_{ijk}=0+\frac{1-\alpha}2\partial_i\partial_j
+\partial_kA$, the first term being $\Gamma^{(1)}_{ij,k}=0$.
+
+% ---------------------------------------------------------------------
+\solution{information:exr:simplex}
+Number the outcomes $0,\dots,n-1$ and write $\rho_0=\rho(0)$.
+
+\emph{Dual coordinates.} $A(\theta)=\ln\bigl(1+\sum_ie^{\theta^i}\bigr)$
+gives $\eta_i=\partial_iA=e^{\theta^i}/(1+\sum_je^{\theta^j})=\rho(i)$,
+and $1+\sum_je^{\theta^j}=1/\rho_0$.
+
+\emph{Dual potential.} With $\theta^i=\ln(\eta_i/\rho_0)$ and
+$\rho_0=1-\sum_i\eta_i$,
+\[
+  \varphi(\eta)=\sum_i\eta_i\ln\frac{\eta_i}{\rho_0}+\ln\rho_0
+  =\sum_{i\ge1}\eta_i\ln\eta_i+\Bigl(1-\sum_i\eta_i\Bigr)\ln\rho_0
+  =\sum_{y}\rho(y)\ln\rho(y) ,
+\]
+the negative entropy.
+
+\emph{Divergence.} For $p,q$ with mass functions $\rho_p,\rho_q$:
+$\psi(\theta_q)=A(\theta_q)=-\ln\rho_q(0)$ and $\theta_q^i\eta_{p,i}=
+\sum_{i\ge1}\rho_p(i)\bigl(\ln\rho_q(i)-\ln\rho_q(0)\bigr)$. So
+\[
+  D(p\,\|\,q)=\sum_y\rho_p(y)\ln\rho_p(y)-\sum_{i\ge1}\rho_p(i)\ln
+  \rho_q(i)-\Bigl(1-\sum_{i\ge1}\rho_p(i)\Bigr)\ln\rho_q(0)
+  =\sum_y\rho_p(y)\ln\frac{\rho_p(y)}{\rho_q(y)} .
+\]
+
+% ---------------------------------------------------------------------
+\solution{information:exr:mle}
+\emph{The derivative.} $D(\hat p\,\|\,\rho_\theta)=\sum_y\hat p(y)\ln
+\hat p(y)-\sum_y\hat p(y)\bigl(\ln h(y)+\theta\tp T(y)-A(\theta)\bigr)$,
+so its gradient in $\theta$ is $-\mathbb E_{\hat p}[T]+\de A(\theta)\tp=
+\mathbb E_\theta[T]-\mathbb E_{\hat p}[T]$
+(Theorem~15.20 of \emph{Advanced Calculus for ML}).
+
+\emph{The orthogonality.} By Step~1 of the proof of
+Theorem~\ref*{book-information:thm:projection}, the derivative of
+$D(\hat p\,\|\,\cdot)$ at $q^*$ along a tangent vector $u$ of $S$ is
+$-\inner uw$. As $\theta$ is a chart of $S$, the vectors $u$ are all the
+directions of $\theta$, so $w\perp T_{q^*}S$ iff the gradient above
+vanishes, that is iff $\mathbb E_{\hat\theta}[T]=\mathbb E_{\hat p}[T]$.
+
+% ---------------------------------------------------------------------
+\solution{information:exr:gaussian}
+By Proposition~\ref*{book-information:prop:gaussian}, with
+$x=\mu/\sqrt2$ the Fisher metric is $2g_H$, where $g_H$ is the
+hyperbolic metric of the half-plane. Multiplying a metric by $2$
+multiplies lengths, hence distances, by $\sqrt2$.
+
+\emph{Same mean.} The vertical line $x=\mu/\sqrt2$ is a geodesic of
+$g_H$, and the hyperbolic distance from $(x,\sigma)$ to $(x,\tau)$ is
+$\abs{\ln(\tau/\sigma)}$ (Exercise~\ref*{book-geodesics:exr:hyperbolic}).
+So the Fisher distance is $\sqrt2\,\abs{\ln(\tau/\sigma)}$.
+
+\emph{Same variance.} With $x_i=\mu_i/\sqrt2$ and $y_1=y_2=\sigma$, the
+hyperbolic distance is $\operatorname{arcosh}\bigl(1+\frac{(\mu_1-
+\mu_2)^2}{4\sigma^2}\bigr)$, so, with $\delta=\abs{\mu_1-\mu_2}/\sigma$,
+\[
+  d_F=\sqrt2\operatorname{arcosh}\Bigl(1+\frac{\delta^2}4\Bigr) .
+\]
+The path at fixed $\sigma$ has length $\int\abs{\de\mu}/\sigma=\delta$.
+For small $\delta$, $\operatorname{arcosh}(1+\eps)=\sqrt{2\eps}+O(\eps
+^{3/2})$ gives $d_F=\delta+O(\delta^3)$: the two agree to first order.
+For large $\delta$, $\operatorname{arcosh}(1+\delta^2/4)=2\ln\delta+O(1)$,
+so $d_F\approx2\sqrt2\ln\delta$, much less than $\delta$: going through
+wider distributions is far shorter. For $\delta=6$ (the example of
+Figure~\ref*{book-information:fig:gaussian}), $d_F=\sqrt2
+\operatorname{arcosh}10\approx4.23<6$.
