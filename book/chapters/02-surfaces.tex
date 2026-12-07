@@ -1,8 +1,1083 @@
-% Chapter: Surfaces in Space
+% Chapter 2: Surfaces in Space
 \chapter{Surfaces in Space}
 \label{ch:surfaces}
-\chaptersubtitle{First and second fundamental forms, Gaussian curvature, Theorema Egregium}
+\chaptersubtitle{Fundamental forms, Gaussian curvature and the Theorema
+Egregium}
 
-\begin{chapterplan}
-See \texttt{PLAN.md}.
-\end{chapterplan}
+\begin{chapterintro}
+A surface bends in every direction at once: a saddle curves up along
+one line and down along another. This chapter measures the bending with
+two quadratic forms. The \emph{first fundamental form} is the dot
+product of $\R^3$ restricted to the tangent planes; it gives lengths,
+angles and areas measured on the surface. The \emph{second fundamental
+form} records how the unit normal turns, that is, how the surface
+leaves its tangent plane. From the two together come the principal
+curvatures, and their product, the Gaussian curvature $K$.
+
+The chapter ends with Gauss's \emph{Theorema Egregium}: $K$ can be
+computed from the first fundamental form alone. An inhabitant of the
+surface, who can measure lengths but cannot see the surrounding space,
+can still detect the curvature. This is why no map of the Earth is
+free of distortion, and it is the reason the rest of the book studies
+curved spaces from the inside, without a surrounding space.
+
+You will learn:
+\begin{itemize}
+  \item surfaces, their parametrisations and tangent planes;
+  \item the first fundamental form: lengths, angles and areas;
+  \item the Gauss map, the shape operator and the second fundamental
+        form;
+  \item normal curvature, principal curvatures, Gaussian and mean
+        curvature;
+  \item the Theorema Egregium, with a complete proof.
+\end{itemize}
+\prerequisites{\cref{ch:curves}; partial derivatives and the chain rule
+in several variables; symmetric matrices and their eigenvalues
+(\linalg{Chapter~10}).}
+\end{chapterintro}
+
+Throughout, $U$ denotes an open subset of $\R^2$ with coordinates
+$(u,v)$. For a smooth map $\sigma:U\to\R^3$ we write
+$\sigma_u=\partial\sigma/\partial u$, $\sigma_{uv}=\partial^2\sigma/
+\partial u\,\partial v$, and so on. Since $\sigma$ is smooth,
+$\sigma_{uv}=\sigma_{vu}$.
+
+% =====================================================================
+\section{Surfaces and their parametrisations}
+\label{surfaces:sec:surfaces}
+% =====================================================================
+
+A curve was a map from an interval; a surface is described by maps
+from open sets of the plane, like the pages of an atlas that each show
+part of the Earth. One page is usually not enough: a whole sphere
+cannot be described by a single parametrisation, as we shall see in
+\cref{ch:manifolds}. So a surface is a set that is covered by
+parametrised pieces.
+
+\begin{definition}[Regular parametrisation]
+\label{surfaces:def:patch}
+A \emph{regular parametrisation} (or \emph{surface patch}) is a smooth
+map $\sigma:U\to\R^3$ such that, at every point of $U$, the vectors
+$\sigma_u$ and $\sigma_v$ are linearly independent, that is,
+$\sigma_u\cross\sigma_v\neq0$.
+\end{definition}
+
+The condition says that the differential
+$\de\sigma_{(u,v)}:(a,b)\mapsto a\sigma_u+b\sigma_v$ is injective: no
+direction of the parameter plane is crushed. It plays the role of
+regularity for curves. The images of the lines $v=\text{const}$ and
+$u=\text{const}$ are the \emph{coordinate curves}; their velocities are
+$\sigma_u$ and $\sigma_v$ (\cref{surfaces:fig:patch}).
+
+\begin{definition}[Surface]
+\label{surfaces:def:surface}
+A subset $S\subset\R^3$ is a \emph{surface} if every point $p\in S$ has
+a neighbourhood $W$ open in $S$ (that is, $W=S\cap O$ with $O$ open in
+$\R^3$) and a regular parametrisation $\sigma:U\to\R^3$ that is a
+homeomorphism from $U$ onto $W$: a bijection $U\to W$, continuous with a
+continuous inverse. Such a $\sigma$ is a \emph{parametrisation of $S$}
+near $p$.
+\end{definition}
+
+Why ask for a homeomorphism, and not just an injective map? Because
+otherwise points that are far apart on the surface could come from
+nearby parameters, or the reverse, and the parameters would not
+describe the shape near $p$. \Cref{surfaces:exr:figure-eight} gives an
+injective regular map whose image is not a surface.
+
+\begin{example}[Graphs and the sphere]
+\label{surfaces:ex:graphs}
+\leavevmode
+\begin{enumerate}
+  \item The graph of a smooth function $f:U\to\R$ is a surface, covered
+        by the single parametrisation $\sigma(u,v)=(u,v,f(u,v))$.
+        Indeed $\sigma_u=(1,0,f_u)$ and $\sigma_v=(0,1,f_v)$ are
+        independent, and the inverse of $\sigma$ is the projection
+        $(x,y,z)\mapsto(x,y)$, which is continuous.
+  \item The unit sphere $S^2=\{x\in\R^3:\norm x=1\}$ is a surface. The
+        open upper hemisphere $\{z>0\}\cap S^2$ is the graph of
+        $\sqrt{1-u^2-v^2}$ over the open unit disc, and similarly for the
+        five other hemispheres $z<0$, $y>0$, $y<0$, $x>0$, $x<0$, which
+        together cover $S^2$.
+  \item The \emph{latitude--longitude parametrisation}
+        $\sigma(\theta,\varphi)=(\cos\theta\cos\varphi,
+        \cos\theta\sin\varphi,\sin\theta)$ on
+        $U=\left]-\pi/2,\pi/2\right[\times\left]-\pi,\pi\right[$
+        covers the sphere minus a half great circle (a meridian, with
+        the poles). It is regular there: $\sigma_\theta\cross
+        \sigma_\varphi=\cos\theta\,\sigma$, which is non-zero because
+        $\cos\theta>0$.
+\end{enumerate}
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[name=dom,width=4.6cm,height=4.6cm,axis lines=middle,
+      xmin=-0.1,xmax=1.4,ymin=-0.1,ymax=1.1,xtick=\empty,ytick=\empty,
+      xlabel={$\varphi$},ylabel={$\theta$}]
+    \addplot[fill=blue!10,draw=blue!60!black] coordinates
+      {(0.2,0.1) (1.2,0.1) (1.2,0.9) (0.2,0.9) (0.2,0.1)};
+    \foreach \c in {0.45,0.7,0.95}{
+      \edef\temp{\noexpand\addplot[gray,thin] coordinates
+        {(\c,0.1) (\c,0.9)};}
+      \temp}
+    \foreach \c in {0.3,0.5,0.7}{
+      \edef\temp{\noexpand\addplot[gray,thin] coordinates
+        {(0.2,\c) (1.2,\c)};}
+      \temp}
+    \addplot[only marks,mark=*,mark size=1.3pt] coordinates {(0.7,0.5)};
+    \node at (axis cs:0.7,1.0) {\small$U$};
+  \end{axis}
+  \draw[->,thick] ($(dom.east)+(0.1,0)$) -- node[above] {$\sigma$}
+    ++(1.2,0);
+  \begin{axis}[at={($(dom.east)+(1.4cm,0)$)},anchor=west,width=7cm,
+      height=7cm,view={130}{25},axis lines=none,colormap/blackwhite,
+      xmin=-1,xmax=1,ymin=-1,ymax=1,zmin=-1,zmax=1]
+    % the whole sphere, faint
+    \addplot3[mesh,gray!30,domain=-90:90,y domain=-180:180,samples=9,
+      samples y=17] ({cos(x)*cos(y)},{cos(x)*sin(y)},{sin(x)});
+    % the image of U: 0.1 < theta < 0.9, 0.2 < phi < 1.2 (radians)
+    \addplot3[surf,shader=faceted,draw=blue!60!black,
+      colormap={pale}{rgb255=(200,215,245) rgb255=(225,235,250)},
+      domain=5.73:51.57,y domain=11.46:68.75,samples=5,samples y=5]
+      ({cos(x)*cos(y)},{cos(x)*sin(y)},{sin(x)});
+    \addplot3[only marks,mark=*,mark size=1.3pt] coordinates
+      {({cos(28.65)*cos(40.11)},{cos(28.65)*sin(40.11)},{sin(28.65)})};
+    % sigma_theta (red) and sigma_phi (green) at theta=0.5, phi=0.7
+    \addplot3[->,very thick,red!70!black] coordinates
+      {({cos(28.65)*cos(40.11)},{cos(28.65)*sin(40.11)},{sin(28.65)})
+       ({cos(28.65)*cos(40.11)-0.6*sin(28.65)*cos(40.11)},
+        {cos(28.65)*sin(40.11)-0.6*sin(28.65)*sin(40.11)},
+        {sin(28.65)+0.6*cos(28.65)})}
+      node[above left,inner sep=1pt] {$\sigma_\theta$};
+    \addplot3[->,very thick,green!50!black] coordinates
+      {({cos(28.65)*cos(40.11)},{cos(28.65)*sin(40.11)},{sin(28.65)})
+       ({cos(28.65)*cos(40.11)-0.6*cos(28.65)*sin(40.11)},
+        {cos(28.65)*sin(40.11)+0.6*cos(28.65)*cos(40.11)},
+        {sin(28.65)})}
+      node[right,inner sep=2pt] {$\sigma_\varphi$};
+  \end{axis}
+\end{tikzpicture}
+\caption{A regular parametrisation $\sigma$ sends the grid of the
+parameter domain $U$ to the coordinate curves of the surface. Here
+$\sigma$ is the latitude--longitude parametrisation of
+\cref{surfaces:ex:graphs}(iii), restricted to $0.1<\theta<0.9$,
+$0.2<\varphi<1.2$; its image is a curved quadrilateral on the sphere.
+At the point with $\theta=0.5$, $\varphi=0.7$ the velocities
+$\sigma_\theta$ (red) and $\sigma_\varphi$ (green) of the coordinate
+curves are independent; they span the tangent plane of
+\cref{surfaces:def:tangent}.}
+\label{surfaces:fig:patch}
+\end{figure}
+
+A point of a surface usually lies in the image of several
+parametrisations. Whatever we define with one of them must be checked
+not to depend on the choice. The tool is the change of parameters.
+
+\begin{proposition}[Changes of parameters]
+\label{surfaces:prop:transition}
+Let $\sigma:U\to S$ and $\tilde\sigma:\tilde U\to S$ be two
+parametrisations of a surface $S$, with overlapping images $W$ and
+$\tilde W$. Then $\Phi=\sigma^{-1}\circ\tilde\sigma$ is a smooth
+bijection from the open set $\tilde\sigma^{-1}(W\cap\tilde W)$ onto the
+open set $\sigma^{-1}(W\cap\tilde W)$, with smooth inverse, and
+$\tilde\sigma=\sigma\circ\Phi$ there.
+\end{proposition}
+
+\begin{proof}
+The two sets are open because $\sigma$ and $\tilde\sigma$ are
+continuous and $W\cap\tilde W$ is open in $S$; $\Phi$ is a bijection
+between them with inverse $\tilde\sigma^{-1}\circ\sigma$, and both are
+continuous as composites of continuous maps. The smoothness is not
+obvious, because $\sigma^{-1}$ is only defined on $S$, where we cannot
+differentiate. It is the case $n=3$, $d=2$ of
+\cref{submanifolds:prop:transition}, proved in \cref{ch:submanifolds}:
+near each point, $\sigma^{-1}$ is the restriction to $S$ of a smooth
+map defined on an open set of $\R^3$, built with the inverse function
+theorem.
+\end{proof}
+
+% =====================================================================
+\section{The tangent plane and the first fundamental form}
+\label{surfaces:sec:first}
+% =====================================================================
+
+\begin{definition}[Tangent plane, unit normal]
+\label{surfaces:def:tangent}
+Let $S$ be a surface, $p\in S$, and $\sigma$ a parametrisation with
+$\sigma(u_0,v_0)=p$. The \emph{tangent plane} of $S$ at $p$ is the
+plane $T_pS=\spn(\sigma_u,\sigma_v)$ (evaluated at $(u_0,v_0)$), and
+\[
+  \Nsurf=\frac{\sigma_u\cross\sigma_v}{\norm{\sigma_u\cross\sigma_v}}
+\]
+is the \emph{unit normal} of $\sigma$ at $p$.
+\end{definition}
+
+\begin{proposition}[The tangent plane is well defined]
+\label{surfaces:prop:tangent}
+$T_pS$ is the set of velocities $\gamma'(0)$ of the smooth curves
+$\gamma:\left]-\eps,\eps\right[\to\R^3$ with $\gamma(0)=p$ and values
+in $S$. In particular it does not depend on $\sigma$. The unit normals
+of two parametrisations at $p$ are equal or opposite.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: velocities of curves are in the plane.} Let $\gamma$ be
+such a curve. For $t$ near $0$, $\gamma(t)$ lies in the image of
+$\sigma$, so $\gamma(t)=\sigma(u(t),v(t))$ with
+$(u,v)=\sigma^{-1}\circ\gamma$. This parameter curve is smooth: near
+$p$, $\sigma^{-1}$ is the restriction of a smooth map on an open set of
+$\R^3$ (\cref{submanifolds:prop:local-inverse} of
+\cref{ch:submanifolds}). By the chain rule
+$\gamma'(0)=u'(0)\sigma_u+v'(0)\sigma_v\in T_pS$.
+
+\emph{Step 2: every vector of the plane is a velocity.} Given
+$w=a\sigma_u+b\sigma_v$, the curve $\gamma(t)=\sigma(u_0+ta,v_0+tb)$
+has $\gamma'(0)=w$.
+
+\emph{Step 3: normals.} The tangent plane is the same for both
+parametrisations, and a plane in $\R^3$ has exactly two unit normals.
+\end{proof}
+
+Lengths of curves on the surface are lengths in $\R^3$. Written with a
+parametrisation, they involve only the dot products of $\sigma_u$ and
+$\sigma_v$.
+
+\begin{definition}[First fundamental form]
+\label{surfaces:def:first}
+The \emph{first fundamental form} of $S$ at $p$ is the restriction
+$\mathrm I_p(w_1,w_2)=w_1\dotp w_2$ of the dot product to $T_pS$. In a
+parametrisation $\sigma$ its coefficients are
+\[
+  E=\sigma_u\dotp\sigma_u,\qquad F=\sigma_u\dotp\sigma_v,\qquad
+  G=\sigma_v\dotp\sigma_v ,
+\]
+functions on $U$. For $w=a\sigma_u+b\sigma_v$,
+\[
+  \mathrm I(w,w)=Ea^2+2Fab+Gb^2
+  =\begin{pmatrix}a&b\end{pmatrix}
+   \begin{pmatrix}E&F\\F&G\end{pmatrix}
+   \begin{pmatrix}a\\b\end{pmatrix}.
+\]
+Classically one writes $\mathrm I=E\,\de u^2+2F\,\de u\,\de v
++G\,\de v^2$.
+\end{definition}
+
+The matrix $\begin{psmallmatrix}E&F\\F&G\end{psmallmatrix}$ is the Gram
+matrix of $(\sigma_u,\sigma_v)$. It is positive definite because the two
+vectors are independent; in particular $EG-F^2>0$, and Lagrange's
+identity $\norm{a\cross b}^2=\norm a^2\norm b^2-(a\dotp b)^2$ gives
+$EG-F^2=\norm{\sigma_u\cross\sigma_v}^2$.
+
+\begin{proposition}[Lengths, angles and areas]
+\label{surfaces:prop:first}
+Let $\sigma:U\to S$ be a parametrisation.
+\begin{enumerate}
+  \item A curve $\gamma(t)=\sigma(u(t),v(t))$ has length
+        $\int_a^b\sqrt{Eu'^2+2Fu'v'+Gv'^2}\dd t$, with $E,F,G$
+        evaluated at $(u(t),v(t))$.
+  \item Two such curves through $p$ meet at the angle $\alpha$ with
+        $\cos\alpha=\mathrm I(\gamma_1',\gamma_2')/
+        \sqrt{\mathrm I(\gamma_1',\gamma_1')\mathrm I(\gamma_2',
+        \gamma_2')}$.
+  \item The \emph{area} of $\sigma(R)$, for a region $R\subset U$
+        whose closure is compact and contained in $U$, is
+        \[
+          A(\sigma(R))=\iint_R\norm{\sigma_u\cross\sigma_v}\dd u\dd v
+          =\iint_R\sqrt{EG-F^2}\dd u\dd v ,
+        \]
+        and it does not change if $\sigma$ is replaced by
+        $\tilde\sigma=\sigma\circ\Phi$ and $R$ by $\Phi^{-1}(R)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) By the chain rule $\gamma'=u'\sigma_u+v'\sigma_v$, so
+$\norm{\gamma'}^2=\mathrm I(\gamma',\gamma')=Eu'^2+2Fu'v'+Gv'^2$.
+(ii) is the definition of the angle between two vectors.
+
+(iii) The formula for the area is a definition; what needs proof is the
+independence. \emph{Step 1: the cross product of the new
+parametrisation.} Write $\Phi(\tilde u,\tilde v)=(u,v)$. By the chain
+rule $\tilde\sigma_{\tilde u}=\sigma_u\partial_{\tilde u}u
++\sigma_v\partial_{\tilde u}v$ and similarly for $\tilde v$; expanding
+the cross product, with $\sigma_u\cross\sigma_u=0$,
+\[
+  \tilde\sigma_{\tilde u}\cross\tilde\sigma_{\tilde v}
+  =\det(\de\Phi)\,\sigma_u\cross\sigma_v ,
+\]
+where $\det(\de\Phi)=\partial_{\tilde u}u\,\partial_{\tilde v}v
+-\partial_{\tilde v}u\,\partial_{\tilde u}v$ is the Jacobian
+determinant.
+
+\emph{Step 2: change of variables.} Hence
+\[
+  \iint_{\Phi^{-1}(R)}\norm{\tilde\sigma_{\tilde u}\cross
+  \tilde\sigma_{\tilde v}}
+  =\iint_{\Phi^{-1}(R)}\norm{\sigma_u\cross\sigma_v}\circ\Phi\,
+   \abs{\det\de\Phi}
+  =\iint_R\norm{\sigma_u\cross\sigma_v}
+\]
+by the change of variables formula (\acml{Theorem~20.1}).
+\end{proof}
+
+\begin{intuition}
+The parallelogram spanned by $\sigma_u\,\Delta u$ and
+$\sigma_v\,\Delta v$ approximates the image of a small rectangle of
+parameters; its area is $\norm{\sigma_u\cross\sigma_v}\Delta u\Delta v$.
+The first fundamental form is the ruler of the surface: it converts
+parameter increments into actual lengths and areas.
+\end{intuition}
+
+\begin{example}[The sphere]
+\label{surfaces:ex:sphere-first}
+For the latitude--longitude parametrisation of
+\cref{surfaces:ex:graphs}(iii), $\sigma_\theta=(-\sin\theta\cos\varphi,
+-\sin\theta\sin\varphi,\cos\theta)$ and
+$\sigma_\varphi=(-\cos\theta\sin\varphi,\cos\theta\cos\varphi,0)$, so
+\[
+  E=1,\qquad F=0,\qquad G=\cos^2\theta .
+\]
+A meridian ($\varphi$ constant) has length $\int\abs{\theta'}$; a
+parallel at latitude $\theta$ has length $2\pi\cos\theta$, shrinking to
+$0$ at the poles. The area of the sphere minus a meridian is
+$\int_{-\pi}^{\pi}\int_{-\pi/2}^{\pi/2}\cos\theta\dd\theta\dd\varphi
+=4\pi$; the meridian has zero area.
+\end{example}
+
+\begin{definition}[Local isometry]
+\label{surfaces:def:isometry}
+Two parametrisations $\sigma:U\to S$ and $\tilde\sigma:U\to\tilde S$ on
+the same open set $U$ have the \emph{same first fundamental form} if
+$E=\tilde E$, $F=\tilde F$ and $G=\tilde G$ on $U$. Then the map
+$\tilde\sigma\circ\sigma^{-1}$ from $\sigma(U)$ to $\tilde\sigma(U)$
+preserves the lengths of all curves, by
+\cref{surfaces:prop:first}(i): it is a \emph{local isometry}.
+\end{definition}
+
+\begin{example}[Rolling up a sheet of paper]
+\label{surfaces:ex:cylinder}
+The plane $\sigma(u,v)=(u,v,0)$ and the cylinder
+$\tilde\sigma(u,v)=(\cos u,\sin u,v)$, on $U=\left]0,2\pi\right[
+\times\R$, both have $E=1$, $F=0$, $G=1$. A sheet of paper can be
+rolled into a cylinder without stretching or tearing: curves keep their
+lengths. The two surfaces look different from outside, but an ant
+living on them, measuring only lengths, could not tell them apart
+locally. The Theorema Egregium will explain why a sheet of paper cannot
+be wrapped around a sphere in the same way.
+\end{example}
+
+% =====================================================================
+\section{The Gauss map and the second fundamental form}
+\label{surfaces:sec:second}
+% =====================================================================
+
+The first fundamental form sees only the tangent planes, one at a time;
+it cannot tell a plane from a cylinder. To see how the surface bends we
+follow, as for curves, how a unit vector attached to the surface turns:
+the unit normal.
+
+\begin{definition}[Orientation, Gauss map]
+\label{surfaces:def:gauss-map}
+An \emph{orientation} of a surface $S$ is a continuous choice of unit
+normal $\Nsurf:S\to S^2$, $\Nsurf(p)\perp T_pS$. A surface with an
+orientation is \emph{oriented}, and $\Nsurf$ is its \emph{Gauss map}.
+\end{definition}
+
+Every parametrisation $\sigma$ orients its image by
+$\Nsurf=\sigma_u\cross\sigma_v/\norm{\sigma_u\cross\sigma_v}$. All the
+definitions below are local, so we may always work in one
+parametrisation; changing the orientation changes the sign of
+$\Nsurf$, and we shall see what it does to each quantity. Not every
+surface can be oriented as a whole: the M\"obius band cannot
+(\cref{ch:integration}).
+
+How does the normal change as we move on the surface? Differentiate
+$\Nsurf$ along a curve $\gamma$ in $S$: since $\norm\Nsurf=1$, the
+derivative $(\Nsurf\circ\gamma)'$ is orthogonal to $\Nsurf$
+(\cref{curves:lem:constant-norm}), so it lies in the tangent plane.
+
+\begin{definition}[Shape operator]
+\label{surfaces:def:shape}
+Let $S$ be an oriented surface and $p\in S$. The \emph{shape operator}
+(or \emph{Weingarten map}) is the linear map $W_p:T_pS\to T_pS$
+defined by
+\[
+  W_p(\gamma'(0))=-(\Nsurf\circ\gamma)'(0)
+\]
+for every smooth curve $\gamma$ in $S$ with $\gamma(0)=p$. In a
+parametrisation, $W(\sigma_u)=-\Nsurf_u$ and $W(\sigma_v)=-\Nsurf_v$,
+where $\Nsurf_u=\partial(\Nsurf\circ\sigma)/\partial u$.
+\end{definition}
+
+The definition needs a check: the right-hand side must depend only on
+$\gamma'(0)$, and linearly. Writing $\gamma=\sigma(u(t),v(t))$, the
+chain rule gives $(\Nsurf\circ\gamma)'(0)=u'(0)\Nsurf_u+v'(0)\Nsurf_v$,
+which depends only on $\gamma'(0)=u'(0)\sigma_u+v'(0)\sigma_v$, and
+linearly. The minus sign is a convention that makes the sphere's
+curvatures positive for the outward normal (\cref{surfaces:ex:sphere}).
+
+\begin{proposition}[The shape operator is self-adjoint]
+\label{surfaces:prop:self-adjoint}
+$W_p(w_1)\dotp w_2=w_1\dotp W_p(w_2)$ for all $w_1,w_2\in T_pS$. In a
+parametrisation,
+\[
+  W(\sigma_u)\dotp\sigma_u=\sigma_{uu}\dotp\Nsurf,\quad
+  W(\sigma_u)\dotp\sigma_v=W(\sigma_v)\dotp\sigma_u
+  =\sigma_{uv}\dotp\Nsurf,\quad
+  W(\sigma_v)\dotp\sigma_v=\sigma_{vv}\dotp\Nsurf .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the key identity.} Differentiate $\Nsurf\dotp\sigma_u=0$
+(the normal is orthogonal to the tangent plane) with respect to $u$ and
+to $v$:
+\[
+  \Nsurf_u\dotp\sigma_u+\Nsurf\dotp\sigma_{uu}=0,\qquad
+  \Nsurf_v\dotp\sigma_u+\Nsurf\dotp\sigma_{uv}=0 .
+\]
+Likewise from $\Nsurf\dotp\sigma_v=0$: $\Nsurf_u\dotp\sigma_v
++\Nsurf\dotp\sigma_{vu}=0$ and $\Nsurf_v\dotp\sigma_v
++\Nsurf\dotp\sigma_{vv}=0$.
+
+\emph{Step 2: read off.} With $W(\sigma_u)=-\Nsurf_u$ and
+$W(\sigma_v)=-\Nsurf_v$, these four equations are the four formulas.
+The middle ones are equal because $\sigma_{uv}=\sigma_{vu}$.
+
+\emph{Step 3: self-adjointness.} Both sides of
+$W(w_1)\dotp w_2=w_1\dotp W(w_2)$ are bilinear in $(w_1,w_2)$, and
+Step~2 shows that they agree on the basis vectors $\sigma_u,\sigma_v$.
+\end{proof}
+
+The symmetry comes from the equality of mixed partial derivatives:
+behind the self-adjointness of $W$ is $\sigma_{uv}=\sigma_{vu}$.
+
+\begin{definition}[Second fundamental form]
+\label{surfaces:def:second}
+The \emph{second fundamental form} of the oriented surface $S$ at $p$
+is the symmetric bilinear form $\mathrm{II}_p(w_1,w_2)=W_p(w_1)\dotp
+w_2$ on $T_pS$. In a parametrisation its coefficients are
+\[
+  L=\sigma_{uu}\dotp\Nsurf,\qquad M=\sigma_{uv}\dotp\Nsurf,\qquad
+  N=\sigma_{vv}\dotp\Nsurf ,
+\]
+so that $\mathrm{II}(a\sigma_u+b\sigma_v,a\sigma_u+b\sigma_v)
+=La^2+2Mab+Nb^2$.
+\end{definition}
+
+(The coefficient $N$ should not be confused with the normal vector
+$\Nsurf$, set in bold.) The second fundamental form measures how fast
+the surface leaves its tangent plane. Indeed, by Taylor's formula,
+\[
+  \sigma(u_0+a,v_0+b)-\sigma(u_0,v_0)
+  =a\sigma_u+b\sigma_v+\tfrac12(a^2\sigma_{uu}+2ab\sigma_{uv}
+  +b^2\sigma_{vv})+O(\norm{(a,b)}^3),
+\]
+and the height of this point above the tangent plane, its dot product
+with $\Nsurf$, is
+\begin{equation}
+\label{surfaces:eq:height}
+  \tfrac12(La^2+2Mab+Nb^2)+O(\norm{(a,b)}^3) .
+\end{equation}
+So, to second order, the surface is the graph over its tangent plane
+of the quadratic form $\frac12\mathrm{II}$.
+
+\begin{example}[Planes, spheres and cylinders]
+\label{surfaces:ex:sphere}
+\leavevmode
+\begin{enumerate}
+  \item On a plane $\Nsurf$ is constant, so $W=0$ and $\mathrm{II}=0$.
+  \item On the sphere of radius $r$ centred at $0$, with the outward
+        normal $\Nsurf(p)=p/r$: along a curve,
+        $(\Nsurf\circ\gamma)'=\gamma'/r$, so $W=-\frac1r\id$. With the
+        inward normal, $W=\frac1r\id$. (The sign convention of
+        \cref{surfaces:def:shape} gives positive curvatures for the
+        normal pointing to the side the surface bends towards.)
+  \item On the cylinder $\sigma(u,v)=(\cos u,\sin u,v)$ with
+        $\Nsurf=(\cos u,\sin u,0)$ (outward), $\Nsurf_u=\sigma_u$ and
+        $\Nsurf_v=0$: $W(\sigma_u)=-\sigma_u$ and $W(\sigma_v)=0$. The
+        surface bends around the circles and not along the rulings.
+\end{enumerate}
+\end{example}
+
+% =====================================================================
+\section{Normal curvature and principal curvatures}
+\label{surfaces:sec:principal}
+% =====================================================================
+
+A curve drawn on a surface must bend at least as the surface does. Its
+acceleration splits into a part tangent to the surface (the curve
+turning within the surface) and a part normal to it (the curve forced
+to bend because the surface bends). The second part is the same for all
+curves with the same velocity.
+
+\begin{proposition}[Normal curvature]
+\label{surfaces:prop:normal-curvature}
+Let $\gamma$ be a unit-speed curve on an oriented surface $S$. Then
+\[
+  \gamma''\dotp\Nsurf=\mathrm{II}(\gamma',\gamma') .
+\]
+This number, the \emph{normal curvature} $\kappa_n$ of $\gamma$, depends
+only on the unit tangent vector $w=\gamma'$; we write
+$\kappa_n(w)=\mathrm{II}(w,w)$. If $\kappa>0$ and $\phi$ is the angle
+between $\Nc$ and $\Nsurf$, then $\kappa_n=\kappa\cos\phi$ (Meusnier's
+theorem).
+\end{proposition}
+
+\begin{proof}
+Differentiate $\gamma'\dotp(\Nsurf\circ\gamma)=0$ (the velocity is
+tangent): $\gamma''\dotp\Nsurf+\gamma'\dotp(\Nsurf\circ\gamma)'=0$. By
+definition $(\Nsurf\circ\gamma)'=-W(\gamma')$, so
+$\gamma''\dotp\Nsurf=\gamma'\dotp W(\gamma')=\mathrm{II}(\gamma',
+\gamma')$. Finally $\gamma''=\kappa\Nc$ and
+$\Nc\dotp\Nsurf=\cos\phi$.
+\end{proof}
+
+For example, every curve on the unit sphere with the inward normal has
+$\kappa_n=1$; Meusnier's formula $\kappa\cos\phi=1$ gives back
+$\kappa\ge1$ (\cref{curves:exr:sphere}).
+
+The normal curvature in the direction $w$ is the curvature of the
+\emph{normal section}: the curve cut on $S$ by the plane through $p$
+spanned by $w$ and $\Nsurf(p)$. As $w$ turns around in the tangent
+plane, how does $\kappa_n(w)$ vary? This is a question about a
+quadratic form on the unit circle, answered by diagonalising the
+self-adjoint operator $W_p$ in an orthonormal basis
+(\linalg{Theorem~10.8}, the real spectral theorem).
+
+\begin{definition}[Principal, Gaussian and mean curvatures]
+\label{surfaces:def:principal}
+The eigenvalues $\kappa_1\ge\kappa_2$ of the shape operator $W_p$ are
+the \emph{principal curvatures} of $S$ at $p$, and orthonormal
+eigenvectors $e_1,e_2$ are \emph{principal directions}. The
+\emph{Gaussian curvature} and the \emph{mean curvature} are
+\[
+  K=\det W_p=\kappa_1\kappa_2,\qquad H=\tfrac12\tr W_p
+  =\tfrac12(\kappa_1+\kappa_2).
+\]
+A point where $\kappa_1=\kappa_2$ is an \emph{umbilic}.
+\end{definition}
+
+Changing the orientation changes $W$ to $-W$: the principal curvatures
+and $H$ change sign, but $K=\kappa_1\kappa_2$ does not. So the Gaussian
+curvature is defined even on surfaces that cannot be oriented.
+
+\begin{theorem}[Euler's formula]
+\label{surfaces:thm:euler}
+If $w=\cos\alpha\,e_1+\sin\alpha\,e_2$ is the unit tangent vector at
+angle $\alpha$ from the first principal direction, then
+\[
+  \kappa_n(w)=\kappa_1\cos^2\alpha+\kappa_2\sin^2\alpha .
+\]
+In particular $\kappa_1$ and $\kappa_2$ are the largest and the
+smallest normal curvatures at $p$.
+\end{theorem}
+
+\begin{proof}
+$W(w)=\kappa_1\cos\alpha\,e_1+\kappa_2\sin\alpha\,e_2$, and its dot
+product with $w$ is $\kappa_1\cos^2\alpha+\kappa_2\sin^2\alpha$ because
+$e_1,e_2$ are orthonormal. This is a weighted average of $\kappa_1$ and
+$\kappa_2$ with weights $\cos^2\alpha$ and $\sin^2\alpha$ adding up to
+$1$, so it lies between $\kappa_2$ and $\kappa_1$, with the extremes at
+$\alpha=0$ and $\alpha=\pi/2$.
+\end{proof}
+
+In a parametrisation, the matrix of $W$ in the (non-orthonormal) basis
+$(\sigma_u,\sigma_v)$ is obtained as follows. If
+$W(\sigma_u)=a_{11}\sigma_u+a_{21}\sigma_v$ and
+$W(\sigma_v)=a_{12}\sigma_u+a_{22}\sigma_v$, taking dot products with
+$\sigma_u$ and $\sigma_v$ and using \cref{surfaces:prop:self-adjoint}
+gives
+\begin{equation}
+\label{surfaces:eq:weingarten}
+  \begin{pmatrix}L&M\\M&N\end{pmatrix}
+  =\begin{pmatrix}E&F\\F&G\end{pmatrix}
+   \begin{pmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{pmatrix},
+  \quad\text{so}\quad
+  \mathcal W=\begin{pmatrix}E&F\\F&G\end{pmatrix}^{-1}
+  \begin{pmatrix}L&M\\M&N\end{pmatrix}.
+\end{equation}
+The determinant and the trace of a linear map can be computed in any
+basis, so
+\begin{equation}
+\label{surfaces:eq:K-H}
+  K=\frac{LN-M^2}{EG-F^2},\qquad
+  H=\frac{EN-2FM+GL}{2(EG-F^2)} .
+\end{equation}
+
+\begin{example}[The saddle]
+\label{surfaces:ex:saddle}
+For the graph $\sigma(u,v)=(u,v,uv)$ at the origin: $\sigma_u=(1,0,v)$,
+$\sigma_v=(0,1,u)$, $\sigma_{uu}=\sigma_{vv}=0$, $\sigma_{uv}=(0,0,1)$,
+and $\Nsurf=(-v,-u,1)/\sqrt{1+u^2+v^2}$. At $(0,0)$: $E=G=1$, $F=0$,
+$L=N=0$, $M=1$. So $\mathcal W=\begin{psmallmatrix}0&1\\1&0
+\end{psmallmatrix}$, with eigenvalues $\kappa_1=1$, $\kappa_2=-1$ and
+principal directions $(1,1,0)/\sqrt2$ and $(1,-1,0)/\sqrt2$. Thus
+$K=-1$, $H=0$. Along the diagonal $u=v$ the surface is the parabola
+$z=u^2$, bending up; along $u=-v$ it is $z=-u^2$, bending down
+(\cref{surfaces:fig:saddle}).
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[name=s,width=7.6cm,height=6.6cm,view={10}{30},
+      axis lines=none,colormap/cool,xmin=-1,xmax=1,ymin=-1,ymax=1,
+      zmin=-1,zmax=1.2]
+    \addplot3[surf,shader=faceted interp,opacity=0.55,
+      domain=-1:1,y domain=-1:1,samples=17] {x*y};
+    \addplot3[very thick,red!70!black,domain=-1:1,samples=40,samples y=0]
+      ({x},{x},{x*x});
+    \addplot3[very thick,green!50!black,domain=-1:1,samples=40,samples y=0]
+      ({x},{-x},{-x*x});
+    \addplot3[->,very thick] coordinates {(0,0,0) (0,0,0.9)};
+    \node at (axis cs:0.08,0,1.0) {$\Nsurf$};
+  \end{axis}
+  \begin{axis}[at={($(s.east)+(0.8cm,0)$)},anchor=west,width=6.6cm,
+      height=4.8cm,axis lines=left,xmin=0,xmax=3.1416,ymin=-1.2,
+      ymax=1.2,xtick={0,0.7854,1.5708,2.3562,3.1416},
+      xticklabels={$0$,$\frac\pi4$,$\frac\pi2$,$\frac{3\pi}4$,$\pi$},
+      ytick={-1,0,1},xlabel={angle $\beta$ of $w$ from the $u$-axis},
+      ylabel={$\kappa_n(w)$},ymajorgrids]
+    \addplot[very thick,blue!70!black,domain=0:pi,samples=100]
+      {sin(deg(2*x))};
+  \end{axis}
+\end{tikzpicture}
+\caption{Left: the saddle $z=uv$ of \cref{surfaces:ex:saddle}, with its
+two normal sections through the principal directions at the origin:
+the parabola $z=u^2$ along $u=v$ (red, $\kappa_n=1$) and $z=-u^2$ along
+$u=-v$ (green, $\kappa_n=-1$). Right: the normal curvature in the
+direction $w=(\cos\beta,\sin\beta)$, equal to $\mathrm{II}(w,w)
+=2\cos\beta\sin\beta=\sin2\beta$. This is Euler's formula
+$\kappa_1\cos^2\alpha+\kappa_2\sin^2\alpha$ with $\alpha=\beta-\pi/4$,
+the angle from the first principal direction.}
+\label{surfaces:fig:saddle}
+\end{figure}
+
+\begin{proposition}[The sign of $K$]
+\label{surfaces:prop:sign-K}
+Let $p\in S$ and let $\sigma$ be a parametrisation with $\sigma(0,0)=p$.
+\begin{enumerate}
+  \item If $K(p)>0$, there is a neighbourhood of $p$ in $S$ that lies
+        on one side of the tangent plane, touching it only at $p$.
+  \item If $K(p)<0$, every neighbourhood of $p$ in $S$ has points on
+        both sides of the tangent plane.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By \eqref{surfaces:eq:height}, the height of $\sigma(a,b)$ above the
+tangent plane is $h(a,b)=\frac12q(a,b)+R(a,b)$, with $q(a,b)=La^2+2Mab
++Nb^2$ and $\abs{R(a,b)}\le C\norm{(a,b)}^3$ for $\norm{(a,b)}$ small.
+By \eqref{surfaces:eq:K-H}, $K$ has the sign of $LN-M^2$, the
+determinant of $q$.
+
+(i) If $LN-M^2>0$, then $q$ is definite (both eigenvalues of
+$\begin{psmallmatrix}L&M\\M&N\end{psmallmatrix}$ have the same sign);
+replacing $\Nsurf$ by $-\Nsurf$ if necessary, it is positive definite.
+Let $m>0$ be the minimum of $q$ on the unit circle; by homogeneity
+$q(a,b)\ge m\norm{(a,b)}^2$. Then $h(a,b)\ge(\frac m2-C\norm{(a,b)})
+\norm{(a,b)}^2>0$ for $0<\norm{(a,b)}<m/(2C)$. The image of this small
+disc is a neighbourhood of $p$ in $S$, because $\sigma$ is a
+homeomorphism onto an open subset of $S$.
+
+(ii) If $LN-M^2<0$, $q$ takes both signs: there are unit vectors $e,e'$
+with $q(e)=\mu>0$ and $q(e')=\mu'<0$. Then
+$h(te)=\frac12t^2\mu+O(t^3)>0$ and $h(te')<0$ for small $t\neq0$, and
+$\sigma(te)$, $\sigma(te')$ tend to $p$ as $t\to0$.
+\end{proof}
+
+Points with $K>0$ are called \emph{elliptic} (the surface looks like a
+cap), points with $K<0$ \emph{hyperbolic} (it looks like a saddle).
+When $K=0$, the second order does not decide: a plane, a cylinder, and
+the monkey saddle $z=u^3-3uv^2$ at the origin all have $K=0$.
+
+\begin{example}[The torus]
+\label{surfaces:ex:torus}
+Rotate the circle of radius $r$ centred at $(R,0,0)$ in the $xz$-plane,
+with $R>r>0$, about the $z$-axis:
+\[
+  \sigma(u,v)=\bigl((R+r\cos v)\cos u,(R+r\cos v)\sin u,r\sin v\bigr).
+\]
+A computation (\cref{surfaces:exr:revolution}) gives $E=(R+r\cos v)^2$,
+$F=0$, $G=r^2$, and, with the outward normal,
+$L=-(R+r\cos v)\cos v$, $M=0$, $N=-r$. Hence
+\[
+  K=\frac{\cos v}{r(R+r\cos v)} .
+\]
+The outer half ($\cos v>0$) is elliptic, the inner half, facing the
+hole, is hyperbolic, and the top and bottom circles $v=\pm\pi/2$ have
+$K=0$ (\cref{surfaces:fig:torus}).
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[width=10cm,height=7cm,view={20}{40},axis lines=none,
+      colormap={bwr}{rgb255=(40,70,200) rgb255=(235,235,235)
+        rgb255=(200,40,40)},colorbar,point meta min=-1,point meta max=1,
+      colorbar style={width=0.25cm,ytick={-1,0,1},
+        title={$K$},title style={font=\small}},
+      xmin=-3,xmax=3,ymin=-3,ymax=3,zmin=-1.5,zmax=1.5,z buffer=sort]
+    \addplot3[surf,shader=faceted interp,draw=black!30,line width=0.1pt,
+      point meta=\thisrow{K}] table {figures/surfaces-torus.dat};
+  \end{axis}
+\end{tikzpicture}
+\caption{The torus of \cref{surfaces:ex:torus} with $R=2$, $r=1$,
+coloured by its Gaussian curvature $K=\cos v/(2+\cos v)$ (data computed
+by \texttt{tools/surfaces\_data.py}). The outer half is red
+($K>0$, at most $\frac13$), the inner half blue ($K<0$, down to $-1$ on
+the innermost circle), and $K=0$ on the top and bottom circles.}
+\label{surfaces:fig:torus}
+\end{figure}
+
+% =====================================================================
+\section{The Theorema Egregium}
+\label{surfaces:sec:egregium}
+% =====================================================================
+
+The formula $K=(LN-M^2)/(EG-F^2)$ involves the second fundamental form,
+which depends on how the surface sits in space: on its normal. Gauss
+found, to his own surprise, that the numerator $LN-M^2$ can be
+expressed through $E,F,G$ and their derivatives alone. So $K$ is an
+\emph{intrinsic} quantity: it is unchanged by any bending that
+preserves lengths.
+
+The plan of the proof is simple. We express the second derivatives of
+$\sigma$ in the moving basis $(\sigma_u,\sigma_v,\Nsurf)$. Their
+tangential coefficients turn out to depend only on $E,F,G$; their
+normal coefficients are $L,M,N$. Then we use that third derivatives
+commute, $(\sigma_{uu})_v=(\sigma_{uv})_u$. Comparing the two sides
+produces an equation in which $LN-M^2$ appears next to terms built from
+$E,F,G$ only.
+
+\begin{definition}[Christoffel symbols]
+\label{surfaces:def:christoffel}
+Let $\sigma:U\to\R^3$ be a regular parametrisation with unit normal
+$\Nsurf$. The \emph{Christoffel symbols} $\Gamma^k_{ij}$ ($i,j,k\in
+\{1,2\}$, with $1$ standing for $u$ and $2$ for $v$) are the functions
+on $U$ defined by
+\begin{align*}
+  \sigma_{uu}&=\Gamma^1_{11}\sigma_u+\Gamma^2_{11}\sigma_v+L\Nsurf,\\
+  \sigma_{uv}&=\Gamma^1_{12}\sigma_u+\Gamma^2_{12}\sigma_v+M\Nsurf,\\
+  \sigma_{vv}&=\Gamma^1_{22}\sigma_u+\Gamma^2_{22}\sigma_v+N\Nsurf,
+\end{align*}
+and $\Gamma^k_{21}=\Gamma^k_{12}$.
+\end{definition}
+
+The decompositions exist and are unique because
+$(\sigma_u,\sigma_v,\Nsurf)$ is a basis of $\R^3$, and the normal
+coefficients are $\sigma_{uu}\dotp\Nsurf=L$, etc.
+
+\begin{lemma}[The Christoffel symbols are intrinsic]
+\label{surfaces:lem:christoffel}
+The Christoffel symbols are determined by $E,F,G$ and their first
+partial derivatives:
+\[
+  \begin{pmatrix}E&F\\F&G\end{pmatrix}
+  \begin{pmatrix}\Gamma^1_{11}\\ \Gamma^2_{11}\end{pmatrix}
+  =\begin{pmatrix}\tfrac12E_u\\ F_u-\tfrac12E_v\end{pmatrix},\quad
+  \begin{pmatrix}E&F\\F&G\end{pmatrix}
+  \begin{pmatrix}\Gamma^1_{12}\\ \Gamma^2_{12}\end{pmatrix}
+  =\begin{pmatrix}\tfrac12E_v\\ \tfrac12G_u\end{pmatrix},
+\]
+\[
+  \begin{pmatrix}E&F\\F&G\end{pmatrix}
+  \begin{pmatrix}\Gamma^1_{22}\\ \Gamma^2_{22}\end{pmatrix}
+  =\begin{pmatrix}F_v-\tfrac12G_u\\ \tfrac12G_v\end{pmatrix}.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: dot products of second derivatives with first
+derivatives.} Differentiate the definitions of $E,F,G$:
+\begin{align*}
+  E_u&=2\sigma_{uu}\dotp\sigma_u, & E_v&=2\sigma_{uv}\dotp\sigma_u,\\
+  G_u&=2\sigma_{uv}\dotp\sigma_v, & G_v&=2\sigma_{vv}\dotp\sigma_v,\\
+  F_u&=\sigma_{uu}\dotp\sigma_v+\sigma_u\dotp\sigma_{uv}, &
+  F_v&=\sigma_{uv}\dotp\sigma_v+\sigma_u\dotp\sigma_{vv}.
+\end{align*}
+Hence $\sigma_{uu}\dotp\sigma_u=\frac12E_u$,
+$\sigma_{uu}\dotp\sigma_v=F_u-\frac12E_v$,
+$\sigma_{uv}\dotp\sigma_u=\frac12E_v$,
+$\sigma_{uv}\dotp\sigma_v=\frac12G_u$,
+$\sigma_{vv}\dotp\sigma_u=F_v-\frac12G_u$ and
+$\sigma_{vv}\dotp\sigma_v=\frac12G_v$: all six dot products are
+expressed through $E,F,G$.
+
+\emph{Step 2: solve.} Take the dot product of the first equation of
+\cref{surfaces:def:christoffel} with $\sigma_u$ and with $\sigma_v$
+($\Nsurf$ drops out):
+$E\Gamma^1_{11}+F\Gamma^2_{11}=\sigma_{uu}\dotp\sigma_u$ and
+$F\Gamma^1_{11}+G\Gamma^2_{11}=\sigma_{uu}\dotp\sigma_v$. With Step~1
+this is the first system; the other two are obtained in the same way.
+The matrix is invertible ($EG-F^2>0$), so the systems determine the
+$\Gamma^k_{ij}$.
+\end{proof}
+
+\begin{theorem}[Gauss's equation]
+\label{surfaces:thm:gauss-equation}
+For every regular parametrisation,
+\[
+  EK=(\Gamma^2_{11})_v-(\Gamma^2_{12})_u+\Gamma^1_{11}\Gamma^2_{12}
+  +\Gamma^2_{11}\Gamma^2_{22}-\Gamma^1_{12}\Gamma^2_{11}
+  -(\Gamma^2_{12})^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the derivatives of the normal.} By
+\eqref{surfaces:eq:weingarten}, $\Nsurf_u=-W(\sigma_u)
+=-a_{11}\sigma_u-a_{21}\sigma_v$ and
+$\Nsurf_v=-a_{12}\sigma_u-a_{22}\sigma_v$, where
+$(a_{ij})=\begin{psmallmatrix}E&F\\F&G\end{psmallmatrix}^{-1}
+\begin{psmallmatrix}L&M\\M&N\end{psmallmatrix}$. Using the inverse
+$\frac1\Delta\begin{psmallmatrix}G&-F\\-F&E\end{psmallmatrix}$, with
+$\Delta=EG-F^2$, the second row is
+\[
+  a_{21}=\frac{EM-FL}\Delta,\qquad a_{22}=\frac{EN-FM}\Delta .
+\]
+So the $\sigma_v$-coefficient of $\Nsurf_u$ is $-a_{21}$ and that of
+$\Nsurf_v$ is $-a_{22}$.
+
+\emph{Step 2: differentiate $\sigma_{uu}$ with respect to $v$.} From
+\cref{surfaces:def:christoffel},
+\[
+  (\sigma_{uu})_v=(\Gamma^1_{11})_v\sigma_u+\Gamma^1_{11}\sigma_{uv}
+  +(\Gamma^2_{11})_v\sigma_v+\Gamma^2_{11}\sigma_{vv}+L_v\Nsurf
+  +L\Nsurf_v .
+\]
+We keep only the coefficient of $\sigma_v$ when everything is expanded
+in the basis $(\sigma_u,\sigma_v,\Nsurf)$: $\sigma_{uv}$ contributes
+$\Gamma^2_{12}$, $\sigma_{vv}$ contributes $\Gamma^2_{22}$, and
+$\Nsurf_v$ contributes $-a_{22}$. So the coefficient of $\sigma_v$ is
+\[
+  \Gamma^1_{11}\Gamma^2_{12}+(\Gamma^2_{11})_v+\Gamma^2_{11}
+  \Gamma^2_{22}-La_{22} .
+\]
+
+\emph{Step 3: differentiate $\sigma_{uv}$ with respect to $u$.}
+Similarly,
+\[
+  (\sigma_{uv})_u=(\Gamma^1_{12})_u\sigma_u+\Gamma^1_{12}\sigma_{uu}
+  +(\Gamma^2_{12})_u\sigma_v+\Gamma^2_{12}\sigma_{uv}+M_u\Nsurf
+  +M\Nsurf_u ,
+\]
+whose coefficient of $\sigma_v$ is
+\[
+  \Gamma^1_{12}\Gamma^2_{11}+(\Gamma^2_{12})_u+(\Gamma^2_{12})^2
+  -Ma_{21} .
+\]
+
+\emph{Step 4: compare.} Since $\sigma$ is smooth,
+$(\sigma_{uu})_v=(\sigma_{uv})_u$, and the coefficients of $\sigma_v$
+are equal. Moving the $\Gamma$ terms to one side,
+\[
+  (\Gamma^2_{11})_v-(\Gamma^2_{12})_u+\Gamma^1_{11}\Gamma^2_{12}
+  +\Gamma^2_{11}\Gamma^2_{22}-\Gamma^1_{12}\Gamma^2_{11}
+  -(\Gamma^2_{12})^2=La_{22}-Ma_{21} .
+\]
+
+\emph{Step 5: the right-hand side is $EK$.} By Step~1,
+\[
+  La_{22}-Ma_{21}=\frac{L(EN-FM)-M(EM-FL)}\Delta
+  =\frac{E(LN-M^2)}\Delta=EK
+\]
+by \eqref{surfaces:eq:K-H}.
+\end{proof}
+
+\begin{theorem}[Theorema Egregium]
+\label{surfaces:thm:egregium}
+The Gaussian curvature of a surface is determined by the first
+fundamental form and its first and second derivatives. In particular,
+if two parametrisations $\sigma$ and $\tilde\sigma$ on the same open
+set $U$ have the same first fundamental form, then $K\circ\sigma=\tilde
+K\circ\tilde\sigma$ on $U$: local isometries preserve the Gaussian
+curvature.
+\end{theorem}
+
+\begin{proof}
+In \cref{surfaces:thm:gauss-equation}, divide by $E>0$. The right-hand
+side involves only the Christoffel symbols and their first derivatives,
+which by \cref{surfaces:lem:christoffel} depend only on $E,F,G$ and
+their first and second derivatives.
+\end{proof}
+
+\begin{intuition}
+Why should this be true? The normal and the second fundamental form
+depend on how the surface sits in space; the theorem says that a
+certain combination of them does not. The combination is the
+determinant: bending a sheet of paper into a cylinder makes one
+principal curvature non-zero, but the other stays $0$, and the product
+$K$ stays $0$. The deeper reason, which we shall reach in
+\cref{ch:curvature}, is that $K$ measures something an inhabitant can
+detect: carrying a vector around a small loop without turning it, she
+finds it rotated by the integral of $K$ over the enclosed region; and
+the circumference of a small geodesic circle of radius $\rho$ is
+$2\pi\rho-\frac\pi3K\rho^3+O(\rho^4)$ instead of $2\pi\rho$.
+\end{intuition}
+
+\begin{corollary}[No perfect maps]
+\label{surfaces:cor:maps}
+No open piece of the sphere is locally isometric to an open piece of
+the plane.
+\end{corollary}
+
+\begin{proof}
+A sphere of radius $r$ has $K=1/r^2$ everywhere (by
+\cref{surfaces:ex:sphere}, $W=\pm\frac1r\id$), the plane has $K=0$,
+and local isometries preserve $K$.
+\end{proof}
+
+Every map of the Earth distorts some lengths. Cartographers choose
+which properties to keep: angles (Mercator's projection, conformal) or
+areas (Lambert's projection, equal-area), but never all lengths.
+
+\begin{mlthread}[Curvature of meshes]
+Geometry processing and geometric deep learning work with surfaces
+given as triangle meshes. At a vertex, the \emph{angle defect}
+$2\pi-\sum\theta_j$, where the $\theta_j$ are the angles at that vertex
+of the triangles around it, is a discrete version of $\int K$ over a
+small region around the vertex: it vanishes for a flat or a rolled-up
+piece of mesh and is positive at the tip of a cone. It uses only the
+edge lengths, hence is intrinsic, in the spirit of the Theorema
+Egregium. Discrete curvatures of this kind are standard input features
+of mesh neural networks; we come back to them with the Gauss--Bonnet
+theorem in \cref{ch:curvature} and the discrete Laplacian in
+\cref{ch:laplacian}.
+\end{mlthread}
+
+\begin{sources}
+\textbf{Pressley.} Chapters~4--8 (surfaces, first and second
+fundamental forms, curvatures) and Section~10.2 (the Theorema
+Egregium, through the same Gauss equation). \textbf{Tapp.}
+Chapter~3, Chapter~4 and Chapter~5, Section~3 (Gauss's remarkable
+theorem). \textbf{Araújo.} Chapter~2; Sections~3.1--3.2 and~4.1--4.2.
+\textbf{Kobayashi.} Sections~2.1--2.3; Sections~2.4--2.6 give the
+proof by moving frames and differential forms, which we meet in
+\cref{ch:forms}. \textbf{Needham.} Act~I, Chapter~2, and Act~III,
+Chapters~10--15, give the geometric meaning of the shape operator and
+an illuminating geometric proof of the Theorema Egregium (Act~IV,
+Chapter~25).
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A surface is covered by regular parametrisations that are
+        homeomorphisms onto open pieces; changes of parameters are
+        smooth with smooth inverses.
+  \item The first fundamental form $E\,\de u^2+2F\,\de u\,\de v
+        +G\,\de v^2$ gives lengths, angles and areas.
+  \item The shape operator $W=-\de\Nsurf$ is self-adjoint; the second
+        fundamental form $\mathrm{II}(w,w)=W(w)\dotp w$ is the normal
+        curvature, and to second order the surface is the graph of
+        $\frac12\mathrm{II}$ over its tangent plane.
+  \item The principal curvatures are the eigenvalues of $W$;
+        $K=\kappa_1\kappa_2=(LN-M^2)/(EG-F^2)$ and
+        $H=\frac12(\kappa_1+\kappa_2)$. The sign of $K$ decides between
+        caps and saddles.
+  \item Theorema Egregium: $K$ depends only on $E,F,G$ and their
+        derivatives, so it is invariant under local isometries.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+
+\begin{exercise}[A figure eight]
+\label{surfaces:exr:figure-eight}
+Let $c:\left]-\pi,\pi\right[\to\R^2$, $c(t)=(\sin2t,\sin t)$, and
+$\sigma(t,v)=(\sin2t,\sin t,v)$ on $U=\left]-\pi,\pi\right[\times\R$.
+Show that $\sigma$ is an injective regular parametrisation, but not a
+homeomorphism onto its image. (Near the origin, the image looks like
+two planes crossing along the $z$-axis; one can show that it is not a
+surface.)
+\hint{Look at points near $(0,0,0)$ coming from parameters $t$ near
+$\pm\pi$.}
+\end{exercise}
+
+\begin{exercise}[Surfaces of revolution]
+\label{surfaces:exr:revolution}
+Let $(f(v),g(v))$, $v\in I$, be a unit-speed plane curve with $f>0$,
+and $\sigma(u,v)=(f(v)\cos u,f(v)\sin u,g(v))$.
+\begin{enumerate}
+  \item Show that $E=f^2$, $F=0$, $G=1$.
+  \item With $\Nsurf=\sigma_u\cross\sigma_v/\norm{\sigma_u\cross
+        \sigma_v}$, show that $L=-fg'$, $M=0$, $N=f''g'-f'g''$, and
+        that $K=-f''/f$.
+  \item Recover the curvature of the torus of
+        \cref{surfaces:ex:torus}.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Curvature of a graph]
+\label{surfaces:exr:graph}
+Show that the graph of a smooth function $f(u,v)$ has
+\[
+  K=\frac{f_{uu}f_{vv}-f_{uv}^2}{(1+f_u^2+f_v^2)^2} .
+\]
+At a critical point of $f$, what is the relation between $K$ and the
+Hessian of $f$?
+\end{exercise}
+
+\begin{exercise}[Catenoid and helicoid]
+\label{surfaces:exr:catenoid}
+Let $\sigma(u,v)=(\cosh v\cos u,\cosh v\sin u,v)$ (the catenoid) and
+$\tilde\sigma(u,v)=(\sinh v\cos u,\sinh v\sin u,u)$ (the helicoid), on
+$U=\left]0,2\pi\right[\times\R$.
+\begin{enumerate}
+  \item Show that they have the same first fundamental form.
+  \item Compute $K$ for both, and check the Theorema Egregium.
+  \item Show that both have $H=0$ (they are \emph{minimal surfaces}),
+        and that the second fundamental forms differ.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Only planes and spheres are all umbilic]
+\label{surfaces:exr:umbilic}
+Let $\sigma:U\to\R^3$ be a regular parametrisation on a connected open
+set $U$ such that every point is an umbilic: $W=\lambda\id$ for a
+function $\lambda$ on $U$. Show that $\lambda$ is constant, and that
+$\sigma(U)$ is contained in a plane if $\lambda=0$ and in a sphere of
+radius $1/\abs\lambda$ otherwise.
+\hint{Differentiate $\Nsurf_u=-\lambda\sigma_u$ with respect to $v$
+and $\Nsurf_v=-\lambda\sigma_v$ with respect to $u$, then consider
+$\sigma+\Nsurf/\lambda$.}
+\end{exercise}
+
+\begin{exercise}[Area of a spherical cap]
+\label{surfaces:exr:cap}
+Using \cref{surfaces:ex:sphere-first}, compute the area of the part of
+the unit sphere above the latitude $\theta_0$. Deduce Archimedes'
+theorem: it equals the area of the corresponding part of the circumscribed
+cylinder $x^2+y^2=1$, $\sin\theta_0\le z\le1$.
+\end{exercise}
+
+\begin{exercise}[Normal curvature of a curve on a cylinder]
+\label{surfaces:exr:cylinder-curves}
+On the cylinder of radius $1$ with the outward normal, a unit-speed
+curve makes the angle $\alpha$ with the horizontal circles. Show that
+its normal curvature is $-\cos^2\alpha$. Which curves on the cylinder
+have $\kappa_n=0$, and which have $\kappa_n=-1$?
+\end{exercise}
+
+\begin{exercise}[Principal curvatures from a quadratic form]
+\label{surfaces:exr:quadric}
+Let $S$ be the graph of $f(u,v)=\frac12(au^2+2buv+cv^2)+O(3)$, that is,
+$f(0)=0$, $\nabla f(0)=0$ and Hessian
+$\begin{psmallmatrix}a&b\\b&c\end{psmallmatrix}$ at $0$. Show that at
+the origin, with the upward normal, the principal curvatures are the
+eigenvalues of the Hessian, and the principal directions are its
+eigenvectors.
+\end{exercise}
+
+\begin{exercise}[The pseudosphere]
+\label{surfaces:exr:pseudosphere}
+Using \cref{surfaces:exr:revolution}, find the surfaces of revolution
+with $K=-1$ generated by unit-speed curves with $f(v)=e^{-v}$, $v>0$.
+Describe the generating curve (the \emph{tractrix}): show that the
+segment of its tangent line between the point of contact and the
+$z$-axis has length $1$.
+\hint{$g'^2=1-f'^2$.}
+\end{exercise}

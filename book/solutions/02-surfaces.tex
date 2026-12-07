@@ -1,1 +1,198 @@
-% Solutions to the exercises of the chapter Surfaces in Space (not written yet)
+% Solutions to the exercises of Chapter 2: Surfaces in Space
+\solchapter{ch:surfaces}{Surfaces in Space}
+
+% ---------------------------------------------------------------------
+\solution{surfaces:exr:figure-eight}
+\emph{Regular.} $\sigma_t=(2\cos2t,\cos t,0)$ and $\sigma_v=(0,0,1)$.
+They are independent as soon as $(2\cos2t,\cos t)\neq0$. If $\cos t=0$
+then $t=\pm\pi/2$ and $\cos2t=-1\neq0$; so $c'(t)$ never vanishes.
+
+\emph{Injective.} It suffices that $c$ is injective. If $c(t_1)=c(t_2)$
+then $\sin t_1=\sin t_2$, so $t_2=t_1$ or $t_2=\pm\pi-t_1$ (the
+other solution of $\sin t=\sin t_1$ in $\left]-\pi,\pi\right[$). In the
+second case $\sin2t_2=\sin(\pm2\pi-2t_1)=-\sin2t_1$, and
+$\sin2t_1=\sin2t_2$ forces $\sin2t_1=0$, so $t_1\in\{0,\pm\pi/2\}$.
+For $t_1=\pm\pi/2$ we get $t_2=t_1$; for $t_1=0$ we get $t_2=\pm\pi$,
+which is not in the domain.
+
+\emph{Not a homeomorphism.} Let $t_n\to\pi$ with $t_n<\pi$. Then
+$\sigma(t_n,0)=(\sin2t_n,\sin t_n,0)\to(0,0,0)=\sigma(0,0)$, but
+$(t_n,0)$ does not tend to $(0,0)$. So $\sigma^{-1}$ is not continuous
+at the origin: points of the image close to the origin come from
+parameters far from $(0,0)$. The branch of the image through
+$\sigma(t,v)$ for $t$ near $\pm\pi$ approaches the branch through
+$t$ near $0$, and they cross along the $z$-axis.
+
+% ---------------------------------------------------------------------
+\solution{surfaces:exr:revolution}
+\begin{enumerate}
+  \item $\sigma_u=(-f\sin u,f\cos u,0)$ and
+        $\sigma_v=(f'\cos u,f'\sin u,g')$. Then $E=f^2$, $F=0$ and
+        $G=f'^2+g'^2=1$ (unit speed).
+  \item $\sigma_u\cross\sigma_v=(fg'\cos u,fg'\sin u,-ff')$, of norm
+        $f\sqrt{g'^2+f'^2}=f$, so $\Nsurf=(g'\cos u,g'\sin u,-f')$. With
+        $\sigma_{uu}=(-f\cos u,-f\sin u,0)$,
+        $\sigma_{uv}=(-f'\sin u,f'\cos u,0)$ and
+        $\sigma_{vv}=(f''\cos u,f''\sin u,g'')$:
+        \[
+          L=-fg',\qquad M=0,\qquad N=f''g'-f'g'' .
+        \]
+        By \eqref{surfaces:eq:K-H}, $K=LN/(EG)=-g'(f''g'-f'g'')/f$.
+        Differentiating $f'^2+g'^2=1$ gives $f'f''+g'g''=0$, so
+        $g'(f''g'-f'g'')=f''g'^2-f'(g'g'')=f''g'^2+f'^2f''=f''$, and
+        $K=-f''/f$.
+  \item The circle of radius $r$ centred at $(R,0)$, at unit speed, is
+        $(f(s),g(s))=(R+r\cos(s/r),r\sin(s/r))$, so
+        $f''=-\frac1r\cos(s/r)$ and $K=\cos(s/r)/(r(R+r\cos(s/r)))$.
+        With $v=s/r$ this is the formula of \cref{surfaces:ex:torus}.
+        (Here $\Nsurf=(\cos v\cos u,\cos v\sin u,\sin v)$, the outward
+        normal.)
+\end{enumerate}
+
+% ---------------------------------------------------------------------
+\solution{surfaces:exr:graph}
+With $\sigma=(u,v,f)$: $\sigma_u=(1,0,f_u)$, $\sigma_v=(0,1,f_v)$, so
+$E=1+f_u^2$, $F=f_uf_v$, $G=1+f_v^2$ and
+$D=EG-F^2=1+f_u^2+f_v^2$. The normal is
+$\Nsurf=(-f_u,-f_v,1)/\sqrt D$, and since $\sigma_{uu}=(0,0,f_{uu})$,
+etc., $L=f_{uu}/\sqrt D$, $M=f_{uv}/\sqrt D$, $N=f_{vv}/\sqrt D$. Hence
+\[
+  K=\frac{LN-M^2}{D}=\frac{(f_{uu}f_{vv}-f_{uv}^2)/D}{D}
+  =\frac{f_{uu}f_{vv}-f_{uv}^2}{(1+f_u^2+f_v^2)^2}.
+\]
+At a critical point $f_u=f_v=0$, so $K$ is the determinant of the
+Hessian of $f$. A non-degenerate local minimum or maximum of $f$ is an
+elliptic point, a non-degenerate saddle point a hyperbolic one.
+
+% ---------------------------------------------------------------------
+\solution{surfaces:exr:catenoid}
+\begin{enumerate}
+  \item Catenoid: $\sigma_u=(-\cosh v\sin u,\cosh v\cos u,0)$,
+        $\sigma_v=(\sinh v\cos u,\sinh v\sin u,1)$, so $E=\cosh^2v$,
+        $F=0$, $G=\sinh^2v+1=\cosh^2v$. Helicoid:
+        $\tilde\sigma_u=(-\sinh v\sin u,\sinh v\cos u,1)$,
+        $\tilde\sigma_v=(\cosh v\cos u,\cosh v\sin u,0)$, so
+        $\tilde E=\sinh^2v+1=\cosh^2v$, $\tilde F=0$,
+        $\tilde G=\cosh^2v$.
+  \item Catenoid: $\sigma_u\cross\sigma_v=\cosh v\,(\cos u,\sin u,
+        -\sinh v)$, of norm $\cosh^2v$, so
+        $\Nsurf=(\cos u,\sin u,-\sinh v)/\cosh v$. With
+        $\sigma_{uu}=(-\cosh v\cos u,-\cosh v\sin u,0)$,
+        $\sigma_{uv}=(-\sinh v\sin u,\sinh v\cos u,0)$,
+        $\sigma_{vv}=(\cosh v\cos u,\cosh v\sin u,0)$: $L=-1$, $M=0$,
+        $N=1$, and $K=-1/\cosh^4v$.
+
+        Helicoid: $\tilde\sigma_u\cross\tilde\sigma_v=\cosh v\,(-\sin u,
+        \cos u,-\sinh v)$, of norm $\cosh^2v$, so
+        $\tilde\Nsurf=(-\sin u,\cos u,-\sinh v)/\cosh v$. With
+        $\tilde\sigma_{uu}=(-\sinh v\cos u,-\sinh v\sin u,0)$,
+        $\tilde\sigma_{uv}=(-\cosh v\sin u,\cosh v\cos u,0)$,
+        $\tilde\sigma_{vv}=(\sinh v\cos u,\sinh v\sin u,0)$:
+        $\tilde L=0$, $\tilde M=1$, $\tilde N=0$, and
+        $\tilde K=-1/\cosh^4v$. The curvatures agree, as the Theorema
+        Egregium predicts.
+  \item By \eqref{surfaces:eq:K-H}, $H=(EN-2FM+GL)/(2(EG-F^2))$. For
+        the catenoid, $EN+GL=\cosh^2v-\cosh^2v=0$; for the helicoid,
+        $\tilde E\tilde N-2\tilde F\tilde M+\tilde G\tilde L=0$. Both
+        are minimal. The second fundamental forms are
+        $-\de u^2+\de v^2$ and $2\,\de u\,\de v$: different, although
+        the first fundamental forms are equal. (The principal directions
+        of the catenoid are the coordinate directions, those of the
+        helicoid are at $45^\circ$ from them.)
+\end{enumerate}
+
+% ---------------------------------------------------------------------
+\solution{surfaces:exr:umbilic}
+\emph{Step 1: $\lambda$ is constant.} We have $\Nsurf_u=-\lambda
+\sigma_u$ and $\Nsurf_v=-\lambda\sigma_v$, with $\lambda$ smooth (it is
+$-\Nsurf_u\dotp\sigma_u/E$). Differentiate the first with respect to
+$v$ and the second with respect to $u$:
+$\Nsurf_{uv}=-\lambda_v\sigma_u-\lambda\sigma_{uv}$ and
+$\Nsurf_{vu}=-\lambda_u\sigma_v-\lambda\sigma_{uv}$. Subtracting,
+$\lambda_v\sigma_u-\lambda_u\sigma_v=0$, and since $\sigma_u,\sigma_v$
+are independent, $\lambda_u=\lambda_v=0$. On a connected open set this
+makes $\lambda$ constant.
+
+\emph{Step 2: $\lambda=0$.} Then $\Nsurf$ is a constant vector
+$\Nsurf_0$, and $(\sigma\dotp\Nsurf_0)_u=\sigma_u\dotp\Nsurf_0=0$,
+likewise for $v$. So $\sigma\dotp\Nsurf_0$ is constant: $\sigma(U)$ lies
+in a plane orthogonal to $\Nsurf_0$.
+
+\emph{Step 3: $\lambda\neq0$.} Let $c=\sigma+\Nsurf/\lambda$. Then
+$c_u=\sigma_u+\Nsurf_u/\lambda=\sigma_u-\sigma_u=0$ and likewise
+$c_v=0$, so $c$ is a constant point. Then
+$\norm{\sigma-c}=\norm{\Nsurf}/\abs\lambda=1/\abs\lambda$: $\sigma(U)$
+lies on the sphere of centre $c$ and radius $1/\abs\lambda$.
+
+% ---------------------------------------------------------------------
+\solution{surfaces:exr:cap}
+In the parametrisation of \cref{surfaces:ex:sphere-first},
+$\sqrt{EG-F^2}=\cos\theta$, and the cap minus a meridian arc is the
+image of $\left]\theta_0,\pi/2\right[\times\left]-\pi,\pi\right[$; the
+arc and the pole have zero area. So
+\[
+  A=\int_{-\pi}^{\pi}\int_{\theta_0}^{\pi/2}\cos\theta\dd\theta
+  \dd\varphi=2\pi(1-\sin\theta_0).
+\]
+The cylinder $x^2+y^2=1$, $\sin\theta_0\le z\le1$, unrolls into a
+rectangle of sides $2\pi$ and $1-\sin\theta_0$
+(\cref{surfaces:ex:cylinder}), of the same area. Archimedes was so
+proud of this that he asked for a sphere inscribed in a cylinder on his
+tombstone.
+
+% ---------------------------------------------------------------------
+\solution{surfaces:exr:cylinder-curves}
+For $\sigma(u,v)=(\cos u,\sin u,v)$, $\sigma_u$ and $\sigma_v$ are
+orthonormal, $\sigma_u$ horizontal and $\sigma_v$ vertical. By
+\cref{surfaces:ex:sphere}(iii), with the outward normal,
+$W(\sigma_u)=-\sigma_u$ and $W(\sigma_v)=0$. A unit tangent vector
+making the angle $\alpha$ with the horizontal is
+$w=\cos\alpha\,\sigma_u+\sin\alpha\,\sigma_v$, and
+\[
+  \kappa_n(w)=W(w)\dotp w=-\cos\alpha\,\sigma_u\dotp w=-\cos^2\alpha .
+\]
+So $\kappa_n=0$ exactly for vertical directions ($\alpha=\pm\pi/2$): the
+curves with $\kappa_n=0$ everywhere are the vertical lines (the
+rulings). $\kappa_n=-1$ exactly for horizontal directions: the curves
+are the horizontal circles. The principal curvatures are $-1$ and $0$,
+and Euler's formula reads $\kappa_n=-\cos^2\alpha+0\cdot\sin^2\alpha$.
+A helix (constant $\alpha$) has constant normal curvature.
+
+% ---------------------------------------------------------------------
+\solution{surfaces:exr:quadric}
+By \cref{surfaces:exr:graph} and its solution, at the origin
+$f_u=f_v=0$ gives $E=G=1$, $F=0$ and $D=1$, and
+$L=f_{uu}(0)=a$, $M=b$, $N=c$, with the upward normal
+$\Nsurf=(0,0,1)$. By \eqref{surfaces:eq:weingarten} the matrix of $W$
+in the basis $\sigma_u=(1,0,0)$, $\sigma_v=(0,1,0)$, which is
+orthonormal, is the Hessian $\begin{psmallmatrix}a&b\\b&c
+\end{psmallmatrix}$. Its eigenvalues are the principal curvatures, and
+its eigenvectors $(x,y)$ give the principal directions $(x,y,0)$. This
+is the expected picture: near a point, choose axes with the tangent
+plane horizontal; the surface is then the graph of a function whose
+Hessian is the second fundamental form.
+
+% ---------------------------------------------------------------------
+\solution{surfaces:exr:pseudosphere}
+With $f=e^{-v}$, $f''=e^{-v}=f$, so $K=-f''/f=-1$ by
+\cref{surfaces:exr:revolution}. Unit speed requires
+$g'^2=1-f'^2=1-e^{-2v}$, which is positive for $v>0$; taking
+$g'=\sqrt{1-e^{-2v}}$ and $g(0)=0$,
+\[
+  g(v)=\int_0^v\sqrt{1-e^{-2w}}\dd w=\operatorname{arcosh}(e^v)
+  -\sqrt{1-e^{-2v}} ,
+\]
+as one checks by differentiating: the derivative of
+$\operatorname{arcosh}(e^v)$ is $e^v/\sqrt{e^{2v}-1}=1/\sqrt{1-e^{-2v}}$,
+that of $\sqrt{1-e^{-2v}}$ is $e^{-2v}/\sqrt{1-e^{-2v}}$, and the
+difference is $\sqrt{1-e^{-2v}}$. Any other choice of $g(0)$ translates
+the surface vertically. As $v\to\infty$, $f\to0$ and $g\to\infty$: the
+surface, the \emph{pseudosphere}, looks like a trumpet whose rim is the
+circle $v\to0$.
+
+\emph{The tractrix.} The tangent line at $(f(v),g(v))$ is
+$(f,g)+\lambda(f',g')$; it meets the axis $\{x=0\}$ when
+$f+\lambda f'=0$, that is $\lambda=-f/f'=1$ (since $f'=-f$). The
+segment from the point of contact to the axis has length
+$\lambda\norm{(f',g')}=1$. A dog on a leash of length $1$, dragged by a
+walker moving along the axis, traces this curve.
