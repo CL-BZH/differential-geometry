@@ -55,8 +55,35 @@ coordinates this is the \emph{geodesic equation}
 
 The equation is \eqref{riemannian:eq:along} with $V=\gamma'$, whose
 components are $\dot x^k$. It is a second-order ODE, equivalently a
-first-order ODE for $(x,\dot x)$ on $TM$
-(\cref{tangent:exr:tangent-curve}).
+first-order ODE for $(x,\dot x)$ on $TM$. The following lemma makes this
+first-order equation a vector field on $TM$, so that the results of
+\cref{ch:vector-fields} apply to geodesics.
+
+\begin{lemma}[The geodesic vector field]
+\label{geodesics:lem:geodesic-field}
+There is a smooth vector field $G$ on $TM$ whose integral curves are
+exactly the curves $t\mapsto(\gamma(t),\gamma'(t))$, for $\gamma$ a
+geodesic. In the natural chart $(x,v)$ of $TM$ associated with a chart
+of $M$ (\cref{tangent:thm:bundle}),
+\[
+  G=v^k\frac{\partial}{\partial x^k}-\Gamma^k_{ij}(x)v^iv^j
+  \frac{\partial}{\partial v^k} .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: in one chart.} The displayed field is smooth on the
+domain of the natural chart. A curve $t\mapsto(x(t),v(t))$ is an
+integral curve of it if and only if $\dot x^k=v^k$ and $\dot v^k=
+-\Gamma^k_{ij}(x)v^iv^j$, that is, if and only if $x(t)$ is a geodesic
+and $v(t)$ its velocity.
+
+\emph{Step 2: gluing.} This description of the integral curves does not
+mention the chart. So on the intersection of two natural charts, the
+two local fields have the same integral curve through each point, hence
+the same value there (the velocity of that curve at time $0$). The local
+fields agree on overlaps and define a smooth field $G$ on $TM$.
+\end{proof}
 
 \begin{proposition}[Basic properties]
 \label{geodesics:prop:basic}
@@ -66,22 +93,41 @@ first-order ODE for $(x,\dot x)$ on $TM$
         geodesic $\gamma_v$ with $\gamma_v(0)=p$ and $\gamma_v'(0)=v$.
   \item Geodesics have constant speed.
   \item $\gamma_{av}(t)=\gamma_v(at)$ for $a\in\R$, where defined.
-  \item Isometries map geodesics to geodesics.
+  \item Isometries, and more generally local isometries, map geodesics
+        to geodesics.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(i) The geodesic equation is a smooth ODE; existence and uniqueness of
-maximal solutions are proved as for integral curves
-(\cref{vector-fields:thm:integral}), applying \acml{Corollary~26.7} to
-the first-order system in $(x,\dot x)$. (ii) $\frac{\de}{\de t}
-\inner{\gamma'}{\gamma'}=2\inner{D_t\gamma'}{\gamma'}=0$ by
-compatibility (\cref{riemannian:exr:isometry}). (iii) The curve
+(i) By \cref{geodesics:lem:geodesic-field}, geodesics with
+$\gamma(0)=p$, $\gamma'(0)=v$ correspond to integral curves of $G$
+through $(p,v)$: $\gamma\mapsto(\gamma,\gamma')$, with inverse the
+projection to $M$. So the projection of the maximal integral curve of
+$G$ through $(p,v)$ (\cref{vector-fields:thm:integral}) is the maximal
+geodesic, and two geodesics with the same initial data agree where both
+are defined. (ii) $\frac{\de}{\de t}
+\inner{\gamma'}{\gamma'}=2\inner{D_t\gamma'}{\gamma'}=0$
+(\cref{riemannian:prop:product-along}). (iii) The curve
 $t\mapsto\gamma_v(at)$ has velocity $a\gamma_v'(at)$ and acceleration
 $a^2(D_t\gamma_v')(at)=0$, and initial velocity $av$; apply uniqueness.
-(iv) An isometry maps the Levi-Civita connection of one metric to that
-of the other (by uniqueness in \cref{riemannian:thm:levi-civita}), hence
-geodesics to geodesics.
+(iv) Let $F:M\to N$ be an isometry. \emph{Step 1: $F$ carries the
+connection.} On $N$ set $\nabla'_XY=F_*(\nabla_{F^*X}F^*Y)$, with
+$F^*X=(F^{-1})_*X$. It is a connection, compatible with $h$ (because
+$h(F_*A,F_*B)=g(A,B)\circ F^{-1}$) and symmetric (because push-forward
+preserves brackets, \cref{vector-fields:prop:bracket-properties}(iv)).
+By uniqueness in \cref{riemannian:thm:levi-civita}, $\nabla'$ is the
+Levi-Civita connection of $N$. \emph{Step 2: along curves.} For a curve
+$\gamma$ in $M$, the operator $V\mapsto\de F^{-1}\bigl(D_t(\de F\,
+V)\bigr)$, with $D_t$ along $F\circ\gamma$, satisfies the three rules of
+\cref{riemannian:prop:along} along $\gamma$ (for the third, if $V=Y\circ
+\gamma$ then $\de F\,V=(F_*Y)\circ F\circ\gamma$, and $\nabla'_{(F\circ
+\gamma)'}F_*Y=\de F(\nabla_{\gamma'}Y)$ by Step~1). So it is $D_t$, that
+is, $D_t(F\circ\gamma)'=\de F(D_t\gamma')$, and $F$ maps geodesics to
+geodesics. \emph{Step 3: local isometries.} Being a geodesic is a local
+property, and a local isometry restricts, near each point, to an
+isometry between open sets (\cref{riemannian:def:isometry}), whose
+Levi-Civita connections are the restrictions
+(\cref{riemannian:lem:local}).
 \end{proof}
 
 \begin{proposition}[Geodesics of submanifolds]
@@ -92,8 +138,8 @@ is normal to $M$ at every point.
 \end{proposition}
 
 \begin{proof}
-By \cref{riemannian:thm:tangential}, $D_t\gamma'$ is the tangential part
-of $\gamma''$.
+By \cref{riemannian:cor:along-submanifold}, $D_t\gamma'$ is the
+tangential part of $\gamma''$.
 \end{proof}
 
 A car on a hilly landscape whose driver holds the wheel straight feels
@@ -115,11 +161,17 @@ follows a geodesic.
         horizontal circles and vertical lines.
   \item On a Lie group with a bi-invariant metric, the one-parameter
         subgroups $t\mapsto g\exp(t\xi)$ are geodesics
-        (\cref{riemannian:exr:bi-invariant}: $\nabla_{\xi^L}\xi^L=0$).
+        (\cref{riemannian:prop:bi-invariant}).
         For $\SO(3)$, the geodesics through $R$ are $Re^{t\sk\omega}$.
-  \item In the hyperbolic half-plane, the geodesics are the vertical
-        half-lines and the half-circles centred on the $x$-axis
-        (\cref{geodesics:exr:hyperbolic}).
+  \item In the hyperbolic half-plane, the vertical half-lines and the
+        half-circles centred on the $x$-axis, suitably parametrised, are
+        geodesics (\cref{geodesics:exr:hyperbolic}). There are no
+        others: through a point $z$ with a vertical direction passes the
+        vertical half-line, and with any other direction exactly one
+        half-circle centred on the $x$-axis, whose centre is where the
+        line through $z$ perpendicular to the direction meets the axis.
+        By uniqueness in \cref{geodesics:prop:basic}(i), every geodesic
+        runs along one of these curves.
 \end{enumerate}
 \end{example}
 
@@ -170,10 +222,14 @@ $\Exp:\mathcal E\to M$, $\Exp_p(v)=\gamma_v(1)$.
 
 By \cref{geodesics:prop:basic}(iii), $\Exp_p(tv)=\gamma_v(t)$: the
 exponential map sends lines through $0$ in $T_pM$ to geodesics through
-$p$. The set $\mathcal E$ is open, $\Exp$ is smooth on it, and
-$\mathcal E\cap T_pM$ is star-shaped around $0$ (by smooth dependence
-of ODE solutions on initial conditions, applied to the geodesic flow on
-$TM$, as in \cref{vector-fields:thm:flow}). For a Lie group with a
+$p$. The set $\mathcal E$ is open and $\Exp$ is smooth on it: if
+$\theta$ is the flow of the geodesic vector field $G$, with domain
+$\mathcal D$, then $\mathcal E=\{w\in TM:(1,w)\in\mathcal D\}$ and
+$\Exp=\pi\circ\theta_1$ on it, with $\pi:TM\to M$ the projection, and
+$\mathcal D$ is open and $\theta$ smooth
+(\cref{vector-fields:thm:flow}). And $\mathcal E\cap T_pM$ is
+star-shaped around $0$: if $\gamma_v$ is defined on $[0,1]$ and
+$0\le a\le1$, so is $\gamma_{av}(t)=\gamma_v(at)$. For a Lie group with a
 bi-invariant metric, $\Exp_e=\exp$, which explains the name.
 
 \begin{proposition}[The exponential map is a local diffeomorphism]
@@ -252,8 +308,10 @@ $D_sT=D_tS$ (in coordinates, both are $\partial_s\partial_tx^k
 +\Gamma^k_{ij}\partial_sx^i\partial_tx^j$, symmetric because
 $\Gamma^k_{ij}=\Gamma^k_{ji}$).
 
-\emph{Step 3: compute.} $\partial_t\inner ST=\inner{D_tS}T+\inner S
-{D_tT}=\inner{D_sT}T=\frac12\partial_s\inner TT=0$. So $\inner ST$ does
+\emph{Step 3: compute.} By the product rule along curves
+(\cref{riemannian:prop:product-along}, along $t\mapsto\Gamma(s,t)$ and
+then along $s\mapsto\Gamma(s,t)$), $\partial_t\inner ST=\inner{D_tS}T+
+\inner S{D_tT}=\inner{D_sT}T=\frac12\partial_s\inner TT=0$. So $\inner ST$ does
 not depend on $t$, and at $t=0$, $S=\partial_s\Exp_p(0)=0$. Hence
 $\inner ST=0$ for all $t$: since every tangent vector to a geodesic
 sphere is such an $S$, and $T=\partial_r$, the lemma follows.
@@ -263,22 +321,23 @@ sphere is such an $S$, and $T=\partial_r$, the lemma follows.
 \centering
 \begin{tikzpicture}[>=Stealth,scale=1.4]
   \foreach \r in {0.5,1.0,1.5}
-    \draw[blue!60!black] plot[smooth cycle,tension=0.7] coordinates
-      {({\r},0) ({0.75*\r},{0.75*\r}) (0,{1.05*\r}) ({-0.7*\r},{0.7*\r})
-       ({-1.02*\r},0) ({-0.72*\r},{-0.7*\r}) (0,{-0.98*\r})
-       ({0.74*\r},{-0.72*\r})};
-  \foreach \a/\b in {0/0,45/0.75,90/1.05,135/0.7,180/1.02,225/0.71,
-      270/0.98,315/0.73}
-    \draw[red!70!black,thick,->] (0,0) -- ({1.7*cos(\a)},{1.7*sin(\a)});
-  \fill (0,0) circle (1.2pt) node[below right] {$p$};
-  \node[blue!60!black] at (1.85,0.95) {\small geodesic spheres};
-  \node[red!70!black] at (-1.6,1.55) {\small radial geodesics};
+    \draw[blue!60!black] (0,0) circle (\r);
+  \foreach \a in {0,45,...,315}
+    \draw[red!70!black,thick,->] (0,0) -- ({1.75*cos(\a)},{1.75*sin(\a)});
+  \draw[gray] (1.0,0) ++(0,0.12) -- ++(-0.12,0) -- ++(0,-0.12);
+  \fill (0,0) circle (1.2pt);
+  \node at (-22.5:0.25) {$p$};
+  \node[blue!60!black,right] at (0.95,1.65) {\small geodesic spheres};
+  \node[red!70!black,left] at (-0.9,1.7) {\small radial geodesics};
 \end{tikzpicture}
 \caption{Geodesic polar coordinates around $p$ (Gauss lemma,
-\cref{geodesics:lem:gauss}). The geodesics from $p$ (red) cross the
-geodesic spheres, the images under $\Exp_p$ of the spheres of $T_pM$
-(blue), at right angles, even though the spheres need not be round in
-any coordinates.}
+\cref{geodesics:lem:gauss}), drawn in normal coordinates. There the
+radial geodesics (red) are straight lines and the geodesic spheres
+(blue), the images under $\Exp_p$ of the spheres of $T_pM$, are round
+circles. The figure shows the Euclidean picture; the content of the
+lemma is that the right angles (marked at one crossing) are also right
+angles for the metric $g$, although $g$ is not Euclidean in these
+coordinates away from $p$.}
 \label{geodesics:fig:gauss}
 \end{figure}
 
@@ -310,10 +369,17 @@ moves only radially and never backwards, so it runs along the radial
 geodesic to $q$, monotonically.
 \end{proof}
 
-Conversely, a curve that minimises length between its end points,
-parametrised at constant speed, is a geodesic: each short piece of it
-lies in a normal ball, where by the theorem the only minimising curves
-are radial geodesics. But geodesics need not minimise globally: going
+Conversely, a curve $c$ that minimises length between its end points,
+parametrised at constant speed, is a geodesic. Every piece of $c$
+minimises length between its own end points (otherwise replacing it
+would shorten $c$). Take $t_0$, a normal ball $B_\eps(c(t_0))$, and
+$t_1$ close to $t_0$ so that the piece between them has length $<\eps$.
+A point outside the normal ball is at distance $\ge\eps$ (Step~2 of
+the proof), so $c(t_1)$ is inside, and the equality case of the theorem
+shows that the piece is a monotone reparametrisation of a radial
+geodesic, hence, at constant speed, a geodesic. Such pieces cover the
+curve (use $t_1<t_0$ near the final time, reversing the curve). But geodesics
+need not minimise globally: going
 around a great circle the long way is a geodesic, longer than the short
 way.
 
@@ -350,27 +416,46 @@ variations if and only if it is a geodesic.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: differentiate under the integral.} With $T=\partial_t
-\Gamma$ and $S=\partial_s\Gamma$, $\partial_s\frac12\norm T^2=\inner
-{D_sT}T=\inner{D_tS}T$ (compatibility and the symmetry lemma of the
-proof of \cref{geodesics:lem:gauss}).
+\emph{Step 1: differentiate under the integral.} The integrand
+$\frac12\norm{\partial_t\Gamma}^2$ is smooth on $\left]-\eps,\eps\right[
+\times[a,b]$, so we may differentiate under the integral sign
+(\acml{Theorem~17.28}). With $T=\partial_t\Gamma$ and $S=\partial_s
+\Gamma$, $\partial_s\frac12\norm T^2=\inner{D_sT}T=\inner{D_tS}T$ (the
+product rule \cref{riemannian:prop:product-along} along $s\mapsto
+\Gamma(s,t)$, and the symmetry lemma of the proof of
+\cref{geodesics:lem:gauss}).
 
 \emph{Step 2: integrate by parts.} $\inner{D_tS}T=\partial_t\inner ST
--\inner S{D_tT}$, so
+-\inner S{D_tT}$ (\cref{riemannian:prop:product-along} again), so
 $\frac{\de}{\de s}E=\bigl[\inner ST\bigr]_a^b-\int_a^b\inner S{D_tT}
 \dd t$. At $s=0$, $S=V$, $T=\gamma'$, and the boundary term vanishes
 because $V(a)=V(b)=0$.
 
 \emph{Step 3: critical points.} If $D_t\gamma'=0$ the derivative
-vanishes. Conversely, choose $V=\varphi D_t\gamma'$ with $\varphi$ a
-smooth function, positive on $\left]a,b\right[$ and zero at the ends
-(and $\Gamma(s,t)=\Exp_{\gamma(t)}(sV(t))$, a variation with this
-field): the derivative is $-\int\varphi\norm{D_t\gamma'}^2$, which
-vanishes only if $D_t\gamma'=0$.
+vanishes. Conversely, let $V=\varphi D_t\gamma'$ with $\varphi$ a
+smooth function, positive on $\left]a,b\right[$ and zero at the ends,
+for instance $\varphi(t)=(t-a)(b-t)$. Set $\Gamma(s,t)=\Exp_{\gamma(t)}
+(sV(t))$, and check that it is a variation with field $V$:
+\begin{itemize}
+  \item it is defined for $\abs s$ small: the set of $(s,t)$ with
+        $sV(t)\in\mathcal E$ is open in $\R\times[a,b]$ (the domain
+        $\mathcal E$ of $\Exp$ is open) and contains the compact set
+        $\{0\}\times[a,b]$, so by the tube lemma it contains
+        $\left]-\eps,\eps\right[\times[a,b]$ for some $\eps>0$;
+  \item it is smooth, as $\Exp$ is;
+  \item $\Gamma(0,t)=\Exp_{\gamma(t)}(0)=\gamma(t)$, and the end points
+        are fixed because $V(a)=V(b)=0$;
+  \item $\partial_s\Gamma(0,t)=\frac{\de}{\de s}|_0\Exp_{\gamma(t)}
+        (sV(t))=V(t)$ (\cref{geodesics:prop:exp-local}).
+\end{itemize}
+The derivative of the energy is then $-\int\varphi\norm{D_t\gamma'}^2$,
+which vanishes only if $D_t\gamma'=0$ on $\left]a,b\right[$, hence on
+$[a,b]$ by continuity.
 \end{proof}
 
-For a curve at constant speed, length and energy have the same critical
-points (\cref{geodesics:exr:length-energy}); energy is preferred in
+Minimising energy among curves with given end points is the same as
+minimising length with constant speed
+(\cref{geodesics:exr:length-energy}); energy is preferred in
 computations because it avoids the square root and fixes the
 parametrisation. In a chart, the Euler--Lagrange equation of $E$ is the
 geodesic equation, which gives a third derivation of the Christoffel
@@ -411,9 +496,13 @@ A compact Riemannian manifold is geodesically complete.
 \begin{proof}
 The unit tangent bundle $UM=\{(p,v):\norm v=1\}$ is compact (it is a
 closed and bounded subset of $TM$ over each compact chart domain, and
-finitely many cover $M$). The domain $\mathcal E$ of $\Exp$ is open and
-contains the zero section, so by compactness there is $\eps>0$ with
-$\gamma_v$ defined on $\left]-\eps,\eps\right[$ for every unit $v$. A
+finitely many cover $M$). The flow domain $\mathcal D\subset\R\times
+TM$ of the geodesic vector field (\cref{geodesics:lem:geodesic-field})
+is open and contains $\{0\}\times UM$. Each $(0,v)$ with $v\in UM$ has a
+product neighbourhood $\left]-\eps_v,\eps_v\right[\times W_v$ in
+$\mathcal D$; finitely many $W_v$ cover $UM$, and the smallest of the
+corresponding $\eps_v$ is an $\eps>0$ with $\gamma_v$ defined on
+$\left]-\eps,\eps\right[$ for every unit $v$. A
 unit-speed geodesic defined up to $b$ can then be continued beyond $b$,
 by the geodesic starting at time $b-\eps/2$ with the current velocity
 (Step~2 of the proof of \cref{vector-fields:thm:complete}). Any geodesic
@@ -425,38 +514,63 @@ has constant speed, so is a reparametrisation of a unit-speed one.
 \begin{proposition}[Distance on the sphere]
 \label{geodesics:prop:sphere-distance}
 On the unit sphere $S^{n-1}$, $\dist(x,y)=\arccos(x\dotp y)$, and for
-$\norm v<\pi$, $\Exp_x(v)=\cos\norm v\,x+\sin\norm v\,
-\frac v{\norm v}$; for $y\neq-x$,
+$0<\norm v<\pi$, $\Exp_x(v)=\cos\norm v\,x+\sin\norm v\,
+\frac v{\norm v}$ (and $\Exp_x(0)=x$); for $y\neq\pm x$,
 $\Log_x(y)=\theta\,\frac{y-(x\dotp y)x}{\norm{y-(x\dotp y)x}}$ with
-$\theta=\arccos(x\dotp y)$.
+$\theta=\arccos(x\dotp y)$, and $\Log_x(x)=0$.
 \end{proposition}
 
 \begin{proof}
-The formula for $\Exp$ is \cref{geodesics:ex:models}(ii). It is
-injective on the open ball of radius $\pi$ of $T_xS^{n-1}$ (its value
-determines $\norm v$ by $x\dotp\Exp_x(v)=\cos\norm v$ and then the
-direction), with invertible differential there (it is a diffeomorphism
-onto $S^{n-1}\setminus\{-x\}$, by the inverse given). So this ball is a
-normal ball (with $\eps=\pi$), and \cref{geodesics:thm:minimising} gives
-$\dist(x,y)=\norm{\Log_x(y)}=\arccos(x\dotp y)$ for $y\neq-x$; for
-$y=-x$, by continuity, $\dist=\pi$.
+\emph{Step 1: the formula.} It is \cref{geodesics:ex:models}(ii), with
+$p=x$ and unit vector $v/\norm v$, at time $\norm v$.
+
+\emph{Step 2: injective.} On the open ball $\norm v<\pi$ of
+$T_xS^{n-1}$, the value $y=\Exp_x(v)$ determines $\norm v$ by $x\dotp
+y=\cos\norm v$, and then, if $v\neq0$, the direction $v/\norm v=(y-
+\cos\norm v\,x)/\sin\norm v$. This also shows that the inverse is the
+stated $\Log_x$ on $S^{n-1}\setminus\{-x\}$, the image of the ball.
+
+\emph{Step 3: invertible differential.} At $0$ it is the identity
+(\cref{geodesics:prop:exp-local}). At $v\neq0$, with $u=v/\norm v$ and
+$r=\norm v\in\left]0,\pi\right[$, the differential maps $u$ to the
+radial derivative $-\sin r\,x+\cos r\,u$, and $w\perp u$ (with $w\perp
+x$) to $\frac{\sin r}rw$; the images are non-zero and mutually
+orthogonal, so the differential is invertible. By the inverse function
+theorem and Step~2, $\Exp_x$ is a diffeomorphism from the ball onto
+$S^{n-1}\setminus\{-x\}$.
+
+\emph{Step 4: distance.} So this ball is a normal ball (with $\eps=\pi$),
+and \cref{geodesics:thm:minimising} gives $\dist(x,y)=\norm{\Log_x(y)}
+=\arccos(x\dotp y)$ for $y\neq-x$. For $y=-x$, $\dist$ is continuous
+(it is a metric) and $-x$ is a limit of points at distance tending to
+$\pi$, so $\dist(x,-x)=\pi$.
 \end{proof}
 
-For the real projective space $\RP^{n-1}=S^{n-1}/\{\pm1\}$, with the
-metric for which the projection $S^{n-1}\to\RP^{n-1}$ is a local
-isometry, a curve between two lines lifts to a curve on the sphere
-between unit vectors representing them, and conversely; the distance
-between the lines $[x]$ and $[y]$ is therefore the smaller of
-$\arccos(x\dotp y)$ and $\arccos(-x\dotp y)$: the angle
-$\theta\in[0,\pi/2]$ between the lines. This is the principal angle of
+For the real projective space $\RP^{n-1}=S^{n-1}/\{\pm1\}$, give it the
+metric for which the projection $\pi:S^{n-1}\to\RP^{n-1}$ is a local
+isometry (constructed as for the flat torus in
+\cref{riemannian:ex:metrics}, since $x\mapsto-x$ is an isometry of the
+sphere). A piecewise smooth curve $c$ from $[x]$ to $[y]$ lifts to a
+curve on the sphere from $x$ to $y$ or to $-y$, with the same length.
+Indeed, each point of $\RP^{n-1}$ has a neighbourhood $U$, the image of
+an open hemisphere, over which $\pi^{-1}(U)$ is two opposite open
+hemispheres, each mapped diffeomorphically onto $U$; subdivide $[0,1]$
+so that each piece of $c$ lies in such a $U$, and lift the pieces one
+after the other, choosing each time the hemisphere containing the end
+of the previous lift. Conversely a curve on the sphere projects to a
+curve of the same length. So the distance between the lines $[x]$ and
+$[y]$ is the smaller of $\arccos(x\dotp y)$ and $\arccos(-x\dotp y)$:
+the angle $\theta\in[0,\pi/2]$ between the lines. This is the principal angle of
 \cref{homogeneous:prop:principal-angles} for $k=1$. The general case is
 the following theorem, which we quote.
 
 \begin{theorem}[Distance on the Grassmannian]
 \label{geodesics:thm:grassmann}
-Give $\Gr(k,n)$ the Riemannian metric for which the projection
-$\St(n,k)\to\Gr(k,n)$ is a Riemannian submersion: the length of a
-tangent vector is the Frobenius norm of its lift $H$ with $Y\tp H=0$.
+Give $\Gr(k,n)$ the Riemannian metric for which the length of a
+tangent vector at $[Y]$ is the Frobenius norm of its \emph{horizontal
+lift}, the unique tangent vector $H$ to $\St(n,k)$ at $Y$ with $Y\tp
+H=0$ that projects onto it (the projection $\St(n,k)\to\Gr(k,n)$ is
+then called a \emph{Riemannian submersion}).
 For $U,V\in\Gr(k,n)$ with principal angles $\theta_1,\dots,\theta_k$,
 \[
   \dist(U,V)=\Bigl(\sum_{i=1}^k\theta_i^2\Bigr)^{1/2} .
@@ -467,8 +581,9 @@ The geodesic from $[Y]$ with horizontal velocity $H=Q\Sigma W\tp$
 
 See Boumal, Sections~9.16 and~10.2, and Absil--Mahony--Sepulchre,
 Section~5.4, where the geodesic formula is derived from the geometry of
-the quotient. For $k=1$ the formula is the great circle
-$\cos t\,y+\sin t\,h$ of the sphere.
+the quotient. For $k=1$ and a unit vector $h\perp y$ the formula is the
+great circle $\cos t\,y+\sin t\,h$ of the sphere, projected to
+$\RP^{n-1}$.
 
 \begin{mlthread}[Geodesic interpolation and averaging]
 Geodesics replace straight lines whenever data live on a manifold.
@@ -541,8 +656,9 @@ the behaviour of the flat geodesics in \cref{geodesics:fig:torus}.
 \label{geodesics:exr:length-energy}
 Show that $L(\gamma)^2\le2(b-a)E(\gamma)$, with equality if and only if
 $\gamma$ has constant speed. Deduce that a curve minimises energy among
-curves on $[a,b]$ with the same end points if and only if it minimises
-length and has constant speed.
+piecewise regular curves on $[a,b]$ (piecewise smooth with non-zero
+velocity) with the same end points if and only if it minimises length
+among them and has constant speed.
 \end{exercise}
 
 \begin{exercise}[Euler--Lagrange equations]

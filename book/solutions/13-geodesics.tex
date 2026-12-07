@@ -27,6 +27,7 @@ $\int\frac{\sqrt{\dot x^2+\dot y^2}}y\dd t\ge\int\frac{\abs{\dot y}}y
 $b\to0$ the distance tends to infinity: the $x$-axis is infinitely far.
 
 % ---------------------------------------------------------------------
+\input{figures/geo-torus}
 \solution{geodesics:exr:clairaut}
 The energy integrand $L=\frac12(f(v)^2\dot u^2+\dot v^2)$ does not
 depend on $u$, so the Euler--Lagrange equation in $u$
@@ -41,9 +42,10 @@ metric
 does not depend on $u$) gives $(R+r\cos v)\cos\psi=3\cos\alpha$ for a
 geodesic leaving the outer equator ($R+r=3$) at the angle $\alpha$.
 Since $\cos\psi\le1$, the geodesic stays where $2+\cos v\ge3\cos\alpha$.
-For $\alpha=15^\circ$ this is $\cos v\ge0.898$, so $\abs v\le26^\circ$:
-the geodesic oscillates near the outer equator. For $\alpha=80^\circ$
-the condition is empty and the geodesic can go around the tube.
+For $\alpha=\geoalphaA^\circ$ this is $\cos v\ge\geoclairautcos$, so
+$\abs v\le\geoclairautv^\circ$: the geodesic oscillates near the outer
+equator. For $\alpha=\geoalphaD^\circ$, $3\cos\alpha-2<-1$, the
+condition is empty and the geodesic can go around the tube.
 
 % ---------------------------------------------------------------------
 \solution{geodesics:exr:length-energy}
@@ -54,7 +56,9 @@ $\norm{\gamma'}$ is constant. If $\gamma$ minimises length and has
 constant speed, then for any $c$ with the same end points,
 $2(b-a)E(\gamma)=L(\gamma)^2\le L(c)^2\le2(b-a)E(c)$. Conversely, if
 $\gamma$ minimises energy, reparametrise any competitor $c$ at constant
-speed on $[a,b]$ (which does not change its length) to get
+speed on $[a,b]$, which is possible because $c$ is piecewise regular
+(the arc length is then a piecewise smooth increasing function with
+piecewise smooth inverse) and does not change its length, to get
 $L(\gamma)^2\le2(b-a)E(\gamma)\le2(b-a)E(c)=L(c)^2$; and $\gamma$
 itself has constant speed, otherwise its constant-speed
 reparametrisation would have smaller energy.

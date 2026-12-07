@@ -101,9 +101,16 @@ $\tilde G=J\tp GJ$ with $J$ the Jacobian of $y\mapsto x$.
         $\mathbb H^2=\{(x,y):y>0\}$ with $g=(\de x^2+\de y^2)/y^2$. Near
         the $x$-axis, lengths are hugely magnified; it has constant
         curvature $-1$ (\cref{riemannian:exr:hyperbolic}).
-  \item \emph{Flat tori}: the Euclidean metric of $\R^n$ is invariant by
-        integer translations, so it defines a metric on $T^n=\R^n/\Z^n$
-        (\cref{quotients:thm:discrete}).
+  \item \emph{Flat tori}: the projection $\pi:\R^n\to T^n=\R^n/\Z^n$
+        is a local diffeomorphism (\cref{quotients:thm:discrete}), so
+        each $\de\pi_x$ is an isomorphism, and we may set
+        $g_{\pi(x)}(\de\pi_xv,\de\pi_xw)=v\dotp w$. This does not depend
+        on the choice of $x$ in the fibre: another choice is $x+k$ with
+        $k\in\Z^n$, $\pi(y+k)=\pi(y)$ gives $\de\pi_{x+k}=\de\pi_x$
+        (identifying the tangent spaces of $\R^n$ with $\R^n$), and the
+        Euclidean metric is invariant by translations. Near each point,
+        $g$ is the push-forward of the Euclidean metric by a local
+        inverse of $\pi$, hence smooth.
   \item \emph{Left-invariant metrics} on a Lie group: any inner product
         on $\lie g$, transported by the left translations,
         $\inner vw_g=\inner{\de L_{g^{-1}}v}{\de L_{g^{-1}}w}_e$.
@@ -130,12 +137,22 @@ why averaging works.
 \begin{definition}[Isometry]
 \label{riemannian:def:isometry}
 A diffeomorphism $F:(M,g)\to(N,h)$ is an \emph{isometry} if $F^*h=g$:
-$h(\de F(v),\de F(w))=g(v,w)$.
+$h(\de F(v),\de F(w))=g(v,w)$. A smooth map $F:M\to N$ between
+manifolds of the same dimension with $F^*h=g$ is a \emph{local
+isometry}.
 \end{definition}
 
-The isometries of $\R^n$ are the rigid motions and reflections; those
-of $S^n$ the orthogonal maps; those of a Lie group with a
-left-invariant metric include the left translations.
+If $F^*h=g$, then $\de F_p(v)=0$ forces $g(v,v)=0$, so $\de F_p$ is
+injective, hence bijective when the dimensions agree: by the inverse
+function theorem (\cref{tangent:thm:inverse}) a local isometry is a
+local diffeomorphism, and each point has an open neighbourhood $U$
+that it maps isometrically onto an open set $F(U)$.
+
+The rigid motions of $\R^n$, reflections included, are isometries, and
+so are the orthogonal maps of $S^n$; in both cases there are no others
+(Lee, \emph{Introduction to Riemannian Manifolds}, Chapter~3 and
+Problem~5-11), a fact we shall not use. The isometries of a Lie group
+with a left-invariant metric include the left translations.
 
 \paragraph{Lengths and distance.} The \emph{length} of a piecewise
 smooth curve $\gamma:[a,b]\to M$ is $L(\gamma)=\int_a^b\norm{\gamma'(t)}
@@ -156,7 +173,7 @@ of metric spaces) whose topology is the manifold topology.
 \begin{proof}
 \emph{Step 1: symmetry and triangle inequality.} Reversing a curve keeps
 its length, and concatenating curves adds lengths. Any two points are
-joined by a piecewise smooth curve (\cref{manifolds:exr:path}), so
+joined by a piecewise smooth curve (\cref{manifolds:lem:path}), so
 $\dist$ is finite.
 
 \emph{Step 2: comparison with a chart.} Let $p\in M$ and $\varphi$ a
@@ -174,14 +191,19 @@ Euclidean norm of the components and $\norm v_g$ the length for $g$.
 either leaves the coordinate ball $\varphi^{-1}(B(0,\eps))$, and then
 its part inside the ball has Euclidean length at least $\eps$, hence
 $g$-length at least $c\eps$; or it stays inside, and its $g$-length is
-at least $c$ times the Euclidean distance $\abs{\varphi(q)}>0$. So
-$\dist(p,q)\ge c\min(\eps,\abs{\varphi(q)})>0$.
+at least $c$ times the Euclidean distance $\abs{\varphi(q)}>0$. If
+$q$ is outside the ball, only the first case occurs. So $\dist(p,q)\ge
+c\eps$ when $q$ is outside the ball, and $\dist(p,q)\ge c\min(\eps,
+\abs{\varphi(q)})$ when it is inside: in both cases $\dist(p,q)>0$.
 
 \emph{Step 4: same topology.} The same estimates give, for
-$\delta<\eps$, the inclusions
+$0<\delta\le\min(\eps,C\eps)$, the inclusions
 $\varphi^{-1}(B(0,\delta/C))\subset B_{\dist}(p,\delta)$ (join $p$ to
-$q$ by a segment in the chart, of length $\le C\abs{\varphi(q)}$) and
-$B_{\dist}(p,c\delta)\subset\varphi^{-1}(B(0,\delta))$ (by Step~3). So
+$q$ by a segment in the chart, which stays in the ball of radius
+$\delta/C\le\eps$ and has length $\le C\abs{\varphi(q)}<\delta$) and
+$B_{\dist}(p,c\delta)\subset\varphi^{-1}(B(0,\delta))$ (by Step~3: a
+point $q$ with $\dist(p,q)<c\delta\le c\eps$ is inside the ball and
+$c\abs{\varphi(q)}\le\dist(p,q)<c\delta$). So
 every metric ball around $p$ contains a coordinate ball and conversely:
 the two topologies have the same neighbourhoods of each point.
 \end{proof}
@@ -243,11 +265,60 @@ $\nabla:\VF M\times\VF M\to\VF M$, $(X,Y)\mapsto\nabla_XY$, such that
 \end{enumerate}
 \end{definition}
 
-Condition (i) makes $(\nabla_XY)_p$ depend only on $X_p$ (the argument
-of the proof of \cref{forms:prop:invariant}), so $\nabla_vY$ makes sense
-for a single vector $v\in T_pM$. Condition (iii) makes it depend on $Y$
-near $p$ only. In a chart, the \emph{Christoffel symbols} are the
-functions defined by $\nabla_{\partial_i}\partial_j=\Gamma^k_{ij}
+Before computing in charts we need two facts: $\nabla_XY$ at $p$ only
+sees $X$ at $p$ and $Y$ near $p$, and a connection can therefore be
+restricted to an open set, such as the domain of a chart, where the
+coordinate fields $\partial_i$ live.
+
+\begin{lemma}[Locality of a connection]
+\label{riemannian:lem:local}
+Let $\nabla$ be a connection on $M$ and $p\in M$.
+\begin{enumerate}
+  \item $(\nabla_XY)_p$ depends only on $X_p$ and on the values of $Y$
+        on a neighbourhood of $p$.
+  \item For $U\subset M$ open, there is a unique connection $\nabla^U$
+        on $U$ such that $\nabla^U_{X|_U}(Y|_U)=(\nabla_XY)|_U$ for all
+        $X,Y\in\VF M$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: dependence on $X$.} For fixed $Y$, the map $X\mapsto
+\nabla_XY$ takes a vector field to a vector field and is linear over
+$\Cinf M$ by (i), so its value at $p$ depends only on $X_p$
+(\cref{forms:lem:tensorial}(ii)).
+
+\emph{Step 2: dependence on $Y$.} By linearity in $Y$ it suffices to
+show that if $Y=0$ on a neighbourhood $W$ of $p$, then $(\nabla_XY)_p=0$.
+Take $\psi\in\Cinf M$ equal to $1$ near $p$ with support in $W$
+(\cref{manifolds:cor:urysohn}). Then $\psi Y=0$ everywhere, so, by the
+product rule (iii),
+\[
+  0=\nabla_X(\psi Y)=(X\psi)Y+\psi\nabla_XY ,
+\]
+and at $p$, where $Y_p=0$ and $\psi(p)=1$, this reads $(\nabla_XY)_p=0$.
+
+\emph{Step 3: restriction.} Let $X,Y$ be vector fields on $U$ and
+$p\in U$. Take $\psi\in\Cinf M$ equal to $1$ near $p$ with support in
+$U$ (\cref{manifolds:cor:urysohn}). The field $\tilde X$ equal to $\psi X$
+on $U$ and to $0$ outside $U$ is smooth (it is smooth on the open sets
+$U$ and $M\setminus\supp\psi$, which cover $M$), and equals $X$ near $p$;
+likewise $\tilde Y$. Set
+$(\nabla^U_XY)_p=(\nabla_{\tilde X}\tilde Y)_p$. By Steps~1 and~2 this
+does not depend on the choice of the extensions. Near $p$ the same
+extensions serve for all points, so $\nabla^U_XY$ is smooth; the three
+rules hold at each point because they hold for the extensions. If
+$X,Y$ are restrictions of fields on $M$, these fields are admissible
+extensions, which gives the identity of (ii) and, with it, uniqueness:
+any connection $\nabla'$ on $U$ with this property satisfies
+$(\nabla'_XY)_p=(\nabla'_{\tilde X|_U}\tilde Y|_U)_p=
+(\nabla_{\tilde X}\tilde Y)_p$, by Steps~1 and~2 applied to $\nabla'$
+on $U$.
+\end{proof}
+
+So $\nabla_vY$ makes sense for a single vector $v\in T_pM$, and we write
+$\nabla$ for $\nabla^U$. In a chart, the \emph{Christoffel symbols} are
+the functions defined by $\nabla_{\partial_i}\partial_j=\Gamma^k_{ij}
 \partial_k$, and the rules give
 \begin{equation}
 \label{riemannian:eq:connection}
@@ -269,7 +340,9 @@ corrects for the turning of the coordinate basis.
         and $P:\R^N\to T_pM$ is the orthogonal projection. It does not
         depend on the extension, because $\bar\nabla_X\tilde Y$ at $p$
         only involves the derivative of $\tilde Y$ along a curve in $M$
-        with velocity $X_p$, on which $\tilde Y=Y$.
+        with velocity $X_p$, on which $\tilde Y=Y$. That it is a
+        connection is Step~0 of the proof of
+        \cref{riemannian:thm:tangential}.
   \item For a surface, the Christoffel symbols of the tangential
         connection in a parametrisation are those of
         \cref{surfaces:def:christoffel}: the tangential part of
@@ -297,11 +370,37 @@ $\gamma(t)=(x^1(t),\dots,x^n(t))$,
 \end{proposition}
 
 \begin{proof}
-\emph{Uniqueness.} In a chart, $V=V^j\partial_j$ along $\gamma$, and the
-rules force $D_tV=\dot V^j\partial_j+V^j\nabla_{\gamma'}\partial_j
-=\dot V^k\partial_k+V^j\dot x^i\Gamma^k_{ij}\partial_k$.
-\emph{Existence.} Define $D_tV$ by this formula in each chart; it
-satisfies the rules, so by uniqueness two charts give the same result.
+\emph{Step 1: locality.} Let $D_t$ satisfy the rules. If $V=0$ on an
+open interval $J\ni t_0$, take $\chi\in\Cinf I$ equal to $1$ near $t_0$
+with support in $J$; then $\chi V=0$, so $0=D_t(\chi V)=\chi'V+\chi D_tV$,
+and at $t_0$ this gives $D_tV(t_0)=0$. By linearity, $D_tV(t_0)$ depends
+only on $V$ near $t_0$.
+
+\emph{Step 2: uniqueness.} Fix $t_0$ and a chart $(U,\varphi)$ at
+$\gamma(t_0)$; on an interval $J\ni t_0$, $\gamma$ stays in $U$ and
+$V=V^j\partial_j$. Take $\psi\in\Cinf M$ equal to $1$ near
+$\gamma(t_0)$ with support in $U$, and let $E_j$ be the vector field on
+$M$ equal to $\psi\partial_j$ on $U$ and to $0$ outside, which is smooth
+(\cref{manifolds:cor:urysohn}). Near $t_0$, $V=\sum_jV^j\,(E_j\circ
+\gamma)$; replacing each $V^j$ by $\chi V^j$, with $\chi$ as in Step~1
+for a smaller interval, we may take the $V^j$ smooth on $I$. So
+by Step~1 and the rules
+\[
+  D_tV(t_0)=\dot V^j\partial_j+V^j\nabla_{\gamma'}E_j
+  =\bigl(\dot V^k+\Gamma^k_{ij}\dot x^iV^j\bigr)\partial_k ,
+\]
+because $\nabla_{\gamma'}E_j=\nabla_{\gamma'}\partial_j$ at $t_0$
+(\cref{riemannian:lem:local}). So $D_t$, if it exists, is given by
+\eqref{riemannian:eq:along}.
+
+\emph{Step 3: existence.} Define $D_tV$ near each $t$ by
+\eqref{riemannian:eq:along} in a chart. The first two rules are clear
+from the formula. For the third, if $V=Y\circ\gamma$, then
+$V^k(t)=Y^k(\gamma(t))$ and $\dot V^k=\dot x^i\partial_iY^k=
+\gamma'(Y^k)$, so the formula is \eqref{riemannian:eq:connection} with
+$X=\gamma'$. In the intersection of two charts both formulas define
+operators satisfying the rules there, so they agree by Step~2; the local
+definitions glue.
 \end{proof}
 
 \begin{definition}[Parallel transport]
@@ -318,15 +417,30 @@ $T_{\gamma(a)}M\to T_{\gamma(b)}M$, the \emph{parallel transport}.
 \end{theorem}
 
 \begin{proof}
-In a chart, $D_tV=0$ is the linear system $\dot V^k=-\Gamma^k_{ij}
-(x(t))\dot x^iV^j$, with continuous coefficients on the interval: it
-has a unique solution defined as long as the curve stays in the chart
-(linear equations have global solutions,
-\acml{Corollary~26.7}(iv)). Covering the compact $\gamma([a,b])$ by
-finitely many charts and restarting at each change of chart gives the
-solution on $[a,b]$; it is unique by uniqueness in each chart.
-Linearity in $v$ follows from linearity of the equation; the inverse is
-transport along the reversed curve.
+\emph{Step 1: in one chart.} If $\gamma([c,d])$ lies in the domain of
+a chart, $D_tV=0$ is, by \eqref{riemannian:eq:along}, the linear system
+$\dot V^k=-\Gamma^k_{ij}(x(t))\dot x^iV^j$ with continuous coefficients
+on $[c,d]$. For each initial value at $c$ it has a unique solution on
+the whole of $[c,d]$ (linear equations have global solutions,
+\acml{Corollary~26.7}(iv)), and the solution depends linearly on the
+initial value.
+
+\emph{Step 2: chaining.} The sets $\gamma^{-1}(U)$, for $U$ a chart
+domain, form an open cover of the compact interval $[a,b]$; by the
+Lebesgue number lemma there is a subdivision $a=t_0<t_1<\dots<t_m=b$
+with each $\gamma([t_{i-1},t_i])$ in one chart domain. Solve on
+$[t_0,t_1]$ with $V(a)=v$, then on $[t_1,t_2]$ with the value reached
+at $t_1$, and so on. The result is parallel on $[a,b]$; it is unique,
+since on each $[t_{i-1},t_i]$ it is the unique solution of Step~1 with
+its value at $t_{i-1}$. Composing the linear maps of Step~1 shows that
+$P^\gamma_{a\to b}$ is linear.
+
+\emph{Step 3: isomorphism.} Let $\bar\gamma(t)=\gamma(a+b-t)$ be the
+reversed curve. If $V$ is parallel along $\gamma$, then
+$\bar V(t)=V(a+b-t)$ is parallel along $\bar\gamma$: in
+\eqref{riemannian:eq:along}, both $\dot V^k$ and $\dot x^i$ change sign.
+So $P^{\bar\gamma}_{a\to b}\circ P^\gamma_{a\to b}$ is the identity, and
+likewise in the other order: $P^\gamma_{a\to b}$ is invertible.
 \end{proof}
 
 Parallel transport depends on the curve. The connection is recovered
@@ -353,9 +467,14 @@ $\nabla_XY-\nabla_YX=[X,Y]$.
 
 Compatibility says that the product rule holds for inner products;
 equivalently, parallel transport preserves inner products
-(\cref{riemannian:exr:isometry}). Symmetry says, in coordinates,
-$\Gamma^k_{ij}=\Gamma^k_{ji}$ (since $[\partial_i,\partial_j]=0$); it
-is the analogue of the symmetry of second derivatives.
+(\cref{riemannian:exr:isometry}). Symmetry implies, in coordinates,
+$\Gamma^k_{ij}=\Gamma^k_{ji}$ (since $[\partial_i,\partial_j]=0$), and
+conversely: the \emph{torsion} $T(X,Y)=\nabla_XY-\nabla_YX-[X,Y]$ is
+linear over $\Cinf M$ in $X$ and in $Y$ (the terms in $Xf$, $Yf$
+cancel), hence pointwise (\cref{forms:lem:tensorial}(ii)), and it
+vanishes on the coordinate fields when the $\Gamma^k_{ij}$ are
+symmetric. Symmetry is the analogue of the symmetry of second
+derivatives.
 
 \begin{theorem}[Fundamental theorem of Riemannian geometry]
 \label{riemannian:thm:levi-civita}
@@ -393,17 +512,51 @@ $\nabla_YZ=\nabla_ZY+[Y,Z]$, the terms pair up:
 which rearranges to the Koszul formula. Its right-hand side does not
 involve $\nabla$, and $Z$ is arbitrary, so $\nabla_XY$ is determined.
 
-\emph{Step 2: existence.} Define $\nabla_XY$ by the Koszul formula: for
-fixed $X,Y$, the right-hand side is $\Cinf M$-linear in $Z$ (check as in
-the proof of \cref{forms:prop:invariant}: the terms with $Zf$ cancel),
-so it is $\inner WZ$ for a unique vector field $W$, and we set
-$\nabla_XY=W$. One checks in the same way that $W$ is
-$\Cinf M$-linear in $X$ and satisfies the product rule in $Y$, and that
-the resulting connection is compatible and symmetric (add the Koszul
-formula to itself with $Y$ and $Z$ exchanged, respectively with $X$ and
-$Y$ exchanged).
+\emph{Step 2: existence, the definition.} Write $K(X,Y,Z)$ for the
+right-hand side of the Koszul formula. We check below that $K$ is
+linear over $\Cinf M$ in $Z$. Then, by \cref{forms:lem:tensorial}(i),
+$Z\mapsto\frac12K(X,Y,Z)$ is at each point $p$ a linear form $\alpha_p$
+on $T_pM$, and $\alpha$ is a smooth $1$-form (in a chart, its components
+$\frac12K(X,Y,\partial_j)$ are smooth, computing with fields equal to
+$\partial_j$ near $p$). We set $\nabla_XY=\alpha^\sharp$, the unique
+vector field with $\inner{\nabla_XY}Z=\frac12K(X,Y,Z)$.
 
-\emph{Step 3: coordinates.} Take $X=\partial_i$, $Y=\partial_j$,
+\emph{Step 3: the three linearity checks.} Replace one argument by
+$fX$, $fY$ or $fZ$ and expand with $W\inner UV$ linear in $W$, the
+product rule $U(f\inner VW)=(Uf)\inner VW+fU\inner VW$, and
+$[fU,V]=f[U,V]-(Vf)U$. Besides $f$ times the original terms, we collect:
+\begin{itemize}
+  \item for $fZ$: the terms $(Xf)\inner YZ$ and $(Yf)\inner ZX$ from
+        the first two terms, $-(Yf)\inner ZX$ from $-\inner{[Y,fZ]}X$
+        and $-(Xf)\inner ZY$ from $\inner{[fZ,X]}Y$; the sum is $0$;
+  \item for $fX$: $(Yf)\inner ZX$ from the second term, $-(Zf)\inner XY$
+        from the third, $-(Yf)\inner XZ$ from $\inner{[fX,Y]}Z$ and
+        $(Zf)\inner XY$ from $\inner{[Z,fX]}Y$; the sum is $0$;
+  \item for $fY$: $(Xf)\inner YZ$ from the first term, $-(Zf)\inner XY$
+        from the third, $(Xf)\inner YZ$ from $\inner{[X,fY]}Z$ and
+        $(Zf)\inner YX$ from $-\inner{[fY,Z]}X$; the sum is
+        $2(Xf)\inner YZ$.
+\end{itemize}
+So $K$ is $\Cinf M$-linear in $Z$ and in $X$, and
+$\inner{\nabla_X(fY)}Z=f\inner{\nabla_XY}Z+(Xf)\inner YZ$ for all $Z$:
+the product rule. $\R$-linearity in $Y$ is clear. So $\nabla$ is a
+connection.
+
+\emph{Step 4: compatibility and symmetry.} Write $K(X,Z,Y)$ by
+exchanging $Y$ and $Z$ in the formula and add it to $K(X,Y,Z)$: the
+terms $Y\inner ZX$ and $-Y\inner XZ$ cancel, so do $-Z\inner XY$ and
+$Z\inner YX$, and the brackets cancel in pairs by antisymmetry
+($[X,Y]+[Y,X]=0$, and so on). What remains is $2X\inner YZ$, that is
+$\inner{\nabla_XY}Z+\inner Y{\nabla_XZ}=X\inner YZ$: compatibility.
+Subtract instead $K(Y,X,Z)$ from $K(X,Y,Z)$: the three derivative terms
+cancel, $\inner{[X,Y]}Z-\inner{[Y,X]}Z=2\inner{[X,Y]}Z$, and the other
+brackets cancel. So $\inner{\nabla_XY-\nabla_YX}Z=\inner{[X,Y]}Z$ for all
+$Z$: symmetry.
+
+\emph{Step 5: coordinates.} On the domain of a chart, the restricted
+connection (\cref{riemannian:lem:local}) is the Levi-Civita connection
+of the restricted metric, so the Koszul formula holds there. Take
+$X=\partial_i$, $Y=\partial_j$,
 $Z=\partial_l$: brackets vanish and
 $2\Gamma^k_{ij}g_{kl}=\partial_ig_{jl}+\partial_jg_{il}-\partial_lg_{ij}$.
 Multiply by $g^{lm}$ and sum over $l$.
@@ -414,6 +567,98 @@ Christoffel symbols were expressed through $E,F,G$ and their
 derivatives in exactly this way. The theorem says that this was not an
 accident of surfaces in $\R^3$.
 
+Compatibility gives the product rule for inner products along curves,
+which we shall use constantly.
+
+\begin{proposition}[Product rule along curves]
+\label{riemannian:prop:product-along}
+For vector fields $V,W$ along a curve $\gamma$ and the Levi-Civita
+connection,
+\[
+  \frac{\de}{\de t}\inner VW=\inner{D_tV}W+\inner V{D_tW} .
+\]
+In particular parallel transport preserves inner products: it is a
+linear isometry $T_{\gamma(a)}M\to T_{\gamma(b)}M$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: compatibility in coordinates.} With $X=\partial_k$,
+$Y=\partial_i$, $Z=\partial_j$, compatibility reads
+$\partial_kg_{ij}=\Gamma^l_{ki}g_{lj}+\Gamma^l_{kj}g_{il}$.
+
+\emph{Step 2: differentiate.} The question is local in $t$, so work in a
+chart. There $\inner VW=g_{ij}(x(t))V^iW^j$, whose derivative is
+$\dot x^k\partial_kg_{ij}V^iW^j+g_{ij}\dot V^iW^j+g_{ij}V^i\dot W^j$. By
+\eqref{riemannian:eq:along},
+\[
+  \inner{D_tV}W+\inner V{D_tW}=g_{ij}\dot V^iW^j+g_{ij}V^i\dot W^j
+  +\dot x^kV^iW^j\bigl(\Gamma^l_{ki}g_{lj}+\Gamma^l_{kj}g_{il}\bigr) ,
+\]
+and Step~1 shows that the two expressions agree.
+
+\emph{Step 3: parallel transport.} If $V$, $W$ are parallel, the
+derivative of $\inner VW$ is $0$, so $\inner{V(b)}{W(b)}=\inner{V(a)}
+{W(a)}$.
+\end{proof}
+
+On a Lie group, the Koszul formula becomes algebra when the metric is
+invariant on both sides.
+
+\begin{proposition}[Bi-invariant metrics]
+\label{riemannian:prop:bi-invariant}
+Let $G$ be a Lie group and $\inner\cdot\cdot$ an inner product on $\lie
+g$ that is $\Ad$-invariant: $\inner{\Ad_g\xi}{\Ad_g\eta}=\inner\xi\eta$
+for all $g\in G$. Give $G$ the corresponding left-invariant metric
+(\cref{riemannian:ex:metrics}).
+\begin{enumerate}
+  \item The metric is also right-invariant: it is \emph{bi-invariant}.
+  \item $\inner{[\zeta,\xi]}\eta=-\inner\xi{[\zeta,\eta]}$ for all
+        $\xi,\eta,\zeta\in\lie g$.
+  \item $\nabla_{\xi^L}\eta^L=\frac12[\xi,\eta]^L$; in particular
+        $\nabla_{\xi^L}\xi^L=0$.
+  \item The curves $t\mapsto g\exp(t\xi)$ are geodesics.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: right translations.} Let $R_h(g)=gh$. A vector of
+$T_gG$ is $\xi^L_g=\frac{\de}{\de t}|_0\,g\gamma(t)$ for a curve
+$\gamma$ with $\gamma(0)=e$, $\gamma'(0)=\xi$. Since $g\gamma(t)h=
+gh\,(h^{-1}\gamma(t)h)$, $\de R_h(\xi^L_g)=\de(L_{gh})_e(\Ad_{h^{-1}}
+\xi)=(\Ad_{h^{-1}}\xi)^L_{gh}$. Lengths are computed by moving back to
+$e$, so $\norm{\de R_h(\xi^L_g)}=\norm{\Ad_{h^{-1}}\xi}=\norm\xi=\norm
+{\xi^L_g}$: $R_h$ is an isometry, which is (i).
+
+\emph{Step 2: differentiate the invariance.} The function $t\mapsto
+\inner{\Ad_{\exp(t\zeta)}\xi}{\Ad_{\exp(t\zeta)}\eta}$ is constant; its
+derivative at $0$ is $\inner{\ad_\zeta\xi}\eta+\inner\xi{\ad_\zeta\eta}
+=0$, and $\ad_\zeta=[\zeta,\cdot]$ (\cref{lie-groups:prop:adjoint}).
+This is (ii).
+
+\emph{Step 3: the Koszul formula.} Take $X=\xi^L$, $Y=\eta^L$,
+$Z=\zeta^L$. Their inner products are constant
+($\inner{\xi^L_g}{\eta^L_g}=\inner\xi\eta$ by definition of the metric),
+so the first three terms of the Koszul formula vanish, and their
+brackets are left-invariant: $[\xi^L,\eta^L]=[\xi,\eta]^L$
+(\cref{lie-groups:prop:left-invariant} and
+\cref{lie-groups:def:algebra}). What remains is
+$2\inner{\nabla_XY}Z=\inner{[\xi,\eta]}\zeta-\inner{[\eta,\zeta]}\xi
++\inner{[\zeta,\xi]}\eta$, constants computed in $\lie g$. By (ii) and
+antisymmetry of the bracket,
+$\inner{[\eta,\zeta]}\xi=-\inner\zeta{[\eta,\xi]}=\inner{[\xi,\eta]}
+\zeta$ and $\inner{[\zeta,\xi]}\eta=-\inner\xi{[\zeta,\eta]}=\inner\xi
+{[\eta,\zeta]}=\inner{[\xi,\eta]}\zeta$. So $2\inner{\nabla_XY}Z=
+\inner{[\xi,\eta]}\zeta$. The fields $\zeta^L$ fill each tangent space,
+hence $\nabla_{\xi^L}\eta^L=\frac12[\xi,\eta]^L$; with $\eta=\xi$ the
+bracket vanishes.
+
+\emph{Step 4: one-parameter subgroups.} The curve $\gamma(t)=g\exp(t
+\xi)$ is the integral curve of $\xi^L$ through $g$
+(\cref{lie-groups:thm:exp}), so $\gamma'=\xi^L\circ\gamma$ and, by the
+third rule of \cref{riemannian:prop:along}, $D_t\gamma'=
+\nabla_{\gamma'}\xi^L=(\nabla_{\xi^L}\xi^L)\circ\gamma=0$.
+\end{proof}
+
 \begin{theorem}[The tangential connection is Levi-Civita]
 \label{riemannian:thm:tangential}
 On a submanifold $M\subset\R^N$ with the induced metric, the
@@ -422,16 +667,54 @@ $\nabla_XY=P(\bar\nabla_X\tilde Y)$.
 \end{theorem}
 
 \begin{proof}
-By uniqueness it suffices to check the two properties.
+\emph{Step 0: a connection.} A vector field $Y$ on $M$, viewed as a map
+$M\to\R^N$ (with $Y(p)\in T_pM\subset\R^N$), is smooth, so near each
+point it has a local extension $\tilde Y$, a smooth map on an open set
+of $\R^N$ equal to $Y$ on $M$ (\cref{submanifolds:def:smooth}). For a
+curve $c$ in $M$ with $c(0)=p$ and $c'(0)=X_p$,
+$\bar\nabla_X\tilde Y(p)=D\tilde Y(p)X_p=(\tilde Y\circ c)'(0)=(Y\circ
+c)'(0)$, which does not involve the extension. Near $p$, $M$ is the zero
+set of a submersion $h$ (\cref{submanifolds:thm:four}(b)), and the
+projection onto $T_qM=\ker Dh(q)$ is $P(q)=I-Dh(q)\tp\bigl(Dh(q)
+Dh(q)\tp\bigr)^{-1}Dh(q)$, smooth in $q$; so $P(\bar\nabla_X\tilde Y)$
+is a smooth vector field. It is $\Cinf M$-linear in $X$ because $D\tilde
+Y(p)X_p$ is linear in $X_p$, and $\R$-linear in $Y$. For the product
+rule, $\tilde f\tilde Y$ extends $fY$ when $\tilde f$ extends $f$, and
+$\bar\nabla_X(\tilde f\tilde Y)=(Xf)Y+f\bar\nabla_X\tilde Y$ on $M$;
+projecting leaves $(Xf)Y$ unchanged since $Y$ is tangent.
+
+By uniqueness in \cref{riemannian:thm:levi-civita} it now suffices to
+check the two properties.
 \emph{Compatibility:} for $Y,Z$ tangent, $X\inner YZ=\inner{\bar\nabla_X
 \tilde Y}Z+\inner Y{\bar\nabla_X\tilde Z}$ (the product rule in
 $\R^N$), and since $Z$ is tangent, $\inner{\bar\nabla_X\tilde Y}Z
 =\inner{P\bar\nabla_X\tilde Y}Z$; likewise for the second term.
-\emph{Symmetry:} $\bar\nabla_X\tilde Y-\bar\nabla_Y\tilde X=[\tilde X,
-\tilde Y]$ in $\R^N$, and on $M$ the bracket of the extensions is the
-bracket of $X,Y$, which is tangent (\cref{vector-fields:prop:%
+\emph{Symmetry:} $\bar\nabla_{\tilde X}\tilde Y-\bar\nabla_{\tilde Y}
+\tilde X=[\tilde X,\tilde Y]$ on an open set of $\R^N$, and at points of
+$M$ the left-hand side is $\bar\nabla_X\tilde Y-\bar\nabla_Y\tilde X$
+(the derivative only uses the value of the direction at the point). On
+$M$ the bracket of the extensions is the bracket of $X,Y$, which is
+tangent (\cref{vector-fields:prop:%
 bracket-properties}(iv) with the inclusion), so projecting gives
 $\nabla_XY-\nabla_YX=[X,Y]$.
+\end{proof}
+
+\begin{corollary}[Covariant derivative on a submanifold]
+\label{riemannian:cor:along-submanifold}
+For a curve $\gamma$ in a submanifold $M\subset\R^N$ and a vector field
+$V$ along $\gamma$, $D_tV(t)=P\bigl(V'(t)\bigr)$, the orthogonal
+projection onto $T_{\gamma(t)}M$ of the ordinary derivative of
+$V:I\to\R^N$.
+\end{corollary}
+
+\begin{proof}
+By the uniqueness in \cref{riemannian:prop:along}, it suffices to check
+that $V\mapsto P(V')$ satisfies the three rules. It is $\R$-linear, and
+smooth because $P$ depends smoothly on the point (Step~0 above).
+$P((fV)')=P(f'V+fV')=f'V+fP(V')$, as $V$ is tangent. If
+$V=Y\circ\gamma$ and $\tilde Y$ extends $Y$, then $V'=D\tilde Y
+(\gamma)\gamma'=\bar\nabla_{\gamma'}\tilde Y$, whose projection is
+$\nabla_{\gamma'}Y$ by \cref{riemannian:thm:tangential}.
 \end{proof}
 
 \begin{intuition}
@@ -575,8 +858,8 @@ For $g=(\de x^2+\de y^2)/y^2$ on the upper half-plane, compute the
 Christoffel symbols. Show that the maps $z\mapsto az+b$ ($a>0$,
 $b\in\R$) and $z\mapsto-1/z$, with $z=x+iy$, are isometries. Using the
 orthonormal coframe $\vartheta^1=\de x/y$, $\vartheta^2=\de y/y$ and
-the structure equations of \cref{forms:thm:structure} (which hold for
-abstract metrics, \cref{ch:curvature}), show that the curvature is $-1$.
+the structure equations (\cref{curvature:prop:structure}), show that
+the curvature is $-1$.
 \end{exercise}
 
 \begin{exercise}[Compatibility and isometry]
@@ -596,12 +879,8 @@ $\gamma'(0)=v$.
 
 \begin{exercise}[A bi-invariant metric]
 \label{riemannian:exr:bi-invariant}
-Show that $\inner\xi\eta=-\frac12\tr(\xi\eta)$ is an inner product on
-$\lie{so}(3)$ for which $\inner{\sk\omega}{\sk\eta}=\omega\dotp\eta$,
-and that the corresponding left-invariant metric on $\SO(3)$ is also
-right-invariant. Show that for this metric
-$\nabla_{\xi^L}\eta^L=\frac12[\xi,\eta]^L$.
-\hint{For the last part, use the Koszul formula with left-invariant
-fields, for which $\inner{\xi^L}{\eta^L}$ is constant, and
-$\inner{[\xi,\eta]}\zeta=-\inner\eta{[\xi,\zeta]}$.}
+Show that $\inner\xi\eta=-\frac12\tr(\xi\eta)$ is an $\Ad$-invariant
+inner product on $\lie{so}(3)$, for which $\inner{\sk\omega}{\sk\eta}=
+\omega\dotp\eta$. So \cref{riemannian:prop:bi-invariant} applies to
+$\SO(3)$ with the corresponding left-invariant metric.
 \end{exercise}

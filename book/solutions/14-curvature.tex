@@ -2,36 +2,6 @@
 \solchapter{ch:curvature}{Curvature}
 
 % ---------------------------------------------------------------------
-\solution{curvature:exr:structure}
-\emph{$\nabla e_2$.} By compatibility, $\inner{\nabla_Xe_2}{e_1}
-=-\inner{e_2}{\nabla_Xe_1}=-\omega(X)$ and $\inner{\nabla_Xe_2}{e_2}
-=\frac12X\norm{e_2}^2=0$, so $\nabla_Xe_2=-\omega(X)e_1$.
-
-\emph{First structure equations.} By torsion-freeness,
-$[e_1,e_2]=\nabla_{e_1}e_2-\nabla_{e_2}e_1=-\omega(e_1)e_1
--\omega(e_2)e_2$. By Proposition~\ref*{book-forms:prop:invariant}, since
-$\vartheta^i(e_j)$ is constant,
-$\de\vartheta^1(e_1,e_2)=-\vartheta^1([e_1,e_2])=\omega(e_1)$, which is
-$(\omega\wedge\vartheta^2)(e_1,e_2)=\omega(e_1)\vartheta^2(e_2)
--\omega(e_2)\vartheta^2(e_1)$. Likewise
-$\de\vartheta^2(e_1,e_2)=\omega(e_2)=-(\omega\wedge\vartheta^1)(e_1,
-e_2)$. Two $2$-forms on a surface that agree on $(e_1,e_2)$ are equal.
-
-\emph{Curvature.} $\nabla_{e_1}\nabla_{e_2}e_1=\nabla_{e_1}
-(\omega(e_2)e_2)=e_1(\omega(e_2))e_2-\omega(e_2)\omega(e_1)e_1$, and
-symmetrically $\nabla_{e_2}\nabla_{e_1}e_1=e_2(\omega(e_1))e_2
--\omega(e_1)\omega(e_2)e_1$; also $\nabla_{[e_1,e_2]}e_1=\omega([e_1,
-e_2])e_2$. So
-\[
-  R(e_1,e_2)e_1=\bigl(e_1\omega(e_2)-e_2\omega(e_1)-\omega([e_1,e_2])
-  \bigr)e_2=\de\omega(e_1,e_2)\,e_2 .
-\]
-Then $K=\mathrm{Rm}(e_1,e_2,e_2,e_1)=-\inner{R(e_1,e_2)e_1}{e_2}
-=-\de\omega(e_1,e_2)$ (by the antisymmetry (ii) of
-Proposition~\ref*{book-curvature:prop:symmetries}), that is
-$\de\omega=-K\vartheta^1\wedge\vartheta^2$.
-
-% ---------------------------------------------------------------------
 \solution{curvature:exr:sphere}
 With an orthonormal basis $(e_i)$ and $R(X,Y)Z=\inner YZX-\inner XZY$,
 \[
@@ -46,9 +16,15 @@ $1/r^2$.
 
 % ---------------------------------------------------------------------
 \solution{curvature:exr:product}
-The Levi-Civita connection of a product acts factorwise, so the
-curvature tensor of $(u_1,u_2),(v_1,v_2),\dots$ is the sum of the
-curvature tensors of the factors applied to the components. For unit
+In a product chart (a chart of each factor), the metric is block
+diagonal, the first block depending only on the coordinates of the
+first factor and the second only on those of the second. By
+(\ref*{book-riemannian:eq:christoffel}), a Christoffel symbol vanishes
+unless its three indices belong to the same factor, where it is that
+factor's; then, by (\ref*{book-curvature:eq:coordinates}), the same holds
+for $R_{ijk}{}^l$. So, by multilinearity, the curvature tensor on
+$(u_1,u_2),(v_1,v_2),\dots$ is the sum of the curvature tensors of the
+factors applied to the components. For unit
 spheres, $\mathrm{Rm}_i(x,y,y,x)=\norm x^2\norm y^2-\inner xy^2
 =:\abs{x\wedge y}^2$. For orthonormal $u=(a_1,a_2)$, $v=(b_1,b_2)$,
 \[
@@ -69,15 +45,16 @@ grid), so $\chi=0$, as Gauss--Bonnet requires.
 
 % ---------------------------------------------------------------------
 \solution{curvature:exr:cap}
-With the outward orientation, $(e_1,e_2)$ = (north, east) is positive
-(Example~\ref*{book-integration:ex:sphere}), and $J(\text{east})=-\text{north}$.
-So
-the northern cap is on the left of the circle traversed westwards,
-$\gamma'=-e_2$, with left normal $\Nc=J(-e_2)=e_1$. The circle has
+With the outward orientation, $(e_1,e_2)=(\text{east},\text{north})$,
+the unit vectors along $\sigma_\varphi$ and $\sigma_\theta$, is positive
+(Example~\ref*{book-integration:ex:sphere}), so $J(\text{east})=
+\text{north}$. The northern cap is therefore on the left of the circle
+traversed eastwards, $\gamma'=e_1$, with left normal $\Nc=Je_1=e_2$,
+pointing north. The circle has
 radius $\cos\theta_0$, so at unit speed $\gamma''=h/\cos\theta_0$ with
 $h$ the horizontal unit vector towards the axis, and
-$h\dotp e_1=\sin\theta_0$. Hence
-$k_g=\inner{D_t\gamma'}{e_1}=\gamma''\dotp e_1=\tan\theta_0$, and
+$h\dotp e_2=\sin\theta_0$. Hence
+$k_g=\inner{D_t\gamma'}{e_2}=\gamma''\dotp e_2=\tan\theta_0$, and
 $\int k_g\dd s=2\pi\cos\theta_0\tan\theta_0=2\pi\sin\theta_0$. The cap
 has area $2\pi(1-\sin\theta_0)$ and $K=1$, so
 $\int K\dd A+\int k_g\dd s=2\pi$, with no corners. The holonomy of

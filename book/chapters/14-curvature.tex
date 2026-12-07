@@ -48,14 +48,7 @@ The \emph{curvature} of a connection $\nabla$ is
   R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z .
 \]
 For a Riemannian manifold with its Levi-Civita connection, the
-\emph{Riemann tensor} is $\mathrm{Rm}(X,Y,Z,W)=\inner{R(X,Y)Z}W$. In
-coordinates, $R(\partial_i,\partial_j)\partial_k=R_{ijk}{}^l
-\partial_l$ with
-\begin{equation}
-\label{curvature:eq:coordinates}
-  R_{ijk}{}^l=\partial_i\Gamma^l_{jk}-\partial_j\Gamma^l_{ik}
-  +\Gamma^m_{jk}\Gamma^l_{im}-\Gamma^m_{ik}\Gamma^l_{jm} .
-\end{equation}
+\emph{Riemann tensor} is $\mathrm{Rm}(X,Y,Z,W)=\inner{R(X,Y)Z}W$.
 \end{definition}
 
 The first two terms are the commutator of the second covariant
@@ -66,7 +59,13 @@ derivatives commute.
 \begin{proposition}[$R$ is a tensor]
 \label{curvature:prop:tensor}
 $R(X,Y)Z$ is $\Cinf M$-linear in each of $X$, $Y$, $Z$. So
-$(R(X,Y)Z)_p$ depends only on $X_p,Y_p,Z_p$.
+$(R(X,Y)Z)_p$ depends only on $X_p,Y_p,Z_p$. In coordinates,
+$R(\partial_i,\partial_j)\partial_k=R_{ijk}{}^l\partial_l$ with
+\begin{equation}
+\label{curvature:eq:coordinates}
+  R_{ijk}{}^l=\partial_i\Gamma^l_{jk}-\partial_j\Gamma^l_{ik}
+  +\Gamma^m_{jk}\Gamma^l_{im}-\Gamma^m_{ik}\Gamma^l_{jm} .
+\end{equation}
 \end{proposition}
 
 \begin{proof}
@@ -82,7 +81,13 @@ the same with $X$ and $Y$ exchanged leaves $([X,Y]f)Z+f(\nabla_X
 \nabla_YZ-\nabla_Y\nabla_XZ)$, and $\nabla_{[X,Y]}(fZ)=([X,Y]f)Z
 +f\nabla_{[X,Y]}Z$ removes the first term.
 
-\emph{Coordinates.} With $X=\partial_i$, $Y=\partial_j$, $Z=\partial_k$
+\emph{Pointwise.} By \cref{forms:lem:tensorial}(ii), a map from
+triples of vector fields to vector fields that is linear over $\Cinf M$
+in each argument has a value at $p$ that depends only on the values of
+the arguments at $p$.
+
+\emph{Coordinates.} By \cref{riemannian:lem:local} we may compute on the
+domain of a chart. With $X=\partial_i$, $Y=\partial_j$, $Z=\partial_k$
 the bracket vanishes, and $\nabla_{\partial_i}(\Gamma^m_{jk}\partial_m)
 =\partial_i\Gamma^m_{jk}\partial_m+\Gamma^m_{jk}\Gamma^l_{im}
 \partial_l$; subtract the same with $i,j$ exchanged.
@@ -105,8 +110,13 @@ A Riemannian manifold is \emph{flat}, that is, locally isometric to
 $\R^n$, if and only if $R=0$.
 \end{theorem}
 
-The direct implication is clear ($R$ is preserved by isometries and
-vanishes on $\R^n$); the converse constructs Euclidean coordinates from
+The direct implication is short. If $F$ is an isometry from an open
+set of $\R^n$ onto an open set $V$ of $M$, it carries the Euclidean
+connection to the Levi-Civita connection of $V$ (Step~1 of the proof of
+\cref{geodesics:prop:basic}(iv), and \cref{riemannian:lem:local}),
+hence, by the definition of $R$, the curvature of $\R^n$, which is $0$,
+to the curvature of $M$ on $V$. The converse constructs Euclidean coordinates
+from
 a parallel orthonormal frame, which exists when parallel transport is
 locally path-independent (Lee, \emph{Introduction to Riemannian
 Manifolds}, Theorem~7.10). The flat torus is flat; the round sphere is
@@ -139,12 +149,29 @@ $\nabla_X(\nabla_YZ-\nabla_ZY)+\dots=\nabla_X[Y,Z]+\nabla_Y[Z,X]
 $-\nabla_{[X,Y]}Z-\nabla_{[Y,Z]}X-\nabla_{[Z,X]}Y$. Using symmetry
 again, the total is $[X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]=0$ (Jacobi).
 
-(iv) Write (iii) for $\mathrm{Rm}$ with last argument $W$, and the
-three similar identities obtained by cycling $(X,Y,Z,W)$. Adding the
-four and using (i) and (ii) to rewrite each term, all terms cancel
-except $2\mathrm{Rm}(X,Y,Z,W)-2\mathrm{Rm}(Z,W,X,Y)$ (Lee,
-\emph{Introduction to Riemannian Manifolds}, Proposition~7.12, writes
-out the bookkeeping).
+(iv) Take the inner product of (iii) with $W$, and write the three
+identities obtained by cycling $(X,Y,Z,W)\to(Y,Z,W,X)\to(Z,W,X,Y)\to
+(W,X,Y,Z)$:
+\begin{align*}
+  &\mathrm{Rm}(X,Y,Z,W)+\mathrm{Rm}(Y,Z,X,W)+\mathrm{Rm}(Z,X,Y,W)=0,\\
+  &\mathrm{Rm}(Y,Z,W,X)+\mathrm{Rm}(Z,W,Y,X)+\mathrm{Rm}(W,Y,Z,X)=0,\\
+  &\mathrm{Rm}(Z,W,X,Y)+\mathrm{Rm}(W,X,Z,Y)+\mathrm{Rm}(X,Z,W,Y)=0,\\
+  &\mathrm{Rm}(W,X,Y,Z)+\mathrm{Rm}(X,Y,W,Z)+\mathrm{Rm}(Y,W,X,Z)=0.
+\end{align*}
+Add the four lines. By (ii), each first term of a line cancels the
+second term of the line before it, cyclically: $\mathrm{Rm}(Y,Z,W,X)=
+-\mathrm{Rm}(Y,Z,X,W)$, $\mathrm{Rm}(Z,W,X,Y)=-\mathrm{Rm}(Z,W,Y,X)$,
+$\mathrm{Rm}(W,X,Y,Z)=-\mathrm{Rm}(W,X,Z,Y)$, and
+$\mathrm{Rm}(X,Y,W,Z)=-\mathrm{Rm}(X,Y,Z,W)$. By (i) and (ii), the third
+term of the third line equals that of the first, $\mathrm{Rm}(X,Z,W,Y)
+=\mathrm{Rm}(Z,X,Y,W)$, and the third term of the fourth line equals
+that of the second, $\mathrm{Rm}(Y,W,X,Z)=\mathrm{Rm}(W,Y,Z,X)$. What
+remains is
+\[
+  2\mathrm{Rm}(Z,X,Y,W)+2\mathrm{Rm}(W,Y,Z,X)=0 ,
+\]
+so, by (i), $\mathrm{Rm}(Z,X,Y,W)=\mathrm{Rm}(Y,W,Z,X)$. Renaming
+$(Z,X,Y,W)$ as $(X,Y,Z,W)$ gives (iv).
 \end{proof}
 
 % =====================================================================
@@ -162,10 +189,16 @@ curvature} is
 \]
 \end{definition}
 
-It depends only on the plane: by the symmetries, the numerator and the
-denominator (the squared area of the parallelogram) both change by the
-square of the determinant when $(u,v)$ is replaced by another basis of
-$\Pi$. Conversely, the sectional curvatures of all planes determine
+It depends only on the plane. Let $u'=au+bv$, $v'=cu+dv$ be another
+basis of $\Pi$, and $\delta=ad-bc\neq0$. By \cref{curvature:prop:%
+symmetries}(i), $(x,y)\mapsto\mathrm{Rm}(x,y,z,w)$ is bilinear and
+antisymmetric, so $\mathrm{Rm}(u',v',z,w)=\delta\,\mathrm{Rm}(u,v,z,w)$;
+by (ii) the same holds for the last two arguments, so the numerator is
+multiplied by $\delta^2$. The denominator, the Gram determinant of
+$(u,v)$ (the squared area of the parallelogram), is also multiplied by
+$\delta^2$, being $\det(A\tp GA)=\det(A)^2\det G$ for the matrix $A$ of
+the change of basis. Conversely, the sectional curvatures of all planes
+determine
 $\mathrm{Rm}$ (a consequence of the symmetries; Lee, Proposition~8.31).
 The sign convention is chosen so that the round sphere has $K=+1$
 (\cref{curvature:ex:constant}).
@@ -175,16 +208,25 @@ The sign convention is chosen so that the round sphere has $K=+1$
 If $R(X,Y)Z=c\bigl(\inner YZX-\inner XZY\bigr)$, then $K(u,v)=c$ for
 every plane: $\mathrm{Rm}(u,v,v,u)=c(\norm v^2\norm u^2-\inner uv^2)$.
 This holds with $c=1$ for the unit sphere (\cref{curvature:ex:sphere}),
-$c=0$ for $\R^n$, and $c=-1$ for hyperbolic space, the three
-\emph{model spaces}.
+$c=0$ for $\R^n$, and $c=-1$ for hyperbolic space (for the hyperbolic
+plane, \cref{riemannian:exr:hyperbolic}; in general, Lee,
+\emph{Introduction to Riemannian Manifolds}, Theorem~8.34 and
+Proposition~8.36), the three \emph{model spaces}.
 \end{example}
 
 \begin{definition}[Ricci and scalar curvature]
 \label{curvature:def:ricci}
-The \emph{Ricci curvature} is the symmetric $2$-tensor
+The \emph{Ricci curvature} is the $2$-tensor
 $\Ric(Y,Z)=\tr(X\mapsto R(X,Y)Z)$, and the \emph{scalar curvature} is
 its trace with respect to the metric, $\scal=g^{ij}\Ric_{ij}$.
 \end{definition}
+
+$\Ric$ is a tensor because $R$ is, and it is symmetric. In an
+orthonormal basis $(e_i)$ of $T_pM$, $\Ric(Y,Z)=\sum_i\inner{R(e_i,Y)Z}
+{e_i}=\sum_i\mathrm{Rm}(e_i,Y,Z,e_i)$; by (iv) of
+\cref{curvature:prop:symmetries}, then (i) and (ii),
+$\mathrm{Rm}(e_i,Y,Z,e_i)=\mathrm{Rm}(Z,e_i,e_i,Y)=\mathrm{Rm}(e_i,Z,Y,
+e_i)$, and summing gives $\Ric(Y,Z)=\Ric(Z,Y)$.
 
 If $(e_i)$ is an orthonormal basis with $e_1=v$ a unit vector,
 $\Ric(v,v)=\sum_{i\ge2}K(e_i,v)$: the Ricci curvature in the direction
@@ -193,7 +235,8 @@ $v$, and $\scal$ is twice the sum of the sectional curvatures of the
 coordinate planes. For the unit sphere $S^n$, $\Ric=(n-1)g$ and
 $\scal=n(n-1)$. Ricci curvature controls volumes: the volume of a small
 geodesic ball is $\omega_nr^n\bigl(1-\frac{\scal}{6(n+2)}r^2+O(r^3)
-\bigr)$, smaller than in $\R^n$ when $\scal>0$ (Lee, Chapter~7). It is
+\bigr)$, smaller than in $\R^n$ when $\scal>0$ (Lee, \emph{Introduction
+to Riemannian Manifolds}, Problem~10-6). It is
 the curvature in Einstein's equations of general relativity.
 
 % =====================================================================
@@ -216,7 +259,13 @@ the Euclidean derivative. So $\bar\nabla_X\tilde Y=\nabla_XY
 
 $\mathrm{II}$ is symmetric ($\bar\nabla_X\tilde Y-\bar\nabla_Y\tilde X
 =[X,Y]$ is tangent) and $\Cinf M$-bilinear, with values in the normal
-space. For a surface in $\R^3$ with unit normal $\Nsurf$,
+space: linearity over $\Cinf M$ in $X$ is that of $\bar\nabla$, and in
+$Y$ it follows by symmetry (or from $\bar\nabla_X(f\tilde Y)=(Xf)\tilde
+Y+f\bar\nabla_X\tilde Y$, whose first term is tangent). So
+$\mathrm{II}_p(v,w)$ depends only on $v,w\in T_pM$
+(\cref{forms:lem:tensorial}(i), applied to the components
+$\inner{\mathrm{II}(X,Y)}{e_k}$ in a basis $(e_k)$ of $\R^N$). For a surface in
+$\R^3$ with unit normal $\Nsurf$,
 $\mathrm{II}(X,Y)=\mathrm{II}_{\mathrm{ch.\,2}}(X,Y)\,\Nsurf$, where
 $\mathrm{II}_{\mathrm{ch.\,2}}$ is the second fundamental form of
 \cref{surfaces:def:second}: both are $\sigma_{uu}\dotp\Nsurf$ on
@@ -288,18 +337,69 @@ $R(X,Y)Z=\inner YZX-\inner XZY$: constant curvature $1$.
 \paragraph{Abstract surfaces.} For a surface with any Riemannian metric
 (not necessarily in $\R^3$), its \emph{Gaussian curvature} is defined as
 the sectional curvature of its tangent planes. The structure equations
-of \cref{forms:thm:structure} remain true: if $e_1,e_2$ is a local
-orthonormal frame with dual coframe $\vartheta^1,\vartheta^2$, define
-the connection form by $\nabla_Xe_1=\omega(X)e_2$ (then
-$\nabla_Xe_2=-\omega(X)e_1$ by compatibility). Torsion-freeness gives
-$\de\vartheta^1=\omega\wedge\vartheta^2$ and
-$\de\vartheta^2=-\omega\wedge\vartheta^1$, and a computation with the
-definition of $R$ gives $R(e_1,e_2)e_1=\de\omega(e_1,e_2)\,e_2$
-(\cref{curvature:exr:structure}), so
+of \cref{forms:thm:structure} remain true, with the same notation.
+
+\begin{proposition}[Structure equations of a Riemannian surface]
+\label{curvature:prop:structure}
+Let $e_1,e_2$ be an orthonormal frame on an open set $U$ of a
+Riemannian surface, with dual coframe $\vartheta^1,\vartheta^2$, and
+define the \emph{connection form} $\omega$ by $\omega(X)=\inner{\nabla_X
+e_1}{e_2}$. Then:
+\begin{enumerate}
+  \item $\omega$ is a smooth $1$-form on $U$, $\nabla_Xe_1=\omega(X)e_2$
+        and $\nabla_Xe_2=-\omega(X)e_1$;
+  \item $\de\vartheta^1=\omega\wedge\vartheta^2$ and $\de\vartheta^2=
+        -\omega\wedge\vartheta^1$, and $\omega$ is the only $1$-form
+        with these two properties;
+  \item $R(e_1,e_2)e_1=\de\omega(e_1,e_2)\,e_2$, and
+        $\de\omega=-K\,\vartheta^1\wedge\vartheta^2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the connection form.} $X\mapsto\inner{\nabla_Xe_1}{e_2}$
+is linear over $\Cinf U$, so $\omega$ is a $1$-form
+(\cref{forms:lem:tensorial}), smooth because its values on smooth
+fields are smooth. By compatibility, $\inner{\nabla_Xe_1}{e_1}=\frac12
+X\norm{e_1}^2=0$, so $\nabla_Xe_1=\omega(X)e_2$; likewise
+$\inner{\nabla_Xe_2}{e_2}=0$ and $\inner{\nabla_Xe_2}{e_1}=-\inner{e_2}
+{\nabla_Xe_1}=-\omega(X)$, so $\nabla_Xe_2=-\omega(X)e_1$.
+
+\emph{Step 2: first structure equations.} By symmetry of the
+connection and Step~1,
+$[e_1,e_2]=\nabla_{e_1}e_2-\nabla_{e_2}e_1=-\omega(e_1)e_1
+-\omega(e_2)e_2$. By \cref{forms:prop:invariant}, since the functions
+$\vartheta^i(e_j)$ are constant,
+$\de\vartheta^1(e_1,e_2)=-\vartheta^1([e_1,e_2])=\omega(e_1)$, which is
+$(\omega\wedge\vartheta^2)(e_1,e_2)=\omega(e_1)\vartheta^2(e_2)
+-\omega(e_2)\vartheta^2(e_1)$. Likewise
+$\de\vartheta^2(e_1,e_2)=\omega(e_2)=-(\omega\wedge\vartheta^1)(e_1,
+e_2)$. Two $2$-forms on a surface that agree on $(e_1,e_2)$ are equal.
+
+\emph{Step 3: uniqueness of $\omega$.} If $\omega'$ also satisfies (ii),
+then $\mu=\omega-\omega'$ satisfies $\mu\wedge\vartheta^2=0$ and
+$\mu\wedge\vartheta^1=0$. Write $\mu=a\vartheta^1+b\vartheta^2$: then
+$\mu\wedge\vartheta^2=a\,\vartheta^1\wedge\vartheta^2$ and
+$\mu\wedge\vartheta^1=-b\,\vartheta^1\wedge\vartheta^2$, so $a=b=0$.
+
+\emph{Step 4: curvature.} By Step~1,
+$\nabla_{e_1}\nabla_{e_2}e_1=\nabla_{e_1}(\omega(e_2)e_2)=e_1(\omega
+(e_2))e_2-\omega(e_2)\omega(e_1)e_1$, and symmetrically
+$\nabla_{e_2}\nabla_{e_1}e_1=e_2(\omega(e_1))e_2-\omega(e_1)\omega(e_2)
+e_1$; also $\nabla_{[e_1,e_2]}e_1=\omega([e_1,e_2])e_2$. So
 \[
-  \de\omega=-K\,\vartheta^1\wedge\vartheta^2 .
+  R(e_1,e_2)e_1=\bigl(e_1\omega(e_2)-e_2\omega(e_1)-\omega([e_1,e_2])
+  \bigr)e_2=\de\omega(e_1,e_2)\,e_2 ,
 \]
-This is how the curvature $-1$ of the hyperbolic plane was computed in
+by \cref{forms:prop:invariant} again. Then $K=\mathrm{Rm}(e_1,e_2,e_2,
+e_1)=-\inner{R(e_1,e_2)e_1}{e_2}=-\de\omega(e_1,e_2)$ (by the
+antisymmetry (ii) of \cref{curvature:prop:symmetries}), that is
+$\de\omega=-K\vartheta^1\wedge\vartheta^2$.
+\end{proof}
+
+By (ii), $\omega$ can be read off from $\de\vartheta^1$ and
+$\de\vartheta^2$, and then (iii) gives $K$; this is how the curvature
+$-1$ of the hyperbolic plane is computed in
 \cref{riemannian:exr:hyperbolic}.
 
 % =====================================================================
@@ -356,22 +456,33 @@ of the curvature.}
 \label{curvature:sec:gauss-bonnet}
 % =====================================================================
 
-Let $(M,g)$ be an oriented surface. For a unit-speed curve $\gamma$ in
-$M$, let $\Nc=J\gamma'$ be the unit normal obtained by rotating
-$\gamma'$ by $+\pi/2$ in the oriented tangent plane. The \emph{geodesic
+Let $(M,g)$ be an oriented surface. In each tangent plane, let $J$ be
+the rotation by $+\pi/2$: the linear map with $Je_1=e_2$ and
+$Je_2=-e_1$ for any positive orthonormal basis $(e_1,e_2)$ (it does not
+depend on the basis, since two such bases differ by a rotation, which
+commutes with $J$). For a unit-speed curve $\gamma$ in $M$, let
+$\Nc=J\gamma'$, the unit normal obtained by rotating $\gamma'$ by
+$+\pi/2$. The \emph{geodesic
 curvature} is $k_g=\inner{D_t\gamma'}\Nc$: the signed curvature of the
 curve as seen by an inhabitant of the surface. Geodesics have $k_g=0$.
 
 \begin{lemma}[Geodesic curvature and the turning angle]
 \label{curvature:lem:kg}
 Let $e_1,e_2$ be a positive orthonormal frame on an open set containing
-$\gamma$, with connection form $\omega$, and let $\theta$ be a
-continuous angle with $\gamma'=\cos\theta\,e_1+\sin\theta\,e_2$. Then
-$k_g=\theta'+\omega(\gamma')$.
+$\gamma$, with connection form $\omega$
+(\cref{curvature:prop:structure}). There is a smooth function $\theta$
+with $\gamma'=\cos\theta\,e_1+\sin\theta\,e_2$, unique up to an
+additive constant in $2\pi\Z$, and $k_g=\theta'+\omega(\gamma')$.
 \end{lemma}
 
 \begin{proof}
-Differentiate, using $D_te_1=\omega(\gamma')e_2$ and
+\emph{Step 1: the angle.} The functions $a=\inner{\gamma'}{e_1}$ and
+$b=\inner{\gamma'}{e_2}$ are smooth with $a^2+b^2=1$; the proof of
+\cref{curves:prop:turning} uses nothing else, and gives a smooth
+$\theta$ with $(a,b)=(\cos\theta,\sin\theta)$, unique once its initial
+value is chosen.
+
+\emph{Step 2: differentiate,} using $D_te_1=\omega(\gamma')e_2$ and
 $D_te_2=-\omega(\gamma')e_1$:
 \[
   D_t\gamma'=\theta'(-\sin\theta\,e_1+\cos\theta\,e_2)
@@ -381,22 +492,33 @@ $D_te_2=-\omega(\gamma')e_1$:
 since $\Nc=-\sin\theta\,e_1+\cos\theta\,e_2$.
 \end{proof}
 
-A \emph{curved polygon} is a piecewise smooth simple closed curve; at
-each corner the tangent jumps by an \emph{exterior angle}
-$\eps_i\in\left]-\pi,\pi\right[$.
+A \emph{curved polygon} is a piecewise smooth simple closed curve
+$\gamma$, regular on each smooth piece, whose one-sided unit tangents
+$T^-_i$ (arriving) and $T^+_i$ (leaving) at each corner $p_i$ are not
+opposite. Its \emph{exterior angle} at $p_i$ is the oriented angle
+$\eps_i\in\left]-\pi,\pi\right[$ from $T^-_i$ to $T^+_i$:
+$T^+_i=\cos\eps_i\,T^-_i+\sin\eps_i\,JT^-_i$. It is the jump of the
+tangent direction at the corner, and $\pi-\eps_i$ is the interior
+angle.
 
 \begin{theorem}[Gauss--Bonnet formula]
 \label{curvature:thm:gauss-bonnet-local}
-Let $\Omega$ be a region of an oriented surface, contained in the
-domain of a positive orthonormal frame, whose boundary is a curved
-polygon $\gamma$, positively oriented (as the boundary of $\Omega$),
-with exterior angles $\eps_1,\dots,\eps_k$. Then
+Let $(U,\varphi)$ be a positive chart of an oriented surface $M$, and
+$\Omega\subset U$ a compact set such that $\varphi(\Omega)$ is the
+closure of the bounded region enclosed by a curved polygon of the plane
+contained in $\varphi(U)$. Let $\gamma$ be the boundary of $\Omega$, a
+curved polygon in $M$, positively oriented (as the boundary of
+$\Omega$), with exterior angles $\eps_1,\dots,\eps_k$. Then
 \[
   \int_\Omega K\dd A+\int_\gamma k_g\dd s+\sum_{i=1}^k\eps_i=2\pi .
 \]
 \end{theorem}
 
 \begin{proof}
+\emph{Step 0: a frame.} Applying Gram--Schmidt to $\partial_1,\partial_2$
+gives a positive orthonormal frame $e_1,e_2$ on $U$, with connection
+form $\omega$ (\cref{curvature:prop:structure}).
+
 \emph{Step 1: total turning.} Following the tangent angle $\theta$ of
 \cref{curvature:lem:kg} continuously along the smooth pieces and adding
 the jumps $\eps_i$ at the corners, the total change is $2\pi$: this is
@@ -408,7 +530,13 @@ $\int_\gamma\theta'\dd s+\sum_i\eps_i=2\pi$.
 \emph{Step 2: the connection form.} By \cref{curvature:lem:kg},
 $\int_\gamma\theta'\dd s=\int_\gamma k_g\dd s-\int_\gamma\omega$.
 
-\emph{Step 3: Stokes.} $\int_\gamma\omega=\int_\Omega\de\omega
+\emph{Step 3: Stokes.} The region $\Omega$ is not a manifold with
+boundary (its boundary has corners), but Stokes' theorem still holds
+for it: it is a manifold with corners, for which Lee proves the theorem
+(\emph{Introduction to Smooth Manifolds}, Chapter~16, as used in
+\emph{Introduction to Riemannian Manifolds}, proof of Theorem~9.3); we
+quote this extension of \cref{integration:thm:stokes}. So
+$\int_\gamma\omega=\int_\Omega\de\omega
 =-\int_\Omega K\,\vartheta^1\wedge\vartheta^2=-\int_\Omega K\dd A$, the
 area form being $\vartheta^1\wedge\vartheta^2$. Combining the three
 steps gives the formula.
@@ -435,8 +563,10 @@ theorem.
   \draw[gray] (0,0) circle (1.3);
   \draw[gray,dashed] (1.3,0) arc (0:180:1.3 and 0.4);
   \draw[gray] (-1.3,0) arc (180:360:1.3 and 0.4);
-  % octant triangle: north pole, (1.3,0) front-right?, front point
-  \coordinate (N) at (0,1.3);
+  % octant triangle. The equator is seen as an ellipse of semi-axes 1.3
+  % and 0.4, so the view is tilted by asin(0.4/1.3) and the north pole
+  % projects to height 1.3*cos of that angle, below the outline.
+  \coordinate (N) at (0,{sqrt(1.3^2-0.4^2)});
   \coordinate (A) at ({1.3*cos(-20)},{0.4*sin(-20)});
   \coordinate (B) at ({1.3*cos(-110)},{0.4*sin(-110)});
   \fill[red!15] (N) to[out=-10,in=95] (A) arc[start angle=-20,
@@ -470,8 +600,10 @@ with $V$ vertices, $E$ edges and $F$ faces.
 
 \begin{proof}
 \emph{Step 1: triangulate.} Every compact surface has a triangulation by
-curved triangles each contained in the domain of a positive orthonormal
-frame (a theorem of Rad\'o, which we quote; Lee, Chapter~9).
+curved triangles each of which satisfies the hypotheses of
+\cref{curvature:thm:gauss-bonnet-local} (a theorem of Rad\'o, which we quote;
+Lee, \emph{Introduction to Riemannian Manifolds}, Chapter~9). Each
+triangle is positively oriented as the boundary of its face.
 
 \emph{Step 2: apply the formula to each triangle and add.} Each edge is
 shared by two triangles, traversed in opposite directions, so the
@@ -493,9 +625,13 @@ depend on the metric. For the sphere ($\chi=2$, e.g.\ the octahedron:
 $6-12+8$), $\int K\dd A=4\pi$ for every metric, round or not. For the
 torus ($\chi=0$), $\int K\dd A=0$: the positive curvature of the outer
 half is exactly compensated by the negative curvature of the inner half
-(\cref{surfaces:fig:torus}). A surface with $K>0$ everywhere must be a
-sphere; a compact surface of genus $h$ (a sphere with $h$ handles) has
-$\chi=2-2h$, so for $h\ge2$ its total curvature is negative.
+(\cref{surfaces:fig:torus}). By the classification of compact surfaces,
+which we quote (Lee, \emph{Introduction to Topological Manifolds},
+Chapters~6 and~10), a connected compact oriented surface is a sphere with $h$
+handles for some $h\ge0$, its \emph{genus}, and $\chi=2-2h$. So a
+connected compact oriented surface with $K>0$ everywhere has $\chi>0$,
+hence $h=0$: it is a sphere; and for $h\ge2$ the total curvature is
+negative.
 
 \begin{mlthread}[Discrete curvature]
 For a polyhedral surface, the curvature is concentrated at the
@@ -543,17 +679,6 @@ Gauss--Bonnet).
 \end{chaptersummary}
 
 \section*{Exercises}
-
-\begin{exercise}[The structure equations]
-\label{curvature:exr:structure}
-For an orthonormal frame $e_1,e_2$ on a Riemannian surface, with
-$\nabla_Xe_1=\omega(X)e_2$, show that $\nabla_Xe_2=-\omega(X)e_1$, that
-$\de\vartheta^1=\omega\wedge\vartheta^2$, and that
-$R(e_1,e_2)e_1=\de\omega(e_1,e_2)\,e_2$. Deduce
-$\de\omega=-K\vartheta^1\wedge\vartheta^2$.
-\hint{For the second, use \cref{forms:prop:invariant} and
-$[e_1,e_2]=\nabla_{e_1}e_2-\nabla_{e_2}e_1$.}
-\end{exercise}
 
 \begin{exercise}[Curvature of the sphere]
 \label{curvature:exr:sphere}

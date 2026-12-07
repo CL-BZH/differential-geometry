@@ -96,19 +96,8 @@ trace $\omega\dotp\eta-3\omega\dotp\eta=-2\omega\dotp\eta$. So
 $-\frac12\tr(\sk\omega\sk\eta)=\omega\dotp\eta$: through the hat map it
 is the dot product of $\R^3$, an inner product.
 
-\emph{Right-invariance.} The inner product is $\Ad$-invariant:
-$-\frac12\tr(R\xi R\tp R\eta R\tp)=-\frac12\tr(\xi\eta)$. For a
-left-invariant metric, right translation $R_h$ maps $\xi^L_g=g\xi$ to
-$g\xi h=gh(h^{-1}\xi h)=(\Ad_{h^{-1}}\xi)^L_{gh}$, and
-$\Ad$-invariance shows that lengths are preserved.
-
-\emph{Connection.} For left-invariant fields the inner products are
-constant, so the first three terms of the Koszul formula vanish:
-$2\inner{\nabla_XY}Z=\inner{[X,Y]}Z-\inner{[Y,Z]}X+\inner{[Z,X]}Y$.
-Differentiating $\Ad$-invariance gives
-$\inner{[\zeta,\xi]}\eta=-\inner\xi{[\zeta,\eta]}$. Hence
-$\inner{[Y,Z]}X=-\inner Z{[Y,X]}=\inner{[X,Y]}Z$ and
-$\inner{[Z,X]}Y=-\inner X{[Z,Y]}=\inner X{[Y,Z]}=\inner{[X,Y]}Z$. So
-$2\inner{\nabla_XY}Z=\inner{[X,Y]}Z$, and $\nabla_{\xi^L}\eta^L
-=\frac12[\xi,\eta]^L$. In particular $\nabla_{\xi^L}\xi^L=0$: the
-one-parameter subgroups are geodesics (Chapter~\ref*{book-ch:geodesics}).
+\emph{$\Ad$-invariance.} For $R\in\SO(3)$, $\Ad_R\xi=R\xi R\tp$, and
+$-\frac12\tr(R\xi R\tp R\eta R\tp)=-\frac12\tr(R\xi\eta R\tp)=
+-\frac12\tr(\xi\eta)$ since the trace is invariant under conjugation.
+Proposition~\ref*{book-riemannian:prop:bi-invariant} then gives a
+bi-invariant metric with $\nabla_{\xi^L}\eta^L=\frac12[\xi,\eta]^L$.

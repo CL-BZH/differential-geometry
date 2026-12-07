@@ -801,6 +801,52 @@ extended function is smooth on the open sets $U$ and
 $M\setminus\supp\psi$, which cover $M$.
 \end{proof}
 
+Bump functions also let us join points by smooth curves.
+
+\begin{lemma}[Connected manifolds are path connected]
+\label{manifolds:lem:path}
+Any two points of a connected manifold $M$ are joined by a smooth curve
+$c:[0,1]\to M$.
+\end{lemma}
+
+\begin{proof}
+The idea is to join points that are close in a chart by segments and
+to chain such segments. Chaining needs care: two smooth curves glued
+end to end make a curve with a corner. So we use curves that stop
+smoothly at their ends.
+
+\emph{Step 1: a smooth step.} Let $s(t)=h(t)/(h(t)+h(1-t))$ with $h$
+from \cref{manifolds:lem:flat}. The denominator never vanishes (one of
+$t$, $1-t$ is positive), so $s$ is smooth on $\R$, $s=0$ for $t\le0$
+and $s=1$ for $t\ge1$.
+
+\emph{Step 2: flat-ended curves concatenate.} Call a smooth curve
+$c:\R\to M$ \emph{flat-ended} from $p$ to $q$ if $c(t)=p$ for $t\le0$
+and $c(t)=q$ for $t\ge1$. If $c_1$ goes from $p$ to $q$ and $c_2$ from
+$q$ to $r$, the curve equal to $c_1(3t)$ for $t\le\frac12$ and to
+$c_2(3t-2)$ for $t\ge\frac12$ is smooth: $c_1(3t)=q$ for $t\ge\frac13$
+and $c_2(3t-2)=q$ for $t\le\frac23$, so both formulas give the constant
+$q$ on $\left]\frac13,\frac23\right[$, and each is smooth on an open set
+containing its half. The glued curve is flat-ended from $p$ to $r$.
+
+\emph{Step 3: inside a chart.} If $(U,\varphi)$ is a chart and $B$ an
+open ball contained in $\varphi(U)$, two points $q,r$ with
+$\varphi(q),\varphi(r)\in B$ are joined by the flat-ended curve
+$c(t)=\varphi^{-1}\bigl(\varphi(q)+s(t)(\varphi(r)-\varphi(q))\bigr)$,
+which is defined because $B$ is convex and $0\le s\le1$.
+
+\emph{Step 4: open and closed.} Fix $p$ and let $A$ be the set of
+points joined to $p$ by a flat-ended curve; $p\in A$ (constant curve).
+Let $q\in M$, $(U,\varphi)$ a chart at $q$ and $B\subset\varphi(U)$ an
+open ball centred at $\varphi(q)$; $V=\varphi^{-1}(B)$ is an open
+neighbourhood of $q$, and any two of its points are joined by a
+flat-ended curve (Step~3). If $q\in A$, every point of $V$ is in $A$ by
+Step~2: $A$ is open. If $q\notin A$, no point of $V$ is in $A$, since
+otherwise Step~2 would put $q$ in $A$: the complement of $A$ is open.
+As $M$ is connected and $A\neq\emptyset$, $A=M$, and the restriction to
+$[0,1]$ of a flat-ended curve from $p$ to $q$ is the required curve.
+\end{proof}
+
 \begin{intuition}
 A partition of unity is a way to take a weighted average of local
 choices. If in each chart we can choose something (an inner product, a
@@ -903,14 +949,6 @@ Let $F:M\to N$ be smooth. Show that its graph
 $\{(p,F(p)):p\in M\}$ is a manifold of the same dimension as $M$, with
 a single family of charts coming from those of $M$, and that the map
 $p\mapsto(p,F(p))$ is a diffeomorphism from $M$ onto it.
-\end{exercise}
-
-\begin{exercise}[Connected manifolds are path connected]
-\label{manifolds:exr:path}
-Show that a connected manifold is path connected, and even that any two
-of its points can be joined by a smooth curve.
-\hint{The set of points that can be joined to a given point is open and
-closed.}
 \end{exercise}
 
 \begin{exercise}[Locally finite families]

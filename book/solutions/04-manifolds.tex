@@ -81,37 +81,6 @@ diffeomorphism. (We shall see in Chapter~\ref*{book-ch:tangent} that $\Gamma$ is
 moreover an embedded submanifold of $M\times N$.)
 
 % ---------------------------------------------------------------------
-\solution{manifolds:exr:path}
-\emph{Step 1: a smooth step.} Let $s(t)=h(t)/(h(t)+h(1-t))$ with $h$
-from Lemma~\ref*{book-manifolds:lem:flat}. It is smooth on $\R$, $s=0$ for
-$t\le0$,
-$s=1$ for $t\ge1$, and all its derivatives vanish at $0$ and $1$.
-
-\emph{Step 2: flat-ended curves concatenate.} Call a smooth curve
-$c:\R\to M$ \emph{flat-ended} from $p$ to $q$ if $c(t)=p$ for $t\le0$
-and $c(t)=q$ for $t\ge1$. If $c_1$ goes from $p$ to $q$ and $c_2$ from
-$q$ to $r$, the curve equal to $c_1(3t)$ for $t\le\frac12$ and to
-$c_2(3t-2)$ for $t\ge\frac12$ is smooth: $c_1(3t)=q$ for $t\ge\frac13$
-and $c_2(3t-2)=q$ for $t\le\frac23$, so both definitions give the
-constant $q$ on $\left]\frac13,\frac23\right[$. It is flat-ended from $p$
-to $r$.
-
-\emph{Step 3: inside a chart.} If $(U,\varphi)$ is a chart with
-$\varphi(U)$ containing a ball $B$, two points $q,r$ with
-$\varphi(q),\varphi(r)\in B$ are joined by
-$c(t)=\varphi^{-1}\bigl(\varphi(q)+s(t)(\varphi(r)-\varphi(q))\bigr)$,
-flat-ended (the segment stays in the convex ball).
-
-\emph{Step 4: open and closed.} Fix $p$ and let $A$ be the set of points
-joined to $p$ by a flat-ended curve; $p\in A$ (constant curve). If
-$q\in A$, take a chart ball around $q$: every point of it is in $A$ by
-Steps~2 and~3, so $A$ is open. If $q\notin A$, no point of a chart ball
-around $q$ is in $A$ (otherwise $q$ would be), so the complement is
-open. As $M$ is connected and $A\neq\emptyset$, $A=M$. A flat-ended
-curve restricted to $[0,1]$ is in particular a continuous path, so $M$
-is path connected.
-
-% ---------------------------------------------------------------------
 \solution{manifolds:exr:locally-finite}
 Every point $p$ of a compact manifold has an open neighbourhood $W_p$
 meeting only finitely many supports. Finitely many $W_p$ cover $M$, and
