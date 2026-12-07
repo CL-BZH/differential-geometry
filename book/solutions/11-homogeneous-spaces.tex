@@ -1,1 +1,120 @@
-% Solutions to the exercises of the chapter Group Actions and Homogeneous Spaces (not written yet)
+% Solutions to the exercises of Chapter 11: Group Actions and
+% Homogeneous Spaces
+\solchapter{ch:homogeneous}{Group Actions and Homogeneous Spaces}
+
+% ---------------------------------------------------------------------
+\solution{homogeneous:exr:compact}
+If $G$ is compact, every sequence $(g_i)$ in $G$ has a convergent
+subsequence (a compact manifold is a compact metrisable space, hence
+sequentially compact). This is the condition of
+\cref{homogeneous:def:proper}, whatever the $p_i$.
+
+% ---------------------------------------------------------------------
+\solution{homogeneous:exr:rpn}
+$\Orth(n+1)$ acts on the lines of $\R^{n+1}$ by $Q\cdot[x]=[Qx]$,
+smoothly (it is induced by the smooth action on $\R^{n+1}\setminus\{0\}$
+and the submersion $\pi$) and transitively (every unit vector is
+$Qe_0$). The stabiliser of $[e_0]$ is the set of $Q$ with $Qe_0=\pm e_0$;
+since $Q$ is orthogonal it then preserves $e_0^\perp$, so
+$Q=\begin{psmallmatrix}\pm1&0\\0&Q'\end{psmallmatrix}$ with
+$Q'\in\Orth(n)$: the stabiliser is $\Orth(1)\times\Orth(n)$. By
+\cref{homogeneous:thm:transitive}, $\RP^n\cong\Orth(n+1)/(\Orth(1)\times
+\Orth(n))$. The subgroup $\SO(n+1)$ is still transitive for $n\ge1$
+(if $Qe_0=x$ with $\det Q=-1$, change the sign of a column of $Q$ other
+than the first), and the stabiliser is the subgroup of determinant $1$.
+Dimension check: $\frac{(n+1)n}2-\frac{n(n-1)}2=n$.
+
+% ---------------------------------------------------------------------
+\solution{homogeneous:exr:lines}
+An oriented line is $\ell=p+\R u$ with a unit direction $u$. The motion
+$x\mapsto R_\theta x+p$, where $R_\theta e_1=u$, maps the $x$-axis
+(oriented by $e_1$) to $\ell$ with its orientation: the action is
+transitive. A motion $x\mapsto Rx+t$ maps the oriented $x$-axis to
+itself if and only if $Re_1=e_1$ (so $R=I$) and $t\in\R e_1$: the
+stabiliser is the group of translations along the axis, isomorphic to
+$\R$. By \cref{homogeneous:thm:transitive}, the set of oriented lines is
+a manifold of dimension $3-1=2$. Explicitly, $\ell\mapsto(u,
+\inner p{Ju})$, where $J$ is the rotation by $\pi/2$ and
+$\inner p{Ju}$ the signed distance from $0$ to $\ell$ (it does not
+depend on the point $p$ of $\ell$), is a bijection onto $S^1\times\R$,
+smooth with smooth inverse $(u,d)\mapsto dJu+\R u$.
+
+% ---------------------------------------------------------------------
+\solution{homogeneous:exr:principal}
+\emph{Normal form.} With $Y_U\tp Y_V=P\Sigma Q\tp$,
+$u_i\dotp v_j=e_i\tp P\tp Y_U\tp Y_VQe_j=e_i\tp\Sigma e_j=\delta_{ij}
+\cos\theta_i$. The $u_i$ are orthonormal, as are the $v_j$.
+
+\emph{An adapted basis.} For each $i$ with $\theta_i>0$ let
+$w_i=(v_i-\cos\theta_i\,u_i)/\sin\theta_i$. Then $w_i\dotp u_j=
+(\delta_{ij}\cos\theta_i-\cos\theta_i\delta_{ij})/\sin\theta_i=0$,
+$\norm{w_i}^2=(1-2\cos^2\theta_i+\cos^2\theta_i)/\sin^2\theta_i=1$,
+and for $i\neq j$, $w_i\dotp w_j=0$ (all four products vanish). So the
+$u_i$ and the $w_i$ form an orthonormal family, and
+$v_i=\cos\theta_i\,u_i+\sin\theta_i\,w_i$ (also when $\theta_i=0$, with
+$v_i=u_i$).
+
+\emph{The orthogonal map.} For $(U',V')$ with the same angles, build
+$u_i',w_i'$ the same way. Complete both families to orthonormal bases of
+$\R^n$ (they have the same number of elements) and let $Q$ map one
+basis to the other, sending $u_i\mapsto u_i'$, $w_i\mapsto w_i'$. Then
+$Qv_i=v_i'$, so $QU=U'$ and $QV=V'$.
+
+\emph{Example.} $Y_U=(e_1\;e_2)$, $Y_V=(e_1\;\cos\alpha\,e_2+\sin\alpha
+\,e_3)$, $Y_U\tp Y_V=\diag(1,\cos\alpha)$: principal angles $0$ and
+$\alpha$ (for $0\le\alpha\le\pi/2$). The planes share a line, and turn
+by $\alpha$ about it.
+
+% ---------------------------------------------------------------------
+\solution{homogeneous:exr:fixed-rank}
+\emph{Differential.} $\Pi$ is bilinear, so $\de\Pi(\dot L,\dot R)=
+\dot LR\tp+L\dot R\tp$.
+
+\emph{Kernel.} Let $L^+=(L\tp L)^{-1}L\tp$, so $L^+L=I_r$ and $LL^+$ is
+the projection onto the column space of $L$. If $\dot LR\tp+L\dot R\tp=0$,
+multiplying by $L^+$ on the left gives $\dot R\tp=-L^+\dot LR\tp$, and
+then $(I-LL^+)\dot LR\tp=0$. As $R\tp$ has a right inverse
+($R(R\tp R)^{-1}$), $(I-LL^+)\dot L=0$, so $\dot L=LA$ with
+$A=L^+\dot L$, and $\dot R=-RA\tp$. Conversely such pairs are in the
+kernel. So the kernel is $\{(LA,-RA\tp):A\in\R^{r\times r}\}$, of
+dimension $r^2$; it is the tangent space of the orbit, the velocity of
+$t\mapsto(Le^{tA},Re^{-tA\tp})=e^{-tA}\cdot(L,R)$.
+
+\emph{Image.} By the rank theorem of linear algebra, the image has
+dimension $(m+n)r-r^2$.
+
+\emph{Conclusion.} Let $\bar\Pi$ be the induced map on the quotient, so
+$\Pi=\bar\Pi\circ\pi$. Since $\de\pi$ is onto with kernel the tangent
+space of the orbit, which is also the kernel of $\de\Pi$, the
+differential of $\bar\Pi$ is injective: $\bar\Pi$ is an injective
+immersion into $\R^{m\times n}$ with image $\mathcal M_r$. As a map into
+the submanifold $\mathcal M_r$ (\acml{Theorem~12.14}), of the same
+dimension $r(m+n-r)$, it is a bijective local diffeomorphism, hence a
+diffeomorphism.
+
+% ---------------------------------------------------------------------
+\solution{homogeneous:exr:hopf}
+\emph{Free and proper.} If $\lambda z=z$ and $\lambda w=w$ with
+$(z,w)\neq0$, then $\lambda=1$. $S^1$ is compact, so the action is
+proper (\cref{homogeneous:exr:compact}). By
+\cref{homogeneous:thm:quotient}, $S^3/S^1$ is a manifold of dimension
+$3-1=2$.
+
+\emph{The map.} Let $h(z,w)=(2z\bar w,\abs z^2-\abs w^2)$. Then
+$\abs{2z\bar w}^2+(\abs z^2-\abs w^2)^2=(\abs z^2+\abs w^2)^2=1$, so $h$
+takes values in $S^2$, and $h(\lambda z,\lambda w)=h(z,w)$ for
+$\abs\lambda=1$: $h$ induces a map $\bar h$ on $S^3/S^1$.
+
+\emph{Onto.} Given $(c,t)\in S^2$, take $\abs z^2=\frac{1+t}2$,
+$\abs w^2=\frac{1-t}2$, and choose the arguments so that
+$2z\bar w=c$, which is possible since $\abs{2z\bar w}=\sqrt{1-t^2}=
+\abs c$.
+
+\emph{One-to-one on orbits.} If $h(z,w)=h(z',w')$, then
+$\abs{z'}=\abs z$ and $\abs{w'}=\abs w$. If $z,w\neq0$, write
+$z'=\lambda z$, $w'=\mu w$ with $\abs\lambda=\abs\mu=1$; then
+$z'\bar w'=\lambda\bar\mu z\bar w=z\bar w$ gives $\lambda=\mu$. If
+$w=0$, then $w'=0$ and $z'=(z'/z)z$; likewise if $z=0$. So
+$(z',w')$ is in the orbit of $(z,w)$. Each fibre $h^{-1}(x)$ is a great
+circle of $S^3$, and any two of them are linked: the famous picture of
+the Hopf fibration.

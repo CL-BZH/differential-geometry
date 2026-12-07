@@ -1,8 +1,542 @@
-% Chapter: Group Actions and Homogeneous Spaces
+% Chapter 11: Group Actions and Homogeneous Spaces
 \chapter{Group Actions and Homogeneous Spaces}
 \label{ch:homogeneous}
-\chaptersubtitle{Actions, orbits, quotients G/H, Stiefel and Grassmann manifolds}
+\chaptersubtitle{Orbits, quotients by Lie groups, Stiefel and Grassmann
+manifolds, fixed-rank matrices}
 
-\begin{chapterplan}
-See \texttt{PLAN.md}.
-\end{chapterplan}
+\begin{chapterintro}
+Lie groups matter mostly through what they act on. The rotations act on
+the sphere, rigid motions act on space, the orthogonal group acts on
+orthonormal frames and on subspaces, and $\GL(r)$ acts on factorisations
+$LR\tp$ of a matrix of rank $r$ without changing the product. Two
+questions follow. When is the set of orbits a manifold? This is the
+\emph{quotient manifold theorem}: when the action is free and proper.
+And what does a manifold look like when a group acts on it
+transitively, moving any point to any other? It is then a
+\emph{homogeneous space} $G/H$, entirely described by the group $G$ and
+the subgroup $H$ fixing one point. Spheres, projective spaces,
+Stiefel and Grassmann manifolds are all homogeneous spaces, and this is
+how optimisation algorithms on them are built (\cref{ch:optimisation}).
+
+You will learn:
+\begin{itemize}
+  \item smooth actions of Lie groups, orbits and stabilisers;
+  \item free and proper actions, and the quotient manifold theorem;
+  \item homogeneous spaces $G/H$ and the identification $M\cong G/G_p$
+        for transitive actions;
+  \item spheres, Stiefel and Grassmann manifolds as homogeneous spaces;
+  \item the manifold of matrices of fixed rank as a quotient;
+  \item principal angles between subspaces.
+\end{itemize}
+\prerequisites{\cref{ch:quotients,ch:tangent,ch:lie-groups}.}
+\end{chapterintro}
+
+% =====================================================================
+\section{Actions of Lie groups}
+\label{homogeneous:sec:actions}
+% =====================================================================
+
+\begin{definition}[Smooth action]
+\label{homogeneous:def:action}
+A (left) \emph{action} of a Lie group $G$ on a manifold $M$ is a smooth
+map $G\times M\to M$, $(g,p)\mapsto g\cdot p$, with $e\cdot p=p$ and
+$g\cdot(h\cdot p)=(gh)\cdot p$. The \emph{orbit} of $p$ is
+$G\cdot p$, the \emph{stabiliser} is $G_p=\{g:g\cdot p=p\}$, and the
+\emph{orbit map} is $\theta_p:G\to M$, $g\mapsto g\cdot p$. The action is
+\emph{free} if all stabilisers are trivial, and \emph{transitive} if
+there is only one orbit. A \emph{right} action $M\times G\to M$,
+$(p,g)\mapsto p\cdot g$, satisfies $(p\cdot g)\cdot h=p\cdot(gh)$.
+\end{definition}
+
+For each $g$, the map $p\mapsto g\cdot p$ is a diffeomorphism of $M$
+(its inverse is $p\mapsto g^{-1}\cdot p$). The stabiliser $G_p$ is a
+closed subgroup (the preimage of $p$ by the continuous map
+$\theta_p$).
+
+\begin{example}[Actions]
+\label{homogeneous:ex:actions}
+\leavevmode
+\begin{enumerate}
+  \item $\SO(n)$ acts on $S^{n-1}$ by $R\cdot x=Rx$: transitively (every
+        unit vector is $Re_n$ for some rotation), with stabiliser of
+        $e_n$ the rotations fixing $e_n$, a copy of $\SO(n-1)$.
+  \item $\Orth(n)$ acts on $\St(n,k)$ by $Q\cdot Y=QY$: transitively (any
+        orthonormal $k$-frame can be completed to an orthonormal basis);
+        the stabiliser of $Y_0=\begin{psmallmatrix}I_k\\0\end{psmallmatrix}$
+        is $\bigl\{\begin{psmallmatrix}I_k&0\\0&Q'\end{psmallmatrix}:
+        Q'\in\Orth(n-k)\bigr\}$.
+  \item $\Orth(k)$ acts on $\St(n,k)$ on the right by $Y\cdot Q=YQ$:
+        freely ($YQ=Y$ implies $Q=Y\tp YQ=Y\tp Y=I$). The orbits are the
+        orthonormal bases of the same subspace.
+  \item $\SO(2)$ acts on $\R^2$ by rotations. The orbits are the circles
+        centred at $0$ and the point $0$; the action is not free at $0$,
+        and the orbit space is the half-line $[0,\infty[$, not a
+        manifold without boundary.
+  \item $\SE(3)$ acts on $\R^3$ by rigid motions, transitively, with
+        stabiliser of $0$ the rotations $\SO(3)$.
+\end{enumerate}
+\end{example}
+
+The orbit maps have a remarkable property: they have constant rank,
+because the action carries the situation at $e$ everywhere.
+
+\begin{lemma}[Orbit maps]
+\label{homogeneous:lem:orbit}
+For $\xi\in\lie g$, $\de(\theta_p)_e(\xi)=0$ if and only if
+$\exp(t\xi)\in G_p$ for all $t$. If the action is free, $\theta_p$ is
+an immersion.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: equivariance.} $\theta_p\circ L_g=\tau_g\circ\theta_p$,
+where $\tau_g(q)=g\cdot q$; differentiating at $e$,
+$\de(\theta_p)_g\circ\de(L_g)_e=\de(\tau_g)_p\circ\de(\theta_p)_e$.
+Since $\de(L_g)_e$ and $\de(\tau_g)_p$ are isomorphisms, $\de(\theta_p)_g$
+has the same rank as $\de(\theta_p)_e$, and $\de(\theta_p)_g(\xi^L_g)=0$
+if and only if $\de(\theta_p)_e(\xi)=0$.
+
+\emph{Step 2: the kernel.} Let $c(t)=\exp(t\xi)\cdot p=\theta_p(\exp
+t\xi)$. Its velocity is $\de(\theta_p)_{\exp t\xi}(\xi^L)$, because
+$t\mapsto\exp(t\xi)$ is the integral curve of $\xi^L$
+(\cref{lie-groups:thm:exp}). By Step~1 it vanishes for all $t$ if and
+only if $\de(\theta_p)_e(\xi)=0$; and it vanishes for all $t$ if and
+only if $c$ is constant, equal to $p$.
+
+\emph{Step 3: free actions.} If $G_p=\{e\}$ and $\de(\theta_p)_e(\xi)
+=0$, then $\exp(t\xi)=e$ for all $t$, so $\xi=\frac{\de}{\de t}|_0
+\exp(t\xi)=0$. With Step~1, $\theta_p$ is an immersion.
+\end{proof}
+
+% =====================================================================
+\section{The quotient manifold theorem}
+\label{homogeneous:sec:quotient}
+% =====================================================================
+
+The example of $\SO(2)$ acting on $\R^2$ shows that orbits of different
+dimensions make a bad quotient. Example~\ref{quotients:exr:irrational}
+(a line in the torus) shows that dense orbits make a non-Hausdorff
+quotient. Freeness excludes the first problem, properness the second.
+
+\begin{definition}[Proper action]
+\label{homogeneous:def:proper}
+An action is \emph{proper} if, whenever $p_i\to p$ and $g_i\cdot
+p_i\to q$ in $M$, the sequence $(g_i)$ has a convergent subsequence in
+$G$.
+\end{definition}
+
+(This is equivalent to the map $(g,p)\mapsto(g\cdot p,p)$ being proper,
+preimages of compact sets being compact; we use the sequential form.)
+Every action of a compact group is proper. The action of $\R$ on the
+torus by an irrational line is not: the orbit of a point comes back
+arbitrarily close to it at arbitrarily large times.
+
+\begin{theorem}[Quotient manifold theorem]
+\label{homogeneous:thm:quotient}
+Let a Lie group $G$ of dimension $k$ act smoothly, freely and properly
+on a manifold $M$ of dimension $m$. Then $M/G$, with the quotient
+topology, is a manifold of dimension $m-k$, and it has a unique smooth
+structure for which $\pi:M\to M/G$ is a submersion. Every orbit is a
+closed embedded submanifold of $M$ of dimension $k$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: orbits.} By \cref{homogeneous:lem:orbit}, $\theta_p$ is an
+injective immersion (injective because the action is free). It is
+\emph{proper}: if $g_i\cdot p\to q$, properness (with $p_i=p$) gives a
+convergent subsequence $g_i\to g$, and $q=g\cdot p$. So the orbit is
+closed, and $\theta_p$ is a homeomorphism onto it (a sequence
+$g_i\cdot p\to g\cdot p$ has every subsequence with a further
+subsequence $g_{i}\to g'$ with $g'\cdot p=g\cdot p$, so $g'=g$). By
+\cref{tangent:thm:embedded}(i), the orbit is an embedded submanifold of
+dimension $k$, with tangent space $T_p(G\cdot p)=\de(\theta_p)_e(\lie
+g)$.
+
+\emph{Step 2: a slice.} Fix $p$. Choose an embedded submanifold
+$S\ni p$ of dimension $m-k$ with $T_pS\oplus T_p(G\cdot p)=T_pM$ (in a
+chart around $p$, a piece of an affine subspace complementary to the
+tangent space of the orbit). Let $\Phi:G\times S\to M$,
+$\Phi(g,s)=g\cdot s$. At $(e,p)$, $\de\Phi(\xi,v)=\de(\theta_p)_e(\xi)
++v$, which is an isomorphism (both summands have the right dimensions
+and intersect in $0$). By the inverse function theorem, $\Phi$ is a
+diffeomorphism from a neighbourhood $W\times S_0$ of $(e,p)$ onto an
+open set of $M$.
+
+\emph{Step 3: each orbit meets a small slice at most once.} We claim
+that, shrinking $S_0$, $g\cdot s=s'$ with $s,s'\in S_0$ forces $g=e$
+and $s=s'$. If not, there are $s_i,s_i'\in S_0$ converging to $p$ and
+$g_i$ with $g_i\cdot s_i=s_i'$ and $(g_i,s_i)\neq(e,s_i')$. By
+properness, a subsequence $g_i\to g$, and $g\cdot p=p$, so $g=e$
+(freeness). For large $i$, $(g_i,s_i)$ and $(e,s_i')$ both lie in
+$W\times S_0$ and have the same image $s_i'$ under $\Phi$, which is
+injective there; so $g_i=e$ and $s_i=s_i'$. Contradiction.
+
+\emph{Step 4: $\Phi$ is a diffeomorphism from $G\times S_0$ onto an
+open set.} By Step~3, $\Phi$ is injective on $G\times S_0$. It is
+equivariant, $\Phi(hg,s)=h\cdot\Phi(g,s)$, so its differential at
+$(h,s)$ is invertible as soon as it is at $(e,s)$, which holds for $s$
+in $S_0$ (shrinking $S_0$ so that $S_0\subset$ the region of Step~2).
+An injective local diffeomorphism is a diffeomorphism onto its open
+image $G\cdot S_0$.
+
+\emph{Step 5: charts on the quotient.} The map $\pi|_{S_0}:S_0\to
+\pi(S_0)$ is a bijection (Step~3), continuous, and open: an open subset
+$O$ of $S_0$ has $\pi^{-1}(\pi(O))=G\cdot O=\Phi(G\times O)$, open by
+Step~4. So it is a homeomorphism onto the open set $\pi(S_0)$, and
+composing its inverse with a chart of $S_0$ gives a chart of $M/G$. For
+two slices $S_0$, $S_0'$, the transition sends $s\in S_0$ to the unique
+point of $S_0'$ on its orbit, which is the $S_0'$-component of
+$\Phi'^{-1}(s)$: smooth by Step~4.
+
+\emph{Step 6: topology.} The relation is open (orbits of a group,
+\cref{quotients:def:open}), so $M/G$ is second countable
+(\cref{quotients:prop:hausdorff}). The graph $R=\{(g\cdot p,p)\}$ is
+closed: if $g_i\cdot p_i\to q$ and $p_i\to p$, properness gives $g_i\to
+g$ along a subsequence, and $q=g\cdot p$. So $M/G$ is Hausdorff
+(\cref{quotients:prop:hausdorff}).
+
+\emph{Step 7: $\pi$ is a submersion.} In the coordinates
+$(g,s)\in G\times S_0$ of Step~4 and the chart $\pi(S_0)\cong S_0$,
+$\pi$ reads $(g,s)\mapsto s$, a projection. Uniqueness of the smooth
+structure follows as in \cref{quotients:thm:discrete}: a smooth
+structure for which $\pi$ is a submersion makes $\pi|_{S_0}$ a
+diffeomorphism.
+\end{proof}
+
+\begin{intuition}
+A free proper action foliates $M$ into copies of $G$, the orbits, and
+near each orbit the picture is a product: $G\times S$, the group
+direction times a transversal slice. The quotient forgets the group
+direction and keeps the slice, which is why its dimension is $m-k$
+(\cref{homogeneous:fig:slice}).
+\end{intuition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \foreach \r in {0.6,0.9,1.2,1.5,1.8}
+    \draw[blue!60!black] (0,0) circle (\r);
+  \draw[very thick,red!70!black] (0.45,0) -- (1.95,0);
+  \node[red!70!black,below] at (1.2,0) {\small$S$};
+  \fill (0,0) circle (1.4pt);
+  \draw[->,thick] (2.5,0) -- node[above] {$\pi$} (3.6,0);
+  \draw[very thick,red!70!black] (4.0,0) -- (5.5,0);
+  \node[red!70!black,below] at (4.75,0) {\small$\left]0.45,1.95\right[$};
+  \node at (4.75,0.45) {\small$M/G$};
+\end{tikzpicture}
+\caption{The quotient manifold theorem for $G=\SO(2)$ acting on the
+annulus $M=\{0.45<\norm x<1.95\}$: the action is free and proper, the
+orbits are the circles (blue), a radial segment $S$ (red) meets each of
+them exactly once, and $M/G$ is identified with $S$, an interval. On
+the whole plane, the orbit $\{0\}$ has the wrong dimension and the
+quotient $[0,\infty[$ has a boundary point
+(\cref{homogeneous:ex:actions}(iv)).}
+\label{homogeneous:fig:slice}
+\end{figure}
+
+\begin{example}[Projective space and Grassmannians again]
+\label{homogeneous:ex:grassmann-quotient}
+The group $\R^*=\GL(1)$ acts freely on $\R^{n+1}\setminus\{0\}$ by
+scaling; the action is proper (if $p_i\to p\neq0$ and $\lambda_ip_i\to
+q\neq0$, then $\abs{\lambda_i}\to\norm q/\norm p$, so a subsequence
+converges in $\R^*$). The quotient is $\RP^n$. Similarly $\GL(k)$ acts
+on the right on the full-rank matrices $\R^{n\times k}_*$, freely and
+properly, with quotient $\Gr(k,n)$, of dimension $nk-k^2=k(n-k)$. By
+the uniqueness parts of the theorems, these structures agree with those
+of \cref{ch:quotients} (\cref{quotients:exr:quotient-grassmannian} shows
+that the topologies agree, and the projections are submersions for
+both structures).
+\end{example}
+
+% =====================================================================
+\section{Homogeneous spaces}
+\label{homogeneous:sec:homogeneous}
+% =====================================================================
+
+\begin{theorem}[Homogeneous spaces]
+\label{homogeneous:thm:homogeneous}
+Let $H$ be a closed subgroup of a Lie group $G$ which is an embedded
+Lie subgroup (for instance any closed subgroup of $\GL(n)$, by
+\cref{lie-groups:thm:closed}). Then $H$ acts on $G$ on the right,
+freely and properly, and $G/H=\{gH\}$ is a manifold of dimension
+$\dim G-\dim H$. The group $G$ acts smoothly and transitively on $G/H$
+by $g\cdot(g'H)=gg'H$.
+\end{theorem}
+
+\begin{proof}
+\emph{Free:} $gh=g$ implies $h=e$. \emph{Proper:} if $g_i\to g$ and
+$g_ih_i\to g'$, then $h_i=g_i^{-1}(g_ih_i)\to g^{-1}g'$, which lies in
+$H$ because $H$ is closed. By \cref{homogeneous:thm:quotient}, $G/H$ is
+a manifold. The action of $G$ is well defined, and smooth because
+$G\times G\to G\to G/H$, $(g,g')\mapsto gg'H$, is smooth and
+$\id\times\pi$ is a submersion (smooth maps on the quotient are those
+whose composite with the submersion is smooth; the local sections of
+$\pi$ given by the slices make this a composite of smooth maps).
+\end{proof}
+
+The hypothesis on $H$ is in fact automatic: by Cartan's closed subgroup
+theorem, every closed subgroup of a Lie group is an embedded Lie
+subgroup. We proved it for subgroups of $\GL(n)$
+(\cref{lie-groups:thm:closed}); the general case is in Gorodski,
+Section~3.3. In particular stabilisers $G_p$ are embedded Lie subgroups.
+
+\begin{theorem}[Transitive actions]
+\label{homogeneous:thm:transitive}
+If $G$ acts smoothly and transitively on $M$, and $p\in M$, then
+$F:G/G_p\to M$, $F(gG_p)=g\cdot p$, is a diffeomorphism.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: $F$ is a well-defined smooth bijection.} $g\cdot p=g'\cdot
+p$ if and only if $g^{-1}g'\in G_p$, so $F$ is well defined and
+injective; transitivity gives surjectivity. It is smooth because
+$F\circ\pi=\theta_p$ is smooth (\cref{homogeneous:thm:homogeneous}).
+
+\emph{Step 2: $F$ is an immersion.} At $[e]=G_p$, the kernel of
+$\de(\theta_p)_e$ is the Lie algebra $\lie g_p$ of $G_p$
+(\cref{homogeneous:lem:orbit}), which is also the kernel of
+$\de\pi_e$ (the fibre of $\pi$ through $e$ is $G_p$). Since
+$\de(\theta_p)_e=\de F_{[e]}\circ\de\pi_e$ and $\de\pi_e$ is onto,
+$\de F_{[e]}$ is injective. By equivariance, $F(g\cdot x)=g\cdot F(x)$,
+$F$ is an immersion everywhere.
+
+\emph{Step 3: dimensions.} An injective immersion is a diffeomorphism
+onto its image as soon as the dimensions agree (it is then a local
+diffeomorphism). If $\dim G/G_p<\dim M$, the image of $F$, which is all
+of $M$, would have measure zero in charts, since a smooth map from a
+manifold of lower dimension has an image of measure zero (the easy case
+of Sard's theorem; Lee, \emph{Introduction to Smooth Manifolds},
+Chapter~6; Guillemin--Pollack). This is impossible, so the dimensions
+agree and $F$ is a bijective local diffeomorphism, hence a
+diffeomorphism.
+\end{proof}
+
+\begin{example}[Homogeneous spaces]
+\label{homogeneous:ex:homogeneous}
+\leavevmode
+\begin{enumerate}
+  \item $S^{n-1}\cong\SO(n)/\SO(n-1)$, by
+        \cref{homogeneous:ex:actions}(i). Dimension check:
+        $\frac{n(n-1)}2-\frac{(n-1)(n-2)}2=n-1$.
+  \item $\St(n,k)\cong\Orth(n)/\Orth(n-k)$.
+  \item $\Gr(k,n)\cong\Orth(n)/(\Orth(k)\times\Orth(n-k))$: $\Orth(n)$ acts
+        transitively on subspaces, and the stabiliser of
+        $\spn(e_1,\dots,e_k)$ is the block-diagonal group. Also
+        $\Gr(k,n)\cong\St(n,k)/\Orth(k)$ (\cref{homogeneous:ex:actions}%
+        (iii)).
+  \item $\R^3\cong\SE(3)/\SO(3)$, and the set of \emph{oriented lines}
+        in the plane is $\SE(2)/\R$ (\cref{homogeneous:exr:lines}).
+\end{enumerate}
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=2]
+  \shade[ball color=blue!10] (0,0) circle (1.3);
+  \draw (0,0) circle (1.3);
+  \draw[dashed,gray] (1.3,0) arc (0:180:1.3 and 0.35);
+  \draw[gray] (-1.3,0) arc (180:360:1.3 and 0.35);
+  \coordinate (N) at (0,1.3);
+  \coordinate (X) at (40:1.3);
+  \fill (N) circle (0.8pt) node[above=2pt] {$e_3$};
+  \fill (X) circle (0.8pt) node[right] {$x=Re_3$};
+  \draw[->,thick,red!70!black] (0.05,1.27) arc (88:43:1.27);
+  \node[red!70!black] at (0.75,1.3) {$R$};
+  \draw[thick,green!50!black,->] (-0.25,1.18) arc (200:520:0.25 and
+    0.08);
+  \node[green!50!black] at (-0.75,1.2) {$\SO(2)$};
+\end{tikzpicture}
+\caption{The sphere as the homogeneous space $\SO(3)/\SO(2)$
+(\cref{homogeneous:ex:homogeneous}(i)). Every point $x$ is $Re_3$ for a
+rotation $R$; the rotations $R$ with the same $Re_3$ differ by a
+rotation about $e_3$ (green), the stabiliser $\SO(2)$. So points of
+$S^2$ are cosets $R\,\SO(2)$, and $\SO(3)$ is a circle's worth of
+rotations over each point of the sphere.}
+\label{homogeneous:fig:sphere}
+\end{figure}
+
+% =====================================================================
+\section{Matrices of fixed rank}
+\label{homogeneous:sec:fixed-rank}
+% =====================================================================
+
+Low-rank matrices are the main example of a manifold in large-scale
+optimisation (matrix completion, low-rank adaptation of neural
+networks). A matrix of rank $r$ is a product $LR\tp$ with
+$L\in\R^{m\times r}_*$ and $R\in\R^{n\times r}_*$ of full rank $r$, and
+the factors are not unique: $(LG,RG^{-\mathsf T})$ gives the same
+product for every $G\in\GL(r)$.
+
+\begin{theorem}[Fixed-rank matrices]
+\label{homogeneous:thm:fixed-rank}
+$\GL(r)$ acts on $\R^{m\times r}_*\times\R^{n\times r}_*$ by
+$G\cdot(L,R)=(LG^{-1},RG\tp)$, freely and properly. The map
+$(L,R)\mapsto LR\tp$ induces a bijection from the quotient onto the set
+$\mathcal M_r$ of $m\times n$ matrices of rank $r$, which is therefore a
+manifold of dimension $(m+n)r-r^2=r(m+n-r)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Action, free.} $(LG^{-1})(RG\tp)\tp=LG^{-1}GR\tp=LR\tp$, so the
+product is constant on orbits. If $LG^{-1}=L$ with $L$ of full column
+rank, then $G^{-1}=I$ (multiply by a left inverse of $L$).
+
+\emph{Proper.} Let $(L_i,R_i)\to(L,R)$ and $(L_iG_i^{-1},R_iG_i\tp)\to
+(L',R')$, all of full rank. With the left inverses
+$L_i^+=(L_i\tp L_i)^{-1}L_i\tp\to L^+$, $G_i^{-1}=L_i^+(L_iG_i^{-1})\to
+L^+L'$, and similarly $G_i\tp=R_i^+(R_iG_i\tp)\to R^+R'$. So $G_i$
+converges to an invertible matrix (its inverse also converges).
+
+\emph{Bijection.} Every rank-$r$ matrix factors as $LR\tp$ (take $L$ a
+basis of the column space and $R\tp$ the coordinates of the columns).
+If $LR\tp=L'R'^{\mathsf T}$, then $L$ and $L'$ have the same column
+space, so $L'=LG^{-1}$ for some invertible $G$, and then
+$L(R\tp-G^{-1}R'^{\mathsf T})=0$ forces $R'=RG\tp$. By
+\cref{homogeneous:thm:quotient}, the quotient is a manifold of dimension
+$mr+nr-r^2$.
+\end{proof}
+
+The bijection is in fact a diffeomorphism onto $\mathcal M_r$ with the
+submanifold structure of \acml{Theorem~12.14}, which has the same
+dimension (\cref{homogeneous:exr:fixed-rank}). The quotient description
+is the one used by optimisation algorithms that work with the factors
+$L$, $R$ (low-rank adaptation, alternating least squares): they move in
+the total space and must account for the fact that moving along an
+orbit changes nothing.
+
+% =====================================================================
+\section{Principal angles}
+\label{homogeneous:sec:angles}
+% =====================================================================
+
+How far apart are two subspaces $U,V\in\Gr(k,n)$? The answer must not
+depend on the bases chosen in them, and it should not change if both
+are rotated by the same orthogonal map: it must be a function on the
+orbits of the action of $\Orth(n)$ on pairs of subspaces.
+
+\begin{proposition}[Principal angles]
+\label{homogeneous:prop:principal-angles}
+Let $Y_U,Y_V\in\St(n,k)$ be orthonormal bases of $U,V\in\Gr(k,n)$. The
+singular values $\sigma_1\ge\dots\ge\sigma_k$ of the $k\times k$ matrix
+$Y_U\tp Y_V$ lie in $[0,1]$ and do not depend on the bases. The
+\emph{principal angles} are $\theta_i=\arccos\sigma_i\in[0,\pi/2]$. Two
+pairs $(U,V)$, $(U',V')$ are related by an orthogonal map of $\R^n$ if
+and only if they have the same principal angles.
+\end{proposition}
+
+\begin{proof}
+\emph{Independence.} Other bases are $Y_UQ_1$, $Y_VQ_2$ with
+$Q_i\in\Orth(k)$, and $(Y_UQ_1)\tp Y_VQ_2=Q_1\tp(Y_U\tp Y_V)Q_2$ has the
+same singular values (\linalg{Theorem~11.2}). They are at most $1$
+because $\norm{Y_U\tp Y_Vx}\le\norm{Y_Vx}=\norm x$ ($Y_U\tp$ is a
+projection followed by an isometry).
+
+\emph{Invariance.} Replacing $(U,V)$ by $(QU,QV)$ replaces the bases by
+$QY_U,QY_V$ and leaves $Y_U\tp Y_V$ unchanged.
+
+\emph{Converse (sketch).} With an SVD $Y_U\tp Y_V=P\Sigma Q\tp$, the
+bases $u_i=Y_UPe_i$ and $v_i=Y_VQe_i$ satisfy $u_i\dotp v_j=
+\delta_{ij}\cos\theta_i$: each pair $(u_i,v_i)$ spans a plane (or a
+line) in which $v_i$ is obtained from $u_i$ by turning by $\theta_i$,
+and these planes are pairwise orthogonal. This normal form depends only
+on the angles; mapping one normal form to the other gives the
+orthogonal map (\cref{homogeneous:exr:principal}).
+\end{proof}
+
+For two lines ($k=1$) the principal angle is the angle between them, in
+$[0,\pi/2]$. Natural distances on $\Gr(k,n)$ are functions of the
+principal angles; the Riemannian one, $\bigl(\sum_i\theta_i^2
+\bigr)^{1/2}$, is derived in \cref{ch:geodesics}.
+
+\begin{mlthread}[Comparing subspaces]
+Principal angles are the standard way to compare subspaces learned by
+different methods or runs: the canonical correlations of canonical
+correlation analysis are their cosines; the similarity of
+representations of two neural network layers is often measured by the
+principal angles between the subspaces spanned by their activations
+(SVCCA, CKA-type indices); and convergence of a subspace iteration,
+such as the power method for the top-$k$ eigenvectors, is measured by
+the largest principal angle to the target subspace.
+\end{mlthread}
+
+\begin{sources}
+\textbf{Gorodski.} Sections~3.6 (homogeneous manifolds) and~3.7.
+\textbf{Lafontaine.} Section~4.6 (homogeneous spaces).
+\textbf{Absil--Mahony--Sepulchre.} Section~3.4 (quotient manifolds,
+the Grassmann manifold as a quotient). \textbf{Boumal.} Chapter~9
+(quotient manifolds through group actions, with the Grassmannian and
+fixed-rank matrices as running examples) and Section~7.5 (fixed-rank
+matrices as an embedded submanifold). \textbf{Lee}, \emph{Introduction
+to Riemannian Manifolds}, Appendix~C reviews Lie group actions; the
+quotient manifold theorem is proved in his \emph{Introduction to Smooth
+Manifolds}, Chapter~21.
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A smooth action has orbit maps of constant rank; the kernel at
+        $e$ is the Lie algebra of the stabiliser.
+  \item Quotient manifold theorem: a free, proper action of a Lie group
+        $G$ on $M$ has a manifold quotient of dimension $\dim M-\dim
+        G$, and $M$ is locally $G\times(\text{slice})$.
+  \item $G/H$ is a manifold for a closed subgroup $H$; a transitive
+        action identifies $M$ with $G/G_p$. Spheres, Stiefel and
+        Grassmann manifolds are homogeneous spaces of orthogonal
+        groups.
+  \item Matrices of rank $r$ form the quotient of pairs of full-rank
+        factors by $\GL(r)$, of dimension $r(m+n-r)$.
+  \item Principal angles, from the SVD of $Y_U\tp Y_V$, are the
+        complete orthogonal invariants of a pair of subspaces.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+
+\begin{exercise}[Proper actions of compact groups]
+\label{homogeneous:exr:compact}
+Show that every action of a compact Lie group is proper.
+\end{exercise}
+
+\begin{exercise}[Real projective space as a homogeneous space]
+\label{homogeneous:exr:rpn}
+Show that $\RP^n\cong\Orth(n+1)/(\Orth(1)\times\Orth(n))$, and that
+$\RP^n\cong\SO(n+1)/\mathrm S(\Orth(1)\times\Orth(n))$, where
+$\mathrm S(\cdot)$ denotes the elements of determinant $1$.
+\end{exercise}
+
+\begin{exercise}[Oriented lines in the plane]
+\label{homogeneous:exr:lines}
+Show that $\SE(2)$ acts transitively on the set of oriented lines of
+$\R^2$, and that the stabiliser of the $x$-axis is the group of
+translations along it. Deduce that the oriented lines form a manifold of
+dimension $2$, diffeomorphic to a cylinder $S^1\times\R$.
+\end{exercise}
+
+\begin{exercise}[Principal angles in a normal form]
+\label{homogeneous:exr:principal}
+Complete the proof of \cref{homogeneous:prop:principal-angles}: show
+that $u_i\dotp v_j=\delta_{ij}\cos\theta_i$, and that two pairs of
+subspaces with the same principal angles are related by an orthogonal
+map. Compute the principal angles between the planes
+$\spn(e_1,e_2)$ and $\spn(e_1,\cos\alpha\,e_2+\sin\alpha\,e_3)$ of
+$\R^3$.
+\end{exercise}
+
+\begin{exercise}[Fixed-rank matrices]
+\label{homogeneous:exr:fixed-rank}
+Show that the map $\Pi(L,R)=LR\tp$ from $\R^{m\times r}_*\times
+\R^{n\times r}_*$ to $\R^{m\times n}$ has differential
+$(\dot L,\dot R)\mapsto\dot LR\tp+L\dot R\tp$, whose image has
+dimension $r(m+n-r)$ and whose kernel is the tangent space of the
+orbit. Deduce that the bijection of \cref{homogeneous:thm:fixed-rank}
+is an immersion, hence a diffeomorphism onto the submanifold
+$\mathcal M_r$.
+\end{exercise}
+
+\begin{exercise}[A circle bundle]
+\label{homogeneous:exr:hopf}
+Let $S^1$ act on $S^3\subset\C^2$ by $\lambda\cdot(z,w)=(\lambda z,
+\lambda w)$. Show that the action is free and proper, so that
+$S^3/S^1$ is a manifold of dimension $2$. Show that
+$(z,w)\mapsto(2z\bar w,\abs z^2-\abs w^2)\in\C\times\R=\R^3$ induces a
+bijection from $S^3/S^1$ onto $S^2$ (the \emph{Hopf fibration}).
+\end{exercise}
