@@ -1,0 +1,1199 @@
+% Chapter 1: Curves
+\chapter{Curves}
+\label{ch:curves}
+\chaptersubtitle{Arc length, curvature and torsion}
+
+\begin{chapterintro}
+Differential geometry studies shapes with calculus. Curves are the
+simplest shapes, and they already show the two questions the whole book
+keeps asking. First, what does not depend on the way we describe the
+shape? A curve can be traced at many speeds; its length and its
+bending must not depend on the speed. Second, how much information
+determines the shape? We shall see that a plane curve is determined, up
+to a rigid motion, by one function, its curvature, and a space curve by
+two, its curvature and its torsion.
+
+You will learn:
+\begin{itemize}
+  \item parametrised curves, regular curves and reparametrisations;
+  \item arc length, and why every regular curve can be traced at unit
+        speed;
+  \item the curvature of a curve and its osculating circle;
+  \item the signed curvature and the turning angle of a plane curve,
+        and the rotation index of a closed curve;
+  \item the Frenet frame, the torsion and the Frenet--Serret
+        equations of a space curve;
+  \item the fundamental theorem: curvature and torsion determine a
+        curve up to a rigid motion.
+\end{itemize}
+\prerequisites{Differential and integral calculus in one variable, the
+dot and cross products of $\R^3$, and existence of solutions of linear
+differential equations (\acml{Chapter~26}).}
+\end{chapterintro}
+
+Throughout this chapter, $\R^n$ carries its dot product
+$u\dotp v=\sum_iu_iv_i$ and the norm $\norm u=\sqrt{u\dotp u}$. An
+\emph{interval} is a non-empty open interval $I\subset\R$, possibly
+unbounded. \emph{Smooth} means of class $C^\infty$: all derivatives exist
+and are continuous. For a map $\gamma:I\to\R^n$ this means that each
+component $\gamma_i$ is smooth, and then
+$\gamma'=(\gamma_1',\dots,\gamma_n')$.
+
+% =====================================================================
+\section{Parametrised curves}
+\label{curves:sec:parametrised}
+% =====================================================================
+
+What is a curve? The image of a road on a map is a set of points, but to
+do calculus on it we need a way to move along it. So we describe a curve
+by a map from an interval, the way a car's position depends on time.
+
+\begin{definition}[Parametrised curve]
+\label{curves:def:curve}
+A \emph{parametrised curve} in $\R^n$ is a smooth map $\gamma:I\to\R^n$
+defined on an interval $I$. Its \emph{velocity} at $t$ is
+$\gamma'(t)$, its \emph{speed} is $\norm{\gamma'(t)}$, and its
+\emph{acceleration} is $\gamma''(t)$. The curve is \emph{regular} if
+$\gamma'(t)\neq0$ for every $t\in I$.
+\end{definition}
+
+The velocity $\gamma'(t)$ is the limit of the chords
+$(\gamma(t+h)-\gamma(t))/h$; when it is not zero it points along the
+curve and its line $\gamma(t)+\R\gamma'(t)$ is the \emph{tangent line}
+at $t$. Regularity is what makes the tangent line exist. A smooth map can
+have corners and cusps exactly where it stops: a car that stops can
+leave in any direction.
+
+\begin{example}[Three curves]
+\label{curves:ex:three}
+\leavevmode
+\begin{enumerate}
+  \item The \emph{circle} of radius $r>0$, $\gamma(t)=(r\cos t,r\sin
+        t)$, $t\in\R$, has $\gamma'(t)=(-r\sin t,r\cos t)$, of norm $r$.
+        It is regular and traced at constant speed $r$.
+  \item The \emph{helix} $\gamma(t)=(\cos t,\sin t,ct)$, with $c$ a
+        real constant, winds around the vertical axis and climbs by
+        $2\pi c$ at each turn. Its velocity $(-\sin t,\cos t,c)$ has
+        norm $\sqrt{1+c^2}$: it is regular.
+  \item The \emph{cusp} $\gamma(t)=(t^2,t^3)$ is smooth, but
+        $\gamma'(t)=(2t,3t^2)$ vanishes at $t=0$. Its image is the set
+        $y^2=x^3$, which has a sharp point at the origin
+        (\cref{curves:fig:regular}). The unit vector
+        $\gamma'(t)/\norm{\gamma'(t)}=(2,3t)/\sqrt{4+9t^2}$, defined for
+        $t\neq0$, tends to $(1,0)$ as $t\to0^+$ but to $(-1,0)$ as
+        $t\to0^-$: the point arrives at the origin moving to the left,
+        stops, and leaves moving to the right. The direction of motion
+        jumps, and there is no continuous unit tangent through $t=0$.
+\end{enumerate}
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \begin{scope}
+    \draw[->,gray] (-1.6,0) -- (1.8,0);
+    \draw[->,gray] (0,-1.5) -- (0,1.6);
+    \draw[thick,blue!70!black,domain=0:360,samples=100]
+      plot ({1.2*cos(\x)},{1.2*sin(\x)});
+    \foreach \a in {0,60,...,300}
+      \draw[->,thick,red!70!black] ({1.2*cos(\a)},{1.2*sin(\a)}) --
+        ++({-0.5*sin(\a)},{0.5*cos(\a)});
+    \node at (0,-1.9) {\small circle: regular, constant speed};
+  \end{scope}
+  \begin{scope}[xshift=5.6cm]
+    \draw[->,gray] (-0.6,0) -- (1.9,0);
+    \draw[->,gray] (0,-1.5) -- (0,1.6);
+    \draw[thick,blue!70!black,domain=-1.1:1.1,samples=100]
+      plot ({\x*\x},{\x*\x*\x});
+    \foreach \t in {-1,-0.6,0.6,1}
+      \draw[->,thick,red!70!black] ({\t*\t},{\t*\t*\t}) --
+        ++({0.35*2*\t},{0.35*3*\t*\t});
+    \fill (0,0) circle (1.5pt) node[left] {\small$\gamma(0)$};
+    \node at (0.6,-1.9) {\small cusp: $\gamma'(0)=0$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Velocity vectors $\gamma'(t)$ (red) drawn at the points
+$\gamma(t)$. Left: the circle of \cref{curves:ex:three}(i) at constant
+speed. Right: the cusp $\gamma(t)=(t^2,t^3)$ of
+\cref{curves:ex:three}(iii). Its velocity shrinks to $0$ at $t=0$, which
+is what allows the sharp point.}
+\label{curves:fig:regular}
+\end{figure}
+
+The same set of points can be traced in many ways: faster, slower, or
+backwards. Changing the way is changing the parameter.
+
+\begin{definition}[Reparametrisation]
+\label{curves:def:reparametrisation}
+Let $\gamma:I\to\R^n$ be a parametrised curve. A
+\emph{reparametrisation} of $\gamma$ is a curve
+$\tilde\gamma=\gamma\circ\varphi:J\to\R^n$, where $\varphi:J\to I$ is
+a smooth bijection between intervals whose inverse is smooth. It
+\emph{preserves the orientation} if $\varphi'>0$ and \emph{reverses} it
+if $\varphi'<0$.
+\end{definition}
+
+A smooth bijection $\varphi$ with smooth inverse has
+$\varphi'(u)\,(\varphi^{-1})'(\varphi(u))=1$ by the chain rule, so
+$\varphi'$ never vanishes, and by the intermediate value theorem it has
+a constant sign. The chain rule gives
+$\tilde\gamma'(u)=\varphi'(u)\gamma'(\varphi(u))$: a reparametrisation
+of a regular curve is regular, and the velocity changes only by the
+positive or negative factor $\varphi'(u)$.
+
+% =====================================================================
+\section{Arc length}
+\label{curves:sec:arc-length}
+% =====================================================================
+
+How long is a curve? Measure it as a surveyor would: put points
+$\gamma(t_0),\dots,\gamma(t_k)$ along it, join them by segments, and add
+the lengths of the segments. Each segment has length
+$\norm{\gamma(t_j)-\gamma(t_{j-1})}\approx\norm{\gamma'(t_j)}(t_j-t_{j-1})$,
+so the total is a Riemann sum of $\norm{\gamma'}$. As the points get
+denser the sum tends to an integral.
+
+\input{figures/curves-arclength}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[width=10cm,height=4.6cm,axis lines=middle,
+      xmin=-0.1,xmax=3.4,ymin=-0.1,ymax=1.25,xtick={0,1.5708,3.1416},
+      xticklabels={$0$,$\pi/2$,$\pi$},ytick={1},
+      legend style={at={(1.02,1)},anchor=north west,font=\small,
+        draw=none}]
+    \addplot[very thick,blue!70!black,domain=0:pi,samples=100]
+      {sin(deg(x))};
+    \addlegendentry{$y=\sin x$, length $\pgfmathprintnumber[
+      precision=4]{\arcL}$}
+    \addplot[thick,red!70!black,mark=*,mark size=1.2pt]
+      table {figures/curves-poly4.dat};
+    \addlegendentry{4 segments, $\pgfmathprintnumber[
+      precision=4]{\arcLfour}$}
+    \addplot[thick,green!50!black,dashed,mark=*,mark size=1pt]
+      table {figures/curves-poly8.dat};
+    \addlegendentry{8 segments, $\pgfmathprintnumber[
+      precision=4]{\arcLeight}$}
+  \end{axis}
+\end{tikzpicture}
+\caption{Inscribed polygons of the arc $\gamma(t)=(t,\sin t)$,
+$0\le t\le\pi$, with equally spaced parameters. Their lengths increase
+towards the integral $\int_0^\pi\sqrt{1+\cos^2t}\dd t$ of
+\cref{curves:def:length} (all values computed by
+\texttt{tools/curves\_data.py}).}
+\label{curves:fig:arclength}
+\end{figure}
+
+\begin{definition}[Arc length]
+\label{curves:def:length}
+Let $\gamma:I\to\R^n$ be a parametrised curve and $[a,b]\subset I$. The
+\emph{length} of $\gamma$ between $a$ and $b$ is
+\[
+  L_a^b(\gamma)=\int_a^b\norm{\gamma'(t)}\dd t .
+\]
+\end{definition}
+
+\begin{remark}
+The polygonal picture can be made into a theorem: the supremum of the
+lengths of inscribed polygons equals $L_a^b(\gamma)$ (Pressley,
+Exercise~1.2.6; Araújo, Section~1.1). We do not need it; the definition
+by the integral is the one we compute with. The polygonal picture
+explains one fact that we shall prove directly: a segment is the
+shortest curve between its end points (\cref{curves:exr:segment}).
+\end{remark}
+
+The length is a property of the path, not of the way it is traced.
+
+\begin{proposition}[Length does not depend on the parametrisation]
+\label{curves:prop:length-invariant}
+Let $\tilde\gamma=\gamma\circ\varphi$ be a reparametrisation, with
+$\varphi:J\to I$, and $[c,d]\subset J$. Then
+$L_c^d(\tilde\gamma)=L_{\varphi(c)}^{\varphi(d)}(\gamma)$ if $\varphi$
+preserves the orientation, and $L_c^d(\tilde\gamma)
+=L_{\varphi(d)}^{\varphi(c)}(\gamma)$ if it reverses it.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the speeds.} By the chain rule
+$\tilde\gamma'(u)=\varphi'(u)\gamma'(\varphi(u))$, so
+\[
+  \norm{\tilde\gamma'(u)}=\abs{\varphi'(u)}\,\norm{\gamma'(\varphi(u))}.
+\]
+
+\emph{Step 2: change of variables.} If $\varphi'>0$, then
+$\abs{\varphi'}=\varphi'$ and the substitution $t=\varphi(u)$ gives
+\[
+  \int_c^d\norm{\gamma'(\varphi(u))}\varphi'(u)\dd u
+  =\int_{\varphi(c)}^{\varphi(d)}\norm{\gamma'(t)}\dd t .
+\]
+If $\varphi'<0$, then $\abs{\varphi'}=-\varphi'$ and the same
+substitution gives $-\int_{\varphi(c)}^{\varphi(d)}\norm{\gamma'}
+=\int_{\varphi(d)}^{\varphi(c)}\norm{\gamma'}$; now
+$\varphi(d)<\varphi(c)$, so this is again the length of an interval
+traced forward.
+\end{proof}
+
+Among all the ways of tracing a regular curve, one is canonical: at
+unit speed. Then the parameter itself measures length, which is why a
+unit-speed parameter is called an \emph{arc-length parameter}.
+
+\begin{definition}[Unit speed]
+\label{curves:def:unit-speed}
+A parametrised curve $\gamma$ has \emph{unit speed} if
+$\norm{\gamma'(s)}=1$ for every $s$. Then $L_a^b(\gamma)=b-a$.
+\end{definition}
+
+\begin{proposition}[Arc-length reparametrisation]
+\label{curves:prop:arc-length}
+Let $\gamma:I\to\R^n$ be a regular curve and $t_0\in I$. The
+\emph{arc-length function}
+\[
+  \sigma(t)=\int_{t_0}^t\norm{\gamma'(u)}\dd u
+\]
+is a smooth bijection from $I$ onto an interval $J$, with smooth
+inverse, and $\tilde\gamma=\gamma\circ\sigma^{-1}:J\to\R^n$ is a
+unit-speed reparametrisation of $\gamma$ preserving the orientation.
+Every unit-speed reparametrisation of $\gamma$ is of the form
+$s\mapsto\tilde\gamma(\pm s+c)$ for a constant $c$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: $\sigma$ is smooth with $\sigma'>0$.} The function
+$u\mapsto\norm{\gamma'(u)}=\sqrt{\gamma'(u)\dotp\gamma'(u)}$ is smooth,
+because $\gamma'\dotp\gamma'$ is smooth and never zero (regularity) and
+the square root is smooth on $\left]0,\infty\right[$. By the
+fundamental theorem of calculus, $\sigma$ is differentiable with
+$\sigma'=\norm{\gamma'}$; hence it is smooth, and $\sigma'>0$.
+
+\emph{Step 2: $\sigma$ is a bijection onto an interval, with smooth
+inverse.} A function with positive derivative is strictly increasing,
+hence injective, and its image $J=\sigma(I)$ is an interval (by the
+intermediate value theorem), open because $\sigma$ is increasing and
+$I$ is open. The inverse $\sigma^{-1}:J\to I$ is differentiable with
+$(\sigma^{-1})'(s)=1/\sigma'(\sigma^{-1}(s))$ (the derivative of an
+inverse function), and this formula shows by induction that it is
+$C^k$ for every $k$: if $\sigma^{-1}$ is $C^k$, the right-hand side is
+$C^k$, so $\sigma^{-1}$ is $C^{k+1}$.
+
+\emph{Step 3: $\tilde\gamma$ has unit speed.} By the chain rule,
+$\tilde\gamma'(s)=(\sigma^{-1})'(s)\gamma'(\sigma^{-1}(s))
+=\gamma'(t)/\norm{\gamma'(t)}$ with $t=\sigma^{-1}(s)$, a unit vector.
+
+\emph{Step 4: uniqueness.} Let $\hat\gamma=\gamma\circ\psi$ be another
+unit-speed reparametrisation, $\psi:K\to I$. Then
+$\hat\gamma=\tilde\gamma\circ(\sigma\circ\psi)$, and
+$\chi=\sigma\circ\psi$ satisfies
+$1=\norm{\hat\gamma'(u)}=\abs{\chi'(u)}\norm{\tilde\gamma'(\chi(u))}
+=\abs{\chi'(u)}$. Since $\chi'$ is continuous and never zero it has a
+constant sign, so $\chi'=1$ or $\chi'=-1$ on the interval $K$, and
+$\chi(u)=\pm u+c$.
+\end{proof}
+
+\begin{intuition}
+The arc length $\sigma(t)$ is the reading of the odometer of a car that
+moves along the curve. Replacing time by the odometer reading removes
+everything that depends on how the curve is traced, and keeps only the
+shape. The only freedom left is where the odometer starts (the
+constant $c$) and in which direction we drive (the sign).
+\end{intuition}
+
+\begin{example}[The helix at unit speed]
+\label{curves:ex:helix-unit}
+For the helix $\gamma(t)=(\cos t,\sin t,ct)$ of \cref{curves:ex:three},
+$\norm{\gamma'}=w$ with $w=\sqrt{1+c^2}$, so $\sigma(t)=wt$ (from
+$t_0=0$) and
+\[
+  \tilde\gamma(s)=\Bigl(\cos\frac sw,\sin\frac sw,\frac{cs}w\Bigr).
+\]
+\end{example}
+
+For most curves the integral $\sigma(t)$ has no closed form (for an
+ellipse it is an elliptic integral), so the arc-length parameter is a
+theoretical tool: we use it to define and to prove things, and compute
+with any convenient parameter.
+
+% =====================================================================
+\section{Curvature}
+\label{curves:sec:curvature}
+% =====================================================================
+
+A straight line does not bend; a small circle bends more than a big
+one. How fast does a curve bend? Follow the unit tangent vector: it
+stays constant along a line and turns along a circle. The rate at which
+it turns, per unit of length travelled, measures the bending. This
+needs a unit-speed parameter, otherwise we would also measure how fast
+we drive.
+
+The following fact is used again and again.
+
+\begin{lemma}[A vector of constant length is orthogonal to its
+derivative]
+\label{curves:lem:constant-norm}
+If $v:I\to\R^n$ is differentiable and $\norm{v}$ is constant, then
+$v(t)\dotp v'(t)=0$ for every $t$.
+\end{lemma}
+
+\begin{proof}
+Differentiate $v\dotp v=\text{constant}$: $2v\dotp v'=0$.
+\end{proof}
+
+\begin{definition}[Curvature]
+\label{curves:def:curvature}
+Let $\gamma:I\to\R^n$ be a unit-speed curve. Its \emph{unit tangent}
+is $\T=\gamma'$ and its \emph{curvature} at $s$ is
+\[
+  \kappa(s)=\norm{\T'(s)}=\norm{\gamma''(s)} .
+\]
+The curvature of a regular curve $\gamma:I\to\R^n$ at $t$ is the
+curvature of a unit-speed reparametrisation $\tilde\gamma$ of
+$\gamma$ at the parameter $s$ with $\tilde\gamma(s)=\gamma(t)$
+corresponding to $t$.
+\end{definition}
+
+The second sentence needs a check, since there are several unit-speed
+reparametrisations.
+
+\begin{lemma}[Curvature is well defined]
+\label{curves:lem:curvature-defined}
+All unit-speed reparametrisations of a regular curve $\gamma$ give the
+same curvature at each parameter $t$.
+\end{lemma}
+
+\begin{proof}
+By \cref{curves:prop:arc-length}, two unit-speed reparametrisations
+are related by $\hat\gamma(u)=\tilde\gamma(\pm u+c)$; the parameter $u$
+corresponding to $t$ is related to the parameter $s$ corresponding to
+$t$ by $s=\pm u+c$. Differentiating twice,
+$\hat\gamma''(u)=(\pm1)^2\tilde\gamma''(\pm u+c)=\tilde\gamma''(s)$, so
+the norms agree.
+\end{proof}
+
+Since $\T$ has constant norm $1$, \cref{curves:lem:constant-norm} gives
+$\T\dotp\T'=0$: the derivative of the unit tangent is orthogonal to the
+curve. Only its length carries information, and that is the curvature.
+
+\begin{example}[Lines and circles]
+\label{curves:ex:lines-circles}
+\leavevmode
+\begin{enumerate}
+  \item A line $\gamma(s)=p+sv$ with $\norm v=1$ has $\gamma''=0$, so
+        $\kappa=0$. Conversely, if $\kappa=0$ on an interval then
+        $\gamma''=0$, so $\gamma'$ is a constant vector $v$ and
+        $\gamma(s)=\gamma(s_0)+(s-s_0)v$ is a line.
+  \item The circle of radius $r$ at unit speed is
+        $\gamma(s)=(r\cos(s/r),r\sin(s/r))$. Then
+        $\gamma''(s)=-(1/r)(\cos(s/r),\sin(s/r))$, so $\kappa=1/r$.
+        The smaller the circle, the larger the curvature, as it
+        should be.
+\end{enumerate}
+\end{example}
+
+In practice, curves come with an arbitrary parameter. The following
+formula computes the curvature without finding the arc length.
+
+\begin{proposition}[Curvature in an arbitrary parameter]
+\label{curves:prop:curvature-formula}
+Let $\gamma:I\to\R^3$ be a regular curve. Then
+\[
+  \kappa=\frac{\norm{\gamma'\cross\gamma''}}{\norm{\gamma'}^3}.
+\]
+For a plane curve $\gamma=(x,y)$, viewed in $\R^3$ with third
+component $0$, this reads
+$\kappa=\abs{x'y''-x''y'}/(x'^2+y'^2)^{3/2}$.
+\end{proposition}
+
+\begin{proof}
+Let $\tilde\gamma$ be the unit-speed reparametrisation of
+\cref{curves:prop:arc-length}, so that $\gamma=\tilde\gamma\circ\sigma$
+with $\sigma'=v=\norm{\gamma'}$.
+
+\emph{Step 1: velocity and acceleration in terms of $\T$.} By the chain
+rule, $\gamma'(t)=v(t)\,\T(\sigma(t))$. Differentiating once more,
+$\gamma''(t)=v'(t)\T(\sigma(t))+v(t)^2\,\T'(\sigma(t))$. The first term
+says how the speed changes; the second, how the direction changes.
+
+\emph{Step 2: the cross product kills the change of speed.} Since
+$\T\cross\T=0$,
+\[
+  \gamma'\cross\gamma''=v\T\cross(v'\T+v^2\T')=v^3\,\T\cross\T' .
+\]
+
+\emph{Step 3: norms.} The vectors $\T$ and $\T'$ are orthogonal
+(\cref{curves:lem:constant-norm}) and $\norm\T=1$, so
+$\norm{\T\cross\T'}=\norm\T\norm{\T'}=\kappa$. Hence
+$\norm{\gamma'\cross\gamma''}=v^3\kappa$. For a plane curve,
+$\gamma'\cross\gamma''=(0,0,x'y''-x''y')$.
+\end{proof}
+
+\begin{example}[The parabola]
+\label{curves:ex:parabola}
+For the graph $\gamma(t)=(t,t^2/2)$: $x'=1$, $y'=t$, $x''=0$, $y''=1$,
+so $\kappa(t)=1/(1+t^2)^{3/2}$. It is largest at the vertex, where
+$\kappa=1$, and tends to $0$ as the parabola straightens out far from
+the vertex.
+\end{example}
+
+The curvature has a picture. Among all circles touching the curve at a
+point, one hugs it best: the circle with the same tangent and the same
+curvature, on the side to which the curve bends.
+
+\begin{definition}[Principal normal, osculating circle]
+\label{curves:def:osculating}
+Let $\gamma$ be a unit-speed curve with $\kappa(s)>0$. The
+\emph{principal normal} at $s$ is the unit vector
+$\Nc(s)=\T'(s)/\kappa(s)$. The \emph{radius of curvature} is
+$1/\kappa(s)$, the \emph{centre of curvature} is
+$\gamma(s)+\Nc(s)/\kappa(s)$, and the \emph{osculating circle} is the
+circle with this centre and radius in the plane through $\gamma(s)$
+spanned by $\T(s)$ and $\Nc(s)$.
+\end{definition}
+
+\input{figures/curves-osculating}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.7]
+  \draw[->,gray] (-1.6,0) -- (2.0,0);
+  \draw[->,gray] (0,-0.3) -- (0,2.4);
+  \draw[very thick,blue!70!black,domain=-1.6:1.9,samples=100]
+    plot (\x,{\x*\x/2});
+  \draw[thick,green!50!black] (\osccx,\osccy) circle (\oscR);
+  \fill (\oscx,\oscy) circle (0.9pt) node[below right] {$\gamma(t)$};
+  \fill (\osccx,\osccy) circle (0.9pt)
+    node[left] {\small centre of curvature};
+  \draw[->,very thick,red!70!black] (\oscx,\oscy) --
+    ++(0.6*\osctx,0.6*\oscty) node[right] {$\T$};
+  \draw[->,very thick,red!70!black] (\oscx,\oscy) --
+    ++(0.6*\oscnx,0.6*\oscny) node[left] {$\Nc$};
+  \draw[dashed] (\oscx,\oscy) -- (\osccx,\osccy)
+    node[midway,right] {\small$1/\kappa$};
+\end{tikzpicture}
+\caption{The osculating circle (green) of the parabola
+$\gamma(t)=(t,t^2/2)$ of \cref{curves:ex:parabola} at
+$t=\pgfmathprintnumber[precision=1]{\oscx}$. There
+$\kappa=\pgfmathprintnumber[precision=4]{\osckappa}$, so the radius is
+$1/\kappa=\pgfmathprintnumber[precision=4]{\oscR}$. The centre is
+$\gamma(t)+\Nc/\kappa$; the circle stays close to the parabola near the
+point of contact (values computed by \texttt{tools/curves\_data.py}).}
+\label{curves:fig:osculating}
+\end{figure}
+
+\begin{intuition}
+Why does the osculating circle hug the curve? Expand $\gamma$ at $s_0$
+by Taylor's formula:
+$\gamma(s_0+h)=\gamma(s_0)+h\T+\tfrac{h^2}2\kappa\Nc+O(h^3)$. The
+circle through $\gamma(s_0)$ with tangent $\T$, centre on the
+$\Nc$ side and radius $1/\kappa$, traced at unit speed, has exactly the
+same expansion up to order two (by \cref{curves:ex:lines-circles}(ii)).
+So the curve and its osculating circle agree to second order, while a
+circle of another radius agrees only to first order.
+\end{intuition}
+
+\begin{mlthread}[In robotics: curvature limits]
+A car-like robot, such as a robotic lawnmower with steered wheels,
+follows a path whose curvature is the reciprocal of its turning radius:
+with wheelbase $\ell$ and steering angle $\delta$, a bicycle model gives
+$\kappa=\tan\delta/\ell$. A path planner therefore bounds the curvature
+by $\tan\delta_{\max}/\ell$, and, because the steering angle cannot
+jump, it prefers paths whose curvature is a continuous function of arc
+length. Lines joined by circular arcs (Dubins paths) satisfy the bound
+but make the curvature jump; the Euler spirals of
+\cref{curves:ex:clothoid} remove the jumps.
+\end{mlthread}
+
+% =====================================================================
+\section{Plane curves}
+\label{curves:sec:plane}
+% =====================================================================
+
+In the plane, a curve can bend left or right, and the curvature $\kappa$,
+being a norm, does not see the difference. We now give the curvature a
+sign. Write $J$ for the rotation of $\R^2$ by $+\pi/2$:
+$J(a,b)=(-b,a)$.
+
+\begin{definition}[Signed curvature]
+\label{curves:def:signed}
+Let $\gamma:I\to\R^2$ be a unit-speed curve with unit tangent $\T$. The
+\emph{signed normal} is $\Nc_s=J\T$, and the \emph{signed curvature}
+$\kappa_s$ is defined by
+\[
+  \T'=\kappa_s\Nc_s .
+\]
+\end{definition}
+
+This defines $\kappa_s$, because $\T'$ is orthogonal to $\T$
+(\cref{curves:lem:constant-norm}), and in the plane the vectors
+orthogonal to $\T$ are the multiples of $J\T$. Thus
+$\kappa_s=\T'\dotp\Nc_s$ and $\abs{\kappa_s}=\kappa$. The sign is
+positive when the curve turns to the left (anticlockwise), negative
+when it turns to the right. For an arbitrary regular parameter,
+Step~2 of the proof of \cref{curves:prop:curvature-formula} gives
+$\kappa_s=(x'y''-x''y')/(x'^2+y'^2)^{3/2}$, without absolute value.
+
+A unit vector in the plane is $(\cos\theta,\sin\theta)$ for some
+angle $\theta$. Along a curve the angle of $\T$ can be chosen to vary
+smoothly, and then $\kappa_s$ is the rate of change of the angle.
+
+\begin{proposition}[Turning angle]
+\label{curves:prop:turning}
+Let $\gamma:I\to\R^2$ be a unit-speed curve, $s_0\in I$, and $\theta_0$
+an angle with $\T(s_0)=(\cos\theta_0,\sin\theta_0)$. There is a unique
+continuous function $\theta:I\to\R$ with $\theta(s_0)=\theta_0$ and
+\[
+  \T(s)=(\cos\theta(s),\sin\theta(s))\qquad\text{for all }s\in I .
+\]
+It is smooth, and $\theta'=\kappa_s$. It is called the \emph{turning
+angle} of $\gamma$.
+\end{proposition}
+
+\begin{proof}
+Write $\T=(a,b)$, with $a^2+b^2=1$.
+
+\emph{Step 1: a candidate.} If $\theta$ exists and is differentiable,
+differentiating $a=\cos\theta$, $b=\sin\theta$ gives
+$a'=-\theta'\sin\theta=-\theta'b$ and $b'=\theta'a$, hence
+$ab'-ba'=\theta'(a^2+b^2)=\theta'$. This suggests defining
+\[
+  \theta(s)=\theta_0+\int_{s_0}^s(ab'-ba')(u)\dd u ,
+\]
+which is smooth with $\theta'=ab'-ba'$.
+
+\emph{Step 2: the derivatives of $a$ and $b$.} We have $aa'+bb'=0$
+(\cref{curves:lem:constant-norm}) and $ab'-ba'=\theta'$. Multiplying
+the first equation by $a$, the second by $-b$, and adding gives
+$a'(a^2+b^2)=-\theta'b$, that is $a'=-\theta'b$. Multiplying the first
+by $b$, the second by $a$, and adding gives $b'=\theta'a$.
+
+\emph{Step 3: this $\theta$ works.} The squared distance between $\T$
+and $(\cos\theta,\sin\theta)$ is
+$(a-\cos\theta)^2+(b-\sin\theta)^2=2-2g$, with
+$g=a\cos\theta+b\sin\theta$. By Step~2,
+\[
+  g'=a'\cos\theta+b'\sin\theta+\theta'(b\cos\theta-a\sin\theta)
+  =\theta'(-b\cos\theta+a\sin\theta+b\cos\theta-a\sin\theta)=0 ,
+\]
+so $g$ is constant, equal to
+$g(s_0)=\cos^2\theta_0+\sin^2\theta_0=1$. The distance is $0$:
+$\T=(\cos\theta,\sin\theta)$.
+
+\emph{Step 4: $\theta'=\kappa_s$.} Differentiating
+$\T=(\cos\theta,\sin\theta)$ gives
+$\T'=\theta'(-\sin\theta,\cos\theta)=\theta'J\T=\theta'\Nc_s$, so
+$\theta'=\kappa_s$ by \cref{curves:def:signed}.
+
+\emph{Step 5: uniqueness.} If $\theta_1$ is another continuous
+function with the same properties, then
+$(\cos\theta_1,\sin\theta_1)=(\cos\theta,\sin\theta)$, so
+$(\theta_1-\theta)(s)\in2\pi\Z$ for every $s$. A continuous function
+on an interval with values in the discrete set $2\pi\Z$ is constant (by
+the intermediate value theorem), and it vanishes at $s_0$.
+\end{proof}
+
+\begin{intuition}
+The angle of a unit vector is only defined up to a multiple of $2\pi$,
+but along a curve we can follow it continuously, without jumping by
+$2\pi$, as a needle on a dial that is allowed to make several turns.
+The signed curvature is the angular speed of this needle.
+\end{intuition}
+
+Because $\kappa_s$ is the derivative of the angle, it determines the
+angle up to a constant, hence the direction of motion up to a rotation,
+hence the curve up to a rotation and a translation.
+
+\begin{theorem}[Fundamental theorem for plane curves]
+\label{curves:thm:plane-fundamental}
+Let $k:I\to\R$ be smooth. There is a unit-speed curve
+$\gamma:I\to\R^2$ whose signed curvature is $k$. If $\tilde\gamma$ is
+another one, there is a rotation $R$ and a vector $c$ with
+$\tilde\gamma=R\gamma+c$.
+\end{theorem}
+
+\begin{proof}
+Fix $s_0\in I$.
+
+\emph{Step 1: existence.} Define $\theta(s)=\int_{s_0}^sk(u)\dd u$ and
+\[
+  \gamma(s)=\Bigl(\int_{s_0}^s\cos\theta(u)\dd u,
+    \int_{s_0}^s\sin\theta(u)\dd u\Bigr).
+\]
+Then $\gamma$ is smooth with $\gamma'=(\cos\theta,\sin\theta)$, a unit
+vector; so $\gamma$ has unit speed, its turning angle is $\theta$, and
+its signed curvature is $\theta'=k$ by \cref{curves:prop:turning}.
+
+\emph{Step 2: the turning angles differ by a constant.} Let
+$\tilde\gamma$ have unit speed and signed curvature $k$, with turning
+angle $\tilde\theta$. Then $(\tilde\theta-\theta)'=k-k=0$, so
+$\tilde\theta=\theta+\alpha$ for a constant $\alpha$.
+
+\emph{Step 3: rotate and translate.} Let $R$ be the rotation by
+$\alpha$. Then
+$\tilde\gamma'=(\cos(\theta+\alpha),\sin(\theta+\alpha))
+=R(\cos\theta,\sin\theta)=R\gamma'$, so $\tilde\gamma-R\gamma$ has zero
+derivative and equals a constant $c$.
+\end{proof}
+
+\begin{example}[The Euler spiral]
+\label{curves:ex:clothoid}
+Take $k(s)=s$ on $\R$: the curvature grows linearly with the distance
+travelled. Then $\theta(s)=s^2/2$ and
+$\gamma(s)=(\int_0^s\cos(u^2/2)\dd u,\int_0^s\sin(u^2/2)\dd u)$, whose
+components are Fresnel integrals. The curve is the \emph{Euler spiral}
+or \emph{clothoid} (\cref{curves:fig:clothoid}). It turns left for
+$s>0$ and right for $s<0$, more and more tightly, and winds around two
+points. Road and railway engineers use arcs of it to pass from a
+straight line ($\kappa=0$) to a circular bend ($\kappa=1/r$) without a
+jump in curvature, hence without a jerk of the steering wheel.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[width=8cm,height=8cm,axis equal,axis lines=middle,
+      xmin=-1.4,xmax=1.4,ymin=-1.4,ymax=1.4,xtick={-1,1},ytick={-1,1}]
+    \addplot[very thick,blue!70!black] table {figures/curves-clothoid.dat};
+  \end{axis}
+\end{tikzpicture}
+\caption{The Euler spiral of \cref{curves:ex:clothoid}, with signed
+curvature $\kappa_s(s)=s$, for $-5\le s\le5$. At the origin $s=0$
+the curve is momentarily straight; it curls to the left for $s>0$ and
+to the right for $s<0$. (Computed by integrating
+$\gamma'=(\cos(s^2/2),\sin(s^2/2))$ numerically in
+\texttt{tools/curves\_data.py}.)}
+\label{curves:fig:clothoid}
+\end{figure}
+
+\subsection*{Closed curves and the rotation index}
+
+\begin{definition}[Closed curve, rotation index]
+\label{curves:def:rotation-index}
+A regular curve $\gamma:\R\to\R^2$ is \emph{closed} if there is
+$L>0$ with $\gamma(t+L)=\gamma(t)$ for all $t$; the smallest such $L$ is
+its \emph{period}. It is \emph{simple} if moreover $\gamma$ is
+injective on $[0,L[$. If $\gamma$ has unit speed and turning angle
+$\theta$, its \emph{rotation index} is
+\[
+  I_\gamma=\frac{\theta(L)-\theta(0)}{2\pi}.
+\]
+\end{definition}
+
+The rotation index counts how many full turns the tangent makes while
+the curve is traced once.
+
+\begin{proposition}[Total curvature of a closed curve]
+\label{curves:prop:total-curvature}
+Let $\gamma$ be a unit-speed closed plane curve of period $L$. Then
+$I_\gamma$ is an integer, it does not depend on the choice of turning
+angle, and
+\[
+  \int_0^L\kappa_s(s)\dd s=2\pi I_\gamma .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: integer.} $\T(L)=\gamma'(L)=\gamma'(0)=\T(0)$ by
+periodicity, so $(\cos\theta(L),\sin\theta(L))
+=(\cos\theta(0),\sin\theta(0))$ and $\theta(L)-\theta(0)\in2\pi\Z$.
+
+\emph{Step 2: independence.} Another turning angle is $\theta+2\pi m$
+for a constant integer $m$ (Step~5 of the proof of
+\cref{curves:prop:turning}), which has the same increment.
+
+\emph{Step 3: the integral.} By \cref{curves:prop:turning},
+$\int_0^L\kappa_s=\int_0^L\theta'=\theta(L)-\theta(0)$.
+\end{proof}
+
+\input{figures/curves-limacon}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[name=left,width=5.6cm,height=5.6cm,axis equal,
+      axis lines=middle,xmin=-0.4,xmax=1.7,ymin=-1.1,ymax=1.1,
+      xtick=\empty,ytick=\empty]
+    \addplot[very thick,blue!70!black] table[x=x,y=y]
+      {figures/curves-limacon.dat};
+  \end{axis}
+  \begin{axis}[at={($(left.east)+(1.6cm,0)$)},anchor=west,width=7.4cm,
+      height=5.2cm,axis lines=left,xmin=0,xmax=6.3,ymin=0,ymax=13,
+      xtick={0,3.1416,6.2832},xticklabels={$0$,$\pi$,$2\pi$},
+      ytick={0,6.2832,12.566},yticklabels={$0$,$2\pi$,$4\pi$},
+      xlabel={$t$},ylabel={$\theta$},ymajorgrids]
+    \addplot[very thick,red!70!black] table[x=t,y=theta]
+      {figures/curves-limacon.dat};
+  \end{axis}
+\end{tikzpicture}
+\caption{Left: the lima\c{c}on $r=\tfrac12+\cos t$, a closed curve with
+an inner loop. Right: the angle $\theta$ of its tangent, followed
+continuously as in \cref{curves:prop:turning}. Over one period it
+increases by
+$\pgfmathprintnumber[precision=3]{\limacontotal}\,\pi$, so the rotation
+index is $2$: the tangent turns twice, once for the outer arc and once
+for the inner loop (computed in \texttt{tools/curves\_data.py}).}
+\label{curves:fig:limacon}
+\end{figure}
+
+For a simple closed curve the answer is always $\pm1$. This is Hopf's
+\emph{Umlaufsatz}, which we quote: its proof is topological rather than
+differential (Tapp, Chapter~2, Section~1; Pressley, Section~3.1;
+Araújo, Appendix to Chapter~4).
+
+\begin{theorem}[Hopf's rotation theorem]
+\label{curves:thm:hopf}
+The rotation index of a simple closed regular plane curve is $+1$ or
+$-1$.
+\end{theorem}
+
+The rotation index will come back in \cref{ch:curvature}, where the
+Gauss--Bonnet theorem extends \cref{curves:prop:total-curvature} to
+surfaces.
+
+% =====================================================================
+\section{Space curves}
+\label{curves:sec:space}
+% =====================================================================
+
+In $\R^3$ a curve can bend, and it can also twist out of the plane in
+which it is bending, like the helix. The curvature measures the
+bending; we need a second number for the twisting. To find it we
+attach to the curve a moving orthonormal frame.
+
+\begin{definition}[Frenet frame]
+\label{curves:def:frenet}
+Let $\gamma:I\to\R^3$ be a unit-speed curve with $\kappa(s)>0$ for every
+$s$. Its \emph{Frenet frame} at $s$ is the triple
+\[
+  \T=\gamma',\qquad \Nc=\frac{\T'}{\kappa},\qquad \B=\T\cross\Nc ,
+\]
+the unit tangent, the principal normal and the \emph{binormal}. The
+plane through $\gamma(s)$ spanned by $\T$ and $\Nc$ is the
+\emph{osculating plane}.
+\end{definition}
+
+The three vectors are unit vectors and pairwise orthogonal: $\T$ and
+$\Nc$ are unit vectors and orthogonal (\cref{curves:lem:constant-norm}),
+and $\B=\T\cross\Nc$ is then a unit vector orthogonal to both, with
+$\det(\T,\Nc,\B)=1$. So $(\T,\Nc,\B)$ is a positive orthonormal basis of
+$\R^3$, which moves with the point. The binormal is the normal to the
+osculating plane: if the curve stays in a plane, $\B$ is constant. How
+fast $\B$ turns measures the twisting.
+
+\begin{lemma}[The binormal turns along the normal]
+\label{curves:lem:binormal}
+With the notation of \cref{curves:def:frenet}, $\B'$ is a multiple of
+$\Nc$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: $\B'\perp\B$}, by \cref{curves:lem:constant-norm}.
+
+\emph{Step 2: $\B'\perp\T$.} By the product rule,
+$\B'=\T'\cross\Nc+\T\cross\Nc'=\kappa\Nc\cross\Nc+\T\cross\Nc'
+=\T\cross\Nc'$, which is orthogonal to $\T$.
+
+\emph{Step 3.} A vector orthogonal to $\T$ and $\B$ is a multiple of
+$\Nc$, since $(\T,\Nc,\B)$ is an orthonormal basis.
+\end{proof}
+
+\begin{definition}[Torsion]
+\label{curves:def:torsion}
+The \emph{torsion} $\tau(s)$ of $\gamma$ is the number with
+$\B'(s)=-\tau(s)\Nc(s)$.
+\end{definition}
+
+The minus sign is a convention, chosen so that the right-handed helix
+of \cref{curves:ex:helix-frenet} has positive torsion. The curvature
+measures how fast $\T$ turns; the torsion, how fast the osculating
+plane turns about the tangent.
+
+\begin{theorem}[Frenet--Serret equations]
+\label{curves:thm:frenet-serret}
+Let $\gamma$ be a unit-speed curve in $\R^3$ with $\kappa>0$. Its
+Frenet frame satisfies
+\[
+  \T'=\kappa\Nc,\qquad \Nc'=-\kappa\T+\tau\B,\qquad \B'=-\tau\Nc .
+\]
+\end{theorem}
+
+\begin{proof}
+The first and the third equations are the definitions of $\Nc$ and of
+$\tau$. For the second, expand $\Nc'$ in the orthonormal basis:
+$\Nc'=(\Nc'\dotp\T)\T+(\Nc'\dotp\Nc)\Nc+(\Nc'\dotp\B)\B$.
+
+\emph{Step 1.} $\Nc'\dotp\Nc=0$ by \cref{curves:lem:constant-norm}.
+
+\emph{Step 2.} Differentiating $\Nc\dotp\T=0$ gives
+$\Nc'\dotp\T=-\Nc\dotp\T'=-\Nc\dotp\kappa\Nc=-\kappa$.
+
+\emph{Step 3.} Differentiating $\Nc\dotp\B=0$ gives
+$\Nc'\dotp\B=-\Nc\dotp\B'=-\Nc\dotp(-\tau\Nc)=\tau$.
+\end{proof}
+
+\begin{intuition}
+Write the frame as the columns of a rotation matrix
+$F=(\T\;\Nc\;\B)$. The equations say $F'=FA$ with
+\[
+  A=\begin{pmatrix}0&-\kappa&0\\ \kappa&0&-\tau\\ 0&\tau&0\end{pmatrix}.
+\]
+The matrix $A$ is antisymmetric: an infinitesimal rotation. In the
+frame of the moving point, the frame rotates about the binormal at rate
+$\kappa$ (bending) and about the tangent at rate $\tau$ (twisting). The
+same structure, a rotation matrix whose derivative is the rotation times
+an antisymmetric matrix, is the starting point of the Lie groups of
+\cref{ch:lie-groups}.
+\end{intuition}
+
+\begin{proposition}[Curvature and torsion in an arbitrary parameter]
+\label{curves:prop:torsion-formula}
+Let $\gamma:I\to\R^3$ be regular with $\gamma'\cross\gamma''\neq0$.
+Then $\kappa>0$, and
+\[
+  \tau=\frac{(\gamma'\cross\gamma'')\dotp\gamma'''}
+             {\norm{\gamma'\cross\gamma''}^2}.
+\]
+\end{proposition}
+
+\begin{proof}
+Write $\gamma=\tilde\gamma\circ\sigma$ as in the proof of
+\cref{curves:prop:curvature-formula}, with $v=\sigma'$, and evaluate
+the Frenet vectors at $\sigma(t)$. Then $\kappa>0$ follows from
+$\norm{\gamma'\cross\gamma''}=v^3\kappa$.
+
+\emph{Step 1: the derivatives in the Frenet frame.} We had
+$\gamma'=v\T$ and $\gamma''=v'\T+v^2\kappa\Nc$. Differentiating
+once more, with $\frac{\de}{\de t}\T(\sigma(t))=v\T'=v\kappa\Nc$ and
+$\frac{\de}{\de t}\Nc(\sigma(t))=v\Nc'=v(-\kappa\T+\tau\B)$,
+\[
+  \gamma'''=(\dots)\T+(\dots)\Nc+v^3\kappa\tau\B ,
+\]
+where the dots are coefficients we shall not need.
+
+\emph{Step 2: the triple product.} $\gamma'\cross\gamma''
+=v\T\cross(v'\T+v^2\kappa\Nc)=v^3\kappa\B$. Its dot product with
+$\gamma'''$ keeps only the $\B$-component: $v^3\kappa\cdot
+v^3\kappa\tau=v^6\kappa^2\tau$.
+
+\emph{Step 3.} Divide by $\norm{\gamma'\cross\gamma''}^2=v^6\kappa^2$.
+\end{proof}
+
+\begin{example}[Frenet frame of the helix]
+\label{curves:ex:helix-frenet}
+For the helix $\gamma(t)=(\cos t,\sin t,ct)$, with $w=\sqrt{1+c^2}$,
+\[
+  \gamma'=(-\sin t,\cos t,c),\quad \gamma''=(-\cos t,-\sin t,0),\quad
+  \gamma'''=(\sin t,-\cos t,0).
+\]
+Then $\gamma'\cross\gamma''=(c\sin t,-c\cos t,1)$, of norm $w$, and
+$(\gamma'\cross\gamma'')\dotp\gamma'''=c$. Hence
+\[
+  \kappa=\frac{w}{w^3}=\frac1{1+c^2},\qquad
+  \tau=\frac{c}{w^2}=\frac c{1+c^2}.
+\]
+Both are constant. The frame is $\T=\gamma'/w$,
+$\Nc=(-\cos t,-\sin t,0)$, pointing horizontally to the axis, and
+$\B=(c\sin t,-c\cos t,1)/w$. For $c=\tfrac14$,
+$\kappa=\tfrac{16}{17}\approx0.9412$ and
+$\tau=\tfrac4{17}\approx0.2353$ (\cref{curves:fig:frenet}). For $c=0$
+the helix is a circle: $\kappa=1$, $\tau=0$.
+\end{example}
+
+\input{figures/curves-frenet}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[width=15cm,height=15cm,view={30}{28},axis lines=none,
+      xmin=-1.6,xmax=1.6,ymin=-1.6,ymax=1.6,zmin=0,zmax=3.3,
+      unit vector ratio=1 1 1]
+    \addplot3[thick,blue!70!black] table {figures/curves-helix.dat};
+    \addplot3[dashed,gray] coordinates {(0,0,0) (0,0,3.3)};
+    \foreach \p in {A,B,C}{
+      \edef\temp{\noexpand\addplot3[only marks,mark=*,mark size=1.2pt]
+        coordinates {(\csname fr\p Px\endcsname,
+          \csname fr\p Py\endcsname,\csname fr\p Pz\endcsname)};}
+      \temp
+      \foreach \v/\c in {T/red!70!black,N/green!50!black,B/violet}{
+        \edef\temp{\noexpand\addplot3[->,very thick,\c] coordinates {
+          (\csname fr\p Px\endcsname,\csname fr\p Py\endcsname,
+           \csname fr\p Pz\endcsname)
+          (\csname fr\p Px\endcsname+0.7*\csname fr\p\v x\endcsname,
+           \csname fr\p Py\endcsname+0.7*\csname fr\p\v y\endcsname,
+           \csname fr\p Pz\endcsname+0.7*\csname fr\p\v z\endcsname)};}
+        \temp}
+    }
+  \end{axis}
+\end{tikzpicture}
+\caption{The helix $(\cos t,\sin t,t/4)$, $0\le t\le4\pi$, with its
+Frenet frame at $t=\pi/2,3\pi/2,5\pi/2$ (\cref{curves:ex:helix-frenet}):
+unit tangent $\T$ (red), principal normal $\Nc$ (green), pointing
+horizontally to the axis (dashed), and binormal $\B$ (violet), tilted
+from the vertical by the climb of the helix. The frame rotates at the
+constant rates $\kappa=\pgfmathprintnumber[precision=4]{\helixkappa}$
+and $\tau=\pgfmathprintnumber[precision=4]{\helixtau}$ (computed by
+\texttt{tools/curves\_data.py}).}
+\label{curves:fig:frenet}
+\end{figure}
+
+\begin{proposition}[Plane curves have zero torsion]
+\label{curves:prop:planar}
+Let $\gamma:I\to\R^3$ be a unit-speed curve with $\kappa>0$. Then
+$\tau=0$ on $I$ if and only if $\gamma(I)$ lies in a plane.
+\end{proposition}
+
+\begin{proof}
+\emph{If $\tau=0$.} Then $\B'=0$, so $\B=\B_0$ is constant. Fix $s_0$
+and let $f(s)=(\gamma(s)-\gamma(s_0))\dotp\B_0$. Then
+$f'=\T\dotp\B_0=\T\dotp\B=0$ and $f(s_0)=0$, so $f=0$: the curve lies in
+the plane through $\gamma(s_0)$ orthogonal to $\B_0$.
+
+\emph{If $\gamma(I)$ lies in a plane} $\{x:(x-p)\dotp u=0\}$, with
+$\norm u=1$, then differentiating $(\gamma-p)\dotp u=0$ once and twice
+gives $\T\dotp u=0$ and $\kappa\Nc\dotp u=0$. So $u$ is orthogonal to
+$\T$ and $\Nc$, hence $u=\pm\B$. The function $\B\dotp u$ is
+continuous with values in $\{1,-1\}$, so it is constant, and $\B$ is
+the constant vector $\pm u$. Then $\B'=0$ and $\tau=0$.
+\end{proof}
+
+% =====================================================================
+\section{The fundamental theorem of space curves}
+\label{curves:sec:fundamental}
+% =====================================================================
+
+The curvature and the torsion do not change if we move the curve by a
+rigid motion. The fundamental theorem says that, conversely, they
+determine the curve up to a rigid motion, and that any pair of
+functions $\kappa>0$, $\tau$ occurs.
+
+\begin{definition}[Rigid motion]
+\label{curves:def:rigid}
+A \emph{rigid motion} of $\R^3$ is a map $M(x)=Rx+c$ with $R$ a rotation
+($R\tp R=I$ and $\det R=1$) and $c\in\R^3$.
+\end{definition}
+
+\begin{lemma}[Rigid motions preserve curvature and torsion]
+\label{curves:lem:rigid}
+If $\gamma$ is a unit-speed curve with $\kappa>0$ and $M(x)=Rx+c$ is a
+rigid motion, then $M\circ\gamma$ has unit speed, the same curvature and
+the same torsion, and Frenet frame $(R\T,R\Nc,R\B)$.
+\end{lemma}
+
+\begin{proof}
+$(M\circ\gamma)'=R\T$ has norm $1$ because $R$ preserves norms, and
+$(R\T)'=R\T'=\kappa R\Nc$ with $\norm{R\Nc}=1$: the curvature is
+$\kappa$ and the principal normal is $R\Nc$. A rotation preserves the
+cross product, $Ru\cross Rv=R(u\cross v)$ (because $\det R=1$; see
+\cref{curves:exr:cross}), so the binormal is $R\T\cross R\Nc=R\B$, and
+$(R\B)'=R\B'=-\tau R\Nc$: the torsion is $\tau$.
+\end{proof}
+
+\begin{theorem}[Fundamental theorem of space curves]
+\label{curves:thm:fundamental}
+Let $k,t:I\to\R$ be smooth functions with $k>0$.
+\begin{enumerate}
+  \item There is a unit-speed curve $\gamma:I\to\R^3$ with curvature
+        $k$ and torsion $t$.
+  \item If $\tilde\gamma$ is another one, there is a rigid motion $M$
+        with $\tilde\gamma=M\circ\gamma$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix $s_0\in I$ and let
+$A(s)=\begin{psmallmatrix}0&-k&0\\k&0&-t\\0&t&0\end{psmallmatrix}$, an
+antisymmetric matrix depending smoothly on $s$.
+
+\emph{Step 1: solve for the frame.} Consider the linear differential
+equation $F'(s)=F(s)A(s)$ for a $3\times3$ matrix $F$, with $F(s_0)=I$.
+Its right-hand side is linear in $F$; on any bounded open subinterval
+$I'$ with closure in $I$, $A$ is bounded, by $\alpha$ say, and the
+right-hand side is $\alpha$-Lipschitz in $F$. So there is a unique
+solution on $I'$ (\acml{Corollary~26.7}(iv)), and these solutions agree
+on overlaps by uniqueness (\acml{Corollary~26.7}(i)), so they define a
+solution on $I$. It is smooth: $F$ is differentiable, so $F'=FA$ is
+continuous and $F$ is $C^1$; if $F$ is $C^m$ then $F'=FA$ is $C^m$ and
+$F$ is $C^{m+1}$.
+
+\emph{Step 2: the frame stays orthonormal.} Let $G=F\tp F$. Then
+\[
+  G'=F'^{\mathsf T}F+F\tp F'=A\tp F\tp F+F\tp FA=A\tp G+GA .
+\]
+The constant matrix $I$ also solves $G'=A\tp G+GA$ (because
+$A\tp+A=0$), with the same value at $s_0$; by uniqueness (the same
+argument as in Step~1, for this linear equation), $G=I$ on $I$. So
+$F(s)$ is orthogonal. Its determinant is continuous with values in
+$\{1,-1\}$ and equals $1$ at $s_0$, so $F(s)$ is a rotation.
+
+\emph{Step 3: build the curve.} Let $T,N,B$ be the columns of $F$, and
+$\gamma(s)=\int_{s_0}^sT(u)\dd u$. Then $\gamma'=T$ is a unit vector.
+Reading $F'=FA$ column by column gives $T'=kN$, $N'=-kT+tB$ and
+$B'=-tN$. Since $k>0$ and $\norm N=1$, the curvature of $\gamma$ is
+$\norm{T'}=k$ and its principal normal is $N$. Its binormal is
+$T\cross N$, which is $B$ because $(T,N,B)$ is a positive orthonormal
+basis. Finally $B'=-tN$ says that the torsion is $t$.
+
+\emph{Step 4: uniqueness.} Let $\tilde\gamma$ have unit speed, curvature
+$k$ and torsion $t$, with Frenet frame $(\tilde\T,\tilde\Nc,\tilde\B)$.
+Let $R$ be the rotation that sends $(\T,\Nc,\B)(s_0)$ to
+$(\tilde\T,\tilde\Nc,\tilde\B)(s_0)$ (both are positive orthonormal
+bases), and $c=\tilde\gamma(s_0)-R\gamma(s_0)$. By
+\cref{curves:lem:rigid}, $\hat\gamma=R\gamma+c$ has curvature $k$,
+torsion $t$ and frame $(\hat\T,\hat\Nc,\hat\B)=(R\T,R\Nc,R\B)$, which
+agrees with the frame of $\tilde\gamma$ at $s_0$. Consider
+\[
+  f=\hat\T\dotp\tilde\T+\hat\Nc\dotp\tilde\Nc+\hat\B\dotp\tilde\B .
+\]
+By the Frenet--Serret equations for both curves (same $k$ and $t$),
+\begin{align*}
+  f'&=k\hat\Nc\dotp\tilde\T+k\hat\T\dotp\tilde\Nc
+     +(-k\hat\T+t\hat\B)\dotp\tilde\Nc+\hat\Nc\dotp(-k\tilde\T
+     +t\tilde\B)\\
+    &\qquad-t\hat\Nc\dotp\tilde\B-t\hat\B\dotp\tilde\Nc=0 ,
+\end{align*}
+since the terms cancel in pairs. So $f$ is constant, equal to $3$ (its
+value at $s_0$). Each of the three dot products is at most $1$ (unit
+vectors, Cauchy--Schwarz), so each equals $1$, which forces
+$\hat\T=\tilde\T$ (and likewise for the other two). Then
+$(\tilde\gamma-\hat\gamma)'=0$, and $\tilde\gamma=\hat\gamma$ because
+they agree at $s_0$.
+\end{proof}
+
+\begin{intuition}
+The proof is a recipe for building the curve, and it is how one
+computes it. Start with a frame; at each instant, rotate it at the
+rates prescribed by $k$ and $t$; and move the point along the first
+vector of the frame. A flight simulator does exactly this with the
+pitch, yaw and roll rates of an aircraft. The theorem says the result
+depends only on the starting position and orientation, which is the
+freedom of a rigid motion.
+\end{intuition}
+
+\begin{example}[Constant curvature and torsion]
+\label{curves:ex:constant}
+If $\kappa$ and $\tau$ are constants with $\kappa>0$, the curve is a
+helix. Indeed, choose $r>0$ and $c$ with $r/(r^2+c^2)=\kappa$ and
+$c/(r^2+c^2)=\tau$, namely $r=\kappa/(\kappa^2+\tau^2)$ and
+$c=\tau/(\kappa^2+\tau^2)$. The helix $(r\cos t,r\sin t,ct)$ has these
+curvature and torsion (\cref{curves:exr:helix-r}), so by the
+uniqueness part of \cref{curves:thm:fundamental} every curve with
+curvature $\kappa$ and torsion $\tau$ is this helix moved by a rigid
+motion (a circle if $\tau=0$).
+\end{example}
+
+\begin{sources}
+\textbf{Pressley.} Chapters~1--2 (curves, arc length, curvature,
+Frenet--Serret), Section~3.1 (rotation index). \textbf{Tapp.}
+Chapter~1, Sections~1--9; Chapter~2, Section~1 (Hopf's theorem).
+\textbf{Araújo.} Sections~1.1--1.3; appendix to Chapter~4 (rotation
+index). \textbf{Kobayashi.} Sections~1.1--1.4, with the global
+theorems of Sections~1.3 and~1.5. \textbf{Needham.} Act~III,
+Chapters~8--9, for the geometry of curvature and the osculating circle.
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A regular curve has a unit-speed (arc-length) parametrisation,
+        unique up to $s\mapsto\pm s+c$; length is independent of the
+        parametrisation.
+  \item The curvature $\kappa=\norm{\T'}$ is the rate of turning of the
+        unit tangent; in any parameter
+        $\kappa=\norm{\gamma'\cross\gamma''}/\norm{\gamma'}^3$. The
+        osculating circle, of radius $1/\kappa$, matches the curve to
+        second order.
+  \item In the plane, the signed curvature is the derivative of the
+        turning angle; it determines the curve up to a rotation and a
+        translation. A closed curve has total signed curvature
+        $2\pi I_\gamma$, and $I_\gamma=\pm1$ for a simple one.
+  \item In space, the Frenet frame $(\T,\Nc,\B)$ satisfies
+        $F'=FA$ with $A$ antisymmetric, built from $\kappa$ and the
+        torsion $\tau$. A curve is planar if and only if $\tau=0$.
+  \item Curvature and torsion determine a space curve up to a rigid
+        motion, and every pair $\kappa>0$, $\tau$ occurs.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+
+\begin{exercise}[The segment is shortest]
+\label{curves:exr:segment}
+Let $\gamma:I\to\R^n$ be a curve and $[a,b]\subset I$. Show that
+$L_a^b(\gamma)\ge\norm{\gamma(b)-\gamma(a)}$, with equality for a
+regular curve if and only if $\gamma([a,b])$ is the segment from
+$\gamma(a)$ to $\gamma(b)$ traced without turning back.
+\hint{Take the dot product of $\gamma'$ with the unit vector $u$ in the
+direction of $\gamma(b)-\gamma(a)$.}
+\end{exercise}
+
+\begin{exercise}[The cycloid]
+\label{curves:exr:cycloid}
+A wheel of radius $1$ rolls along the $x$-axis; a point of its rim
+traces $\gamma(t)=(t-\sin t,1-\cos t)$. Where is $\gamma$ regular?
+Compute the length of one arch, $0\le t\le2\pi$, and the curvature at
+the regular points.
+\end{exercise}
+
+\begin{exercise}[Curvature of an ellipse]
+\label{curves:exr:ellipse}
+Let $a>b>0$. Compute the curvature of the ellipse
+$\gamma(t)=(a\cos t,b\sin t)$. Where is it largest and smallest, and
+what are the radii of the osculating circles there?
+\end{exercise}
+
+\begin{exercise}[Curvature of a graph and of a level set]
+\label{curves:exr:graph}
+\leavevmode
+\begin{enumerate}
+  \item Show that the graph of a smooth function $f$, parametrised as
+        $(x,f(x))$, has signed curvature $f''/(1+f'^2)^{3/2}$.
+  \item Let $F:\R^2\to\R$ be smooth and $\gamma$ a unit-speed curve
+        with $F(\gamma(s))=c$ and $\nabla F(\gamma(s))\neq0$. Show that
+        $\kappa=\abs{\T\tp\nabla^2F\,\T}/\norm{\nabla F}$ at every
+        point, where $\nabla^2F$ is the Hessian matrix.
+\end{enumerate}
+\hint{For (ii), differentiate $\nabla F(\gamma)\dotp\T=0$.}
+\end{exercise}
+
+\begin{exercise}[A curve from its curvature]
+\label{curves:exr:from-curvature}
+Find the unit-speed plane curves with signed curvature
+$\kappa_s(s)=1/(1+s^2)$, $s\in\R$, and $\gamma(0)=0$,
+$\gamma'(0)=(1,0)$. What is the total change of the turning angle along
+the whole curve?
+\hint{$\theta(s)=\arctan s$; use $\cos\arctan s=1/\sqrt{1+s^2}$.}
+\end{exercise}
+
+\begin{exercise}[A general helix]
+\label{curves:exr:helix-r}
+Show that $\gamma(t)=(r\cos t,r\sin t,ct)$, with $r>0$, has curvature
+$r/(r^2+c^2)$ and torsion $c/(r^2+c^2)$.
+\end{exercise}
+
+\begin{exercise}[Rotations preserve the cross product]
+\label{curves:exr:cross}
+Let $R$ be a $3\times3$ matrix with $R\tp R=I$ and $\det R=1$. Show that
+$Ru\cross Rv=R(u\cross v)$ for all $u,v\in\R^3$. What happens if
+$\det R=-1$?
+\hint{$(u\cross v)\dotp w=\det(u,v,w)$ for all $w$.}
+\end{exercise}
+
+\begin{exercise}[Curves on a sphere]
+\label{curves:exr:sphere}
+Let $\gamma$ be a unit-speed curve whose image lies on the sphere of
+radius $r$ centred at $0$. Show that $\kappa\ge1/r$. When is there
+equality on an interval?
+\hint{Differentiate $\gamma\dotp\gamma=r^2$ twice.}
+\end{exercise}
+
+\begin{exercise}[Clothoids]
+\label{curves:exr:clothoid}
+A unit-speed plane curve has signed curvature $\kappa_s(s)=as+b$, with
+$a>0$. Show that, after the change of parameter $u=s+b/a$, it is
+obtained from the Euler spiral of \cref{curves:ex:clothoid} by a
+scaling followed by a rotation and a translation. What changes if
+$a<0$? (If $\gamma$ has unit speed, so has
+$u\mapsto\lambda\gamma(u/\lambda)$, for $\lambda>0$, and its signed
+curvature at $u$ is $\kappa_s(u/\lambda)/\lambda$.)
+\end{exercise}
+
+\begin{exercise}[Darboux vector]
+\label{curves:exr:darboux}
+Let $\gamma$ be a unit-speed space curve with $\kappa>0$, and
+$\omega=\tau\T+\kappa\B$. Show that $\T'=\omega\cross\T$,
+$\Nc'=\omega\cross\Nc$ and $\B'=\omega\cross\B$. Interpret $\omega$ as
+the angular velocity of the Frenet frame.
+\end{exercise}

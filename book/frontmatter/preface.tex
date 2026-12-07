@@ -1,0 +1,58 @@
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+
+Differential geometry is calculus on curved spaces. Its first objects
+are curves and surfaces in ordinary space, where everything can be
+drawn; its main objects are \emph{manifolds}, spaces that look like
+$\R^n$ near each point but may be curved, twisted or closed up on
+themselves globally: the sphere, the torus, the group of rotations of
+space, the set of all $k$-dimensional subspaces of $\R^n$, or a family
+of probability distributions. On such spaces one can still
+differentiate, integrate, measure lengths and angles, and optimise, but
+every one of these operations has to be rebuilt without the linear
+structure of $\R^n$.
+
+\paragraph{How the book is organised.} Part~I studies curves and
+surfaces in $\R^3$. It meets most ideas of the subject in a setting
+where they can be seen: curvature as the rate of turning of a frame,
+the first fundamental form as a metric, and Gauss's discovery that the
+curvature of a surface can be measured from inside it. Part~II builds
+the general theory: submanifolds of $\R^n$ first, as the motivating
+case, then abstract manifolds defined by charts, so that spaces that
+are not naturally subsets of $\R^n$ (projective spaces, Grassmannians,
+quotients by symmetries) are covered from the start. Tangent and
+cotangent bundles, vector fields and flows, differential forms and
+Stokes' theorem follow. Part~III is devoted to Lie groups, the
+manifolds that are also groups, such as the rotations $\SO(3)$ and the
+rigid motions $\SE(3)$, and to the homogeneous spaces they act on.
+Part~IV adds a metric: connections, geodesics, curvature and the
+Laplace--Beltrami operator. Part~V applies everything to optimisation
+on manifolds, to the geometry of statistical models (the Fisher metric
+and the natural gradient) and to estimation on Lie groups in robotics.
+
+\paragraph{How to read the proofs.} The subject has a reputation for
+heavy notation, and many of its proofs are presented as
+computations to be checked rather than arguments to be understood. Here
+every proof longer than a few lines is cut into labelled steps, each
+saying what it proves before proving it, and most proofs start by
+explaining \emph{why} the result should be true and \emph{how} the
+argument will go. A figure accompanies every definition or result that
+has a picture; figures that show computed quantities (curvatures,
+geodesics, optimisation paths) are produced by the Python scripts in
+\texttt{tools/}, which the continuous integration of the repository
+reruns.
+
+\paragraph{Prerequisites.} The book builds on the other volumes of the
+series: \emph{Advanced Calculus for Machine Learning} for the
+differential, the inverse and implicit function theorems, differential
+equations and forms on open sets; \emph{Topology} for Hausdorff and
+compact spaces and quotient topologies; and \emph{Linear Algebra} for
+duality, inner products and the exterior algebra. Results from these
+books are cited by number and not proved again.
+
+\paragraph{Sources.} Each chapter ends with a box giving the matching
+sections of the textbooks it follows: Pressley, Tapp, Araújo, Kobayashi
+and Needham for curves and surfaces; Tu, Gross--Meinrenken, Lafontaine,
+Gorodski and Spivak for manifolds; Guillemin--Haine, Fortney and
+Edwards for differential forms. Nothing is copied from them: the
+statements, proofs, examples and exercises are written for this book.

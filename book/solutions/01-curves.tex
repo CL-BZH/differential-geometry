@@ -1,0 +1,188 @@
+% Solutions to the exercises of Chapter 1: Curves
+\solchapter{ch:curves}{Curves}
+
+% ---------------------------------------------------------------------
+\solution{curves:exr:segment}
+If $\gamma(b)=\gamma(a)$ there is nothing to prove. Otherwise let
+$u=(\gamma(b)-\gamma(a))/\norm{\gamma(b)-\gamma(a)}$. By the fundamental
+theorem of calculus and the Cauchy--Schwarz inequality,
+\[
+  \norm{\gamma(b)-\gamma(a)}=(\gamma(b)-\gamma(a))\dotp u
+  =\int_a^b\gamma'(t)\dotp u\dd t\le\int_a^b\norm{\gamma'(t)}\dd t
+  =L_a^b(\gamma).
+\]
+Equality holds if and only if $\gamma'(t)\dotp u=\norm{\gamma'(t)}$ for
+every $t\in[a,b]$ (the difference
+$\norm{\gamma'}-\gamma'\dotp u$ is continuous and $\ge0$, so its
+integral vanishes only if it vanishes everywhere). For a regular curve
+this means that $\gamma'(t)$ is a positive multiple of $u$ for every
+$t$: $\gamma'(t)=\norm{\gamma'(t)}u$. Then
+$\gamma(t)=\gamma(a)+\bigl(\int_a^t\norm{\gamma'}\bigr)u$, which moves
+along the segment from $\gamma(a)$ to $\gamma(b)$ with increasing
+distance from $\gamma(a)$, never turning back. Conversely such a curve
+has $\gamma'\dotp u=\norm{\gamma'}$, hence equality.
+
+% ---------------------------------------------------------------------
+\solution{curves:exr:cycloid}
+$\gamma'(t)=(1-\cos t,\sin t)$ vanishes if and only if $\cos t=1$ and
+$\sin t=0$, that is $t\in2\pi\Z$: these are the instants at which the
+point touches the ground. Elsewhere $\gamma$ is regular. The speed is
+\[
+  \norm{\gamma'(t)}=\sqrt{(1-\cos t)^2+\sin^2t}=\sqrt{2-2\cos t}
+  =\sqrt{4\sin^2(t/2)}=2\abs{\sin(t/2)} ,
+\]
+so the length of one arch is
+$\int_0^{2\pi}2\sin(t/2)\dd t=\bigl[-4\cos(t/2)\bigr]_0^{2\pi}=8$.
+For the curvature, $\gamma''=(\sin t,\cos t)$ and
+$x'y''-x''y'=(1-\cos t)\cos t-\sin^2t=\cos t-1$. By
+\cref{curves:prop:curvature-formula},
+\[
+  \kappa(t)=\frac{1-\cos t}{(2-2\cos t)^{3/2}}
+  =\frac1{2^{3/2}\sqrt{1-\cos t}}=\frac1{4\abs{\sin(t/2)}}.
+\]
+It is smallest, $1/4$, at the top of the arch ($t=\pi$) and tends to
+infinity at the cusps.
+
+% ---------------------------------------------------------------------
+\solution{curves:exr:ellipse}
+$\gamma'=(-a\sin t,b\cos t)$ and $\gamma''=(-a\cos t,-b\sin t)$, so
+$x'y''-x''y'=ab\sin^2t+ab\cos^2t=ab$ and
+\[
+  \kappa(t)=\frac{ab}{(a^2\sin^2t+b^2\cos^2t)^{3/2}} .
+\]
+The denominator is $(b^2+(a^2-b^2)\sin^2t)^{3/2}$, which, as $a>b$, is
+smallest when $\sin t=0$ and largest when $\sin^2t=1$. So $\kappa$ is
+largest, equal to $ab/b^3=a/b^2$, at the ends $(\pm a,0)$ of the major
+axis, and smallest, equal to $ab/a^3=b/a^2$, at the ends $(0,\pm b)$ of
+the minor axis. The radii of the osculating circles there are $b^2/a$
+and $a^2/b$. (For $a=2$, $b=1$: radius $1/2$ at the pointed ends and
+$4$ at the flat sides.)
+
+% ---------------------------------------------------------------------
+\solution{curves:exr:graph}
+\begin{enumerate}
+  \item With $x(t)=t$ and $y(t)=f(t)$: $x'=1$, $x''=0$, $y'=f'$,
+        $y''=f''$, so the formula after \cref{curves:def:signed} gives
+        $\kappa_s=(1\cdot f''-0\cdot f')/(1+f'^2)^{3/2}$.
+  \item Write $g=\nabla F\circ\gamma$. Differentiating $F(\gamma(s))=c$
+        gives $g\dotp\T=0$: the gradient is orthogonal to the curve,
+        so $g=\pm\norm g\Nc_s$. Differentiating $g\dotp\T=0$ once more,
+        with $g'=\nabla^2F(\gamma)\T$ (the chain rule applied to the
+        components $\partial_iF\circ\gamma$),
+        \[
+          \T\tp\nabla^2F\,\T+g\dotp\T'=0 .
+        \]
+        Now $g\dotp\T'=\pm\norm g\Nc_s\dotp\kappa_s\Nc_s
+        =\pm\norm g\kappa_s$. Taking absolute values,
+        $\norm{\nabla F}\kappa=\abs{\T\tp\nabla^2F\,\T}$.
+\end{enumerate}
+For example, for $F(x,y)=x^2+y^2$ and the circle $F=r^2$:
+$\nabla F=2\gamma$ has norm $2r$ and $\nabla^2F=2I$, so
+$\kappa=2/(2r)=1/r$.
+
+% ---------------------------------------------------------------------
+\solution{curves:exr:from-curvature}
+By the proof of \cref{curves:thm:plane-fundamental}, with $s_0=0$ and
+initial angle $0$ (because $\gamma'(0)=(1,0)$), the turning angle is
+$\theta(s)=\int_0^s\dd u/(1+u^2)=\arctan s$, and the solution is unique
+(the rotation and translation of the theorem are fixed by
+$\gamma(0)=0$ and $\gamma'(0)=(1,0)$). Since $\arctan s\in\left]-\pi/2,
+\pi/2\right[$, $\cos\arctan s=1/\sqrt{1+s^2}$ and
+$\sin\arctan s=s/\sqrt{1+s^2}$. Hence
+\[
+  \gamma(s)=\Bigl(\int_0^s\frac{\dd u}{\sqrt{1+u^2}},
+  \int_0^s\frac{u\dd u}{\sqrt{1+u^2}}\Bigr)
+  =\bigl(\operatorname{arsinh}s,\ \sqrt{1+s^2}-1\bigr).
+\]
+With $x=\operatorname{arsinh}s$, $s=\sinh x$ and
+$y=\cosh x-1$: the curve is the catenary $y=\cosh x-1$, traced at unit
+speed. The turning angle goes from $-\pi/2$ to $\pi/2$: the total
+change is $\int_\R\kappa_s=\pi$, and the tangent, horizontal at the
+bottom, becomes vertical at both ends.
+
+% ---------------------------------------------------------------------
+\solution{curves:exr:helix-r}
+$\gamma'=(-r\sin t,r\cos t,c)$, $\gamma''=(-r\cos t,-r\sin t,0)$,
+$\gamma'''=(r\sin t,-r\cos t,0)$. Then
+$\gamma'\cross\gamma''=(rc\sin t,-rc\cos t,r^2)$, of norm
+$r\sqrt{r^2+c^2}$, and $\norm{\gamma'}=\sqrt{r^2+c^2}$. By
+\cref{curves:prop:curvature-formula},
+$\kappa=r\sqrt{r^2+c^2}/(r^2+c^2)^{3/2}=r/(r^2+c^2)$. Also
+$(\gamma'\cross\gamma'')\dotp\gamma'''=r^2c\sin^2t+r^2c\cos^2t=r^2c$,
+so by \cref{curves:prop:torsion-formula}
+$\tau=r^2c/(r^2(r^2+c^2))=c/(r^2+c^2)$.
+
+% ---------------------------------------------------------------------
+\solution{curves:exr:cross}
+For every $w$, using $(u\cross v)\dotp w=\det(u,v,w)$ and
+$R\tp R=I$,
+\[
+  (Ru\cross Rv)\dotp w=\det(Ru,Rv,w)=\det(Ru,Rv,RR\tp w)
+  =\det R\det(u,v,R\tp w)=(u\cross v)\dotp R\tp w=R(u\cross v)\dotp w .
+\]
+Here we used $\det(RA)=\det R\det A$ for the matrix $A$ with columns
+$u,v,R\tp w$, and $\det R=1$. Since this holds for every $w$,
+$Ru\cross Rv=R(u\cross v)$. If $\det R=-1$ (a reflection composed with
+a rotation) the same computation gives $Ru\cross Rv=-R(u\cross v)$: a
+reflection reverses the orientation, hence the sign of cross products.
+Consequently a reflection changes the sign of the torsion: the mirror
+image of a right-handed helix is left-handed.
+
+% ---------------------------------------------------------------------
+\solution{curves:exr:sphere}
+Differentiating $\gamma\dotp\gamma=r^2$ gives $\gamma\dotp\T=0$, and
+again, $\T\dotp\T+\gamma\dotp\T'=0$, that is $\gamma\dotp\T'=-1$. In
+particular $\T'\neq0$, so $\kappa>0$, and $\kappa\,\gamma\dotp\Nc=-1$.
+By Cauchy--Schwarz, $1=\kappa\abs{\gamma\dotp\Nc}\le\kappa\norm\gamma
+\norm\Nc=\kappa r$, so $\kappa\ge1/r$.
+
+Equality at $s$ means equality in Cauchy--Schwarz, that is
+$\gamma=-r\Nc$ (the sign comes from $\gamma\dotp\Nc=-1/\kappa<0$). If
+this holds on an interval, differentiate: $\T=-r\Nc'=-r(-\kappa\T+\tau
+\B)=r\kappa\T-r\tau\B$, so $r\kappa=1$ and $\tau=0$. By
+\cref{curves:prop:planar} the curve lies in a plane, and this plane
+contains $0$ because $\gamma\dotp\B=-r\Nc\dotp\B=0$ with $\B$
+constant. So the curve is an arc of a great circle, the intersection of
+the sphere with a plane through its centre. Conversely a great circle
+of radius $r$ has curvature $1/r$.
+
+% ---------------------------------------------------------------------
+\solution{curves:exr:clothoid}
+Let $\gamma$ have unit speed and $\kappa_s(s)=as+b$, $a>0$. The curve
+$\hat\gamma(u)=\gamma(u-b/a)$ (a translation of the parameter) has unit
+speed and signed curvature $a(u-b/a)+b=au$. Let $E$ be the Euler spiral
+of \cref{curves:ex:clothoid}, with $\kappa_s(u)=u$, and
+$\lambda=1/\sqrt a$. By the remark in the statement,
+$E_\lambda(u)=\lambda E(u/\lambda)$ has unit speed and signed curvature
+$(u/\lambda)/\lambda=u/\lambda^2=au$. By the uniqueness part of
+\cref{curves:thm:plane-fundamental}, $\hat\gamma=RE_\lambda+c$ for a
+rotation $R$ and a vector $c$.
+
+The remark in the statement holds because
+$\frac{\de}{\de u}\lambda\gamma(u/\lambda)=\gamma'(u/\lambda)$: the
+unit tangent at $u$ is $\T(u/\lambda)$, and its derivative is
+$\T'(u/\lambda)/\lambda=\kappa_s(u/\lambda)\Nc_s(u/\lambda)/\lambda$.
+
+If $a<0$, the reflection $S(x,y)=(x,-y)$ changes the sign of the
+signed curvature: $S\gamma$ has unit tangent $S\T$, and $JS=-SJ$, so
+$(S\T)'=\kappa_sS\Nc_s=\kappa_sSJ\T=-\kappa_sJ(S\T)$. So $S\gamma$ has
+curvature $-as-b$ with $-a>0$, and $\gamma$ is obtained from a scaled
+Euler spiral by a rotation, a translation and a reflection.
+
+% ---------------------------------------------------------------------
+\solution{curves:exr:darboux}
+Use the cross products of the positive orthonormal basis $(\T,\Nc,\B)$:
+$\T\cross\Nc=\B$, $\Nc\cross\B=\T$, $\B\cross\T=\Nc$. Then
+\begin{align*}
+  \omega\cross\T&=\tau\T\cross\T+\kappa\B\cross\T=\kappa\Nc=\T',\\
+  \omega\cross\Nc&=\tau\T\cross\Nc+\kappa\B\cross\Nc=\tau\B-\kappa\T
+    =\Nc',\\
+  \omega\cross\B&=\tau\T\cross\B+\kappa\B\cross\B=-\tau\Nc=\B',
+\end{align*}
+by the Frenet--Serret equations. A rigid body rotating with angular
+velocity $\omega$ moves each of its vectors $u$ according to
+$u'=\omega\cross u$. So the Frenet frame rotates, at each instant,
+about the axis $\omega$ with angular speed
+$\norm\omega=\sqrt{\kappa^2+\tau^2}$: the part $\kappa\B$ of $\omega$
+turns the tangent within the osculating plane (bending), the part
+$\tau\T$ turns the osculating plane about the tangent (twisting).

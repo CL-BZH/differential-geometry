@@ -168,6 +168,49 @@
 \newcommand{\vect}[1]{\mathbf{#1}}             % column vectors e.g. \vect x
 \newcommand{\dotp}{\cdot}                      % dot product
 
+% ---------- differential geometry ------------------------------------------
+\newcommand{\de}{\mathrm{d}}                   % differential, exterior d
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}} % partial derivative
+\newcommand{\pdat}[1]{\frac{\partial}{\partial #1}}  % coordinate vector
+\newcommand{\Cinf}[1]{C^\infty(#1)}            % smooth functions on M
+\newcommand{\VF}[1]{\mathfrak{X}(#1)}          % vector fields on M
+\newcommand{\Forms}[2]{\Omega^{#1}(#2)}        % k-forms on M
+\newcommand{\Lie}{\mathcal{L}}                 % Lie derivative L_X
+\newcommand{\intp}[1]{\iota_{#1}}              % interior product
+\newcommand{\T}{\mathbf{t}}                    % unit tangent of a curve
+\newcommand{\Nc}{\mathbf{n}}                   % principal normal
+\newcommand{\B}{\mathbf{b}}                    % binormal
+\newcommand{\Nsurf}{\mathbf{N}}                % unit normal of a surface
+\newcommand{\cross}{\times}                    % cross product
+\newcommand{\RP}{\R\mathrm{P}}                 % real projective space
+\newcommand{\Gr}{\mathrm{Gr}}                  % Grassmannian
+\newcommand{\St}{\mathrm{St}}                  % Stiefel manifold
+\newcommand{\lie}[1]{\mathfrak{#1}}            % Lie algebra g, so(3)
+\DeclareMathOperator{\SO}{SO}                  % special orthogonal group
+\DeclareMathOperator{\Orth}{O}                 % orthogonal group
+\DeclareMathOperator{\SE}{SE}                  % special Euclidean group
+\DeclareMathOperator{\SL}{SL}                  % special linear group
+\DeclareMathOperator{\SU}{SU}                  % special unitary group
+\DeclareMathOperator{\Ad}{Ad}                  % adjoint representation
+\DeclareMathOperator{\ad}{ad}                  % adjoint of the algebra
+\DeclareMathOperator{\grad}{grad}              % gradient
+\DeclareMathOperator{\Hess}{Hess}              % Hessian
+\DeclareMathOperator{\divg}{div}               % divergence
+\DeclareMathOperator{\Ric}{Ric}                % Ricci curvature
+\DeclareMathOperator{\scal}{scal}              % scalar curvature
+\DeclareMathOperator{\supp}{supp}              % support
+\DeclareMathOperator{\vol}{vol}                % volume
+\DeclareMathOperator{\Exp}{Exp}                % Riemannian exponential
+\DeclareMathOperator{\Log}{Log}                % its local inverse
+\DeclareMathOperator{\dist}{dist}              % Riemannian distance
+\newcommand{\sk}[1]{[#1]_{\times}}             % skew matrix of a vector
+% results of the other books of the series, cited by number
+\newcommand{\acml}[1]{\emph{Advanced Calculus for ML}, #1}
+\newcommand{\topo}[1]{\emph{Topology}, #1}
+\newcommand{\linalg}[1]{\emph{Linear Algebra}, #1}
+\newcommand{\realan}[1]{\emph{Real Analysis}, #1}
+\newcommand{\measure}[1]{\emph{Measure Theory}, #1}
+
 % ---------- layout -------------------------------------------------------
 \setcounter{secnumdepth}{2}
 \setcounter{tocdepth}{1}
