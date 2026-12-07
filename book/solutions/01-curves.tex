@@ -118,10 +118,11 @@ $\tau=r^2c/(r^2(r^2+c^2))=c/(r^2+c^2)$.
 \solution{curves:exr:cross}
 For every $w$, using $(u\cross v)\dotp w=\det(u,v,w)$ and
 $R\tp R=I$,
-\[
-  (Ru\cross Rv)\dotp w=\det(Ru,Rv,w)=\det(Ru,Rv,RR\tp w)
-  =\det R\det(u,v,R\tp w)=(u\cross v)\dotp R\tp w=R(u\cross v)\dotp w .
-\]
+\begin{align*}
+  (Ru\cross Rv)\dotp w&=\det(Ru,Rv,w)=\det(Ru,Rv,RR\tp w)
+  =\det R\det(u,v,R\tp w)\\
+  &=(u\cross v)\dotp R\tp w=R(u\cross v)\dotp w .
+\end{align*}
 Here we used $\det(RA)=\det R\det A$ for the matrix $A$ with columns
 $u,v,R\tp w$, and $\det R=1$. Since this holds for every $w$,
 $Ru\cross Rv=R(u\cross v)$. If $\det R=-1$ (a reflection composed with

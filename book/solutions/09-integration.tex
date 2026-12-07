@@ -53,10 +53,11 @@ $\frac12\int_0^{2\pi}ab\dd t=\pi ab$.
 Let $L=-I$ on $\R^{n+1}$, $\Omega=\de x^0\wedge\dots\wedge\de x^n$ and
 $P$ the position field, $P_x=x$. Then $L^*\de x^i=-\de x^i$, so
 $L^*\Omega=(-1)^{n+1}\Omega$. For vectors $v_1,\dots,v_n$ at $x$,
-\[
-  (L^*\intp P\Omega)_x(v_1,\dots,v_n)=\Omega_{-x}(P_{-x},-v_1,\dots,-v_n)
-  =\Omega(-x,-v_1,\dots,-v_n)=(-1)^{n+1}\Omega(x,v_1,\dots,v_n),
-\]
+\begin{align*}
+  (L^*\intp P\Omega)_x(v_1,\dots,v_n)&=\Omega_{-x}(P_{-x},-v_1,\dots,
+  -v_n)\\
+  &=\Omega(-x,-v_1,\dots,-v_n)=(-1)^{n+1}\Omega(x,v_1,\dots,v_n),
+\end{align*}
 that is $L^*(\intp P\Omega)=(-1)^{n+1}\intp P\Omega$. Since $A$ is the
 restriction of $L$ to $S^n$ and pull-backs commute with restriction,
 $A^*\mu=(-1)^{n+1}\mu$. For $n$ even the antipodal map reverses the

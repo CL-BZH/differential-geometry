@@ -3,7 +3,10 @@
 
 % ---------------------------------------------------------------------
 \solution{surfaces:exr:figure-eight}
-\emph{Regular.} $\sigma_t=(2\cos2t,\cos t,0)$ and $\sigma_v=(0,0,1)$.
+\emph{Regular.} The partial derivatives are
+\[
+  \sigma_t=(2\cos2t,\cos t,0),\qquad\sigma_v=(0,0,1) .
+\]
 They are independent as soon as $(2\cos2t,\cos t)\neq0$. If $\cos t=0$
 then $t=\pm\pi/2$ and $\cos2t=-1\neq0$; so $c'(t)$ never vanishes.
 
@@ -29,21 +32,37 @@ $t$ near $0$, and they cross along the $z$-axis.
   \item $\sigma_u=(-f\sin u,f\cos u,0)$ and
         $\sigma_v=(f'\cos u,f'\sin u,g')$. Then $E=f^2$, $F=0$ and
         $G=f'^2+g'^2=1$ (unit speed).
-  \item $\sigma_u\cross\sigma_v=(fg'\cos u,fg'\sin u,-ff')$, of norm
-        $f\sqrt{g'^2+f'^2}=f$, so $\Nsurf=(g'\cos u,g'\sin u,-f')$. With
-        $\sigma_{uu}=(-f\cos u,-f\sin u,0)$,
-        $\sigma_{uv}=(-f'\sin u,f'\cos u,0)$ and
-        $\sigma_{vv}=(f''\cos u,f''\sin u,g'')$:
+  \item The cross product is
+        \[
+          \sigma_u\cross\sigma_v=(fg'\cos u,fg'\sin u,-ff') ,
+        \]
+        of norm $f\sqrt{g'^2+f'^2}=f$, so
+        $\Nsurf=(g'\cos u,g'\sin u,-f')$. With
+        \begin{align*}
+          \sigma_{uu}&=(-f\cos u,-f\sin u,0),\\
+          \sigma_{uv}&=(-f'\sin u,f'\cos u,0),\\
+          \sigma_{vv}&=(f''\cos u,f''\sin u,g''),
+        \end{align*}
+        we get
         \[
           L=-fg',\qquad M=0,\qquad N=f''g'-f'g'' .
         \]
-        By (\ref*{book-surfaces:eq:K-H}), $K=LN/(EG)=-g'(f''g'-f'g'')/f$.
-        Differentiating $f'^2+g'^2=1$ gives $f'f''+g'g''=0$, so
-        $g'(f''g'-f'g'')=f''g'^2-f'(g'g'')=f''g'^2+f'^2f''=f''$, and
-        $K=-f''/f$.
+        By (\ref*{book-surfaces:eq:K-H}),
+        $K=LN/(EG)=-g'(f''g'-f'g'')/f$. Differentiating
+        $f'^2+g'^2=1$ gives $f'f''+g'g''=0$, so
+        \[
+          g'(f''g'-f'g'')=f''g'^2-f'(g'g'')=f''g'^2+f'^2f''=f'' ,
+        \]
+        and $K=-f''/f$.
   \item The circle of radius $r$ centred at $(R,0)$, at unit speed, is
-        $(f(s),g(s))=(R+r\cos(s/r),r\sin(s/r))$, so
-        $f''=-\frac1r\cos(s/r)$ and $K=\cos(s/r)/(r(R+r\cos(s/r)))$.
+        \[
+          (f(s),g(s))=(R+r\cos(s/r),r\sin(s/r)) ,
+        \]
+        so
+        $f''=-\frac1r\cos(s/r)$ and
+        \[
+          K=\frac{\cos(s/r)}{r(R+r\cos(s/r))} .
+        \]
         With $v=s/r$ this is the formula of
         Example~\ref*{book-surfaces:ex:torus}.
         (Here $\Nsurf=(\cos v\cos u,\cos v\sin u,\sin v)$, the outward
@@ -75,21 +94,32 @@ elliptic point, a non-degenerate saddle point a hyperbolic one.
         $\tilde\sigma_v=(\cosh v\cos u,\cosh v\sin u,0)$, so
         $\tilde E=\sinh^2v+1=\cosh^2v$, $\tilde F=0$,
         $\tilde G=\cosh^2v$.
-  \item Catenoid: $\sigma_u\cross\sigma_v=\cosh v\,(\cos u,\sin u,
-        -\sinh v)$, of norm $\cosh^2v$, so
-        $\Nsurf=(\cos u,\sin u,-\sinh v)/\cosh v$. With
-        $\sigma_{uu}=(-\cosh v\cos u,-\cosh v\sin u,0)$,
-        $\sigma_{uv}=(-\sinh v\sin u,\sinh v\cos u,0)$,
-        $\sigma_{vv}=(\cosh v\cos u,\cosh v\sin u,0)$: $L=-1$, $M=0$,
-        $N=1$, and $K=-1/\cosh^4v$.
+  \item Catenoid: the cross product
+        \[
+          \sigma_u\cross\sigma_v=\cosh v\,(\cos u,\sin u,-\sinh v)
+        \]
+        has norm $\cosh^2v$, so $\Nsurf=(\cos u,\sin u,-\sinh v)/
+        \cosh v$. With
+        \begin{align*}
+          \sigma_{uu}&=(-\cosh v\cos u,-\cosh v\sin u,0),\\
+          \sigma_{uv}&=(-\sinh v\sin u,\sinh v\cos u,0),\\
+          \sigma_{vv}&=(\cosh v\cos u,\cosh v\sin u,0),
+        \end{align*}
+        we get $L=-1$, $M=0$, $N=1$, and $K=-1/\cosh^4v$.
 
-        Helicoid: $\tilde\sigma_u\cross\tilde\sigma_v=\cosh v\,(-\sin u,
-        \cos u,-\sinh v)$, of norm $\cosh^2v$, so
-        $\tilde\Nsurf=(-\sin u,\cos u,-\sinh v)/\cosh v$. With
-        $\tilde\sigma_{uu}=(-\sinh v\cos u,-\sinh v\sin u,0)$,
-        $\tilde\sigma_{uv}=(-\cosh v\sin u,\cosh v\cos u,0)$,
-        $\tilde\sigma_{vv}=(\sinh v\cos u,\sinh v\sin u,0)$:
-        $\tilde L=0$, $\tilde M=1$, $\tilde N=0$, and
+        Helicoid: the cross product
+        \[
+          \tilde\sigma_u\cross\tilde\sigma_v=\cosh v\,(-\sin u,\cos u,
+          -\sinh v)
+        \]
+        has norm $\cosh^2v$, so $\tilde\Nsurf=(-\sin u,\cos u,-\sinh v)/
+        \cosh v$. With
+        \begin{align*}
+          \tilde\sigma_{uu}&=(-\sinh v\cos u,-\sinh v\sin u,0),\\
+          \tilde\sigma_{uv}&=(-\cosh v\sin u,\cosh v\cos u,0),\\
+          \tilde\sigma_{vv}&=(\sinh v\cos u,\sinh v\sin u,0),
+        \end{align*}
+        we get $\tilde L=0$, $\tilde M=1$, $\tilde N=0$, and
         $\tilde K=-1/\cosh^4v$. The curvatures agree, as the Theorema
         Egregium predicts.
   \item By (\ref*{book-surfaces:eq:K-H}), $H=(EN-2FM+GL)/(2(EG-F^2))$. For
