@@ -1,1 +1,134 @@
-% Solutions to the exercises of the chapter Submanifolds of Euclidean Space (not written yet)
+% Solutions to the exercises of Chapter 3: Submanifolds of Euclidean
+% Space
+\solchapter{ch:submanifolds}{Submanifolds of Euclidean Space}
+
+% ---------------------------------------------------------------------
+\solution{submanifolds:exr:circle}
+\emph{Straightening near $(1,0)$.} On $V=\{(x,y):x>0\}$ let
+$\Phi(x,y)=(\arctan(y/x),\sqrt{x^2+y^2}-1)$: polar angle and distance
+to the circle. It is smooth, and a bijection from $V$ onto
+$\left]-\pi/2,\pi/2\right[\times\left]-1,\infty\right[$ with smooth
+inverse $(\theta,\rho)\mapsto((1+\rho)\cos\theta,(1+\rho)\sin\theta)$.
+A point of $V$ is on the circle if and only if $\rho=0$, so
+$\Phi(S^1\cap V)=\Phi(V)\cap(\R\times\{0\})$.
+
+\emph{Graph near $(0,1)$.} With $A=\left]-1,1\right[$,
+$B=\left]0,2\right[$ and $h(x)=\sqrt{1-x^2}$: a point $(x,y)\in A\times
+B$ is on the circle if and only if $y^2=1-x^2$ with $y>0$, that is
+$y=h(x)$.
+
+\emph{Two parametrisations.} $\psi_1(t)=(\cos t,\sin t)$ on
+$\left]0,2\pi\right[$ covers $S^1\setminus\{(1,0)\}$, and $\psi_2$, the
+same formula on $\left]-\pi,\pi\right[$, covers
+$S^1\setminus\{(-1,0)\}$. Each is an injective immersion
+($\psi'(t)\neq0$), and a homeomorphism onto its image: the inverse is
+a continuous determination of the polar angle on the circle minus one
+point. The overlap of the images is $S^1$ minus $(\pm1,0)$, which
+$\psi_1$ parametrises by $\left]0,\pi\right[\cup\left]\pi,2\pi\right[$,
+and
+\[
+  \psi_2^{-1}\circ\psi_1(t)=\begin{cases}t&\text{on }\left]0,\pi\right[,
+  \\ t-2\pi&\text{on }\left]\pi,2\pi\right[ ,\end{cases}
+\]
+a diffeomorphism onto $\left]0,\pi\right[\cup\left]-\pi,0\right[$, as
+\cref{submanifolds:prop:transition} predicts. It is not given by one
+formula on the whole overlap: the overlap is not connected.
+
+% ---------------------------------------------------------------------
+\solution{submanifolds:exr:cone}
+Suppose the cone $C$ were a submanifold, of some dimension $k\le3$. For
+every $(a,b,c)$ with $c^2=a^2+b^2$, the line $s\mapsto s(a,b,c)$ lies
+in $C$, so $(a,b,c)\in T_0C$. The vectors $(1,0,1)$, $(1,0,-1)$ and
+$(0,1,1)$ are of this form and are independent, so $T_0C=\R^3$ and
+$k=3$. But a submanifold of dimension $3$ of $\R^3$ is an open set
+(straightened onto an open set of $\R^3$), and $C$ is not open: the
+points $(0,0,\eps)$, $\eps\neq0$, are not in it. Contradiction.
+
+On $\R^3\setminus\{0\}$, $g(x,y,z)=x^2+y^2-z^2$ has
+$Dg=2(x,y,-z)\neq0$, so $0$ is a regular value of the restriction of $g$
+to this open set, and $C\setminus\{0\}=g^{-1}(0)$ is a submanifold of
+dimension $2$ by \cref{submanifolds:thm:regular-value}.
+
+% ---------------------------------------------------------------------
+\solution{submanifolds:exr:sl}
+\emph{Step 1: the derivative of $\det$.} For an invertible $X$,
+$\det(X+tH)=\det X\det(I+tX^{-1}H)$. For any matrix $A$, $\det(I+tA)$
+is a polynomial in $t$, and expanding the determinant (Leibniz's
+formula), only the product of the diagonal entries contributes to the
+coefficient of $t$, which is $\sum_iA_{ii}=\tr A$. So
+$D\det(X)H=\det X\,\tr(X^{-1}H)$.
+
+\emph{Step 2: $1$ is a regular value.} At $X\in\SL(n)$, $H=X$ gives
+$D\det(X)X=\tr I=n\neq0$, so $D\det(X):\R^{n\times n}\to\R$ is onto. By
+\cref{submanifolds:thm:regular-value}, $\SL(n)$ is a submanifold of
+dimension $n^2-1$.
+
+\emph{Step 3: the tangent space at $I$} is
+$\Ker D\det(I)=\{H:\tr H=0\}$, by \cref{submanifolds:thm:tangent}.
+
+% ---------------------------------------------------------------------
+\solution{submanifolds:exr:product}
+Let $(p,q)\in M\times N$, with straightenings $\Phi$ of $M$ on $V\ni p$
+and $\Psi$ of $N$ on $V'\ni q$. On the open set $V\times V'$, the map
+$(x,y)\mapsto(\Phi(x),\Psi(y))$ is a diffeomorphism onto
+$\Phi(V)\times\Psi(V')$, and it sends $(M\times N)\cap(V\times V')$ onto
+the set of points whose coordinates of indices $k+1,\dots,n$ and
+$n+l+1,\dots,n+m$ vanish. Composing with the permutation of coordinates
+that brings the indices $1,\dots,k$ and $n+1,\dots,n+l$ to the front
+gives a straightening onto $\R^{k+l}\times\{0\}$. So $M\times N$ is a
+submanifold of dimension $k+l$.
+
+For the tangent space, take parametrisations $\psi$ of $M$ and $\chi$
+of $N$; then $(s,t)\mapsto(\psi(s),\chi(t))$ parametrises $M\times N$,
+and the image of its derivative is $\Img D\psi\times\Img D\chi
+=T_pM\times T_qN$.
+
+The torus $S^1\times S^1=\{(x,y,z,w):x^2+y^2=1,\ z^2+w^2=1\}$ is a
+product of two submanifolds of dimension $1$ of $\R^2$, hence a
+submanifold of dimension $2$ of $\R^4$. (It is diffeomorphic to the
+torus of revolution of \cref{surfaces:ex:torus}, but it is flat: see
+\cref{ch:riemannian}.)
+
+% ---------------------------------------------------------------------
+\solution{submanifolds:exr:projection}
+Write $T=T_X\St(n,k)=\{H:\mathrm{sym}(X\tp H)=0\}$ and
+$\mathcal N=\{XS:S\in\mathrm{Sym}_k\}$.
+
+\emph{Step 1: $\mathcal N\perp T$.} For $H\in T$ and $S$ symmetric,
+$\inner{XS}H=\tr(SX\tp H)$. Write $X\tp H=A$, which is antisymmetric
+because $\mathrm{sym}(A)=0$. Then $\tr(SA)=\tr((SA)\tp)=\tr(A\tp S)
+=-\tr(AS)=-\tr(SA)$, so $\tr(SA)=0$.
+
+\emph{Step 2: $\mathcal N=T^\perp$.} The map $S\mapsto XS$ is injective
+($X\tp XS=S$), so $\dim\mathcal N=k(k+1)/2$, and
+$\dim T=nk-k(k+1)/2$ (\cref{submanifolds:ex:stiefel}). The dimensions
+add up to $nk$, and $\mathcal N\subset T^\perp$, so
+$\mathcal N=T^\perp$.
+
+\emph{Step 3: the projection.} We look for $P_X(Z)=Z-XS$ with $S$
+symmetric and $Z-XS\in T$: $\mathrm{sym}(X\tp Z-S)=0$, that is
+$S=\mathrm{sym}(X\tp Z)$. Then $Z=(Z-XS)+XS$ is the decomposition of $Z$
+along $T\oplus T^\perp$. For $k=1$ this is the familiar
+$z-x(x\tp z)$ on the sphere.
+
+% ---------------------------------------------------------------------
+\solution{submanifolds:exr:normalise}
+Let $r=\norm x$ and $u=x/r$. Since $D\norm{\cdot}(x)h=x\dotp h/r$,
+\[
+  Df(x)h=\frac hr-\frac{x(x\dotp h)}{r^3}=\frac1r(I-uu\tp)h .
+\]
+The matrix $I-uu\tp$ is the orthogonal projection onto $u^\perp$, which
+is $T_{f(x)}S^{n-1}$ (\cref{submanifolds:ex:tangent}). So $Df(x)$ maps
+$\R^n$ onto $T_{f(x)}S^{n-1}$, and its kernel is $\R u=\R x$: moving
+$x$ radially does not change its direction.
+
+% ---------------------------------------------------------------------
+\solution{submanifolds:exr:hyperboloid}
+Let $g=x^2+y^2-z^2$, so $M=g^{-1}(1)$ and $Dg=2(x,y,-z)$. On $M$,
+$x^2+y^2=1+z^2>0$, so $Dg\neq0$: $1$ is a regular value and $M$ is a
+submanifold of dimension $2$. At $p=(1,0,0)$, $T_pM=\Ker(2,0,0)
+=\{(0,b,c)\}$, the plane $x=0$. The points $(1,s,\pm s)$ satisfy
+$1+s^2-s^2=1$, so the two lines lie in $M$, with velocities
+$(0,1,\pm1)\in T_pM$. The hyperboloid of one sheet is \emph{doubly
+ruled}: through each of its points pass two lines contained in it,
+which is why it can be built from straight beams (cooling towers).

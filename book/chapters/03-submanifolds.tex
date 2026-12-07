@@ -1,8 +1,674 @@
-% Chapter: Submanifolds of Euclidean Space
+% Chapter 3: Submanifolds of Euclidean Space
 \chapter{Submanifolds of Euclidean Space}
 \label{ch:submanifolds}
 \chaptersubtitle{Graphs, level sets, parametrisations and tangent spaces}
 
-\begin{chapterplan}
-See \texttt{PLAN.md}.
-\end{chapterplan}
+\begin{chapterintro}
+Curves and surfaces are the one- and two-dimensional cases of a single
+notion: a subset of $\R^n$ that looks, near each of its points, like a
+piece of $\R^k$ that has been smoothly bent. Such a set is a
+\emph{submanifold} of dimension $k$. The circle and the sphere are
+examples, but so are the rotation matrices inside $\R^{3\times3}$, the
+matrices with orthonormal columns, or the unit vectors of a
+high-dimensional embedding space: the constraint sets of many problems
+in machine learning.
+
+A submanifold can be described in four ways: by straightening it with
+a change of coordinates, by equations, as a graph, or by
+parametrisations. The inverse function theorem says the four
+descriptions are equivalent, and that is the main result of the
+chapter. Each description is convenient for something: equations to
+recognise a submanifold, parametrisations to compute on it, graphs to
+see its shape, and straightenings to prove theorems.
+
+At the end we see what this picture cannot do, which motivates the
+abstract manifolds of \cref{ch:manifolds}.
+
+You will learn:
+\begin{itemize}
+  \item the definition of a submanifold and its four local
+        descriptions;
+  \item the regular value theorem, and examples: spheres, the
+        orthogonal group, Stiefel manifolds;
+  \item tangent spaces, as velocities of curves, kernels and images;
+  \item smooth maps between submanifolds and their differentials;
+  \item why we need manifolds that are not subsets of $\R^n$.
+\end{itemize}
+\prerequisites{\cref{ch:surfaces}; the inverse and implicit function
+theorems (\acml{Theorems~10.2 and~10.6}).}
+\end{chapterintro}
+
+\emph{Smooth} means $C^\infty$. For an open set $V\subset\R^n$ and a
+smooth map $f:V\to\R^m$, $Df(x)$ is its derivative at $x$, an $m\times
+n$ matrix. A \emph{diffeomorphism} between open sets of $\R^n$ is a
+smooth bijection whose inverse is smooth. We identify $\R^k$ with the
+subspace $\R^k\times\{0\}$ of $\R^n=\R^k\times\R^{n-k}$.
+
+We use two results of \emph{Advanced Calculus for ML}. The
+\emph{inverse function theorem} (\acml{Theorem~10.2 and
+Proposition~10.4}): if $f$ is smooth near $a$ and $Df(a)$ is
+invertible, then $f$ restricts to a diffeomorphism from an open
+neighbourhood of $a$ onto an open neighbourhood of $f(a)$. The
+\emph{implicit function theorem} (\acml{Theorem~10.6}): if
+$G:\R^k\times\R^{m}\to\R^m$ is smooth near $(a,b)$, $G(a,b)=0$ and
+the partial derivative $D_2G(a,b)$ is invertible, then near $(a,b)$
+the equation $G(x,y)=0$ is equivalent to $y=\varphi(x)$ for a unique
+map $\varphi$, which is smooth (the proof there gives $C^1$; smoothness
+follows from the formula for $D\varphi$ by induction, as in
+Step~2 of the proof of \cref{curves:prop:arc-length}).
+
+% =====================================================================
+\section{Submanifolds}
+\label{submanifolds:sec:definition}
+% =====================================================================
+
+A curve in the plane is bent, but a change of coordinates can unbend a
+small piece of it into a segment of the horizontal axis. This is the
+definition.
+
+\begin{definition}[Submanifold]
+\label{submanifolds:def:submanifold}
+A subset $M\subset\R^n$ is a \emph{submanifold of dimension $k$} if
+every point $p\in M$ has an open neighbourhood $V$ in $\R^n$ with a
+diffeomorphism $\Phi$ from $V$ onto an open set $\Phi(V)\subset\R^n$
+such that
+\[
+  \Phi(M\cap V)=\Phi(V)\cap(\R^k\times\{0\}) .
+\]
+Such a $\Phi$ \emph{straightens} $M$ near $p$. The number $n-k$ is the
+\emph{codimension} of $M$.
+\end{definition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \begin{scope}
+    \fill[blue!6] (0,0) circle (1.3);
+    \draw[gray] (0,0) circle (1.3);
+    \draw[very thick,blue!70!black] plot[smooth]
+      coordinates {(-1.15,-0.62) (-0.6,-0.1) (0,0.15) (0.6,0.05)
+        (1.2,0.5)};
+    \fill (0,0.15) circle (1.4pt) node[above] {$p$};
+    \node at (-0.9,0.85) {$V$};
+    \node[blue!70!black] at (1.1,-0.05) {$M$};
+  \end{scope}
+  \draw[->,thick] (1.7,0) -- node[above] {$\Phi$} (3.0,0);
+  \begin{scope}[xshift=4.6cm]
+    \fill[blue!6] (-1.3,-1.05) rectangle (1.3,1.05);
+    \draw[gray] (-1.3,-1.05) rectangle (1.3,1.05);
+    \draw[very thick,blue!70!black] (-1.3,0) -- (1.3,0);
+    \fill (0,0) circle (1.4pt) node[above] {$\Phi(p)$};
+    \node at (-0.75,0.72) {$\Phi(V)$};
+    \node[blue!70!black] at (0.55,-0.4) {\small$\R^k\times\{0\}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{A straightening (\cref{submanifolds:def:submanifold}): the
+diffeomorphism $\Phi$ sends the part of $M$ inside $V$ onto the part of
+the flat subspace $\R^k\times\{0\}$ inside $\Phi(V)$. Here $n=2$,
+$k=1$.}
+\label{submanifolds:fig:straightening}
+\end{figure}
+
+The definition is easy to state and to prove things with, but hard to
+check directly: finding $\Phi$ is usually the difficult part. The next
+theorem gives three other descriptions, easier to check.
+
+\begin{definition}[Immersion, submersion]
+\label{submanifolds:def:immersion}
+A smooth map $f$ from an open set of $\R^k$ to $\R^n$ is an
+\emph{immersion} at $a$ if $Df(a)$ is injective (rank $k\le n$). A
+smooth map $g$ from an open set of $\R^n$ to $\R^m$ is a
+\emph{submersion} at $a$ if $Dg(a)$ is surjective (rank $m\le n$).
+\end{definition}
+
+\begin{theorem}[Four descriptions of a submanifold]
+\label{submanifolds:thm:four}
+Let $M\subset\R^n$, $p\in M$ and $0\le k\le n$. The following are
+equivalent.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Straightening.} $M$ is straightened near $p$ by a
+        diffeomorphism $\Phi$ as in \cref{submanifolds:def:submanifold}.
+  \item \emph{Equations.} There are an open $V\ni p$ and a smooth map
+        $g:V\to\R^{n-k}$, a submersion at $p$, with
+        $M\cap V=\{x\in V:g(x)=0\}$.
+  \item \emph{Graph.} After a permutation of the coordinates of $\R^n$,
+        there are open sets $A\subset\R^k$ and $B\subset\R^{n-k}$ with
+        $p\in A\times B$ and a smooth map $h:A\to B$ such that
+        $M\cap(A\times B)=\{(x,h(x)):x\in A\}$.
+  \item \emph{Parametrisation.} There are an open $V\ni p$, an open
+        $\Omega\subset\R^k$ and a smooth map $\psi:\Omega\to\R^n$, an
+        immersion at every point, which is a homeomorphism from
+        $\Omega$ onto $M\cap V$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We prove (a)$\Rightarrow$(b)$\Rightarrow$(c)$\Rightarrow$(d)%
+$\Rightarrow$(a).
+
+\emph{(a)$\Rightarrow$(b): the equations are the last coordinates of
+$\Phi$.} Write $\Phi=(\Phi_1,\dots,\Phi_n)$ and
+$g=(\Phi_{k+1},\dots,\Phi_n)$. Then $x\in M\cap V$ if and only if
+$\Phi(x)\in\R^k\times\{0\}$, that is $g(x)=0$. The derivative $D\Phi(p)$
+is invertible, so its rows are independent; the last $n-k$ rows form
+$Dg(p)$, which therefore has rank $n-k$: $g$ is a submersion at $p$.
+
+\emph{(b)$\Rightarrow$(c): solve the equations.} $Dg(p)$ is an
+$(n-k)\times n$ matrix of rank $n-k$, so it has $n-k$ independent
+columns. Permute the coordinates so that they are the last $n-k$, and
+write $x=(x',x'')\in\R^k\times\R^{n-k}$ and $p=(p',p'')$. Then
+$D_2g(p)$, the matrix of these columns, is invertible. By the implicit
+function theorem, there are open $A\ni p'$, $B\ni p''$ with $A\times
+B\subset V$ and a smooth $h:A\to B$ such that, for $(x',x'')\in A\times
+B$, $g(x',x'')=0$ if and only if $x''=h(x')$. That is (c).
+
+\emph{(c)$\Rightarrow$(d): parametrise the graph.} Let $\Omega=A$,
+$V=A\times B$ (permuted back) and $\psi(x)=(x,h(x))$. Then $\psi$ is
+smooth, and $D\psi(x)=\begin{psmallmatrix}I_k\\Dh(x)\end{psmallmatrix}$
+is injective. It is a bijection from $A$ onto $M\cap V$, whose inverse
+$(x,h(x))\mapsto x$ is the restriction of the projection onto the first
+$k$ coordinates, which is continuous.
+
+\emph{(d)$\Rightarrow$(a): straighten with the inverse function
+theorem.} Let $\psi(t_0)=p$. This step has three parts.
+
+\emph{Step 1: complete $\psi$ into a local diffeomorphism.} The $k$
+columns of $D\psi(t_0)$ are independent; choose vectors
+$w_1,\dots,w_{n-k}$ completing them into a basis of $\R^n$, and define
+on $\Omega\times\R^{n-k}$
+\[
+  F(t,y)=\psi(t)+y_1w_1+\dots+y_{n-k}w_{n-k} .
+\]
+Then $F(t,0)=\psi(t)$ and $DF(t_0,0)=(D\psi(t_0)\;w_1\cdots w_{n-k})$ is
+invertible. By the inverse function theorem, $F$ restricts to a
+diffeomorphism from an open set $O\ni(t_0,0)$ onto an open set
+$V_1\ni p$. Shrinking $O$, we may take $O=\Omega_1\times B$ with
+$\Omega_1\ni t_0$ and $B\ni0$ open.
+
+\emph{Step 2: near $p$, $M$ is the image of $\Omega_1$ only.} The set
+$\psi(\Omega_1)$ is open in $M\cap V$, because $\psi$ is a
+homeomorphism onto $M\cap V$; so $\psi(\Omega_1)=M\cap V_2$ for some
+open $V_2\subset\R^n$. Let $V_3=V\cap V_1\cap V_2$, an open
+neighbourhood of $p$. Then
+\[
+  M\cap V_3=\psi(\Omega_1)\cap V_1\cap V_3 .
+\]
+\emph{This is the step where the homeomorphism condition is used}: it
+excludes points of $M$ near $p$ coming from parameters far from $t_0$,
+as in \cref{surfaces:exr:figure-eight}.
+
+\emph{Step 3: the straightening.} Let $\Phi=F^{-1}$ on $V_3$, a
+diffeomorphism onto the open set $F^{-1}(V_3)\subset\Omega_1\times B$.
+A point $x\in V_3$ is in $M$ if and only if $x=\psi(t)=F(t,0)$ for some
+$t\in\Omega_1$ (Step~2), that is, if and only if
+$\Phi(x)\in\R^k\times\{0\}$. So $\Phi(M\cap V_3)=\Phi(V_3)\cap
+(\R^k\times\{0\})$.
+\end{proof}
+
+\begin{intuition}
+The four descriptions are four ways of giving a map of a mountain.
+Straightening: a change of coordinates in which the mountain becomes a
+flat field. Equations: the mountain is the set where some measurement
+vanishes. Graph: the height above each point of the plain. Parametrised
+pieces: the pages of an atlas. The inverse function theorem translates
+between them, provided the derivatives have full rank.
+\end{intuition}
+
+Two consequences of the proof will be used constantly. The first says
+that the inverse of a parametrisation, defined only on $M$, is locally
+the restriction of a smooth map on an open set of $\R^n$; this is what
+allows us to differentiate it.
+
+\begin{proposition}[Inverse of a parametrisation]
+\label{submanifolds:prop:local-inverse}
+Let $\psi:\Omega\to M\cap V$ be a parametrisation as in
+\cref{submanifolds:thm:four}(d), and $t_0\in\Omega$. There are an open
+set $V_3\ni\psi(t_0)$ in $\R^n$ and a smooth map $\pi:V_3\to\R^k$ such
+that $\psi^{-1}=\pi$ on $M\cap V_3$.
+\end{proposition}
+
+\begin{proof}
+In Step~3 of the proof of (d)$\Rightarrow$(a), $\Phi(x)=(t,0)$ for
+$x=\psi(t)\in M\cap V_3$. So $\pi$, the first $k$ components of
+$\Phi$, works.
+\end{proof}
+
+\begin{proposition}[Changes of parameters]
+\label{submanifolds:prop:transition}
+Let $\psi_1:\Omega_1\to M$ and $\psi_2:\Omega_2\to M$ be two
+parametrisations of $M$ as in \cref{submanifolds:thm:four}(d), with
+open images $W_1$ and $W_2$ in $M$. Then
+$\psi_2^{-1}\circ\psi_1$ is a diffeomorphism from the open set
+$\psi_1^{-1}(W_1\cap W_2)$ onto the open set $\psi_2^{-1}(W_1\cap W_2)$
+of $\R^k$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: open sets and bijection.} Both sets are open because
+$\psi_1,\psi_2$ are continuous; the map is a bijection between them
+with inverse $\psi_1^{-1}\circ\psi_2$.
+
+\emph{Step 2: smoothness.} Let $t\in\psi_1^{-1}(W_1\cap W_2)$ and
+$x=\psi_1(t)$. By \cref{submanifolds:prop:local-inverse} applied to
+$\psi_2$, there is a smooth $\pi_2$ on an open $V\ni x$ with
+$\psi_2^{-1}=\pi_2$ on $M\cap V$. Near $t$, $\psi_1$ takes values in
+$M\cap V$, so $\psi_2^{-1}\circ\psi_1=\pi_2\circ\psi_1$, a composite of
+smooth maps. Exchanging the roles gives the smoothness of the inverse.
+\end{proof}
+
+% =====================================================================
+\section{Level sets and the regular value theorem}
+\label{submanifolds:sec:regular-value}
+% =====================================================================
+
+Description (b) is the practical test. Applied globally, it gives a
+very efficient way of producing submanifolds.
+
+\begin{theorem}[Regular value theorem]
+\label{submanifolds:thm:regular-value}
+Let $V\subset\R^n$ be open, $g:V\to\R^m$ smooth and $c\in\R^m$. If
+$Dg(x)$ is surjective for every $x$ with $g(x)=c$ ($c$ is then a
+\emph{regular value}), the level set $M=g^{-1}(c)$ is a submanifold of
+dimension $n-m$ (or empty).
+\end{theorem}
+
+\begin{proof}
+At each $p\in M$, $g-c$ is a submersion and $M\cap V=\{g-c=0\}$: this
+is (b) of \cref{submanifolds:thm:four} with $k=n-m$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[width=7cm,height=7cm,axis equal image,axis lines=middle,
+      xmin=-2.1,xmax=2.1,ymin=-2.1,ymax=2.1,xtick=\empty,ytick=\empty,
+      xlabel={$x$},ylabel={$y$}]
+    \foreach \c in {0.3,1}{
+      \addplot[thick,blue!70!black,domain=-1.5:1.5,samples=60,
+        samples y=0] ({sqrt(\c)*cosh(x)},{sqrt(\c)*sinh(x)});
+      \addplot[thick,blue!70!black,domain=-1.5:1.5,samples=60]
+        ({-sqrt(\c)*cosh(x)},{sqrt(\c)*sinh(x)});
+      \addplot[thick,green!50!black,domain=-1.5:1.5,samples=60]
+        ({sqrt(\c)*sinh(x)},{sqrt(\c)*cosh(x)});
+      \addplot[thick,green!50!black,domain=-1.5:1.5,samples=60]
+        ({sqrt(\c)*sinh(x)},{-sqrt(\c)*cosh(x)});
+    }
+    \addplot[very thick,red!70!black,domain=-2:2] {x};
+    \addplot[very thick,red!70!black,domain=-2:2] {-x};
+    \addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0,0)};
+  \end{axis}
+\end{tikzpicture}
+\caption{Level sets of $g(x,y)=x^2-y^2$ (\cref{submanifolds:ex:hyperbola}).
+For $c=1$ and $c=0.3$ (blue) and $c=-1$, $c=-0.3$ (green) the level set
+is a hyperbola, a submanifold of dimension $1$. The level set $c=0$
+(red) is the pair of diagonals; it is not a submanifold near the
+origin, where $Dg=(2x,-2y)$ vanishes.}
+\label{submanifolds:fig:levels}
+\end{figure}
+
+\begin{example}[Regular and critical values]
+\label{submanifolds:ex:hyperbola}
+\leavevmode
+\begin{enumerate}
+  \item The sphere $S^{n-1}=\{x\in\R^n:\norm x^2=1\}$ is the level set of
+        $g(x)=\norm x^2$, with $Dg(x)=2x\tp\neq0$ on it: a submanifold
+        of dimension $n-1$.
+  \item For $g(x,y)=x^2-y^2$ on $\R^2$, $Dg=(2x,-2y)$ vanishes only at
+        the origin, where $g=0$. Every $c\neq0$ is a regular value, and
+        $g^{-1}(c)$ is a hyperbola. The level set $g^{-1}(0)$ is the
+        union of the two diagonals (\cref{submanifolds:fig:levels});
+        it is not a submanifold, because no neighbourhood of the origin
+        in it is homeomorphic to an interval (removing the origin leaves
+        four pieces, removing a point from an interval leaves two).
+\end{enumerate}
+\end{example}
+
+The theorem gives a condition that is sufficient, not necessary:
+$g(x,y)=y^2$ has the critical value $0$, but $g^{-1}(0)$ is the
+$x$-axis, a submanifold.
+
+\begin{example}[The orthogonal group]
+\label{submanifolds:ex:orthogonal}
+Identify the space $\R^{n\times n}$ of matrices with $\R^{n^2}$, and
+let $\mathrm{Sym}_n$ be the space of symmetric matrices, of dimension
+$n(n+1)/2$. The map $g:\R^{n\times n}\to\mathrm{Sym}_n$,
+$g(X)=X\tp X$, has
+\[
+  Dg(X)H=\lim_{t\to0}\frac{(X+tH)\tp(X+tH)-X\tp X}t=H\tp X+X\tp H .
+\]
+Let $X\in\Orth(n)=g^{-1}(I)$. For any symmetric $S$, the matrix
+$H=\frac12XS$ satisfies $H\tp X+X\tp H=\frac12(SX\tp X+X\tp XS)=S$ (using
+$X\tp X=I$ and $S\tp=S$). So $Dg(X)$ is onto $\mathrm{Sym}_n$, and $I$ is
+a regular value. The \emph{orthogonal group} $\Orth(n)$ is a
+submanifold of $\R^{n\times n}$ of dimension
+$n^2-\frac{n(n+1)}2=\frac{n(n-1)}2$. For $n=3$ it has dimension $3$:
+a rotation is determined by three angles.
+\end{example}
+
+\begin{example}[Stiefel manifolds]
+\label{submanifolds:ex:stiefel}
+For $1\le k\le n$, the \emph{Stiefel manifold}
+$\St(n,k)=\{X\in\R^{n\times k}:X\tp X=I_k\}$ is the set of $n\times k$
+matrices with orthonormal columns: ordered orthonormal $k$-frames of
+$\R^n$. The computation of \cref{submanifolds:ex:orthogonal}, with $g$
+now from $\R^{n\times k}$ to $\mathrm{Sym}_k$ and $H=\frac12XS$, shows
+that $I_k$ is a regular value. So $\St(n,k)$ is a submanifold of
+dimension $nk-\frac{k(k+1)}2$. It contains the sphere ($k=1$) and the
+orthogonal group ($k=n$) as special cases.
+\end{example}
+
+\begin{mlthread}[Constraint sets]
+Many models constrain their parameters to a submanifold. Embeddings
+normalised to unit length live on a sphere; the weight matrices of
+orthogonal recurrent networks or of whitening layers on $\Orth(n)$; the
+loading matrices of principal component analysis and of independent
+component analysis on a Stiefel manifold. Optimising on such a set by
+taking a gradient step in the ambient space and then projecting back is
+the simplest example of the Riemannian optimisation methods of
+\cref{ch:optimisation}, and it needs exactly the tangent spaces of the
+next section.
+\end{mlthread}
+
+% =====================================================================
+\section{Tangent spaces}
+\label{submanifolds:sec:tangent}
+% =====================================================================
+
+\begin{definition}[Tangent space]
+\label{submanifolds:def:tangent}
+Let $M\subset\R^n$ be a submanifold and $p\in M$. The \emph{tangent
+space} $T_pM$ is the set of velocities $c'(0)$ of the smooth curves
+$c:\left]-\eps,\eps\right[\to\R^n$ with values in $M$ and $c(0)=p$.
+\end{definition}
+
+\begin{theorem}[The tangent space]
+\label{submanifolds:thm:tangent}
+Let $M$ be a submanifold of dimension $k$ and $p\in M$. Then $T_pM$ is
+a linear subspace of $\R^n$ of dimension $k$. With the notation of
+\cref{submanifolds:thm:four},
+\[
+  T_pM=D\Phi(p)^{-1}(\R^k\times\{0\})=\Ker Dg(p)
+  =\Img D\psi(t_0)
+  =\{(u,Dh(p')u):u\in\R^k\},
+\]
+where $\psi(t_0)=p$ and, in the last formula, $p=(p',h(p'))$ after the
+permutation of coordinates.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: $\Img D\psi(t_0)\subset T_pM$.} For $u\in\R^k$, the curve
+$c(s)=\psi(t_0+su)$ lies in $M$, and $c'(0)=D\psi(t_0)u$.
+
+\emph{Step 2: $T_pM\subset\Ker Dg(p)$.} If $c$ is a curve in $M$ with
+$c(0)=p$, then $g(c(s))=0$ for small $s$, and differentiating at $0$
+gives $Dg(p)c'(0)=0$.
+
+\emph{Step 3: the dimensions match.} $\Img D\psi(t_0)$ has dimension $k$
+($D\psi(t_0)$ is injective) and $\Ker Dg(p)$ has dimension
+$n-(n-k)=k$ ($Dg(p)$ has rank $n-k$). The inclusions
+$\Img D\psi(t_0)\subset T_pM\subset\Ker Dg(p)$ between a space and a set
+force all three to be equal: the first and the last are subspaces of
+the same dimension, and one contains the other.
+
+\emph{Step 4: the other two formulas.} The graph parametrisation
+$\psi(x)=(x,h(x))$ has image of $D\psi$ equal to
+$\{(u,Dh(p')u)\}$. And for the straightening, a curve $c$ lies in $M$
+near $p$ if and only if $\Phi\circ c$ lies in $\R^k\times\{0\}$; so
+$T_pM=D\Phi(p)^{-1}(T_{\Phi(p)}(\R^k\times\{0\}))
+=D\Phi(p)^{-1}(\R^k\times\{0\})$, the tangent space of a linear
+subspace being itself (Step~2 with $g$ the last coordinates).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.5]
+  \draw[very thick,blue!70!black] (0,0) circle (1);
+  \coordinate (p) at ({cos(50)},{sin(50)});
+  \draw[thick,green!50!black] ($(p)+({-1.2*sin(50)},{1.2*cos(50)})$) --
+    ($(p)+({1.2*sin(50)},{-1.2*cos(50)})$);
+  \draw[->,very thick,red!70!black] (p) -- ++({0.8*cos(50)},
+    {0.8*sin(50)}) node[right] {$\nabla g(p)$};
+  \fill (p) circle (1.2pt) node[below left] {$p$};
+  \node[green!50!black] at (2.15,-0.05) {$p+T_pM$};
+  \node[blue!70!black] at (-1.25,-0.6) {$M$};
+\end{tikzpicture}
+\caption{For the circle $M=g^{-1}(1)$, $g(x,y)=x^2+y^2$, the tangent
+space $T_pM=\Ker Dg(p)$ is the line orthogonal to the gradient
+$\nabla g(p)=2p$ (\cref{submanifolds:thm:tangent}). The tangent line is
+drawn through $p$.}
+\label{submanifolds:fig:tangent}
+\end{figure}
+
+\begin{example}[Tangent spaces of the examples]
+\label{submanifolds:ex:tangent}
+\leavevmode
+\begin{enumerate}
+  \item Sphere: $T_pS^{n-1}=\Ker(2p\tp)=\{v:p\dotp v=0\}=p^\perp$.
+  \item Orthogonal group: $T_X\Orth(n)=\{H:H\tp X+X\tp H=0\}$. At $X=I$
+        this is the space of \emph{antisymmetric} matrices,
+        $H\tp=-H$, of dimension $n(n-1)/2$. At a general $X$, $H\in
+        T_X\Orth(n)$ if and only if $X\tp H$ is antisymmetric, that is
+        $H=X\Omega$ with $\Omega\tp=-\Omega$: the tangent space at $X$ is
+        the tangent space at $I$ moved by $X$. This is the first sign of
+        the Lie group structure of \cref{ch:lie-groups}.
+  \item Stiefel manifold: $T_X\St(n,k)=\{H\in\R^{n\times k}:X\tp H
+        +H\tp X=0\}$.
+\end{enumerate}
+\end{example}
+
+Item (ii) has a nice consequence, with the Frenet frame of
+\cref{curves:thm:frenet-serret}: the frame $F(s)$ is a curve in
+$\SO(3)$, so $F'(s)\in T_{F(s)}\Orth(3)$, that is $F\tp F'=A$ is
+antisymmetric. The Frenet--Serret equations say which antisymmetric
+matrix.
+
+% =====================================================================
+\section{Smooth maps and their differentials}
+\label{submanifolds:sec:maps}
+% =====================================================================
+
+On a submanifold we cannot differentiate in the usual sense, because a
+submanifold has no open subsets of $\R^n$ in it (when $k<n$). There are
+two natural ways around this, and they agree: extend the map to an open
+set of $\R^n$, or read it through parametrisations.
+
+\begin{definition}[Smooth map]
+\label{submanifolds:def:smooth}
+Let $M\subset\R^n$ be a submanifold. A map $f:M\to\R^m$ is
+\emph{smooth} if every $p\in M$ has an open neighbourhood $V$ in $\R^n$
+and a smooth map $F:V\to\R^m$ with $F=f$ on $M\cap V$ (a \emph{local
+extension}). A map $f:M\to N$ into a submanifold $N\subset\R^m$ is
+smooth if it is smooth as a map into $\R^m$. A \emph{diffeomorphism}
+$M\to N$ is a smooth bijection with smooth inverse.
+\end{definition}
+
+\begin{proposition}[Smoothness through parametrisations]
+\label{submanifolds:prop:smooth-param}
+A map $f:M\to\R^m$ is smooth if and only if $f\circ\psi$ is smooth for
+every parametrisation $\psi$ of $M$. It is enough to check one
+parametrisation around each point.
+\end{proposition}
+
+\begin{proof}
+If $F$ is a local extension near $\psi(t)$, then $f\circ\psi=F\circ\psi$
+near $t$, which is smooth. Conversely, suppose $f\circ\psi$ is smooth
+for a parametrisation $\psi$ around $p=\psi(t_0)$. By
+\cref{submanifolds:prop:local-inverse}, $\psi^{-1}=\pi$ on $M\cap V_3$
+with $\pi$ smooth on $V_3$. Shrinking $V_3$ so that $\pi(V_3)$ lies in
+the domain of $\psi$ (possible by continuity of $\pi$), let
+$F=(f\circ\psi)\circ\pi$ on $V_3$: it is smooth, and for $x\in M\cap
+V_3$, $F(x)=f(\psi(\psi^{-1}(x)))=f(x)$.
+\end{proof}
+
+\begin{definition}[Differential]
+\label{submanifolds:def:differential}
+Let $f:M\to N$ be a smooth map between submanifolds and $p\in M$. The
+\emph{differential} of $f$ at $p$ is the map
+$\de f_p:T_pM\to T_{f(p)}N$ defined by
+\[
+  \de f_p(c'(0))=(f\circ c)'(0)
+\]
+for every smooth curve $c$ in $M$ with $c(0)=p$.
+\end{definition}
+
+\begin{proposition}[The differential is well defined and linear]
+\label{submanifolds:prop:differential}
+If $F$ is a local extension of $f$ near $p$, then
+$\de f_p=DF(p)|_{T_pM}$. In particular $\de f_p(c'(0))$ depends only on
+$c'(0)$, $\de f_p$ is linear, it takes values in $T_{f(p)}N$, and it
+does not depend on the extension. The chain rule
+$\de(f_2\circ f_1)_p=\de(f_2)_{f_1(p)}\circ\de(f_1)_p$ holds.
+\end{proposition}
+
+\begin{proof}
+For a curve $c$ in $M$ through $p$, $f\circ c=F\circ c$ near $0$, so
+$(f\circ c)'(0)=DF(p)c'(0)$ by the ordinary chain rule. The right-hand
+side depends only on $c'(0)$ and linearly; the left-hand side does not
+involve $F$. Since $f\circ c$ is a curve in $N$ through $f(p)$, its
+velocity is in $T_{f(p)}N$. The chain rule follows from the definition:
+$\de(f_2\circ f_1)_p(c'(0))=(f_2\circ f_1\circ c)'(0)
+=\de(f_2)_{f_1(p)}((f_1\circ c)'(0))$.
+\end{proof}
+
+\begin{example}[The determinant on the orthogonal group]
+\label{submanifolds:ex:det}
+The function $\det:\Orth(n)\to\R$ is smooth (it is the restriction of a
+polynomial on $\R^{n\times n}$). It takes only the values $\pm1$, so its
+differential is $0$, consistent with the derivative of $\det$ at $I$
+being the trace (\cref{submanifolds:exr:sl}): $\tr H=0$ for every antisymmetric
+$H$. The two level sets $\SO(n)=\{\det=1\}$ and $\{\det=-1\}$ are open
+in $\Orth(n)$ (preimages of open sets of $\{\pm1\}$), so each is itself
+a submanifold of dimension $n(n-1)/2$.
+\end{example}
+
+% =====================================================================
+\section{Beyond subsets of \texorpdfstring{$\R^n$}{Rn}}
+\label{submanifolds:sec:beyond}
+% =====================================================================
+
+Submanifolds are concrete, but the picture has three drawbacks, and
+each one motivates a part of the rest of the book.
+
+\emph{Some spaces are not given as subsets.} The \emph{real projective
+plane} $\RP^2$ is the set of lines through the origin of $\R^3$. Near
+each line it looks like $\R^2$ (a line close to the vertical axis is
+determined by the point where it meets the plane $z=1$), so it should
+be a two-dimensional manifold. But its points are lines, not points of
+some $\R^n$. One can embed it in $\R^4$ (in fact $\R^n$ for $n\ge4$, but
+not in $\R^3$), but the embedding is an artificial construction that
+plays no role in the geometry. The same holds for the Grassmannian of
+$k$-dimensional subspaces of $\R^n$, or for the space of positions of
+a rigid body modulo a symmetry: sets of equivalence classes, naturally.
+
+\emph{The ambient space is often irrelevant.} The Theorema Egregium
+showed that the curvature of a surface can be computed by an inhabitant.
+General relativity takes this further: space-time is curved, and there
+is no ambient space in which it sits. Statistical models, with the
+Fisher metric of \cref{ch:information}, are another example: a family
+of distributions has a natural geometry but no natural ambient space.
+
+\emph{Different embeddings, same object.} The circle can be embedded in
+$\R^2$ as a round circle or as an ellipse; the two submanifolds are
+diffeomorphic, and every intrinsic notion (smooth function, vector
+field, differential form) should be the same on both.
+
+The way out, followed in \cref{ch:manifolds}, is to keep the
+parametrisations and throw away the ambient space. What made the
+parametrisations useful was not that they took values in $\R^n$, but
+\cref{submanifolds:prop:transition}: the changes of parameters are
+smooth. An abstract manifold is a set with a family of ``inverse
+parametrisations'', called charts, whose changes are smooth.
+Whitney's theorem (quoted in \cref{ch:manifolds}) shows that nothing is
+lost: every abstract manifold can be realised as a submanifold of some
+$\R^N$. But nothing is gained by doing so either.
+
+\begin{sources}
+\textbf{Gorodski.} Section~1.1 (submanifolds of Euclidean space).
+\textbf{Gross--Meinrenken.} Sections~1.3 (manifolds in Euclidean
+space) and~4.1--4.3. \textbf{Lafontaine.} Sections~1.4--1.6 (local
+invertibility, submanifolds, one-parameter subgroups of the linear
+group). \textbf{Tu.} \S9 (submanifolds, the regular level set theorem)
+and~\S11 (the rank of a smooth map), stated for abstract manifolds.
+\textbf{Pressley.} Sections~4.2 and~5.6 (the inverse function theorem
+for surfaces). \emph{Advanced Calculus for ML}, Chapter~12, treats the
+same material with $C^1$ maps and an affine ambient space.
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A submanifold of dimension $k$ of $\R^n$ is a subset that a
+        local diffeomorphism straightens into $\R^k\times\{0\}$.
+  \item Equivalently, near each point it is the zero set of a
+        submersion, a graph, or the image of an immersion that is a
+        homeomorphism onto its image. Changes of parameters are
+        diffeomorphisms.
+  \item Regular value theorem: $g^{-1}(c)$ is a submanifold of
+        dimension $n-m$ if $Dg$ is onto at each of its points.
+        Examples: spheres, $\Orth(n)$, $\SO(n)$, Stiefel manifolds.
+  \item $T_pM$ is the space of velocities of curves in $M$; it equals
+        $\Ker Dg(p)=\Img D\psi(t_0)$. $T_I\Orth(n)$ is the space of
+        antisymmetric matrices.
+  \item Smooth maps are those with smooth local extensions, or smooth
+        through parametrisations; their differentials act on velocities
+        of curves.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+
+\begin{exercise}[Two descriptions of the circle]
+\label{submanifolds:exr:circle}
+For the circle $S^1\subset\R^2$, write down explicitly: a straightening
+$\Phi$ near $(1,0)$, a graph description near $(0,1)$, and two
+parametrisations covering $S^1$. Compute the change of parameters
+between your two parametrisations.
+\end{exercise}
+
+\begin{exercise}[A cone is not a submanifold]
+\label{submanifolds:exr:cone}
+Show that the cone $\{(x,y,z):z^2=x^2+y^2\}$ is not a submanifold of
+$\R^3$, but that the cone minus the origin is one, of dimension $2$.
+\hint{If it were, its tangent space at the origin would contain the
+velocities of all the lines through $0$ on the cone.}
+\end{exercise}
+
+\begin{exercise}[The special linear group]
+\label{submanifolds:exr:sl}
+Show that $\SL(n)=\{X\in\R^{n\times n}:\det X=1\}$ is a submanifold of
+dimension $n^2-1$, and that $T_I\SL(n)$ is the space of matrices of
+trace $0$.
+\hint{The derivative of $\det$ at $X$ is $H\mapsto\det X\tr(X^{-1}H)$.}
+\end{exercise}
+
+\begin{exercise}[Products]
+\label{submanifolds:exr:product}
+Show that if $M\subset\R^n$ and $N\subset\R^m$ are submanifolds of
+dimensions $k$ and $l$, then $M\times N\subset\R^{n+m}$ is a
+submanifold of dimension $k+l$ with $T_{(p,q)}(M\times N)=T_pM\times
+T_qN$. Deduce that the torus $S^1\times S^1\subset\R^4$ is a
+submanifold of dimension $2$.
+\end{exercise}
+
+\begin{exercise}[Projection onto a tangent space]
+\label{submanifolds:exr:projection}
+Let $X\in\St(n,k)$. Show that the orthogonal projection of
+$Z\in\R^{n\times k}$ onto $T_X\St(n,k)$, for the inner product
+$\inner AB=\tr(A\tp B)$, is
+$P_X(Z)=Z-X\,\mathrm{sym}(X\tp Z)$, where
+$\mathrm{sym}(A)=\frac12(A+A\tp)$.
+\hint{Show that the normal space is $\{XS:S\in\mathrm{Sym}_k\}$.}
+\end{exercise}
+
+\begin{exercise}[Differential of the normalisation]
+\label{submanifolds:exr:normalise}
+Let $f:\R^n\setminus\{0\}\to S^{n-1}$, $f(x)=x/\norm x$. Compute $Df(x)$
+and check that it maps $\R^n$ onto $T_{f(x)}S^{n-1}$, with kernel
+$\R x$.
+\end{exercise}
+
+\begin{exercise}[Lines on the hyperboloid]
+\label{submanifolds:exr:hyperboloid}
+Let $M=\{x^2+y^2-z^2=1\}$. Show that $M$ is a submanifold of dimension
+$2$, compute $T_pM$ at $p=(1,0,0)$, and show that the two lines
+$s\mapsto(1,s,\pm s)$ lie in $M$. What are their velocities?
+\end{exercise}
