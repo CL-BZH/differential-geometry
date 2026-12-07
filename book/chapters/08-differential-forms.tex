@@ -1,8 +1,647 @@
-% Chapter: Differential Forms
+% Chapter 8: Differential Forms
 \chapter{Differential Forms}
 \label{ch:forms}
-\chaptersubtitle{Covectors, tensor fields, the wedge product and the exterior derivative}
+\chaptersubtitle{Covector fields, tensor fields, the wedge product and
+the exterior derivative}
 
-\begin{chapterplan}
-See \texttt{PLAN.md}.
-\end{chapterplan}
+\begin{chapterintro}
+A vector field says, at each point, in which direction to move. A
+differential form says, at each point, how to \emph{measure}: a
+$1$-form measures velocities (work done along a path), a $2$-form
+measures small parallelograms (flux through a surface), a $k$-form
+measures $k$-dimensional parallelepipeds. Forms are the objects that
+can be integrated on manifolds (\cref{ch:integration}), and they have
+a derivative, the exterior derivative $\de$, which needs no extra
+structure and commutes with every smooth map. Gradient, curl and
+divergence are three faces of $\de$.
+
+\emph{Advanced Calculus for ML} (Chapters~22--23) develops the algebra
+of alternating forms and the exterior derivative; here we recall the
+results, add what is specific to manifolds (pull-backs by arbitrary
+maps, the invariant formula for $\de$, Cartan's formula with Lie
+derivatives), and use forms to prove the Theorema Egregium a second
+time, with Cartan's moving frames.
+
+You will learn:
+\begin{itemize}
+  \item covector fields and tensor fields; how to picture a $1$-form;
+  \item differential $k$-forms, the wedge product and the pull-back;
+  \item the exterior derivative, its invariant formula, closed and
+        exact forms;
+  \item the interior product, the Lie derivative of forms and Cartan's
+        formula $\Lie_X=\de\intp X+\intp X\de$;
+  \item moving frames, and the structure equations of a surface.
+\end{itemize}
+\prerequisites{\cref{ch:tangent,ch:vector-fields}; alternating forms
+and the wedge product (\acml{Chapter~22}; \linalg{Chapter~15}).}
+\end{chapterintro}
+
+% =====================================================================
+\section{Covector fields}
+\label{forms:sec:one-forms}
+% =====================================================================
+
+\begin{definition}[Covector field]
+\label{forms:def:one-form}
+A \emph{covector field}, or \emph{$1$-form}, on $M$ is a smooth section
+$\alpha$ of the cotangent bundle $T^*M$: at each $p$ a linear form
+$\alpha_p:T_pM\to\R$, depending smoothly on $p$. In a chart,
+$\alpha=\sum_i\alpha_i\,\de x^i$ with smooth component functions
+$\alpha_i=\alpha(\partial_i)$. The set of $1$-forms is $\Forms1M$.
+\end{definition}
+
+The basic example is the differential of a function,
+$\de f=\sum_i\partial_if\,\de x^i$ (\cref{tangent:eq:df}). A $1$-form
+eats a vector field and returns a function, $\alpha(X)$, and this is
+linear over $\Cinf M$: $\alpha(fX)=f\alpha(X)$. That is the difference
+with the action of a vector field on a function, $Xf$, which is not
+linear in $f$ over $\Cinf M$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[name=a,width=6.4cm,height=6.4cm,axis equal image,
+      axis lines=none,xmin=-2,xmax=2,ymin=-2,ymax=2,
+      title={\small(a) $\de f$, $f=x^2+y^2$}]
+    \foreach \c in {0.25,0.5,...,3.5}
+      \addplot[blue!60!black,domain=0:360,samples=80,samples y=0]
+        ({sqrt(\c)*cos(x)},{sqrt(\c)*sin(x)});
+    \addplot[->,very thick,red!70!black] coordinates
+      {(0.75,0.5) (1.05,0.7)};
+    \addplot[->,very thick,green!50!black] coordinates
+      {(-1.0,-0.95) (-1.285,-0.65)};
+  \end{axis}
+  \begin{axis}[at={($(a.east)+(0.6cm,0)$)},anchor=west,width=6.4cm,
+      height=6.4cm,axis equal image,axis lines=none,xmin=-2,xmax=2,
+      ymin=-2,ymax=2,title={\small(b) $\omega=(-y\,\de x+x\,\de y)/
+      (x^2+y^2)$}]
+    \foreach \a in {0,15,...,345}
+      \addplot[blue!60!black,samples=2,domain=0.15:2.6,samples y=0]
+        ({x*cos(\a)},{x*sin(\a)});
+    \addplot[->,very thick,red!70!black,domain=20:110,samples=30,
+      samples y=0] ({1.3*cos(x)},{1.3*sin(x)});
+  \end{axis}
+\end{tikzpicture}
+\caption{Picturing $1$-forms by their level lines. (a) For $\de f$,
+draw the level sets of $f$ at equally spaced values; $\de f_p(v)$ is
+approximately the number of lines the vector $v$ crosses, counted with
+sign, times the spacing. The red vector crosses about three lines
+outward, the green one is nearly tangent and crosses about none. (b)
+The angle form $\omega$ of \cref{forms:ex:angle} on
+$\R^2\setminus\{0\}$, pictured by rays at equal angles. Around the
+origin they look like the level lines of the polar angle $\theta$, and
+indeed $\omega=\de\theta$ locally; but a path around the origin
+crosses them all and comes back, gaining $2\pi$: there is no global
+function $\theta$, and $\omega$ is closed but not exact.}
+\label{forms:fig:one-forms}
+\end{figure}
+
+% =====================================================================
+\section{Tensor fields and differential forms}
+\label{forms:sec:forms}
+% =====================================================================
+
+At each point, the multilinear algebra of $T_pM$ applies: there are
+bilinear forms (such as inner products), alternating forms (such as
+determinants), and so on. Doing this smoothly in $p$ gives tensor
+fields.
+
+\begin{definition}[Tensor field]
+\label{forms:def:tensor}
+A \emph{covariant $k$-tensor field} on $M$ is a choice, for each $p$,
+of a $k$-linear form $T_p:T_pM\times\dots\times T_pM\to\R$, such that
+the components $T_{i_1\dots i_k}=T(\partial_{i_1},\dots,\partial_{i_k})$
+in every chart are smooth. It is \emph{symmetric} or
+\emph{alternating} if each $T_p$ is.
+\end{definition}
+
+A symmetric $2$-tensor field that is positive definite at each point is
+a \emph{Riemannian metric}, the subject of \cref{ch:riemannian}. The
+first fundamental form of a surface is one.
+
+\begin{definition}[Differential form]
+\label{forms:def:form}
+A \emph{differential $k$-form} is an alternating covariant $k$-tensor
+field. The space of $k$-forms is $\Forms kM$, with $\Forms0M=\Cinf M$.
+\end{definition}
+
+At each point, $\omega_p$ is an element of the space
+$\Ext^kT_p^*M$ of alternating $k$-linear forms on $T_pM$, and we use
+the algebra of these spaces from \acml{Chapter~22}: the \emph{wedge
+product} (\acml{Definition~22.13}), associative, bilinear and graded
+commutative, $\eta\wedge\omega=(-1)^{kl}\omega\wedge\eta$
+(\acml{Theorem~22.14}); for covectors,
+\[
+  (\alpha^1\wedge\dots\wedge\alpha^k)(v_1,\dots,v_k)
+  =\det\bigl[\alpha^i(v_j)\bigr] ;
+\]
+and the basis $\de x^{i_1}\wedge\dots\wedge\de x^{i_k}$, $i_1<\dots<i_k$,
+of $\Ext^kT_p^*M$ (\acml{Theorem~22.16}). So in a chart every $k$-form
+is
+\[
+  \omega=\sum_{i_1<\dots<i_k}\omega_{i_1\dots i_k}\,\de x^{i_1}\wedge
+  \dots\wedge\de x^{i_k},
+\]
+with smooth coefficients $\omega_{i_1\dots i_k}=\omega(\partial_{i_1},
+\dots,\partial_{i_k})$. In particular there are no non-zero $k$-forms
+for $k>n$, and an $n$-form is $f\,\de x^1\wedge\dots\wedge\de x^n$ in a
+chart.
+
+\begin{intuition}
+The value $(\de x\wedge\de y)(u,v)=u^1v^2-u^2v^1$ is the signed area
+of the parallelogram spanned by $u$ and $v$, and more generally
+$\de x^{i_1}\wedge\dots\wedge\de x^{i_k}$ measures the signed
+$k$-dimensional volume of the projection of a parallelepiped onto the
+coordinate plane of $x^{i_1},\dots,x^{i_k}$. A $k$-form is a recipe
+that assigns a number to every small $k$-dimensional parallelepiped,
+linearly in each edge and changing sign when two edges are swapped:
+the right object to add up over a $k$-dimensional surface.
+\end{intuition}
+
+\begin{definition}[Pull-back]
+\label{forms:def:pullback}
+Let $F:M\to N$ be smooth and $\omega\in\Forms kN$. The
+\emph{pull-back} $F^*\omega\in\Forms kM$ is
+\[
+  (F^*\omega)_p(v_1,\dots,v_k)=\omega_{F(p)}\bigl(\de F_p(v_1),\dots,
+  \de F_p(v_k)\bigr),
+\]
+and $F^*f=f\circ F$ for a function.
+\end{definition}
+
+Unlike vector fields, forms can be pulled back by any smooth map, not
+only by diffeomorphisms: measuring a parallelepiped of $M$ by first
+pushing it to $N$ always makes sense. The pull-back is linear, respects
+wedge products, $F^*(\omega\wedge\eta)=F^*\omega\wedge F^*\eta$, and
+$(G\circ F)^*=F^*\circ G^*$ (from the definitions and the chain rule).
+In coordinates it is a substitution: if $y=\hat F(x)$, then
+$F^*\de y^j=\de(y^j\circ F)=\sum_i(\partial\hat F^j/\partial x^i)
+\de x^i$, and one expands.
+
+\begin{example}[Polar coordinates]
+\label{forms:ex:polar}
+For $P(r,\theta)=(r\cos\theta,r\sin\theta)$,
+$P^*\de x=\cos\theta\,\de r-r\sin\theta\,\de\theta$ and
+$P^*\de y=\sin\theta\,\de r+r\cos\theta\,\de\theta$, so
+\[
+  P^*(\de x\wedge\de y)=(\cos\theta\cdot r\cos\theta+r\sin\theta\cdot
+  \sin\theta)\,\de r\wedge\de\theta=r\,\de r\wedge\de\theta ,
+\]
+using $\de r\wedge\de r=\de\theta\wedge\de\theta=0$ and
+$\de\theta\wedge\de r=-\de r\wedge\de\theta$. The factor $r$ is the
+Jacobian determinant of polar coordinates: for top-degree forms, the
+pull-back multiplies by the Jacobian determinant
+(\acml{Theorem~22.23}).
+\end{example}
+
+% =====================================================================
+\section{The exterior derivative}
+\label{forms:sec:d}
+% =====================================================================
+
+The differential of a function is a $1$-form. Is there a derivative
+for forms of higher degree? Differentiating the components of a form in
+a chart gives something that depends on the chart; antisymmetrising
+removes the dependence. That is the exterior derivative.
+
+\begin{theorem}[Exterior derivative]
+\label{forms:thm:d}
+There is a unique family of linear maps $\de:\Forms kM\to\Forms{k+1}M$,
+for all manifolds $M$ and all $k\ge0$, such that
+\begin{enumerate}
+  \item on functions, $\de f$ is the differential;
+  \item $\de(\omega\wedge\eta)=\de\omega\wedge\eta+(-1)^k\omega\wedge
+        \de\eta$ for $\omega$ of degree $k$;
+  \item $\de\circ\de=0$;
+  \item $\de$ is local: $(\de\omega)|_W=\de(\omega|_W)$ for $W$ open.
+\end{enumerate}
+In a chart,
+\begin{equation}
+\label{forms:eq:d}
+  \de\Bigl(\sum_I\omega_I\,\de x^{i_1}\wedge\dots\wedge\de x^{i_k}\Bigr)
+  =\sum_I\de\omega_I\wedge\de x^{i_1}\wedge\dots\wedge\de x^{i_k} .
+\end{equation}
+Moreover $\de$ commutes with pull-backs: $F^*(\de\omega)=\de(F^*\omega)$
+for every smooth map $F$.
+\end{theorem}
+
+This is \acml{Theorems~23.8 and~23.10}, proved there for manifolds in
+exactly this setting; we recall the idea. Uniqueness: (i)--(iii) force
+$\de(\de x^{i_1}\wedge\dots\wedge\de x^{i_k})=0$ and then
+\eqref{forms:eq:d} by the product rule. Existence: define $\de$ by
+\eqref{forms:eq:d} in each chart; the formula satisfies (i)--(iii) in
+the chart (for (iii), $\de\de f=\sum_{i,j}\partial_j\partial_if\,
+\de x^j\wedge\de x^i=0$ by symmetry of second derivatives against
+antisymmetry of $\wedge$), and by uniqueness two charts give the same
+result on their overlap. The commutation with pull-backs holds on
+functions (chain rule) and on the $\de y^j$ (both sides vanish), and
+both sides behave in the same way with respect to wedge products.
+
+\begin{example}[Vector calculus]
+\label{forms:ex:vector-calculus}
+In $\R^3$, identify a vector field $(P,Q,R)$ with the $1$-form
+$P\,\de x+Q\,\de y+R\,\de z$ and with the $2$-form
+$P\,\de y\wedge\de z+Q\,\de z\wedge\de x+R\,\de x\wedge\de y$, and a
+function $f$ with the $3$-form $f\,\de x\wedge\de y\wedge\de z$. Then
+\eqref{forms:eq:d} gives: $\de$ on functions is the gradient, $\de$ on
+$1$-forms is the curl, $\de$ on $2$-forms is the divergence
+(\cref{forms:exr:vector-calculus}). The identity $\de\de=0$ contains
+both $\operatorname{curl}\grad=0$ and $\divg\operatorname{curl}=0$.
+\acml{Chapter~25} develops this dictionary in detail.
+\end{example}
+
+The coordinate formula hides the meaning of $\de$. Here is an invariant
+formula. It shows that $\de\alpha$ is ``the part of the derivative of
+$\alpha$ that does not depend on how vectors are extended''.
+
+\begin{proposition}[Invariant formula for $\de$ of a $1$-form]
+\label{forms:prop:invariant}
+For $\alpha\in\Forms1M$ and $X,Y\in\VF M$,
+\[
+  \de\alpha(X,Y)=X\bigl(\alpha(Y)\bigr)-Y\bigl(\alpha(X)\bigr)
+  -\alpha([X,Y]) .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: both sides are $\Cinf M$-linear in $X$ and $Y$.} The left
+side is. For the right side, replace $X$ by $fX$: using
+$[fX,Y]=f[X,Y]-(Yf)X$ (\cref{vector-fields:prop:bracket-properties}),
+\[
+  fX(\alpha(Y))-Y(f\alpha(X))-\alpha(f[X,Y]-(Yf)X)
+  =f\bigl(X\alpha(Y)-Y\alpha(X)-\alpha([X,Y])\bigr),
+\]
+the terms $-(Yf)\alpha(X)$ and $+(Yf)\alpha(X)$ cancelling. Both sides
+are antisymmetric, so the same holds in $Y$.
+
+\emph{Step 2: reduce to a computation in coordinates.} A
+$\Cinf M$-bilinear expression is determined at $p$ by the values of
+$X,Y$ at $p$, so we may work in a chart with $X=\partial_i$ and
+$Y=\partial_j$; then $[X,Y]=0$. Both sides are also linear in $\alpha$,
+and local, so we may take $\alpha=g\,\de x^k$. Then
+$\de\alpha=\de g\wedge\de x^k$ and
+$\de\alpha(\partial_i,\partial_j)=\partial_ig\,\delta^k_j
+-\partial_jg\,\delta^k_i$, while the right side is
+$\partial_i(g\delta^k_j)-\partial_j(g\delta^k_i)$. They agree.
+\end{proof}
+
+\begin{intuition}
+For coordinate fields the bracket term vanishes, and
+$\de\alpha(\partial_x,\partial_y)=\partial_x\alpha_y-\partial_y\alpha_x$:
+the infinitesimal circulation of $\alpha$ around a small square,
+divided by its area. Going along the bottom edge contributes
+$\alpha_x$ at $y$, along the top edge $-\alpha_x$ at $y+h$; together
+$-h\,\partial_y\alpha_x\cdot h$. The vertical edges give
+$h\,\partial_x\alpha_y\cdot h$. Stokes' theorem (\cref{ch:integration})
+turns this infinitesimal statement into a global one.
+\end{intuition}
+
+\begin{definition}[Closed and exact forms]
+\label{forms:def:closed}
+A form $\omega$ is \emph{closed} if $\de\omega=0$ and \emph{exact} if
+$\omega=\de\eta$ for some form $\eta$, a \emph{potential} of $\omega$.
+\end{definition}
+
+Every exact form is closed, since $\de\de=0$. Locally the converse
+holds: on a star-shaped open set of $\R^n$, every closed form of degree
+$k\ge1$ is exact (Poincaré's lemma, \acml{Theorem~23.24}). Since every
+point of a manifold has a neighbourhood diffeomorphic to a ball, and
+$\de$ commutes with pull-backs, \emph{every closed form is locally
+exact}. Globally, it is not so.
+
+\begin{example}[The angle form]
+\label{forms:ex:angle}
+On $\R^2\setminus\{0\}$, let
+$\omega=(-y\,\de x+x\,\de y)/(x^2+y^2)$. A computation gives
+$\de\omega=0$. On the plane minus a half-line, $\omega=\de\theta$ for a
+continuous determination $\theta$ of the polar angle (by
+\cref{forms:ex:polar} run backwards: $P^*\omega=\de\theta$). But
+$\omega$ is not exact on $\R^2\setminus\{0\}$: if $\omega=\de f$, then
+along $\gamma(t)=(\cos t,\sin t)$, $(f\circ\gamma)'(t)=\de f(\gamma'(t))
+=\omega(\gamma'(t))=1$, so $f(\gamma(2\pi))-f(\gamma(0))=2\pi\neq0$,
+although $\gamma(2\pi)=\gamma(0)$. The obstruction is the hole: closed
+forms that are not exact detect the topology of the manifold, which is
+the subject of de Rham cohomology (\cref{ch:integration}).
+\end{example}
+
+% =====================================================================
+\section{Interior product, Lie derivative and Cartan's formula}
+\label{forms:sec:cartan}
+% =====================================================================
+
+The \emph{interior product} of a vector field $X$ and a $k$-form
+$\omega$, with $k\ge1$, is the $(k-1)$-form defined by
+\[
+  (\intp X\omega)(X_2,\dots,X_k)=\omega(X,X_2,\dots,X_k) ;
+\]
+on functions, $\intp Xf=0$. It is an antiderivation
+(\acml{Proposition~23.22}):
+\[
+  \intp X(\omega\wedge\eta)=\intp X\omega\wedge\eta+(-1)^k\omega\wedge
+  \intp X\eta .
+\]
+
+\begin{definition}[Lie derivative of a form]
+\label{forms:def:lie}
+Let $\theta$ be the flow of $X$. The \emph{Lie derivative} of
+$\omega\in\Forms kM$ along $X$ is
+\[
+  (\Lie_X\omega)_p=\frac{\de}{\de t}\Big|_{t=0}(\theta_t^*\omega)_p .
+\]
+\end{definition}
+
+The curve $t\mapsto(\theta_t^*\omega)_p$ lies in the single vector space
+$\Ext^kT_p^*M$ and is smooth (because $\theta$ is), so the derivative
+makes sense. It measures how $\omega$ changes along the flow, as seen
+by an observer carried by the flow.
+
+\begin{theorem}[Cartan's formula]
+\label{forms:thm:cartan}
+For every $X\in\VF M$ and $\omega\in\Forms kM$,
+\[
+  \Lie_X\omega=\de(\intp X\omega)+\intp X(\de\omega) .
+\]
+\end{theorem}
+
+\begin{proof}
+The plan: both sides are operators $\Forms\bullet M\to\Forms\bullet M$
+with the same algebraic properties, and they agree on functions and on
+differentials of functions. Since every form is locally a sum of
+products $f\,\de g_1\wedge\dots\wedge\de g_k$, they agree everywhere.
+
+\emph{Step 1: properties of $\Lie_X$.} (a) On functions
+$\Lie_Xf=\frac{\de}{\de t}f\circ\theta_t|_0=Xf$. (b) It is a
+derivation: $\theta_t^*(\omega\wedge\eta)=\theta_t^*\omega\wedge
+\theta_t^*\eta$, and differentiating a bilinear expression at $t=0$
+gives $\Lie_X(\omega\wedge\eta)=\Lie_X\omega\wedge\eta+\omega\wedge
+\Lie_X\eta$. (c) It commutes with $\de$: $\theta_t^*$ does
+(\cref{forms:thm:d}), and differentiating in $t$ commutes with $\de$
+(in a chart, $\de$ differentiates the coefficients in $x$, and the
+coefficients of $\theta_t^*\omega$ are smooth in $(t,x)$). (d) It is
+local: $(\Lie_X\omega)_p$ depends only on $\omega$ near $p$.
+
+\emph{Step 2: properties of $\mathcal C=\de\intp X+\intp X\de$.} (a) On
+functions, $\mathcal Cf=\intp X\de f=Xf$. (b) It is a derivation: using
+the antiderivation rules for $\de$ and $\intp X$ (both with the sign
+$(-1)^k$),
+\begin{align*}
+  \de\intp X(\omega\wedge\eta)&=\de(\intp X\omega\wedge\eta
+    +(-1)^k\omega\wedge\intp X\eta)\\
+  &=\de\intp X\omega\wedge\eta+(-1)^{k-1}\intp X\omega\wedge\de\eta
+    +(-1)^k\de\omega\wedge\intp X\eta+\omega\wedge\de\intp X\eta ,\\
+  \intp X\de(\omega\wedge\eta)&=\intp X(\de\omega\wedge\eta
+    +(-1)^k\omega\wedge\de\eta)\\
+  &=\intp X\de\omega\wedge\eta+(-1)^{k+1}\de\omega\wedge\intp X\eta
+    +(-1)^k\intp X\omega\wedge\de\eta+\omega\wedge\intp X\de\eta .
+\end{align*}
+Adding, the mixed terms cancel in pairs and
+$\mathcal C(\omega\wedge\eta)=\mathcal C\omega\wedge\eta
++\omega\wedge\mathcal C\eta$. (c) It commutes with $\de$:
+$\de\mathcal C=\de\intp X\de=\mathcal C\de$, using $\de\de=0$. (d) It
+is local.
+
+\emph{Step 3: conclude.} By (a), $\Lie_X$ and $\mathcal C$ agree on
+functions; by (c), they agree on $\de f$. In a chart, $\omega$ is a sum
+of terms $f\,\de x^{i_1}\wedge\dots\wedge\de x^{i_k}$, and by (b) and
+(d) both operators act on such a term by the same product rule.
+\end{proof}
+
+\begin{example}[Divergence]
+\label{forms:ex:divergence}
+On $\R^n$ with $\mu=\de x^1\wedge\dots\wedge\de x^n$, Cartan's formula
+gives $\Lie_X\mu=\de(\intp X\mu)$ (since $\de\mu=0$), and
+\[
+  \intp X\mu=\sum_i(-1)^{i-1}X^i\,\de x^1\wedge\dots\wedge
+  \widehat{\de x^i}\wedge\dots\wedge\de x^n ,\qquad
+  \de(\intp X\mu)=\Bigl(\sum_i\partial_iX^i\Bigr)\mu .
+\]
+So $\Lie_X\mu=(\divg X)\mu$: the divergence is the rate at which the
+flow changes volumes, as found in \cref{vector-fields:exr:liouville}.
+This will be the definition of the divergence on a Riemannian manifold
+(\cref{ch:laplacian}).
+\end{example}
+
+% =====================================================================
+\section{Moving frames and the Theorema Egregium}
+\label{forms:sec:frames}
+% =====================================================================
+
+Cartan's idea was to describe a surface not by a parametrisation but by
+an orthonormal frame moving along it, and to express everything with
+the $1$-forms that say how the frame moves. The equations become short
+and the intrinsic nature of the Gaussian curvature becomes visible.
+
+Let $S\subset\R^3$ be a surface (\cref{ch:surfaces}) and $U\subset S$
+open, with smooth vector fields $e_1,e_2$ on $U$ forming an orthonormal
+basis of each tangent plane (for instance obtained by Gram--Schmidt
+from $\sigma_u,\sigma_v$), and $e_3=e_1\cross e_2$, a unit normal.
+Write $\iota:U\to\R^3$ for the inclusion. We use $\R^3$-valued forms: a
+map $e:U\to\R^3$ has a differential $\de e$, a $1$-form with values in
+$\R^3$; the rules $\de(fe)=\de f\,e+f\,\de e$ and
+$\de(\alpha\,e)=\de\alpha\,e-\alpha\wedge\de e$ (for a $1$-form
+$\alpha$ and a function $e$, componentwise from \cref{forms:thm:d}(ii))
+hold.
+
+\begin{definition}[Coframe and connection forms]
+\label{forms:def:coframe}
+The \emph{coframe} is the pair of $1$-forms $\vartheta^1,\vartheta^2$ on
+$U$ dual to $(e_1,e_2)$: $\vartheta^i(e_j)=\delta^i_j$. The
+\emph{connection forms} are the $1$-forms
+$\omega_i^j=\de e_i\dotp e_j$ ($i,j=1,2,3$), so that
+$\de e_i=\sum_j\omega_i^je_j$.
+\end{definition}
+
+Since $e_i\dotp e_j$ is constant, differentiating gives
+$\omega_i^j=-\omega_j^i$, and $\omega_i^i=0$. Also
+$\de\iota=\vartheta^1e_1+\vartheta^2e_2$: a tangent vector $v$ is
+$\vartheta^1(v)e_1+\vartheta^2(v)e_2$. The coframe depends only on the
+first fundamental form: $\mathrm I=(\vartheta^1)^2+(\vartheta^2)^2$.
+The forms $\omega_1^3,\omega_2^3$ encode the second fundamental form:
+$\omega_i^3(v)=\de e_i(v)\dotp e_3=-e_i\dotp\de e_3(v)=e_i\dotp W(v)
+=\mathrm{II}(v,e_i)$ for the normal $e_3$.
+
+\begin{theorem}[Structure equations of a surface]
+\label{forms:thm:structure}
+Write $\omega=\omega_1^2$. Then
+\begin{enumerate}
+  \item $\de\vartheta^1=\omega\wedge\vartheta^2$ and
+        $\de\vartheta^2=-\omega\wedge\vartheta^1$, and $\omega$ is the
+        only $1$-form with these two properties;
+  \item $\de\omega=-K\,\vartheta^1\wedge\vartheta^2$, where $K$ is the
+        Gaussian curvature.
+\end{enumerate}
+Consequently $\omega$, and then $K$, are determined by the coframe:
+the Gaussian curvature is intrinsic.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: first structure equations.} Apply $\de$ to
+$\de\iota=\vartheta^1e_1+\vartheta^2e_2$. The left side gives
+$\de\de\iota=0$. On the right, by the rule for $\de(\alpha\,e)$,
+\[
+  0=\de\vartheta^1e_1-\vartheta^1\wedge\de e_1+\de\vartheta^2e_2
+  -\vartheta^2\wedge\de e_2 .
+\]
+Expand $\de e_1=\omega e_2+\omega_1^3e_3$ and $\de e_2=-\omega e_1
++\omega_2^3e_3$, and collect the $e_1$- and $e_2$-components:
+\[
+  \de\vartheta^1+\vartheta^2\wedge\omega=0,\qquad
+  \de\vartheta^2-\vartheta^1\wedge\omega=0 ,
+\]
+which are the two equations of (i), since
+$\vartheta^2\wedge\omega=-\omega\wedge\vartheta^2$.
+
+\emph{Step 2: uniqueness.} If $\omega'$ also satisfies them, then
+$\beta=\omega-\omega'$ has $\beta\wedge\vartheta^1=\beta\wedge
+\vartheta^2=0$. Writing $\beta=b_1\vartheta^1+b_2\vartheta^2$, the first
+condition gives $b_2\vartheta^2\wedge\vartheta^1=0$, so $b_2=0$, and the
+second gives $b_1=0$.
+
+\emph{Step 3: second structure equation.} Apply $\de$ to
+$\de e_1=\omega e_2+\omega_1^3e_3$:
+\[
+  0=\de\omega\,e_2-\omega\wedge\de e_2+\de\omega_1^3e_3-\omega_1^3
+  \wedge\de e_3 .
+\]
+The $e_2$-component: $\de e_2$ has no $e_2$-component
+($\omega_2^2=0$), and $\de e_3=\omega_3^1e_1+\omega_3^2e_2$ contributes
+$\omega_3^2=-\omega_2^3$. So $\de\omega+\omega_1^3\wedge\omega_2^3=0$.
+
+\emph{Step 4: identify $K$.} Let $h_{ij}=\mathrm{II}(e_i,e_j)$, the
+matrix of the shape operator in the orthonormal basis $(e_1,e_2)$. Then
+$\omega_i^3=\sum_kh_{ik}\vartheta^k$ (both sides take the value
+$\mathrm{II}(e_k,e_i)$ on $e_k$), and
+\[
+  \omega_1^3\wedge\omega_2^3=(h_{11}h_{22}-h_{12}h_{21})\,\vartheta^1
+  \wedge\vartheta^2=K\,\vartheta^1\wedge\vartheta^2 ,
+\]
+since $K=\det W$ (\cref{surfaces:def:principal}). With Step~3,
+$\de\omega=-K\vartheta^1\wedge\vartheta^2$.
+
+\emph{Step 5: intrinsic.} The coframe is determined by the first
+fundamental form (up to the choice of the orthonormal frame), $\omega$
+by the coframe (Step~2), and $K$ by $\de\omega$.
+\end{proof}
+
+\begin{example}[The sphere]
+\label{forms:ex:sphere-frame}
+On the unit sphere with latitude $\theta$ and longitude $\varphi$
+(\cref{surfaces:ex:sphere-first}), take $e_1=\sigma_{\theta}$ and
+$e_2=\sigma_\varphi/\cos\theta$. The coframe is
+$\vartheta^1=\de\theta$, $\vartheta^2=\cos\theta\,\de\varphi$.
+Then $\de\vartheta^1=0$ and $\de\vartheta^2=-\sin\theta\,
+\de\theta\wedge\de\varphi$. Trying $\omega=a\,\de\varphi$: the
+first equation, $0=a\cos\theta\,\de\varphi\wedge\de\varphi$,
+holds, and the second, $-\sin\theta\,\de\theta\wedge
+\de\varphi=-a\,\de\varphi\wedge\de\theta$, gives
+$a=-\sin\theta$. So $\omega=-\sin\theta\,\de\varphi$ and
+$\de\omega=-\cos\theta\,\de\theta\wedge\de\varphi=-1\cdot
+\vartheta^1\wedge\vartheta^2$: $K=1$, without ever using the normal.
+\end{example}
+
+\begin{mlthread}[Forms on graphs]
+On a graph, functions on the vertices are $0$-forms, functions on
+oriented edges are $1$-forms, and the differential is the incidence
+matrix: $(\de f)(u\to v)=f(v)-f(u)$. A flow on the edges is exact if it
+is a difference of potentials, and it is closed if its circulation
+around every triangle vanishes, the discrete $\de$ from edges to
+triangles. This \emph{discrete exterior calculus} underlies
+\emph{HodgeRank} (ranking from pairwise comparisons, by projecting
+comparison data on the exact flows) and simplicial neural networks,
+which process signals on edges and triangles with the discrete
+Laplacians of \cref{ch:laplacian}.
+\end{mlthread}
+
+\begin{sources}
+\textbf{Tu.} \S17--\S20 (1-forms, $k$-forms, the exterior derivative,
+the Lie derivative and interior multiplication, Cartan's formula).
+\textbf{Guillemin--Haine.} Chapters~1--2, with a careful treatment of
+the multilinear algebra and of forms on open sets of $\R^n$.
+\textbf{Fortney.} Chapters~2--6 and~9 for the geometric pictures of
+forms, and Appendix~A for tensors. \textbf{Edwards.} Chapters~1--5, a
+classic introduction through constant forms and pull-backs.
+\textbf{Gross--Meinrenken.} Chapter~7. \textbf{Lafontaine.}
+Sections~5.2--5.7. \textbf{Kobayashi.} Sections~2.4--2.6 and~3.2: the
+method of orthonormal frames and the structure equations of a surface.
+\textbf{Needham.} Act~V (forms, with Cartan's structure equations in
+Chapter~38). \emph{Advanced Calculus for ML}, Chapters~22--23 and~25.
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $1$-forms are sections of $T^*M$; $k$-forms are alternating
+        tensor fields, $\sum_I\omega_I\,\de x^{i_1}\wedge\dots\wedge
+        \de x^{i_k}$ in a chart. They pull back by any smooth map.
+  \item The exterior derivative is the unique local antiderivation with
+        $\de\de=0$ extending the differential; it commutes with
+        pull-backs. On a $1$-form,
+        $\de\alpha(X,Y)=X\alpha(Y)-Y\alpha(X)-\alpha([X,Y])$.
+  \item Closed forms are locally exact (Poincaré); globally exactness
+        can fail, as for the angle form around a hole.
+  \item Cartan's formula $\Lie_X=\de\intp X+\intp X\de$; in particular
+        $\Lie_X\mu=(\divg X)\mu$.
+  \item For an orthonormal frame on a surface,
+        $\de\vartheta^1=\omega\wedge\vartheta^2$,
+        $\de\vartheta^2=-\omega\wedge\vartheta^1$ and
+        $\de\omega=-K\vartheta^1\wedge\vartheta^2$: a second proof of
+        the Theorema Egregium.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+
+\begin{exercise}[Vector calculus]
+\label{forms:exr:vector-calculus}
+Check the three statements of \cref{forms:ex:vector-calculus}.
+\end{exercise}
+
+\begin{exercise}[Pull-back to the sphere]
+\label{forms:exr:sphere}
+Let $\mu=x\,\de y\wedge\de z+y\,\de z\wedge\de x+z\,\de x\wedge\de y$ on
+$\R^3$, and $\sigma$ the latitude--longitude parametrisation of the unit
+sphere. Compute $\sigma^*\mu$. Compute $\de\mu$, and the pull-back of
+$\mu/\norm x^3$ to $\R^3\setminus\{0\}$ by the dilation $x\mapsto
+\lambda x$.
+\end{exercise}
+
+\begin{exercise}[The angle form]
+\label{forms:exr:angle}
+Check that the angle form of \cref{forms:ex:angle} is closed, and that
+$P^*\omega=\de\theta$ for polar coordinates $P$.
+\end{exercise}
+
+\begin{exercise}[Invariant formula in degree $k$]
+\label{forms:exr:invariant-k}
+For a $2$-form $\omega$, show that
+\begin{multline*}
+  \de\omega(X,Y,Z)=X\omega(Y,Z)-Y\omega(X,Z)+Z\omega(X,Y)\\
+  -\omega([X,Y],Z)+\omega([X,Z],Y)-\omega([Y,Z],X).
+\end{multline*}
+\hint{Follow the proof of \cref{forms:prop:invariant}.}
+\end{exercise}
+
+\begin{exercise}[The torus by moving frames]
+\label{forms:exr:torus}
+For the torus of \cref{surfaces:ex:torus}, take
+$e_1=\sigma_u/\norm{\sigma_u}$ and $e_2=\sigma_v/\norm{\sigma_v}$.
+Compute the coframe, the connection form $\omega$ and the Gaussian
+curvature with \cref{forms:thm:structure}.
+\end{exercise}
+
+\begin{exercise}[Lie derivative and flows]
+\label{forms:exr:lie-flow}
+Show that $\frac{\de}{\de t}\theta_t^*\omega=\theta_t^*(\Lie_X\omega)$
+for all $t$, and deduce that $\theta_t^*\omega=\omega$ for all $t$ if
+and only if $\Lie_X\omega=0$. Show that the flow of a field $X$
+preserves the form $\mu$ of \cref{forms:ex:divergence} if and only if
+$\divg X=0$.
+\end{exercise}
+
+\begin{exercise}[Exact forms on the sphere]
+\label{forms:exr:sphere-exact}
+Show that every closed $1$-form on $S^2$ is exact.
+\hint{Use the two stereographic charts: on each of
+$S^2\setminus\{N\}$ and $S^2\setminus\{S\}$ the form is $\de f_N$,
+$\de f_S$ (why?), and $f_N-f_S$ is locally constant on the connected
+set $S^2\setminus\{N,S\}$.}
+\end{exercise}

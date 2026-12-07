@@ -1,1 +1,130 @@
-% Solutions to the exercises of the chapter Differential Forms (not written yet)
+% Solutions to the exercises of Chapter 8: Differential Forms
+\solchapter{ch:forms}{Differential Forms}
+
+% ---------------------------------------------------------------------
+\solution{forms:exr:vector-calculus}
+By \eqref{forms:eq:d}, $\de f=f_x\,\de x+f_y\,\de y+f_z\,\de z$: the
+$1$-form of $\grad f$. For $\alpha=P\,\de x+Q\,\de y+R\,\de z$,
+\[
+  \de\alpha=\de P\wedge\de x+\de Q\wedge\de y+\de R\wedge\de z ,
+\]
+and expanding, with $\de x\wedge\de x=0$ etc.,
+$\de P\wedge\de x=P_y\,\de y\wedge\de x+P_z\,\de z\wedge\de x$, and so
+on. Collecting,
+\[
+  \de\alpha=(R_y-Q_z)\,\de y\wedge\de z+(P_z-R_x)\,\de z\wedge\de x
+  +(Q_x-P_y)\,\de x\wedge\de y ,
+\]
+the $2$-form of $\operatorname{curl}(P,Q,R)$. For
+$\beta=P\,\de y\wedge\de z+Q\,\de z\wedge\de x+R\,\de x\wedge\de y$, only
+$P_x\,\de x$ survives in $\de P\wedge\de y\wedge\de z$, and so on:
+$\de\beta=(P_x+Q_y+R_z)\,\de x\wedge\de y\wedge\de z$, the $3$-form of
+the divergence (note $\de z\wedge\de x\wedge\de y=\de x\wedge\de y
+\wedge\de z$, a cyclic permutation).
+
+% ---------------------------------------------------------------------
+\solution{forms:exr:sphere}
+At a point $x$, $\mu_x(u,v)=\det(x,u,v)=x\dotp(u\cross v)$ (expand the
+determinant along its first column). So
+$(\sigma^*\mu)(\partial_\theta,\partial_\varphi)=\sigma\dotp(\sigma_\theta
+\cross\sigma_\varphi)=\sigma\dotp\cos\theta\,\sigma=\cos\theta$, using
+\cref{surfaces:ex:graphs}(iii), and
+$\sigma^*\mu=\cos\theta\,\de\theta\wedge\de\varphi$: the area form of the
+sphere (\cref{surfaces:prop:first}). Next,
+$\de\mu=(\partial_xx+\partial_yy+\partial_zz)\,\de x\wedge\de y\wedge
+\de z=3\,\de x\wedge\de y\wedge\de z$. For the dilation
+$D_\lambda(x)=\lambda x$, $D_\lambda^*\de x=\lambda\,\de x$ and
+$D_\lambda^*x=\lambda x$, so $D_\lambda^*\mu=\lambda^3\mu$, while
+$\norm{\lambda x}^3=\lambda^3\norm x^3$: the form $\mu/\norm x^3$ is
+invariant under dilations. (It is closed, and its integral over a
+surface around the origin measures the solid angle; see
+\cref{ch:integration}.)
+
+% ---------------------------------------------------------------------
+\solution{forms:exr:angle}
+With $r^2=x^2+y^2$, $\omega=-\frac y{r^2}\de x+\frac x{r^2}\de y$ and
+\[
+  \de\omega=\Bigl(\partial_x\frac x{r^2}+\partial_y\frac y{r^2}\Bigr)
+  \de x\wedge\de y=\Bigl(\frac{r^2-2x^2}{r^4}+\frac{r^2-2y^2}{r^4}
+  \Bigr)\de x\wedge\de y=0 .
+\]
+With $x=r\cos\theta$, $y=r\sin\theta$ and \cref{forms:ex:polar},
+$-y\,\de x+x\,\de y=-r\sin\theta(\cos\theta\,\de r-r\sin\theta\,
+\de\theta)+r\cos\theta(\sin\theta\,\de r+r\cos\theta\,\de\theta)
+=r^2\,\de\theta$, so $P^*\omega=\de\theta$.
+
+% ---------------------------------------------------------------------
+\solution{forms:exr:invariant-k}
+\emph{Step 1: the right-hand side is alternating and
+$\Cinf M$-trilinear.} Exchanging two of $X,Y,Z$ changes the sign of each
+of the six terms (for instance, exchanging $X$ and $Y$ maps the first
+term to $-$ the second, and $-\omega([X,Y],Z)$ to
+$-\omega([Y,X],Z)=+\omega([X,Y],Z)$). Replacing $X$ by $fX$ and using
+$[fX,Y]=f[X,Y]-(Yf)X$, $[fX,Z]=f[X,Z]-(Zf)X$, the extra terms are
+$-(Yf)\omega(X,Z)+(Zf)\omega(X,Y)+(Yf)\omega(X,Z)-(Zf)\omega(X,Y)=0$.
+By antisymmetry the same holds in $Y$ and $Z$.
+
+\emph{Step 2: coordinates.} It suffices to check the formula for
+$X,Y,Z$ coordinate fields $\partial_i,\partial_j,\partial_k$ (brackets
+vanish) and $\omega=g\,\de x^a\wedge\de x^b$. Then
+$\de\omega=\de g\wedge\de x^a\wedge\de x^b$, and expanding the
+determinant of \acml{Theorem~22.14}(iv) along its first row,
+\[
+  \de\omega(\partial_i,\partial_j,\partial_k)
+  =\partial_ig\,(\de x^a\wedge\de x^b)(\partial_j,\partial_k)
+  -\partial_jg\,(\de x^a\wedge\de x^b)(\partial_i,\partial_k)
+  +\partial_kg\,(\de x^a\wedge\de x^b)(\partial_i,\partial_j),
+\]
+which is $\partial_i\omega(\partial_j,\partial_k)-\partial_j
+\omega(\partial_i,\partial_k)+\partial_k\omega(\partial_i,\partial_j)$,
+because the coefficients of $\de x^a\wedge\de x^b$ on coordinate fields
+are constants.
+
+% ---------------------------------------------------------------------
+\solution{forms:exr:torus}
+From \cref{surfaces:ex:torus}, $\norm{\sigma_u}=R+r\cos v$,
+$\norm{\sigma_v}=r$ and $F=0$, so $(e_1,e_2)$ is orthonormal and the
+coframe is $\vartheta^1=(R+r\cos v)\,\de u$, $\vartheta^2=r\,\de v$.
+Then $\de\vartheta^1=-r\sin v\,\de v\wedge\de u=r\sin v\,\de u\wedge
+\de v$ and $\de\vartheta^2=0$. Write $\omega=a\,\de u+b\,\de v$. The
+first equation $\de\vartheta^1=\omega\wedge\vartheta^2=ar\,\de u\wedge
+\de v$ gives $a=\sin v$. The second,
+$0=-\omega\wedge\vartheta^1=b(R+r\cos v)\,\de u\wedge\de v$, gives
+$b=0$. So $\omega=\sin v\,\de u$ and
+\[
+  \de\omega=\cos v\,\de v\wedge\de u=-\cos v\,\de u\wedge\de v
+  =-K\,r(R+r\cos v)\,\de u\wedge\de v ,
+\]
+hence $K=\cos v/(r(R+r\cos v))$, as in \cref{surfaces:ex:torus}.
+
+% ---------------------------------------------------------------------
+\solution{forms:exr:lie-flow}
+By the group law, $\theta_{t+h}^*\omega=\theta_t^*(\theta_h^*\omega)$
+where defined. At a point $p$, $\theta_t^*$ is a fixed linear map from
+$\Ext^kT^*_{\theta_t(p)}M$ to $\Ext^kT^*_pM$, so differentiating in $h$
+at $0$ gives $\frac{\de}{\de t}\theta_t^*\omega=\theta_t^*(\Lie_X\omega)$.
+If $\Lie_X\omega=0$, the derivative vanishes and
+$\theta_t^*\omega=\theta_0^*\omega=\omega$; conversely, differentiating
+$\theta_t^*\omega=\omega$ at $t=0$ gives $\Lie_X\omega=0$. With
+$\Lie_X\mu=(\divg X)\mu$ (\cref{forms:ex:divergence}), the flow
+preserves $\mu$ if and only if $\divg X=0$, recovering
+\cref{vector-fields:exr:liouville}.
+
+% ---------------------------------------------------------------------
+\solution{forms:exr:sphere-exact}
+Let $\alpha$ be a closed $1$-form on $S^2$. The stereographic
+projection $\sigma_N$ is a diffeomorphism from $S^2\setminus\{N\}$
+onto $\R^2$ (\cref{manifolds:ex:stereographic}), so
+$(\sigma_N^{-1})^*\alpha$ is a closed form on the star-shaped set
+$\R^2$, hence $\de g$ by Poincaré's lemma, and
+$\alpha=\de f_N$ on $S^2\setminus\{N\}$ with $f_N=g\circ\sigma_N$
+(pull-backs commute with $\de$). Likewise $\alpha=\de f_S$ on
+$S^2\setminus\{S\}$. On $S^2\setminus\{N,S\}$, $\de(f_N-f_S)=0$, so
+$f_N-f_S$ is locally constant; this set is connected (it is
+diffeomorphic to $\R^2\setminus\{0\}$ by $\sigma_N$), so
+$f_N-f_S=c$ there. Define $f=f_N$ on $S^2\setminus\{N\}$ and
+$f=f_S+c$ on $S^2\setminus\{S\}$: the definitions agree on the overlap,
+$f$ is smooth, and $\de f=\alpha$. The argument fails on the torus,
+which cannot be covered in this way by two sets with a connected
+intersection; the angle form $\de\theta$ of one of its circles is
+closed but not exact (\cref{ch:integration}).
