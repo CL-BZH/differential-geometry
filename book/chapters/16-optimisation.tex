@@ -1,8 +1,848 @@
-% Chapter: Optimisation on Manifolds
+% Chapter 16: Optimisation on Manifolds
 \chapter{Optimisation on Manifolds}
 \label{ch:optimisation}
-\chaptersubtitle{Riemannian gradient and Hessian, retractions and algorithms}
+\chaptersubtitle{Riemannian gradient and Hessian, retractions, Newton's
+method, quotients and low-rank matrices}
 
-\begin{chapterplan}
-See \texttt{PLAN.md}.
-\end{chapterplan}
+\begin{chapterintro}
+Many problems of machine learning and signal processing minimise a
+function over a manifold: unit vectors (the dominant eigenvector),
+orthonormal frames (PCA, orthogonal weight matrices), subspaces
+(subspace tracking), matrices of fixed rank (matrix completion,
+low-rank adaptation), rotations and poses (registration, SLAM),
+probability distributions (\cref{ch:information}). \emph{Advanced
+Calculus for ML}, Chapter~14, set up Riemannian gradient descent: take
+a step along $-\grad f$ in the tangent space, and come back to the
+manifold with a \emph{retraction}. This chapter builds on it with the
+tools of the last four chapters.
+
+The Levi-Civita connection gives the \emph{Riemannian Hessian} at every
+point, not only at critical points, and with it Newton's method, which
+converges quadratically. The distance function gives the \emph{Fr\'echet
+mean}, whose gradient is a sum of logarithms. Quotient manifolds,
+\cref{ch:quotients,ch:homogeneous}, are handled through their
+\emph{horizontal lifts}, which turn optimisation over subspaces into
+computations with ordinary matrices. Matrices of fixed rank, finally,
+give the geometry behind low-rank matrix completion.
+
+You will learn:
+\begin{itemize}
+  \item the Riemannian gradient and Hessian, and how to compute them on
+        submanifolds;
+  \item second-order retractions and Riemannian Newton's method, with
+        its local quadratic convergence;
+  \item the gradient of the squared distance and the Fr\'echet mean;
+  \item Riemannian submersions, horizontal lifts, and optimisation on
+        the Grassmannian;
+  \item the geometry of the manifold of fixed-rank matrices;
+  \item what other algorithms (conjugate gradients, trust regions) need.
+\end{itemize}
+\prerequisites{\cref{ch:homogeneous,ch:riemannian,ch:geodesics};
+\emph{Advanced Calculus for ML}, Chapter~14.}
+\end{chapterintro}
+
+% =====================================================================
+\section{Gradients and retractions}
+\label{optimisation:sec:gradient}
+% =====================================================================
+
+Let $(M,g)$ be a Riemannian manifold and $f\in\Cinf M$. The gradient
+$\grad f$ is defined by $\inner{\grad f(x)}v=\de f_x(v)$
+(\cref{riemannian:def:gradient}). A point is \emph{critical} if
+$\grad f(x)=0$; every local minimiser is critical, since
+$t\mapsto f(\gamma(t))$ has a minimum at $0$ for every curve $\gamma$
+through $x$.
+
+\begin{definition}[Retraction]
+\label{optimisation:def:retraction}
+A \emph{retraction} is a smooth map $R:\mathcal O\to M$,
+$(x,v)\mapsto R_x(v)$, on an open subset $\mathcal O\subset TM$
+containing every $(x,0)$, such that the curve $t\mapsto R_x(tv)$ passes
+through $x$ at $t=0$ with velocity $v$.
+\end{definition}
+
+This is \acml{Definition~14.9}. The exponential map is a retraction:
+$\Exp_x(tv)=\gamma_v(t)$ has velocity $v$ at $0$, and $\Exp$ is smooth
+on an open set containing the zero section (\cref{geodesics:def:exp}).
+On a submanifold $M\subset\R^N$, $R_x(v)=\rho(x+v)$ is a retraction
+whenever $\rho$ is a smooth map from a neighbourhood of $M$ onto $M$
+that fixes $M$ (\acml{Proposition~14.10}): on the sphere,
+$R_x(v)=(x+v)/\norm{x+v}$; on $\St(n,k)$, the $Q$ factor of a QR
+decomposition, or the polar factor. \emph{Riemannian gradient descent}
+iterates
+\[
+  x_{k+1}=R_{x_k}\bigl(-\eta_k\grad f(x_k)\bigr) ,
+\]
+and \acml{Theorem~14.12} shows that, if $f$ is bounded below and the
+pull-backs $f\circ R_x$ satisfy a uniform quadratic upper bound with
+constant $L$, the step $\eta=1/L$ decreases $f$ by at least
+$\norm{\grad f(x_k)}^2/2L$ at each step, so that the smallest gradient
+among the first $K$ iterates is $O(1/\sqrt K)$.
+
+\begin{proposition}[Gradient on a Riemannian submanifold]
+\label{optimisation:prop:gradient}
+Let $M\subset\R^N$ be a submanifold with the induced metric, $P_x$ the
+orthogonal projection onto $T_xM$, and $\bar f$ a smooth function on a
+neighbourhood of $M$ with $\bar f|_M=f$ and Euclidean gradient
+$\bar G$. Then $\grad f(x)=P_x\bar G(x)$.
+\end{proposition}
+
+\begin{proof}
+For $v\in T_xM$, $\de f_x(v)=\de\bar f_x(v)=\bar G(x)\dotp v=
+P_x\bar G(x)\dotp v$, because $v=P_xv$ and $P_x$ is symmetric. And
+$P_x\bar G(x)$ is tangent, so it is the gradient.
+\end{proof}
+
+\begin{example}[The Rayleigh quotient]
+\label{optimisation:ex:rayleigh}
+On the unit sphere $S^{n-1}$, $P_x=I-xx\tp$. For $f(x)=x\tp Ax$ with
+$A$ symmetric, $\bar G=2Ax$ and $\grad f(x)=2(Ax-\rho(x)x)$ with
+$\rho(x)=x\tp Ax$. The critical points are the unit eigenvectors, and
+$f$ is the eigenvalue there.
+\end{example}
+
+% =====================================================================
+\section{The Riemannian Hessian}
+\label{optimisation:sec:hessian}
+% =====================================================================
+
+The gradient is a vector field; to differentiate it we need a
+connection, and the Levi-Civita connection is the natural one.
+
+\begin{definition}[Riemannian Hessian]
+\label{optimisation:def:hessian}
+The \emph{Riemannian Hessian} of $f$ at $x$ is the linear map
+$\Hess f(x):T_xM\to T_xM$, $\Hess f(x)[v]=\nabla_v\grad f$.
+\end{definition}
+
+\begin{proposition}[Properties of the Hessian]
+\label{optimisation:prop:hessian}
+\leavevmode
+\begin{enumerate}
+  \item $\Hess f(x)$ is self-adjoint:
+        $\inner{\Hess f(x)[u]}v=\inner u{\Hess f(x)[v]}$.
+  \item For every curve $c$ with $c(0)=x$, $c'(0)=v$,
+        \[
+          (f\circ c)''(0)=\inner{\Hess f(x)[v]}v+\inner{\grad f(x)}
+          {D_tc'(0)} .
+        \]
+        In particular, along the geodesic $\gamma_v$,
+        $(f\circ\gamma_v)''(0)=\inner{\Hess f(x)[v]}v$.
+  \item In coordinates, $\inner{\Hess f[\partial_i]}{\partial_j}
+        =\partial_i\partial_jf-\Gamma^k_{ij}\partial_kf$.
+  \item At a critical point, $\Hess f(x)[v]$ depends on no connection:
+        it is the derivative of the components of $\grad f$ in any
+        chart, and $\inner{\Hess f(x)[v]}v=(f\circ c)''(0)$ for every
+        curve with $c'(0)=v$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(ii) first.} $(f\circ c)'(t)=\inner{\grad f(c(t))}{c'(t)}$. By
+compatibility of $\nabla$ with the metric
+(\cref{riemannian:def:compatible}), along $c$,
+\[
+  (f\circ c)''(t)=\inner{D_t(\grad f\circ c)}{c'}+\inner{\grad f}
+  {D_tc'} ,
+\]
+and $D_t(\grad f\circ c)(0)=\nabla_{c'(0)}\grad f=\Hess f(x)[v]$
+(\cref{riemannian:prop:along}). A geodesic has $D_t\gamma'=0$.
+
+\emph{(iii).} With $\grad f=g^{kl}\partial_lf\,\partial_k$,
+$\inner{\nabla_{\partial_i}\grad f}{\partial_j}=\partial_i\inner
+{\grad f}{\partial_j}-\inner{\grad f}{\nabla_{\partial_i}\partial_j}
+=\partial_i\partial_jf-\Gamma^k_{ij}\partial_kf$, using
+compatibility and $\inner{\grad f}{\partial_k}=\partial_kf$.
+
+\emph{(i).} The expression in (iii) is symmetric in $i,j$, because
+$\Gamma^k_{ij}=\Gamma^k_{ji}$ (the connection is symmetric).
+
+\emph{(iv).} If $\grad f(x)=0$, the term with the Christoffel symbols in
+$\nabla_v\grad f=(v^i\partial_iX^k+\Gamma^k_{ij}v^iX^j)\partial_k$
+($X=\grad f$) vanishes at $x$, and the second term of (ii) vanishes for
+every curve.
+\end{proof}
+
+So (iv) is the Hessian of \acml{Proposition~14.18}, and a local
+minimiser $x$ has $\Hess f(x)\succeq0$ (apply (ii) along geodesics). A
+critical point with $\Hess f(x)\succ0$ is a strict local minimiser: by
+(ii), $f\circ\gamma_v$ has a strict minimum at $0$ for every $v\neq0$,
+and normal coordinates turn this into the Euclidean second-order test
+(\cref{optimisation:exr:coordinates}). Away from critical points the
+connection matters: the second term of (ii) is the reason why the
+Hessian is not just ``the second derivative along any curve''.
+
+\begin{proposition}[Hessian on a Riemannian submanifold]
+\label{optimisation:prop:hessian-sub}
+With the notation of \cref{optimisation:prop:gradient}, let
+$G(y)=P_y\bar G(y)$ for $y\in M$ (the gradient, seen as a map
+$M\to\R^N$). Then $\Hess f(x)[v]=P_x\bigl(\de G_x(v)\bigr)$. On the
+unit sphere,
+\[
+  \Hess f(x)[v]=P_x\bigl(\bar H(x)v\bigr)-\bigl(x\dotp\bar G(x)\bigr)v ,
+\]
+where $\bar H$ is the Euclidean Hessian of $\bar f$.
+\end{proposition}
+
+\begin{proof}
+\emph{The general formula.} By \cref{riemannian:thm:tangential}, the
+Levi-Civita connection of $M$ is the projection of the ambient
+derivative: $\nabla_v\grad f=P_x(\de G_x(v))$.
+
+\emph{The sphere.} Here $G(y)=\bar G(y)-(y\dotp\bar G(y))y$.
+Differentiating at $x$ in the direction $v$ (with $x\dotp v=0$),
+\[
+  \de G_x(v)=\bar H(x)v-\bigl(v\dotp\bar G(x)+x\dotp\bar H(x)v\bigr)x
+  -\bigl(x\dotp\bar G(x)\bigr)v .
+\]
+The middle term is normal and disappears under $P_x$; the last is
+tangent and stays.
+\end{proof}
+
+\begin{intuition}
+The extra term $-(x\dotp\bar G)v$ is the curvature of the sphere
+seen by $f$. If $\bar G$ points outwards ($x\dotp\bar G>0$), $f$
+increases when one leaves the sphere outwards; staying on the sphere
+means bending inwards, which lowers $f$, and the Hessian is reduced
+accordingly. In general the extra term is the Weingarten map applied to
+the normal part of $\bar G$ (\cref{curvature:def:second}).
+\end{intuition}
+
+For the Rayleigh quotient, $\bar H=2A$ and $x\dotp\bar G=2\rho(x)$, so
+\[
+  \Hess f(x)[v]=2\bigl(P_x(Av)-\rho(x)v\bigr) .
+\]
+At an eigenvector $x$ with eigenvalue $\lambda$, the Hessian has the
+eigenvalues $2(\mu-\lambda)$, where $\mu$ runs over the other
+eigenvalues (with the eigenvectors orthogonal to $x$). It is positive
+definite only at an eigenvector of the smallest eigenvalue, if it is
+simple: all other critical points are saddles or maxima
+(\acml{Theorem~14.20}).
+
+% =====================================================================
+\section{Newton's method}
+\label{optimisation:sec:newton}
+% =====================================================================
+
+Newton's method in $\R^n$ minimises the second-order model
+$f(x)+\inner{\nabla f}s+\frac12\inner{\nabla^2f\,s}s$, that is, it
+solves $\nabla^2f(x)s=-\nabla f(x)$, and steps to $x+s$. On a manifold,
+the Hessian is the Riemannian one and the step is retracted.
+
+\begin{definition}[Riemannian Newton's method]
+\label{optimisation:def:newton}
+Given $x_k$, solve $\Hess f(x_k)[s_k]=-\grad f(x_k)$ for
+$s_k\in T_{x_k}M$, and set $x_{k+1}=R_{x_k}(s_k)$.
+\end{definition}
+
+The Newton step is a step towards a critical point, not specifically a
+minimum: like its Euclidean version, the method is attracted by
+saddles and maxima too. Its strength is the speed of its local
+convergence.
+
+\begin{theorem}[Local quadratic convergence]
+\label{optimisation:thm:newton}
+Let $x^*$ be a critical point of $f$ with $\Hess f(x^*)$ invertible,
+and $R$ any retraction. There is a neighbourhood $U$ of $x^*$ such
+that, for every $x_0\in U$, Newton's method is defined for all $k$,
+$x_k\to x^*$, and, in any chart around $x^*$,
+$\abs{x_{k+1}-x^*}\le C\abs{x_k-x^*}^2$ for some constant $C$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the iteration map.} The Hessian depends continuously on
+$x$, so it is invertible on a neighbourhood $W$ of $x^*$, and
+$s(x)=-\Hess f(x)^{-1}\grad f(x)$ is a smooth vector field on $W$ with
+$s(x^*)=0$. Shrinking $W$, $(x,s(x))$ lies in the domain of $R$, and
+Newton's method iterates the smooth map $N(x)=R_x(s(x))$. Clearly
+$N(x^*)=R_{x^*}(0)=x^*$.
+
+\emph{Step 2: work in a chart.} Take a chart centred at $x^*$ and
+identify points and tangent vectors with their coordinates: $x\in\R^n$,
+$x^*=0$, and $R(x,v)\in\R^n$ for $(x,v)\in\R^n\times\R^n$ near
+$(0,0)$. Then $N(x)=R(x,s(x))$ with $s(x)=-H(x)^{-1}\gamma(x)$, where
+$\gamma(x)$ are the components of $\grad f$ and $H(x)$ the matrix of
+$\Hess f(x)$.
+
+\emph{Step 3: $\de N(0)=0$.} By the chain rule,
+$\de N(0)[u]=\partial_xR(0,0)[u]+\partial_vR(0,0)\bigl[\de s(0)[u]
+\bigr]$. Since $R(x,0)=x$ for all $x$, $\partial_xR(0,0)=I$. Since the
+curve $t\mapsto R(0,tv)$ has velocity $v$, $\partial_vR(0,0)=I$. Since
+$\gamma(0)=0$,
+\[
+  \de s(0)[u]=-H(0)^{-1}\de\gamma(0)[u]-\bigl(\de(H^{-1})(0)[u]\bigr)
+  \gamma(0)=-H(0)^{-1}\de\gamma(0)[u] ,
+\]
+and $\de\gamma(0)[u]=H(0)u$ by \cref{optimisation:prop:hessian}(iv).
+So $\de s(0)[u]=-u$ and $\de N(0)[u]=u-u=0$.
+
+\emph{Step 4: quadratic contraction.} $N$ is smooth with $N(0)=0$ and
+$\de N(0)=0$, so by Taylor's theorem there are $r>0$ and $C$ with
+$\abs{N(x)}\le C\abs x^2$ for $\abs x\le r$. Shrink $r$ so that
+$Cr\le\frac12$. Then $\abs x\le r$ implies $\abs{N(x)}\le\frac12
+\abs x\le r$: the ball is mapped into itself, the iterates stay in it,
+$\abs{x_k}\le2^{-k}\abs{x_0}\to0$, and $\abs{x_{k+1}}\le C\abs{x_k}^2$.
+\end{proof}
+
+\begin{intuition}
+The proof says that the Newton map is \emph{flat} at $x^*$: to first
+order it sends every nearby point to $x^*$. The retraction does not
+matter at this order because every retraction agrees with $x+v$ to
+first order; what matters is that the Newton step $s(x)$ is, to first
+order, exactly the displacement from $x$ to $x^*$, and that is a
+property of the Hessian at the critical point alone.
+\end{intuition}
+
+\Cref{optimisation:fig:convergence} compares gradient descent and
+Newton's method on the Rayleigh quotient. On the sphere the Newton
+equation $\Hess f(x)[s]=-\grad f(x)$, $x\dotp s=0$, is the linear
+system
+\[
+  \begin{pmatrix}A-\rho I & x\\ x\tp & 0\end{pmatrix}
+  \begin{pmatrix}s\\ \mu\end{pmatrix}
+  =\begin{pmatrix}-(Ax-\rho x)\\ 0\end{pmatrix} ,
+\]
+whose first row, projected by $P_x$, is $P_x(As)-\rho s=-(Ax-\rho x)$
+(\cref{optimisation:exr:newton-sphere}).
+
+\input{figures/opt}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[width=6.6cm,height=5.6cm,ymode=log,axis lines=left,
+      xlabel={iteration $k$},ylabel={error},ymin=1e-17,ymax=10,
+      xmin=-3,xmax=150,ytick={1e-15,1e-10,1e-5,1},
+      title={\small sphere $S^5$ and $\Gr(2,8)$},
+      legend style={font=\scriptsize,draw=none,at={(0.98,0.98)},
+      anchor=north east}]
+    \addplot[blue!70!black,thick] table[x=k,y=err]
+      {figures/opt-sphere-rgd.dat};
+    \addlegendentry{gradient, sphere}
+    \addplot[orange!80!black,thick,dashed] table[x=k,y=err]
+      {figures/opt-grassmann.dat};
+    \addlegendentry{gradient, Grassmann}
+    \addplot[red!70!black,thick,mark=*,mark size=1.5pt] table[x=k,y=err]
+      {figures/opt-sphere-newton.dat};
+    \addlegendentry{Newton, sphere}
+  \end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+  \begin{axis}[width=6.6cm,height=5.6cm,ymode=log,axis lines=left,
+      xlabel={iteration $k$},ymin=1e-17,ymax=10,xmin=-0.3,xmax=4.3,
+      xtick={0,1,2,3,4},ytick={1e-15,1e-10,1e-5,1},
+      title={\small Newton, sphere (zoom)}]
+    \addplot[red!70!black,thick,mark=*,mark size=1.5pt] table[x=k,y=err]
+      {figures/opt-sphere-newton.dat};
+    \addplot[gray,dashed] coordinates {(-0.3,1e-16) (4.3,1e-16)};
+  \end{axis}
+\end{tikzpicture}
+\caption{Left: the error of Riemannian gradient descent (fixed step,
+linear convergence: a straight line on the logarithmic scale) for the
+Rayleigh quotient on $S^5$ (distance to the minimiser,
+\optrgdits\ iterations to reach $10^{-10}$) and for
+$-\tr(Y\tp AY)$ on $\Gr(2,8)$ (Grassmann distance to the dominant
+subspace, \optgrassits\ iterations), and of Newton's method on the
+sphere, from the same starting point (\optnewtonits\ iterations). Right:
+the Newton errors; the number of correct digits roughly triples at each
+step, until the error reaches rounding level (drawn at $10^{-16}$).
+Computed by \texttt{tools/optimisation\_data.py}.}
+\label{optimisation:fig:convergence}
+\end{figure}
+
+The number of correct digits in \cref{optimisation:fig:convergence}
+triples rather than doubles: for the Rayleigh quotient the convergence
+is even \emph{cubic}, a special feature of this function analysed in
+Absil--Mahony--Sepulchre, Sections~6.4--6.5. Newton's method has two
+weaknesses: each step solves a linear system, and far from $x^*$ the
+step may be useless or lead to a saddle. \emph{Trust-region methods}
+(\cref{optimisation:sec:beyond}) repair the second weakness and
+approximate the first.
+
+\paragraph{Second-order retractions.} The theorem holds for every
+retraction. A finer property is useful for the analysis of algorithms
+that use second-order information at non-critical points.
+
+\begin{definition}[Second-order retraction]
+\label{optimisation:def:second-order}
+A retraction is \emph{second order} if every curve $c(t)=R_x(tv)$ has
+zero initial covariant acceleration: $D_tc'(0)=0$.
+\end{definition}
+
+By \cref{optimisation:prop:hessian}(ii), for a second-order retraction
+$(f\circ R_x)(tv)=f(x)+t\inner{\grad f(x)}v+\frac{t^2}2\inner{\Hess
+f(x)[v]}v+O(t^3)$: the pull-back $f\circ R_x$ has the same gradient and
+Hessian at $0$ as $f$ at $x$, so the Euclidean theory applied to
+$f\circ R_x$ on the vector space $T_xM$ sees the Riemannian Hessian. The
+exponential map is second order by definition of geodesics. On a
+submanifold of $\R^N$, $D_tc'=P(c'')$, so a retraction is second order
+iff $c''(0)$ is normal (\cref{geodesics:prop:submanifold}).
+
+\begin{example}[The sphere]
+\label{optimisation:ex:second-order}
+For $R_x(v)=(x+v)/\norm{x+v}$ and $x\dotp v=0$,
+$c(t)=(x+tv)(1+t^2\norm v^2)^{-1/2}=x+tv-\frac{t^2}2\norm v^2x+O(t^3)$.
+So $c''(0)=-\norm v^2x$ is normal: the projection retraction is second
+order. The same computation works for the projection retraction on any
+submanifold (Boumal, Proposition~5.55).
+\end{example}
+
+% =====================================================================
+\section{Distance functions and the Fr\'echet mean}
+\label{optimisation:sec:frechet}
+% =====================================================================
+
+The squared distance to a point is the most important function in
+statistics on manifolds. Its gradient is given by the logarithm.
+
+\begin{proposition}[Gradient of the squared distance]
+\label{optimisation:prop:distance}
+Let $B_\eps(p)$ be a normal ball and $f(x)=\frac12\dist(x,p)^2$. Then
+$f$ is smooth on $B_\eps(p)$, and $\grad f(x)=-w$, where $w\in T_xM$ is
+the initial velocity of the radial geodesic from $x$ back to $p$:
+$\Exp_x(w)=p$ and $\norm w=\dist(x,p)$. If moreover $p$ lies in a
+normal ball around $x$ of radius larger than $\dist(x,p)$, then
+$w=\Log_x(p)$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: $f$ in normal coordinates.} By
+\cref{geodesics:thm:minimising}, $\dist(x,p)=\norm{\Log_p(x)}=r(x)$, the
+Euclidean norm of the normal coordinates of $x$. So $f=\frac12r^2=
+\frac12\sum(x^i)^2$ is smooth, including at $p$.
+
+\emph{Step 2: the gradient of $r$.} Away from $p$, the unit radial field
+$\partial_r$ satisfies $\de r(\partial_r)=1$, because $r$ increases at
+unit rate along unit-speed radial geodesics, and $\de r(W)=0$ for $W$
+tangent to a geodesic sphere $\{r=\text{const}\}$. By the Gauss lemma
+(\cref{geodesics:lem:gauss}), $\partial_r$ is a unit vector orthogonal
+to the geodesic spheres. So $\inner{\partial_r}u=\de r(u)$ for $u$ in
+both directions, hence for all $u$: $\grad r=\partial_r$.
+
+\emph{Step 3: the gradient of $f$.} $\grad f=r\grad r=r\,\partial_r$.
+At $x$, $r\,\partial_r(x)$ is the velocity at time $r$ of the unit
+speed radial geodesic $\sigma$ from $p$ to $x$, times $r$. The reversed
+curve $t\mapsto\sigma(r(1-t))$ is a geodesic from $x$ to $p$
+(\cref{geodesics:prop:basic}) with initial velocity $w=-r\,\sigma'(r)
+=-r\,\partial_r(x)$ and length $r$. So $\grad f(x)=-w$.
+
+\emph{Step 4: the logarithm.} If $B_\delta(x)$ is a normal ball with
+$\delta>\norm w$, then $\Exp_x$ is injective on the ball of radius
+$\delta$ of $T_xM$, so $w$ is the unique vector of that ball with
+$\Exp_x(w)=p$, which is the definition of $\Log_x(p)$.
+\end{proof}
+
+On the unit sphere every ball of radius $\eps\le\pi$ is normal, so
+for $\dist(x,p)<\pi$ the gradient of $\frac12\dist(\cdot,p)^2$ at $x$ is
+$-\Log_x(p)$, with the formula of \cref{geodesics:prop:sphere-distance}. In $\R^n$ this
+is the familiar $\grad\frac12\norm{x-p}^2=x-p$.
+
+\begin{definition}[Fr\'echet mean]
+\label{optimisation:def:frechet}
+A \emph{Fr\'echet mean} of $x_1,\dots,x_N\in M$ is a minimiser of
+$F(x)=\frac1{2N}\sum_i\dist(x,x_i)^2$.
+\end{definition}
+
+Where the logarithms are defined, $\grad F(x)=-\frac1N\sum_i\Log_x
+(x_i)$, so a Fr\'echet mean is a point from which the data, seen through
+the logarithm, average to zero; and gradient descent with the
+exponential retraction and step $\eta$ is
+\[
+  x\leftarrow\Exp_x\Bigl(\frac\eta N\sum_i\Log_x(x_i)\Bigr) ,
+\]
+the iteration announced in \cref{ch:geodesics}. With $\eta=1$ it is the
+Euclidean average computed in the tangent space at the current point,
+mapped back to the manifold. In $\R^n$ it reaches the average in one
+step; on a curved manifold it converges at a linear rate that is fast
+when the data are concentrated (\cref{optimisation:fig:frechet}).
+
+\begin{figure}[ht]
+\centering
+\resizebox{7cm}{!}{%
+\begin{tikzpicture}
+  \begin{axis}[width=9cm,height=9cm,view={100}{20},axis lines=none,
+      xmin=-1.1,xmax=1.1,ymin=-1.1,ymax=1.1,zmin=-1.1,zmax=1.1,
+      unit vector ratio=1 1 1]
+    \addplot3[mesh,gray!25,domain=-90:90,y domain=-90:90,samples=13,
+      samples y=13] ({cos(x)*cos(y)},{cos(x)*sin(y)},{sin(x)});
+    \addplot3[blue!60!black,thick] table
+      {figures/opt-frechet-geodesics.dat};
+    \addplot3[only marks,mark=*,mark size=1.4pt,black] table
+      {figures/opt-frechet-points.dat};
+    \addplot3[red!70!black,thick,mark=*,mark size=1.1pt] table
+      {figures/opt-frechet-path.dat};
+  \end{axis}
+\end{tikzpicture}}
+\caption{The Fr\'echet mean of seven points (black) on the unit sphere,
+computed by $x\leftarrow\Exp_x(\frac1N\sum_i\Log_x(x_i))$ from the first
+point (red path; after the first step the iterates are too close to be
+distinguished). The blue geodesics join the mean to the points: their
+initial velocities $\Log_x(x_i)$ sum to zero. The gradient norm falls
+below $10^{-12}$ after \optfrechetits\ iterations. Computed by
+\texttt{tools/optimisation\_data.py}.}
+\label{optimisation:fig:frechet}
+\end{figure}
+
+\paragraph{Existence and uniqueness.} On a compact manifold $F$ is
+continuous and has a minimiser, but the minimiser need not be unique: two
+antipodal points of the sphere have the whole equator as Fr\'echet
+means (\cref{optimisation:exr:frechet}). If the data lie in a ball of
+small enough radius, the mean is unique; we quote this result. On the
+unit sphere, for instance, data in an open ball of radius $\pi/4$ have a
+unique Fr\'echet mean, which lies in the ball (this goes back to
+Karcher, 1977; for sharper
+radii, in terms of an upper bound of the sectional curvature and the
+injectivity radius, see Afsari, \emph{Riemannian $L^p$ center of mass},
+2011). The reason is \emph{geodesic convexity}: a function $f$ is
+geodesically convex on a set $S$ if $t\mapsto f(\gamma(t))$ is convex
+for every geodesic segment $\gamma$ in $S$, which for smooth $f$ means
+$\Hess f\succeq0$ on $S$ (\cref{optimisation:prop:hessian}(ii)). In a
+small ball, $\frac12\dist(\cdot,p)^2$ is geodesically strictly convex,
+and so is $F$; on complete simply connected manifolds of non-positive
+curvature (\emph{Hadamard manifolds}) this holds globally. Boumal,
+Chapter~11, develops geodesic convexity and its algorithms.
+
+% =====================================================================
+\section{Quotients: optimisation on the Grassmannian}
+\label{optimisation:sec:quotients}
+% =====================================================================
+
+A point of $\Gr(k,n)$ is a subspace; an algorithm stores a basis
+$Y\in\St(n,k)$, which is defined only up to $Y\mapsto YQ$,
+$Q\in\Orth(k)$. The geometry of the quotient
+$\pi:\St(n,k)\to\Gr(k,n)$ tells how to compute with these
+representatives.
+
+\begin{definition}[Riemannian submersion]
+\label{optimisation:def:submersion}
+Let $\pi:\bar M\to M$ be a surjective submersion of Riemannian
+manifolds. At $\bar x\in\bar M$, the \emph{vertical space} is
+$\mathcal V_{\bar x}=\Ker\de\pi_{\bar x}$, the tangent space of the
+fibre, and the \emph{horizontal space} $\mathcal H_{\bar x}$ is its
+orthogonal complement. The map $\pi$ is a \emph{Riemannian submersion}
+if $\de\pi_{\bar x}:\mathcal H_{\bar x}\to T_{\pi(\bar x)}M$ is an
+isometry for every $\bar x$. For $v\in T_xM$ and $\bar x\in\pi^{-1}(x)$,
+the \emph{horizontal lift} of $v$ at $\bar x$ is the unique
+$\bar v\in\mathcal H_{\bar x}$ with $\de\pi(\bar v)=v$.
+\end{definition}
+
+The restriction of $\de\pi_{\bar x}$ to $\mathcal H_{\bar x}$ is a
+linear bijection onto $T_xM$ (it is onto, and $\mathcal H_{\bar x}$ is
+a complement of its kernel), which is why the lift exists and is
+unique.
+
+\begin{proposition}[Quotient metrics]
+\label{optimisation:prop:quotient-metric}
+Let a Lie group $G$ act smoothly, freely, properly and by isometries on
+a Riemannian manifold $\bar M$. There is a unique Riemannian metric on
+$M=\bar M/G$ for which $\pi:\bar M\to M$ is a Riemannian submersion.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: definition.} By the quotient manifold theorem
+(\cref{homogeneous:thm:quotient}), $M$ is a manifold and $\pi$ a
+submersion whose fibres are the orbits. Put $\inner uv_x=\inner{\bar u}
+{\bar v}_{\bar x}$ with the horizontal lifts at some $\bar x\in
+\pi^{-1}(x)$. This is an inner product, because the lift is a linear
+bijection; and it is the only possible choice, since $\de\pi$ must be an
+isometry on $\mathcal H_{\bar x}$.
+
+\emph{Step 2: independence of $\bar x$.} Another point of the fibre is
+$a\cdot\bar x$, $a\in G$. The map $\phi_a:\bar y\mapsto a\cdot\bar y$
+satisfies $\pi\circ\phi_a=\pi$, so $\de\phi_a$ maps
+$\mathcal V_{\bar x}$ onto $\mathcal V_{a\cdot\bar x}$; being an
+isometry, it maps the orthogonal complement $\mathcal H_{\bar x}$ onto
+$\mathcal H_{a\cdot\bar x}$. And $\de\pi(\de\phi_a\bar v)=\de\pi(\bar
+v)=v$, so $\de\phi_a(\bar v)$ is the lift of $v$ at $a\cdot\bar x$;
+inner products of lifts are therefore the same at both points.
+
+\emph{Step 3: smoothness.} A submersion has smooth local sections
+(by the local form of submersions, \cref{tangent:thm:local-forms}): near $x$
+there is $\sigma$ with $\pi\circ\sigma=\id$. Let $\Pi^{\mathcal H}$ be
+the orthogonal projection onto the horizontal space, a smooth bundle map
+(the vertical spaces form a smooth subbundle, the kernel of a map of
+constant rank). Then $\Pi^{\mathcal H}\de\sigma(v)$ is horizontal and
+projects to $\de\pi(\de\sigma(v))-\de\pi(\text{vertical part})=v$, so it
+is the lift of $v$ at $\sigma(x)$, and it depends smoothly on $v$.
+Hence the coefficients of the metric are smooth.
+\end{proof}
+
+For $\Gr(k,n)=\St(n,k)/\Orth(k)$, with the metric of $\St(n,k)$ induced
+by the Frobenius inner product on $\R^{n\times k}$, the action
+$Y\mapsto YQ$ is free, proper ($\Orth(k)$ is compact) and isometric
+($\tr((HQ)\tp KQ)=\tr(H\tp K)$). The resulting metric is the one of
+\cref{geodesics:thm:grassmann}.
+
+\begin{proposition}[Vertical and horizontal spaces of the Grassmannian]
+\label{optimisation:prop:grassmann-spaces}
+At $Y\in\St(n,k)$, $T_Y\St(n,k)=\{\dot Y:Y\tp\dot Y+\dot Y\tp Y=0\}$,
+$\mathcal V_Y=\{Y\Omega:\Omega\tp=-\Omega\}$ and
+$\mathcal H_Y=\{H\in\R^{n\times k}:Y\tp H=0\}$.
+\end{proposition}
+
+\begin{proof}
+The tangent space is the kernel of the derivative of $Y\mapsto Y\tp Y$,
+whose value $I$ is regular (\cref{submanifolds:thm:regular-value}). The
+fibre through $Y$ is $\{YQ:Q\in\Orth(k)\}$, with tangent vectors
+$Y\Omega$, $\Omega$ skew-symmetric (the Lie algebra of $\Orth(k)$).
+Write $\dot Y=Y(Y\tp\dot Y)+(I-YY\tp)\dot Y$; then
+$Y\tp\dot Y$ is skew for a tangent vector, so
+$T_Y\St=\mathcal V_Y\oplus\{H:Y\tp H=0\}$, and the two summands are
+orthogonal: $\tr((Y\Omega)\tp H)=\tr(\Omega\tp Y\tp H)=0$.
+\end{proof}
+
+\begin{proposition}[Gradients through a Riemannian submersion]
+\label{optimisation:prop:lift}
+Let $\pi:\bar M\to M$ be a Riemannian submersion and $\bar f=f\circ\pi$.
+Then $\grad\bar f(\bar x)$ is horizontal and is the horizontal lift of
+$\grad f(\pi(\bar x))$.
+\end{proposition}
+
+\begin{proof}
+For vertical $u$, $\de\bar f(u)=\de f(\de\pi(u))=0$, so $\grad\bar f$ is
+orthogonal to $\mathcal V$: it is horizontal. For horizontal $u$,
+$\inner{\grad\bar f}u=\de f(\de\pi u)=\inner{\grad f}{\de\pi u}=
+\inner{\overline{\grad f}}u$, the last because $\de\pi$ is an isometry
+on $\mathcal H$. Two horizontal vectors with the same inner products
+against all horizontal vectors are equal.
+\end{proof}
+
+\begin{example}[The dominant subspace]
+\label{optimisation:ex:brockett}
+Let $A$ be symmetric and $f([Y])=-\tr(Y\tp AY)$ on $\Gr(k,n)$; it
+depends only on the subspace, since $\tr(Q\tp Y\tp AYQ)=\tr(Y\tp AY)$.
+On $\St(n,k)$ its gradient is the projection onto $T_Y\St$ of the
+Euclidean gradient $-2AY$ (\cref{optimisation:prop:gradient}); by
+\cref{optimisation:prop:lift} it is horizontal, so it is also the
+projection $-2(I-YY\tp)AY$ onto $\mathcal H_Y$. Gradient descent on
+$\Gr(k,n)$ thus reads, on representatives,
+\[
+  Y\leftarrow\operatorname{orth}\bigl(Y+2\eta(I-YY\tp)AY\bigr),
+\]
+where $\operatorname{orth}$ returns an orthonormal basis of the column
+space (Gram--Schmidt): the retraction $[Y]\mapsto[Y+H]$ is well defined
+on $\Gr(k,n)$ because $[YQ+HQ]=[Y+H]$, and $HQ$ is the lift of the same
+vector at $YQ$ (Step~2 above). The minimisers are the dominant
+invariant subspaces (\cref{optimisation:exr:brockett}), and
+\cref{optimisation:fig:convergence} shows the linear convergence of
+this iteration, a Riemannian version of the subspace (power) iteration.
+\end{example}
+
+% =====================================================================
+\section{Matrices of fixed rank}
+\label{optimisation:sec:fixed-rank}
+% =====================================================================
+
+The set $\mathcal M_r$ of $m\times n$ matrices of rank $r$ is a
+submanifold of $\R^{m\times n}$ of dimension $r(m+n-r)$
+(\cref{homogeneous:thm:fixed-rank}, \acml{Theorem~12.14}). We give it
+the Frobenius metric. A point is stored in factored form
+$X=U\Sigma V\tp$ (thin SVD, $U\in\St(m,r)$, $V\in\St(n,r)$), never as
+an $m\times n$ array; write $P_U=UU\tp$, $P_U^\perp=I-UU\tp$, and
+likewise for $V$.
+
+\begin{proposition}[Tangent space and projection]
+\label{optimisation:prop:fixed-rank}
+At $X=U\Sigma V\tp$,
+\[
+  T_X\mathcal M_r=\{UMV\tp+U_pV\tp+UV_p\tp:M\in\R^{r\times r},
+  U\tp U_p=0,V\tp V_p=0\} ,
+\]
+and the orthogonal projection onto it is
+$P_X(Z)=P_UZ+ZP_V-P_UZP_V$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the vectors listed are tangent.} The curves
+$t\mapsto(U\Sigma+tA)(V+tB)\tp$ have rank $r$ for small $t$ and
+velocity $AV\tp+U\Sigma B\tp$ at $0$. Taking $A=UM+U_p$ and $B=0$, then
+$A=0$ and $\Sigma B\tp=V_p\tp$ ($\Sigma$ is invertible), gives all the
+vectors listed (the tangent space is a vector space).
+
+\emph{Step 2: dimensions.} The listed space is the direct sum of three
+spaces, of dimensions $r^2$, $(m-r)r$ and $(n-r)r$: their sum is
+$r(m+n-r)=\dim T_X\mathcal M_r$, so the listed space is the whole tangent
+space.
+
+\emph{Step 3: the normal space.} $Z$ is orthogonal to all three spaces
+iff $U\tp ZV=0$, $P_U^\perp ZV=0$ and $U\tp ZP_V^\perp=0$ (take inner
+products with $UMV\tp$, $U_pV\tp$, $UV_p\tp$ for all $M,U_p,V_p$). The
+first two say $ZV=0$, and then the third says $U\tp Z=0$. So the normal
+space is $\{Z:ZV=0,U\tp Z=0\}=\{P_U^\perp ZP_V^\perp\}$, and
+$P_X(Z)=Z-P_U^\perp ZP_V^\perp$, which expands to the formula.
+\end{proof}
+
+The projection formula computes the Riemannian gradient of any
+$f=\bar f|_{\mathcal M_r}$ from the Euclidean one by
+\cref{optimisation:prop:gradient}, using only products of thin matrices
+when $\bar G$ is sparse or factored. A retraction is the
+\emph{truncated SVD}: $R_X(\xi)$ is the best rank-$r$ approximation of
+$X+\xi$, well defined and smooth for small $\xi$ because the $r$-th
+singular value of $X+\xi$ stays above the $(r+1)$-th; it is the
+metric projection onto $\mathcal M_r$, hence a second-order retraction
+(Boumal, Sections~5.12 and~7.5; Absil--Malick, \emph{Projection-like
+retractions on matrix manifolds}, 2012). For $X+\xi$ with $\xi$ in the
+form of the proposition, it costs a QR decomposition of two thin
+matrices and an SVD of size $2r\times2r$.
+
+\begin{example}[Matrix completion]
+\label{optimisation:ex:completion}
+Given the entries of an unknown low-rank matrix $A$ on a set $\Omega$ of
+positions, minimise $f(X)=\frac12\norm{P_\Omega(X-A)}_F^2$ over
+$\mathcal M_r$, where $P_\Omega$ keeps the entries in $\Omega$ and sets
+the others to $0$. The Euclidean gradient is the sparse matrix
+$S=P_\Omega(X-A)$, and $\grad f(X)=P_US+SP_V-P_USP_V$
+(\cref{optimisation:exr:fixed-rank}). Riemannian gradient descent and
+conjugate gradients on $\mathcal M_r$ are among the standard methods for
+this problem (Vandereycken, \emph{Low-rank matrix completion by
+Riemannian optimization}, 2013).
+\end{example}
+
+% =====================================================================
+\section{Beyond gradient descent}
+\label{optimisation:sec:beyond}
+% =====================================================================
+
+Two further ingredients turn the Euclidean repertoire into Riemannian
+algorithms; we describe them and quote their analysis.
+
+\paragraph{Vector transport.} Nonlinear conjugate gradients, momentum
+and quasi-Newton methods combine gradients computed at different
+points, which live in different tangent spaces. They need a way to
+carry $T_xM$ to $T_yM$. Parallel transport (\cref{riemannian:def:parallel})
+does it, but is expensive; a \emph{vector transport} is any smooth
+family of linear maps $T_{x\to y}$ that agrees with the identity to
+first order. On a submanifold the simplest is the orthogonal projection
+$P_y$ restricted to $T_xM$; on a quotient, the projection of a
+horizontal lift onto the horizontal space at the new point. Conjugate
+gradients then reads $d_{k+1}=-\grad f(x_{k+1})+\beta_kT_{x_k\to
+x_{k+1}}(d_k)$ (Absil--Mahony--Sepulchre, Chapter~8; Boumal,
+Section~10.5).
+
+\paragraph{Trust regions.} A Riemannian trust-region method minimises
+the model $m_x(s)=f(x)+\inner{\grad f(x)}s+\frac12\inner{\Hess f(x)[s]}
+s$ approximately over a ball $\norm s\le\Delta$ of $T_xM$ (by truncated
+conjugate gradients), accepts $R_x(s)$ if $f$ decreases as predicted,
+and adapts $\Delta$. From any starting point the gradients of its
+iterates tend to zero, and near a non-degenerate local minimiser it
+converges superlinearly (Absil--Mahony--Sepulchre, Chapter~7; Boumal,
+Sections~6.4--6.6). It is implemented, with the other algorithms of this
+chapter, in the libraries Manopt, Pymanopt and Manopt.jl.
+
+\begin{mlthread}[Manifolds in learning and estimation]
+Riemannian optimisation is used in machine learning wherever a
+constraint has a symmetry or a geometry. Orthogonality constraints
+($\St(n,k)$, $\Orth(n)$) keep recurrent weight matrices well
+conditioned and appear in independent component analysis and
+whitening; low-rank constraints ($\mathcal M_r$) give matrix and tensor
+completion and the geometry behind low-rank fine-tuning; hyperbolic
+embeddings of hierarchies are trained by Riemannian stochastic
+gradient descent on the Poincar\'e ball, whose metric is
+$4\abs{\de x}^2/(1-\abs x^2)^2$, so that the Riemannian gradient is the
+Euclidean one multiplied by $(1-\abs x^2)^2/4$. Riemannian versions of
+Adam exist on products of such manifolds (libraries Geoopt,
+McTorch). Statistical manifolds with the Fisher metric
+(\cref{ch:information}) and Lie groups of poses (\cref{ch:estimation})
+are the two other large families.
+\end{mlthread}
+
+\begin{sources}
+\textbf{Boumal}, \emph{An Introduction to Optimization on Smooth
+Manifolds}. Chapters~3--4 (gradients, retractions, gradient descent),
+Chapter~5 (connections, Riemannian Hessians, second-order retractions),
+Chapter~6 (Newton's method, Theorem~6.7, and trust regions), Section~7.5
+(fixed-rank matrices), Chapter~9 (quotient manifolds, horizontal lifts,
+the Grassmannian), Chapter~11 (geodesic convexity).
+\textbf{Absil--Mahony--Sepulchre}, \emph{Optimization Algorithms on
+Matrix Manifolds}. Chapter~3 (quotient manifolds), Chapter~4
+(line-search methods, the Rayleigh quotient), Chapters~5--6 (the
+Riemannian Hessian and Newton's method, Rayleigh quotient algorithms),
+Chapters~7--8 (trust regions, vector transport and conjugate
+gradients). \emph{Advanced Calculus for ML}, Chapter~14.
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item On a Riemannian submanifold, $\grad f=P_x\bar G$ and
+        $\Hess f(x)[v]=P_x(\de G_x(v))$; on the sphere the Hessian has
+        the extra term $-(x\dotp\bar G)v$.
+  \item $\Hess f=\nabla\grad f$ is self-adjoint, gives the second
+        derivative along geodesics, and at critical points the second
+        derivative along any curve.
+  \item Newton's method $\Hess f(x)[s]=-\grad f(x)$, $x\leftarrow
+        R_x(s)$ converges quadratically near a non-degenerate critical
+        point, with any retraction, because the Newton map is flat
+        there.
+  \item $\grad\frac12\dist(\cdot,p)^2=-\Log_x(p)$; the Fr\'echet mean
+        is found by $x\leftarrow\Exp_x(\frac\eta N\sum\Log_x(x_i))$.
+  \item Through a Riemannian submersion, gradients are horizontal lifts:
+        on $\Gr(k,n)$ they are $n\times k$ matrices $H$ with $Y\tp H=0$.
+  \item On $\mathcal M_r$, $P_X(Z)=P_UZ+ZP_V-P_UZP_V$, and the truncated
+        SVD is a retraction.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+
+\begin{exercise}[The Hessian in normal coordinates]
+\label{optimisation:exr:coordinates}
+Show that in normal coordinates centred at $x$ the Christoffel symbols
+vanish at $x$, so that the matrix of $\Hess f(x)$ is the Euclidean
+Hessian of $f$ in these coordinates. Deduce that a critical point with
+$\Hess f(x)\succ0$ is a strict local minimiser.
+\hint{Geodesics through $x$ are straight lines $t\mapsto tv$ in normal
+coordinates; write the geodesic equation at $t=0$.}
+\end{exercise}
+
+\begin{exercise}[Newton's equation on the sphere]
+\label{optimisation:exr:newton-sphere}
+Show that the linear system of \cref{optimisation:sec:newton} has a
+unique solution when $\Hess f(x)$ is invertible on $T_xM$, and that
+its component $s$ is the Newton step.
+\end{exercise}
+
+\begin{exercise}[Retractions on $\SO(n)$]
+\label{optimisation:exr:cayley}
+Give $\SO(n)$ the metric induced by the Frobenius inner product. Show
+that $R_Q(Q\Omega)=Q\exp(\Omega)$ and $R_Q(Q\Omega)=Q\,
+(I-\frac12\Omega)^{-1}(I+\frac12\Omega)$ (the \emph{Cayley transform})
+are retractions, and that both are second order.
+\hint{Show that $Q\exp(t\Omega)$ is a geodesic with
+\cref{geodesics:prop:submanifold}: the normal space at $R$ is
+$\{RS:S\tp=S\}$. Then compare the Taylor expansions up to order $2$.}
+\end{exercise}
+
+\begin{exercise}[Fr\'echet means on the circle]
+\label{optimisation:exr:frechet}
+Show that the Fr\'echet mean of points of $\R^n$ is their average. On
+the unit circle, find the Fr\'echet means of two points at angular
+distance $\alpha<\pi$, and of two antipodal points. On $S^2$, show that
+every point of the equator is a Fr\'echet mean of the two poles.
+\end{exercise}
+
+\begin{exercise}[The dominant subspace]
+\label{optimisation:exr:brockett}
+Let $A$ be symmetric with eigenvalues $\lambda_1>\lambda_2>\dots>
+\lambda_n$, and $f([Y])=-\tr(Y\tp AY)$ on $\Gr(k,n)$. Show that $[Y]$ is
+critical iff its column space is invariant under $A$, and that the
+global minimiser is the span of the eigenvectors of
+$\lambda_1,\dots,\lambda_k$. Show that every other critical point is
+not a local minimiser.
+\hint{For a critical point spanned by eigenvectors $u_i$, $i\in I$, with
+some $j\notin I$, $j\le k$, rotate one $u_i$ ($i>k$) towards $u_j$.}
+\end{exercise}
+
+\begin{exercise}[The gradient for matrix completion]
+\label{optimisation:exr:fixed-rank}
+Check that $P_X(Z)=P_UZ+ZP_V-P_UZP_V$ is idempotent and self-adjoint for
+the Frobenius inner product, and derive the gradient of
+\cref{optimisation:ex:completion}. Write it as $UMV\tp+U_pV\tp+UV_p\tp$
+with $M$, $U_p$, $V_p$ computed from $S$ by products with thin matrices.
+\end{exercise}
+
+\begin{exercise}[Geodesic convexity on the positive reals]
+\label{optimisation:exr:convexity}
+Give $(0,\infty)$ the metric $\de x^2/x^2$. Find its geodesics, and show
+that $f(x)=x$ and $f(x)=x^{-1}$ are geodesically convex, while
+$f(x)=\log x$ is geodesically linear. Is $f(x)=\sqrt x$ convex in the
+Euclidean sense? Geodesically?
+\end{exercise}

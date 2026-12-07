@@ -1,1 +1,180 @@
-% Solutions to the exercises of the chapter Optimisation on Manifolds (not written yet)
+% Solutions to the exercises of Chapter 16: Optimisation on Manifolds
+\solchapter{ch:optimisation}{Optimisation on Manifolds}
+
+% ---------------------------------------------------------------------
+\solution{optimisation:exr:coordinates}
+\emph{Christoffel symbols.} In normal coordinates centred at $x$, the
+geodesic with initial velocity $v$ is $t\mapsto tv$
+(Definition~\ref*{book-geodesics:def:normal}), so its coordinates satisfy
+$\ddot x^k=0$. The geodesic equation
+$\ddot x^k+\Gamma^k_{ij}\dot x^i\dot x^j=0$ at $t=0$ gives
+$\Gamma^k_{ij}(x)v^iv^j=0$ for every $v$. Since $\Gamma^k_{ij}$ is
+symmetric in $i,j$, polarisation ($v=e_i+e_j$) gives $\Gamma^k_{ij}(x)
+=0$.
+
+\emph{The Hessian.} By Proposition~\ref*{book-optimisation:prop:hessian}(iii),
+$\inner{\Hess f(x)[\partial_i]}{\partial_j}=\partial_i\partial_jf(x)$,
+and $g_{ij}(x)=\delta_{ij}$ in normal coordinates
+(Proposition~\ref*{book-geodesics:prop:normal}), so the matrix of
+$\Hess f(x)$ in the orthonormal basis $(\partial_i)$ is the Euclidean
+Hessian of $\hat f=f\circ\varphi^{-1}$ at $0$.
+
+\emph{Strict minimum.} If $\grad f(x)=0$ and $\Hess f(x)\succ0$, then
+$\hat f$ has zero gradient and positive definite Hessian at $0$. By
+Taylor's formula, $\hat f(y)\ge\hat f(0)+\frac m4\abs y^2$ near $0$,
+with $m>0$ the smallest eigenvalue of the Hessian, so $0$ is a strict
+local minimiser of $\hat f$ and $x$ one of $f$.
+
+% ---------------------------------------------------------------------
+\solution{optimisation:exr:newton-sphere}
+Let $\rho=x\tp Ax$ and $P=I-xx\tp$. Recall that
+$\Hess f(x)[s]=2(P(As)-\rho s)$ and $\grad f(x)=2(Ax-\rho x)$, a
+tangent vector.
+
+\emph{A solution gives the Newton step.} If $(A-\rho I)s+\mu x=
+-(Ax-\rho x)$ and $x\dotp s=0$, apply $P$: since $Ps=s$, $Px=0$ and
+$P(Ax-\rho x)=Ax-\rho x$, we get $P(As)-\rho s=-(Ax-\rho x)$, that is
+$\Hess f(x)[s]=-\grad f(x)$, with $s$ tangent.
+
+\emph{The Newton step gives a solution.} Conversely, let $s$ be the
+Newton step and $\mu=-x\dotp As$. The vector
+$(A-\rho I)s+\mu x+(Ax-\rho x)$ has tangent part
+$P(As)-\rho s+(Ax-\rho x)=0$ and normal component
+$x\dotp As+\mu+x\dotp(Ax-\rho x)=0+0$; so it vanishes.
+
+\emph{Uniqueness.} If $(s,\mu)$ solves the homogeneous system, the first
+part shows $\Hess f(x)[s]=0$ with $s$ tangent, so $s=0$; then $\mu x=0$
+and $\mu=0$. The square matrix of the system is therefore invertible.
+
+% ---------------------------------------------------------------------
+\solution{optimisation:exr:cayley}
+\emph{The tangent and normal spaces.} $T_Q\SO(n)=\{Q\Omega:\Omega\tp=
+-\Omega\}$, and $\{QS:S\tp=S\}$ is orthogonal to it
+($\tr((Q\Omega)\tp QS)=\tr(\Omega\tp S)=0$, skew against symmetric);
+the dimensions add up to $n^2$, so it is the normal space.
+
+\emph{The values lie in $\SO(n)$.} $\exp(\Omega)\in\SO(n)$ for skew
+$\Omega$ (Chapter~\ref*{book-ch:lie-groups}). The eigenvalues of a skew matrix
+are
+imaginary, so $I-\frac12\Omega$ is invertible; write
+$C=(I-\frac12\Omega)^{-1}(I+\frac12\Omega)$. All the factors are
+functions of $\Omega$ and commute, and $(I\pm\frac12\Omega)\tp=
+I\mp\frac12\Omega$, so
+$C\tp C=(I-\tfrac12\Omega)(I+\tfrac12\Omega)^{-1}(I-\tfrac12\Omega)^{-1}
+(I+\tfrac12\Omega)=I$, and
+$\det C=\det(I+\frac12\Omega)/\det(I-\frac12\Omega)=1$, since
+$I-\frac12\Omega$ is the transpose of $I+\frac12\Omega$.
+
+\emph{Expansions.} $\exp(t\Omega)=I+t\Omega+\frac{t^2}2\Omega^2+O(t^3)$,
+and $(I-\frac t2\Omega)^{-1}=I+\frac t2\Omega+\frac{t^2}4\Omega^2+
+O(t^3)$, so $\mathrm{cay}(t\Omega)=I+t\Omega+\frac{t^2}2\Omega^2+
+O(t^3)$. Both maps are smooth with $R_Q(0)=Q$ and velocity $Q\Omega$ at
+$t=0$: they are retractions.
+
+\emph{Second order.} The curve $c(t)=Q\exp(t\Omega)$ has
+$c''(t)=Q\Omega^2\exp(t\Omega)=c(t)\Omega^2$ (as $\Omega$ commutes with
+$\exp(t\Omega)$), and $\Omega^2$ is symmetric, so $c''$ is normal: $c$
+is a geodesic (Proposition~\ref*{book-geodesics:prop:submanifold}), and the
+exponential
+retraction is second order. For the Cayley curve, $c''(0)=Q\Omega^2$ by
+the expansion, which is normal, so $D_tc'(0)=P(c''(0))=0$.
+
+% ---------------------------------------------------------------------
+\solution{optimisation:exr:frechet}
+\emph{In $\R^n$.} $F(x)=\frac1{2N}\sum\norm{x-x_i}^2$ has gradient
+$x-\bar x$, $\bar x=\frac1N\sum x_i$, and is strictly convex: its unique
+minimiser is $\bar x$.
+
+\emph{Two points on the circle.} Put the points at angles $0$ and
+$\alpha$, and let $d_1,d_2$ be the distances from $\theta$ to them. By
+the triangle inequality $d_1+d_2\ge\alpha$, so
+\[
+  F(\theta)=\tfrac14(d_1^2+d_2^2)\ge\tfrac18(d_1+d_2)^2\ge\tfrac18
+  \alpha^2 ,
+\]
+with equality iff $d_1=d_2=\alpha/2$. The points at distance $\alpha/2$
+from $0$ are $\pm\alpha/2$; the distance from $-\alpha/2$ to $\alpha$ is
+$\min(3\alpha/2,2\pi-3\alpha/2)$, which equals $\alpha/2$ only if
+$\alpha=\pi$. So for $\alpha<\pi$ the unique Fr\'echet mean is the
+midpoint $\alpha/2$ of the short arc.
+
+\emph{Antipodal points.} For the points $0$ and $\pi$, every $\theta$
+lies on a half-circle between them, so $d_1+d_2=\pi$, and
+$F=\frac14(d_1^2+(\pi-d_1)^2)$ is minimal for $d_1=\pi/2$: the two
+means are $\pm\pi/2$.
+
+\emph{The poles of $S^2$.} For $x$ at height $z$,
+$\dist(x,N)=\arccos z$ and $\dist(x,S)=\arccos(-z)=\pi-\arccos z$. As
+above, $F$ is minimal iff both distances are $\pi/2$, that is $z=0$:
+every point of the equator is a Fr\'echet mean.
+
+% ---------------------------------------------------------------------
+\solution{optimisation:exr:brockett}
+Let $u_1,\dots,u_n$ be unit eigenvectors.
+
+\emph{Critical points.} By
+Example~\ref*{book-optimisation:ex:brockett}, the lift of the gradient
+is $-2(I-YY\tp)AY$. It vanishes iff $AY=Y(Y\tp AY)$, that is, iff
+$A$ maps the column space into itself. Since $A$ restricted to an
+invariant subspace is symmetric, the subspace has an orthonormal basis
+of eigenvectors of $A$; the eigenvalues being distinct, the invariant
+subspaces of dimension $k$ are the spans $U_I$ of $u_i$, $i\in I$, with
+$\abs I=k$, and $f(U_I)=-\sum_{i\in I}\lambda_i$.
+
+\emph{The minimiser.} $\Gr(k,n)$ is compact, so $f$ has a global
+minimiser, which is critical. Among the critical values,
+$-\sum_{i\in I}\lambda_i$ is smallest exactly for $I=\{1,\dots,k\}$.
+
+\emph{The other critical points.} If $I\neq\{1,\dots,k\}$, some
+$j\le k$ is not in $I$ and some $i\in I$ has $i>k$, so $\lambda_j>
+\lambda_i$. Replace $u_i$ by $\cos t\,u_i+\sin t\,u_j$ in the basis of
+$U_I$; this keeps it orthonormal and gives a curve $Y(t)$ through
+$U_I$, with
+\[
+  f(Y(t))=f(U_I)+\lambda_i-(\cos^2t\,\lambda_i+\sin^2t\,\lambda_j)
+  =f(U_I)-\sin^2t\,(\lambda_j-\lambda_i)<f(U_I)
+\]
+for small $t\neq0$. So $U_I$ is not a local minimiser.
+
+% ---------------------------------------------------------------------
+\solution{optimisation:exr:fixed-rank}
+\emph{Projection.} $P_X(Z)=Z-P_U^\perp ZP_V^\perp$. Then
+$P_U^\perp(P_XZ)P_V^\perp=P_U^\perp ZP_V^\perp-P_U^\perp ZP_V^\perp=0$
+(the projectors are idempotent), so $P_X(P_XZ)=P_XZ$. And
+$\inner{P_U^\perp ZP_V^\perp}W=\tr(P_V^\perp Z\tp P_U^\perp W)=
+\tr(Z\tp P_U^\perp WP_V^\perp)=\inner Z{P_U^\perp WP_V^\perp}$, so
+$\inner{P_XZ}W=\inner Z{P_XW}$.
+
+\emph{Gradient.} $P_\Omega$ is the orthogonal projection onto the
+matrices supported in $\Omega$, so $\bar f(X)=\frac12\norm{P_\Omega
+(X-A)}^2$ has derivative $\xi\mapsto\inner{P_\Omega(X-A)}{P_\Omega\xi}
+=\inner{P_\Omega(X-A)}\xi$: the Euclidean gradient is $S=P_\Omega(X-A)$.
+By Proposition~\ref*{book-optimisation:prop:gradient},
+$\grad f(X)=P_X(S)$.
+
+\emph{Factored form.} Split $P_X(S)=P_USP_V+P_USP_V^\perp+P_U^\perp
+SP_V$. With $M=U\tp SV$, $U_p=P_U^\perp SV=SV-UM$ and
+$V_p=P_V^\perp S\tp U=S\tp U-VM\tp$,
+\[
+  \grad f(X)=UMV\tp+U_pV\tp+UV_p\tp ,
+\]
+and $U\tp U_p=0$, $V\tp V_p=0$. Only the thin products $SV$
+($m\times r$) and $S\tp U$ ($n\times r$) involve $S$; with $S$ sparse,
+they cost $O(\abs\Omega r)$.
+
+% ---------------------------------------------------------------------
+\solution{optimisation:exr:convexity}
+\emph{Geodesics.} The map $x\mapsto u=\log x$ is an isometry from
+$((0,\infty),\de x^2/x^2)$ to $(\R,\de u^2)$, since $\de u=\de x/x$.
+The geodesics of $\R$ are $u=u_0+ct$, so those of $(0,\infty)$ are
+$x(t)=x_0e^{ct}$.
+
+\emph{Convexity.} Along a geodesic, $x(t)=x_0e^{ct}$ and
+$x(t)^{-1}=x_0^{-1}e^{-ct}$ are convex functions of $t$, and
+$\log x(t)=\log x_0+ct$ is affine. So $x$ and $x^{-1}$ are geodesically
+convex and $\log x$ is geodesically linear.
+
+\emph{The square root.} $(\sqrt x)''=-\frac14x^{-3/2}<0$: it is concave,
+not convex, in the Euclidean sense. Along a geodesic,
+$\sqrt{x(t)}=\sqrt{x_0}\,e^{ct/2}$ is convex: it is geodesically convex.
+Convexity depends on the metric.
