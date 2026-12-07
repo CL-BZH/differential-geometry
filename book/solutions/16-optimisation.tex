@@ -2,30 +2,6 @@
 \solchapter{ch:optimisation}{Optimisation on Manifolds}
 
 % ---------------------------------------------------------------------
-\solution{optimisation:exr:coordinates}
-\emph{Christoffel symbols.} In normal coordinates centred at $x$, the
-geodesic with initial velocity $v$ is $t\mapsto tv$
-(Definition~\ref*{book-geodesics:def:normal}), so its coordinates satisfy
-$\ddot x^k=0$. The geodesic equation
-$\ddot x^k+\Gamma^k_{ij}\dot x^i\dot x^j=0$ at $t=0$ gives
-$\Gamma^k_{ij}(x)v^iv^j=0$ for every $v$. Since $\Gamma^k_{ij}$ is
-symmetric in $i,j$, polarisation ($v=e_i+e_j$) gives $\Gamma^k_{ij}(x)
-=0$.
-
-\emph{The Hessian.} By Proposition~\ref*{book-optimisation:prop:hessian}(iii),
-$\inner{\Hess f(x)[\partial_i]}{\partial_j}=\partial_i\partial_jf(x)$,
-and $g_{ij}(x)=\delta_{ij}$ in normal coordinates
-(Proposition~\ref*{book-geodesics:prop:normal}), so the matrix of
-$\Hess f(x)$ in the orthonormal basis $(\partial_i)$ is the Euclidean
-Hessian of $\hat f=f\circ\varphi^{-1}$ at $0$.
-
-\emph{Strict minimum.} If $\grad f(x)=0$ and $\Hess f(x)\succ0$, then
-$\hat f$ has zero gradient and positive definite Hessian at $0$. By
-Taylor's formula, $\hat f(y)\ge\hat f(0)+\frac m4\abs y^2$ near $0$,
-with $m>0$ the smallest eigenvalue of the Hessian, so $0$ is a strict
-local minimiser of $\hat f$ and $x$ one of $f$.
-
-% ---------------------------------------------------------------------
 \solution{optimisation:exr:newton-sphere}
 Let $\rho=x\tp Ax$ and $P=I-xx\tp$. Recall that
 $\Hess f(x)[s]=2(P(As)-\rho s)$ and $\grad f(x)=2(Ax-\rho x)$, a

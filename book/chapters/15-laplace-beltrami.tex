@@ -79,12 +79,17 @@ holds with densities, but we keep orientations for simplicity.
 \begin{definition}[Divergence]
 \label{laplacian:def:divergence}
 The \emph{divergence} of a vector field $X$ is the function
-$\divg X$ with $\Lie_X\dd V=(\divg X)\dd V$. Equivalently, by Cartan's
-formula, $\de(\intp X\dd V)=(\divg X)\dd V$.
+$\divg X$ with $\Lie_X\dd V=(\divg X)\dd V$.
 \end{definition}
 
-The two descriptions agree because $\de\dd V=0$ and
-$\Lie_X=\de\intp X+\intp X\de$ (\cref{forms:thm:cartan}). The first says
+This defines a unique smooth function: $\Lie_X\dd V$ is a smooth
+$n$-form, and $\dd V$ is a nowhere vanishing $n$-form, so every $n$-form
+is $h\dd V$ for a unique function $h$ (compare the values on a positive
+orthonormal basis), smooth because in a chart $h$ is a quotient of
+smooth functions with non-vanishing denominator. Equivalently, by
+Cartan's formula, $\de(\intp X\dd V)=(\divg X)\dd V$, since $\de\dd V=0$
+and $\Lie_X=\de\intp X+\intp X\de$ (\cref{forms:thm:cartan}). The first
+description says
 that $\divg X$ is the rate at which the flow of $X$ dilates volumes
 (\cref{vector-fields:exr:liouville}, \cref{forms:ex:divergence}).
 
@@ -108,9 +113,14 @@ $\inner{\grad f}X=X^i\partial_if$.
 
 \begin{theorem}[Divergence theorem]
 \label{laplacian:thm:divergence}
-Let $M$ be a compact oriented Riemannian manifold with boundary, $N$ the
-outward unit normal along $\partial M$, and $\dd A$ the volume form of
-$\partial M$ with the induced metric and the boundary orientation. Then
+Let $M$ be a compact oriented Riemannian manifold with boundary,
+$\iota:\partial M\to M$ the inclusion, and $\dd A$ the volume form of
+$\partial M$ with the induced metric and the boundary orientation. At
+$p\in\partial M$, let $N(p)$ be the \emph{outward unit normal}: the
+orthogonal complement of $T_p\partial M$ in $T_pM$ is a line, whose
+non-zero vectors are not tangent to $\partial M$, hence (in a boundary
+chart) have a non-zero last component; exactly one of its two unit
+vectors is outward (\cref{integration:def:boundary-orientation}). Then
 \[
   \int_M\divg X\dd V=\int_{\partial M}\inner XN\dd A .
 \]
@@ -119,7 +129,7 @@ In particular $\int_M\divg X\dd V=0$ if $\partial M=\emptyset$.
 
 \begin{proof}
 \emph{Step 1: Stokes.} $\int_M\divg X\dd V=\int_M\de(\intp X\dd V)=
-\int_{\partial M}\iota^*(\intp X\dd V)$.
+\int_{\partial M}\iota^*(\intp X\dd V)$ (\cref{integration:thm:stokes}).
 
 \emph{Step 2: on the boundary.} At $p\in\partial M$, write
 $X=\inner XNN+X^\top$ with $X^\top$ tangent to $\partial M$. For
@@ -139,15 +149,16 @@ $\dd V(N,v_1,\dots)=1$. Hence $\iota^*(\intp X\dd V)=\inner XN\dd A$.
 
 \begin{definition}[Laplace--Beltrami operator]
 \label{laplacian:def:laplacian}
-$\Delta f=\divg(\grad f)$. In coordinates,
-\[
-  \Delta f=\frac1{\sqrt g}\,\partial_i\bigl(\sqrt g\,g^{ij}\partial_jf
-  \bigr) .
-\]
+The \emph{Laplace--Beltrami operator} is $\Delta f=\divg(\grad f)$.
 \end{definition}
 
-The coordinate formula combines \cref{riemannian:def:gradient} and
-\cref{laplacian:prop:divergence}. For the Euclidean metric it is
+In coordinates, combining \cref{riemannian:def:gradient} ($\grad f$ has
+components $g^{ij}\partial_jf$) and \cref{laplacian:prop:divergence},
+\begin{equation}
+\label{laplacian:eq:coordinates}
+  \Delta f=\frac1{\sqrt g}\,\partial_i\bigl(\sqrt g\,g^{ij}\partial_jf
+  \bigr) .
+\end{equation} For the Euclidean metric it is
 $\sum_i\partial_i^2f$. With this sign convention $\Delta$ is a
 \emph{negative} operator (\cref{laplacian:prop:green}); many authors,
 and most of machine learning, use $-\Delta$ instead, a positive
@@ -205,10 +216,14 @@ compact manifold without boundary they are constant.
 boundary, the eigenvalue problem $-\Delta\phi=\lambda\phi$ has a
 sequence of eigenvalues $0=\lambda_0<\lambda_1\le\lambda_2\le\dots\to
 \infty$ with smooth eigenfunctions forming an orthonormal basis of
-$L^2(M)$; we quote this spectral theorem (it is the compact self-adjoint
-operator theory of \emph{Functional Analysis} applied to the inverse of
-$-\Delta+1$). By Green's identity, $\lambda\ge0$, and $\lambda=0$ only
-for constants.
+$L^2(M)$. We quote this spectral theorem (Rosenberg, \emph{The Laplacian
+on a Riemannian Manifold}, Chapter~1). Its proof has three ingredients
+beyond this book: $-\Delta+1$ has an inverse on $L^2(M)$, defined
+through the Dirichlet energy on a Sobolev space; this inverse is compact
+(Rellich's theorem); and eigenfunctions are smooth (elliptic
+regularity). The spectral theorem for compact self-adjoint operators of
+\emph{Functional Analysis} then gives the basis. By Green's identity,
+$\lambda\ge0$, and $\lambda=0$ only for constants.
 
 \begin{example}[Spectra]
 \label{laplacian:ex:spectra}
@@ -219,12 +234,16 @@ for constants.
         $\lambda=k^2$: Fourier series.
   \item On the flat torus $\R^n/2\pi\Z^n$, $e^{ik\dotp x}$ with
         $\lambda=\norm k^2$, $k\in\Z^n$.
-  \item On the unit sphere $S^2$, the eigenvalues are $l(l+1)$,
-        $l=0,1,2,\dots$, with multiplicity $2l+1$; the eigenfunctions are
-        the \emph{spherical harmonics}, the restrictions of homogeneous
-        harmonic polynomials of degree $l$ on $\R^3$. For $l=1$ they are
-        $x,y,z$ (\cref{laplacian:ex:polar}(ii) and
-        \cref{laplacian:exr:sphere}).
+  \item On the unit sphere $S^2$, the restriction of a homogeneous
+        harmonic polynomial of degree $l$ on $\R^3$ (a \emph{spherical
+        harmonic}) is an eigenfunction with $\lambda=l(l+1)$, and these
+        restrictions span a space of dimension $2l+1$. For $l=1$ they
+        are $x,y,z$ (\cref{laplacian:ex:polar}(ii) and
+        \cref{laplacian:exr:sphere}). That there are no other
+        eigenvalues, so that the multiplicity of $l(l+1)$ is exactly
+        $2l+1$, follows from the density of polynomials in $L^2(S^2)$;
+        we quote it (Axler, Bourdon and Ramey, \emph{Harmonic Function
+        Theory}, Chapter~5).
 \end{enumerate}
 \end{example}
 
@@ -234,30 +253,39 @@ for constants.
 % =====================================================================
 
 \paragraph{Graphs.} Let $G$ be a graph with vertices $1,\dots,N$ and
-symmetric weights $w_{ij}\ge0$ ($w_{ij}>0$ if $i$ and $j$ are joined).
-The \emph{graph Laplacian} is $L=D-W$, with $D=\diag(d_i)$,
-$d_i=\sum_jw_{ij}$. For a function $f$ on the vertices,
+symmetric weights $w_{ij}\ge0$, with $w_{ij}>0$ exactly when $i$ and
+$j$ are joined by an edge. The \emph{graph Laplacian} is $L=D-W$, with
+$D=\diag(d_i)$, $d_i=\sum_jw_{ij}$. For a function $f$ on the vertices,
 \[
-  f\tp Lf=\tfrac12\sum_{i,j}w_{ij}(f_i-f_j)^2 ,
+  f\tp Lf=\sum_id_if_i^2-\sum_{i,j}w_{ij}f_if_j=\tfrac12\sum_{i,j}
+  w_{ij}(f_i^2+f_j^2-2f_if_j)=\tfrac12\sum_{i,j}w_{ij}(f_i-f_j)^2 ,
 \]
-a discrete Dirichlet energy, so $L$ is symmetric positive
-semidefinite, and $Lf=0$ exactly for the functions constant on each
-connected component (\cref{laplacian:exr:graph}). It is the discrete
-analogue of $-\Delta$. In the language of forms on graphs
-(\cref{ch:forms}), $L=\de\tp\Lambda\,\de$, where $\de$ is the incidence
-matrix (one row per edge, oriented arbitrarily) and $\Lambda$ the
-diagonal matrix of the edge weights: $f\tp Lf=\norm{\de f}_\Lambda^2$,
-just as $-\int f\Delta f=\int\norm{\de f}^2$.
+using $\sum_{i,j}w_{ij}f_i^2=\sum_{i,j}w_{ij}f_j^2=\sum_id_if_i^2$. This
+discrete Dirichlet energy is $\ge0$, so $L$ is symmetric positive
+semidefinite. For such a matrix $Lf=0$ if and only if $f\tp Lf=0$
+(write $L=B\tp B$; then $f\tp Lf=\norm{Bf}^2$), that is, $f_i=f_j$
+whenever $i$ and $j$ are joined: the kernel consists of the functions
+constant on each connected component. $L$ is the discrete analogue of
+$-\Delta$. In the language of forms on graphs (\cref{ch:forms}), let
+$\de$ be the incidence matrix, with one row per edge $e$ from $i$ to $j$
+(oriented arbitrarily), so that $(\de f)_e=f_j-f_i$, and $\Lambda$ the
+diagonal matrix of the edge weights. Then $f\tp\de\tp\Lambda\,\de f=
+\sum_ew_e(f_j-f_i)^2=f\tp Lf$, each edge appearing twice in the double
+sum above; two symmetric matrices with the same quadratic form are
+equal, so $L=\de\tp\Lambda\,\de$, just as $-\int f\Delta f=\int\norm
+{\de f}^2$.
 
 \paragraph{Meshes.} A surface is approximated by a triangle mesh, and a
-function by its values $f_i$ at the vertices, extended linearly on each
-triangle. The Dirichlet energy of this piecewise linear function gives
+function by its values $f_i$ at the vertices, extended to each triangle
+as the affine function taking these values at the vertices. The Dirichlet energy
+of this piecewise linear function gives
 the discrete Laplacian.
 
 \begin{proposition}[Cotangent formula]
 \label{laplacian:prop:cotangent}
-For a piecewise linear function on a triangle $T$ with vertices
-$p_1,p_2,p_3$ and angles $\alpha_1,\alpha_2,\alpha_3$ at them,
+Let $T$ be a triangle of the plane with vertices $p_1,p_2,p_3$ and
+angles $\alpha_1,\alpha_2,\alpha_3$ at them, and $f$ the affine function
+on $T$ with $f(p_i)=f_i$. Then
 \[
   \int_T\norm{\grad f}^2\dd A=\frac12\sum_{k=1}^3\cot\alpha_k\,
   (f_i-f_j)^2 ,
@@ -266,33 +294,41 @@ where for each $k$, $\{i,j\}$ is the edge opposite to $p_k$.
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: the gradient of a hat function.} Let $\phi_1$ be the
-linear function on $T$ with $\phi_1(p_1)=1$, $\phi_1(p_2)=\phi_1(p_3)=0$.
-Its gradient is orthogonal to the edge $p_2p_3$, of length $1/h_1$
-where $h_1$ is the height from $p_1$, pointing to $p_1$. So
-$\int_T\norm{\grad\phi_1}^2=A/h_1^2$, with $A$ the area.
+\emph{Step 1: the gradient of a hat function.} Let $\phi_i$ be the
+affine function on $T$ with $\phi_i(p_i)=1$ and $\phi_i=0$ at the other
+two vertices. Its gradient is a constant vector. As $\phi_1$ is constant
+on the edge $p_2p_3$, $\grad\phi_1$ is orthogonal to it: $\grad\phi_1=
+c\,n_1$, with $n_1$ the unit normal to $p_2p_3$ pointing towards $p_1$.
+Along a segment of direction $n_1$ from the edge to $p_1$, of length the
+height $h_1$, $\phi_1$ increases from $0$ to $1$, so $c=1/h_1$. Likewise
+$\grad\phi_i=n_i/h_i$.
 
-\emph{Step 2: inner products of gradients.} For $i\neq j$, say $1,2$,
-$\grad\phi_1$ and $\grad\phi_2$ are orthogonal to the edges $p_2p_3$
-and $p_1p_3$, which meet at $p_3$ with angle $\alpha_3$; the gradients
-make the angle $\pi-\alpha_3$. So $\inner{\grad\phi_1}{\grad\phi_2}
-=-\cos\alpha_3/(h_1h_2)$. With $A=\frac12\ell_{23}h_1=\frac12\ell_{13}
-h_2$ and $A=\frac12\ell_{13}\ell_{23}\sin\alpha_3$, this gives
-$A\inner{\grad\phi_1}{\grad\phi_2}=-\frac12\cot\alpha_3$.
+\emph{Step 2: inner products of gradients.} Take $i,j=1,2$; the other
+pairs are the same up to renaming. Choose coordinates with $p_3=0$,
+$p_2$ on the positive $x$-axis and $p_1=\ell_{13}(\cos\alpha_3,
+\sin\alpha_3)$, where $\ell_{ij}$ is the length of the edge $p_ip_j$.
+Then $n_1=(0,1)$, the normal to the $x$-axis towards $p_1$, and
+$n_2=(\sin\alpha_3,-\cos\alpha_3)$, the normal to the line $\R p_1$
+towards $p_2$ (its inner product with $p_2$ is positive). So
+$\inner{n_1}{n_2}=-\cos\alpha_3$. With $A$ the area, $A=\frac12
+\ell_{23}h_1=\frac12\ell_{13}h_2=\frac12\ell_{13}\ell_{23}\sin\alpha_3$,
+hence
+\[
+  \int_T\inner{\grad\phi_1}{\grad\phi_2}=A\,\frac{-\cos\alpha_3}{h_1h_2}
+  =-\frac{\cos\alpha_3\,\ell_{13}\ell_{23}}{4A}=-\frac12\cot\alpha_3 .
+\]
 
-\emph{Step 3: assemble.} $f=\sum_if_i\phi_i$ and $\sum_i\phi_i=1$, so
-$\sum_i\grad\phi_i=0$, and therefore
+\emph{Step 3: assemble.} Write $c_{ij}=\int_T\inner{\grad\phi_i}{\grad
+\phi_j}$. Since $\sum_i\phi_i=1$, $\sum_j\grad\phi_j=0$, so
+$c_{ii}=-\sum_{j\neq i}c_{ij}$. With $f=\sum_if_i\phi_i$,
 \[
-  \int_T\norm{\grad\phi_i}^2=-\sum_{j\neq i}\int_T\inner{\grad
-  \phi_i}{\grad\phi_j} .
+  \int_T\norm{\grad f}^2=\sum_{i,j}c_{ij}f_if_j=\sum_{i\neq j}c_{ij}
+  (f_if_j-f_i^2)=-\tfrac12\sum_{i\neq j}c_{ij}(f_i-f_j)^2
+  =-\sum_{i<j}c_{ij}(f_i-f_j)^2 ,
 \]
-Hence
-\[
-  \int_T\norm{\grad f}^2=\sum_{i,j}f_if_j\int_T\inner{\grad\phi_i}
-  {\grad\phi_j}=-\sum_{i<j}(f_i-f_j)^2\int_T\inner{\grad\phi_i}
-  {\grad\phi_j},
-\]
-and by Step~2 each term is $\frac12\cot\alpha_k(f_i-f_j)^2$.
+where the third equality symmetrises in $i,j$ ($c_{ij}=c_{ji}$). By
+Step~2, $-c_{ij}=\frac12\cot\alpha_k$ for the vertex $p_k$ opposite to
+the edge $ij$.
 \end{proof}
 
 Summing over the triangles of a mesh, the Dirichlet energy is
@@ -302,7 +338,16 @@ $f\tp Lf$ with the \emph{cotangent Laplacian}
   \text{ joined}),\qquad L_{ii}=-\sum_{j\neq i}L_{ij},
 \]
 where $\alpha_{ij},\beta_{ij}$ are the two angles opposite to the edge
-$ij$: a graph Laplacian whose weights come from the geometry. The
+$ij$ (on a closed mesh every edge has two; a boundary edge has one, and
+only its term appears). It has the form of a graph Laplacian with
+weights $w_{ij}=\frac12(\cot\alpha_{ij}+\cot\beta_{ij})$ that come from
+the geometry; but these weights are negative when
+$\alpha_{ij}+\beta_{ij}>\pi$, as $\cot\alpha+\cot\beta=\sin(\alpha+
+\beta)/(\sin\alpha\sin\beta)$ (for instance when both angles are
+obtuse), so the
+results above for graphs with non-negative weights do not all carry
+over. The quadratic form $f\tp Lf$, a Dirichlet energy, is still
+$\ge0$. The
 eigenvalue problem $Lf=\lambda Mf$, with $M$ the diagonal \emph{mass
 matrix} of vertex areas (a third of the areas of the adjacent
 triangles), approximates $-\Delta\phi=\lambda\phi$
@@ -402,12 +447,11 @@ eigenfunctions of degree $1$ and $2$?
 $\Delta=\partial_r^2+\frac nr\partial_r+\frac1{r^2}\Delta_{S^n}$.}
 \end{exercise}
 
-\begin{exercise}[Graph Laplacians]
+\begin{exercise}[The cycle graph]
 \label{laplacian:exr:graph}
-Prove that $f\tp Lf=\frac12\sum_{i,j}w_{ij}(f_i-f_j)^2$, and that the
-kernel of $L$ is spanned by the indicator functions of the connected
-components. For the cycle graph with $N$ vertices and unit weights,
-find the eigenvalues of $L$ and compare with those of the circle.
+For the cycle graph with $N$ vertices and unit weights, find the
+eigenvalues of the graph Laplacian $L$ and compare with those of the
+circle.
 \end{exercise}
 
 \begin{exercise}[Divergence of a Killing field]

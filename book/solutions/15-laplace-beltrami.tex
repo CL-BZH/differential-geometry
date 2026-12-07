@@ -65,19 +65,7 @@ of Figure~\ref*{book-laplacian:fig:sphere}.
 
 % ---------------------------------------------------------------------
 \solution{laplacian:exr:graph}
-\emph{The quadratic form.} $f\tp Lf=\sum_id_if_i^2-\sum_{i,j}w_{ij}
-f_if_j=\sum_{i,j}w_{ij}f_i^2-\sum_{i,j}w_{ij}f_if_j$. By symmetry of
-$w$, $\sum_{i,j}w_{ij}f_i^2=\frac12\sum_{i,j}w_{ij}(f_i^2+f_j^2)$, so
-$f\tp Lf=\frac12\sum_{i,j}w_{ij}(f_i-f_j)^2\ge0$.
-
-\emph{The kernel.} $L$ is symmetric positive semidefinite, so $Lf=0$
-iff $f\tp Lf=0$ (write $L=B\tp B$; then $f\tp Lf=\norm{Bf}^2$, and
-$Bf=0$ implies $Lf=0$). And $f\tp Lf=0$ iff $f_i=f_j$ whenever
-$w_{ij}>0$, that is, iff $f$ is constant along edges, hence on each
-connected component. The indicator functions of the components are a
-basis of this space.
-
-\emph{The cycle.} With unit weights, $(Lf)_j=2f_j-f_{j-1}-f_{j+1}$
+With unit weights, $(Lf)_j=2f_j-f_{j-1}-f_{j+1}$
 (indices mod $N$). For $f_j=e^{2\pi\mathrm ikj/N}$,
 $Lf=(2-2\cos\frac{2\pi k}N)f=4\sin^2\frac{\pi k}N\,f$,
 $k=0,\dots,N-1$. Place the vertices on the circle of length $2\pi$ with

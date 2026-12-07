@@ -64,8 +64,8 @@ through $x$ at $t=0$ with velocity $v$.
 This is \acml{Definition~14.9}. The exponential map is a retraction:
 $\Exp_x(tv)=\gamma_v(t)$ has velocity $v$ at $0$, and $\Exp$ is smooth
 on an open set containing the zero section (\cref{geodesics:def:exp}).
-On a submanifold $M\subset\R^N$, $R_x(v)=\rho(x+v)$ is a retraction
-whenever $\rho$ is a smooth map from a neighbourhood of $M$ onto $M$
+On a submanifold $M\subset\R^N$, $R_x(v)=\varrho(x+v)$ is a retraction
+whenever $\varrho$ is a smooth map from a neighbourhood of $M$ onto $M$
 that fixes $M$ (\acml{Proposition~14.10}): on the sphere,
 $R_x(v)=(x+v)/\norm{x+v}$; on $\St(n,k)$, the $Q$ factor of a QR
 decomposition, or the polar factor. \emph{Riemannian gradient descent}
@@ -139,8 +139,7 @@ $\Hess f(x):T_xM\to T_xM$, $\Hess f(x)[v]=\nabla_v\grad f$.
 
 \begin{proof}
 \emph{(ii) first.} $(f\circ c)'(t)=\inner{\grad f(c(t))}{c'(t)}$. By
-compatibility of $\nabla$ with the metric
-(\cref{riemannian:def:compatible}), along $c$,
+the product rule along curves (\cref{riemannian:prop:product-along}),
 \[
   (f\circ c)''(t)=\inner{D_t(\grad f\circ c)}{c'}+\inner{\grad f}
   {D_tc'} ,
@@ -164,11 +163,17 @@ every curve.
 \end{proof}
 
 So (iv) is the Hessian of \acml{Proposition~14.18}, and a local
-minimiser $x$ has $\Hess f(x)\succeq0$ (apply (ii) along geodesics). A
-critical point with $\Hess f(x)\succ0$ is a strict local minimiser: by
-(ii), $f\circ\gamma_v$ has a strict minimum at $0$ for every $v\neq0$,
-and normal coordinates turn this into the Euclidean second-order test
-(\cref{optimisation:exr:coordinates}). Away from critical points the
+minimiser $x$ has $\Hess f(x)\succeq0$ (apply (ii) along geodesics).
+Conversely, a critical point with $\Hess f(x)\succ0$ is a strict local
+minimiser. Indeed, in normal coordinates centred at $x$, $g_{ij}(x)=
+\delta_{ij}$ and $\Gamma^k_{ij}(x)=0$ (\cref{geodesics:prop:normal}),
+so by (iii) the matrix of $\Hess f(x)$ in the orthonormal basis
+$(\partial_i)$ is the Euclidean Hessian $(\partial_i\partial_j\hat f(0))$
+of $\hat f$, the expression of $f$ in these coordinates. So $\hat f$ has
+zero gradient and positive definite Hessian at $0$; by Taylor's formula
+$\hat f(y)\ge\hat f(0)+\frac m4\abs y^2$ near $0$, with $m>0$ the
+smallest eigenvalue of the Hessian, so $0$ is a strict local minimiser
+of $\hat f$ and $x$ one of $f$. Away from critical points the
 connection matters: the second term of (ii) is the reason why the
 Hessian is not just ``the second derivative along any curve''.
 
@@ -204,9 +209,23 @@ The extra term $-(x\dotp\bar G)v$ is the curvature of the sphere
 seen by $f$. If $\bar G$ points outwards ($x\dotp\bar G>0$), $f$
 increases when one leaves the sphere outwards; staying on the sphere
 means bending inwards, which lowers $f$, and the Hessian is reduced
-accordingly. In general the extra term is the Weingarten map applied to
-the normal part of $\bar G$ (\cref{curvature:def:second}).
+accordingly.
 \end{intuition}
+
+For a general submanifold the extra term involves the second
+fundamental form of \cref{curvature:def:second}; we do not use it
+below. Write $\bar G=G+\bar G^\perp$, with $\bar G^\perp$ normal. For
+$w\in T_xM$, $\inner{\de G_x(v)}w=\inner{\bar H(x)v}w-\inner{\de(\bar
+G^\perp)_x(v)}w$, and for a normal field the last term is
+$\inner{\bar G^\perp}{\mathrm{II}(v,w)}$ (Step~3 of the proof of
+\cref{curvature:thm:gauss}). So
+\[
+  \inner{\Hess f(x)[v]}w=\inner{\bar H(x)v}w+\inner{\bar G^\perp(x)}
+  {\mathrm{II}(v,w)} .
+\]
+On the sphere $\mathrm{II}(v,w)=-\inner vwx$
+(\cref{curvature:ex:sphere}) and $\bar G^\perp=(x\dotp\bar G)x$, which
+gives back the term $-(x\dotp\bar G)\inner vw$.
 
 For the Rayleigh quotient, $\bar H=2A$ and $x\dotp\bar G=2\rho(x)$, so
 \[
@@ -282,6 +301,13 @@ $\abs{N(x)}\le C\abs x^2$ for $\abs x\le r$. Shrink $r$ so that
 $Cr\le\frac12$. Then $\abs x\le r$ implies $\abs{N(x)}\le\frac12
 \abs x\le r$: the ball is mapped into itself, the iterates stay in it,
 $\abs{x_k}\le2^{-k}\abs{x_0}\to0$, and $\abs{x_{k+1}}\le C\abs{x_k}^2$.
+
+\emph{Step 5: any chart.} If $\psi$ is the transition map to another
+chart around $x^*$, then $\psi$ and $\psi^{-1}$ are Lipschitz, with a
+constant $L$, on compact neighbourhoods of the points concerned (their
+derivatives are bounded there). So in the new coordinates
+$\abs{\psi(x_{k+1})-\psi(x^*)}\le L\abs{x_{k+1}-x^*}\le LC\abs{x_k-
+x^*}^2\le L^3C\abs{\psi(x_k)-\psi(x^*)}^2$.
 \end{proof}
 
 \begin{intuition}
@@ -313,8 +339,8 @@ whose first row, projected by $P_x$, is $P_x(As)-\rho s=-(Ax-\rho x)$
       xlabel={iteration $k$},ylabel={error},ymin=1e-17,ymax=10,
       xmin=-3,xmax=150,ytick={1e-15,1e-10,1e-5,1},
       title={\small sphere $S^5$ and $\Gr(2,8)$},
-      legend style={font=\scriptsize,draw=none,at={(0.98,0.98)},
-      anchor=north east}]
+      legend style={font=\scriptsize,draw=none,at={(0.98,0.03)},
+      anchor=south east}]
     \addplot[blue!70!black,thick] table[x=k,y=err]
       {figures/opt-sphere-rgd.dat};
     \addlegendentry{gradient, sphere}
@@ -338,7 +364,8 @@ whose first row, projected by $P_x$, is $P_x(As)-\rho s=-(Ax-\rho x)$
 \end{tikzpicture}
 \caption{Left: the error of Riemannian gradient descent (fixed step,
 linear convergence: a straight line on the logarithmic scale) for the
-Rayleigh quotient on $S^5$ (distance to the minimiser,
+Rayleigh quotient on $S^5$ (distance to the nearer of the two
+minimisers $\pm x^*$,
 \optrgdits\ iterations to reach $10^{-10}$) and for
 $-\tr(Y\tp AY)$ on $\Gr(2,8)$ (Grassmann distance to the dominant
 subspace, \optgrassits\ iterations), and of Newton's method on the
@@ -382,8 +409,9 @@ iff $c''(0)$ is normal (\cref{geodesics:prop:submanifold}).
 For $R_x(v)=(x+v)/\norm{x+v}$ and $x\dotp v=0$,
 $c(t)=(x+tv)(1+t^2\norm v^2)^{-1/2}=x+tv-\frac{t^2}2\norm v^2x+O(t^3)$.
 So $c''(0)=-\norm v^2x$ is normal: the projection retraction is second
-order. The same computation works for the projection retraction on any
-submanifold (Boumal, Proposition~5.55).
+order. More generally, the metric projection retraction is second order
+on every submanifold of $\R^N$, a result we quote (Boumal,
+Proposition~5.55).
 \end{example}
 
 % =====================================================================
@@ -418,11 +446,15 @@ tangent to a geodesic sphere $\{r=\text{const}\}$. By the Gauss lemma
 to the geodesic spheres. So $\inner{\partial_r}u=\de r(u)$ for $u$ in
 both directions, hence for all $u$: $\grad r=\partial_r$.
 
-\emph{Step 3: the gradient of $f$.} $\grad f=r\grad r=r\,\partial_r$.
+\emph{Step 3: the gradient of $f$.} At $x=p$, $f=\frac12\sum(x^i)^2$
+has zero differential, so $\grad f(p)=0=-w$ with $w=0$. Away from $p$,
+$\grad f=r\grad r=r\,\partial_r$.
 At $x$, $r\,\partial_r(x)$ is the velocity at time $r$ of the unit
 speed radial geodesic $\sigma$ from $p$ to $x$, times $r$. The reversed
-curve $t\mapsto\sigma(r(1-t))$ is a geodesic from $x$ to $p$
-(\cref{geodesics:prop:basic}) with initial velocity $w=-r\,\sigma'(r)
+curve $t\mapsto\sigma(r(1-t))$ is a geodesic from $x$ to $p$, being
+an affine reparametrisation of a geodesic (its velocity is
+$-r\sigma'$ and its acceleration $r^2D_t\sigma'=0$, as in
+\cref{geodesics:prop:basic}(iii)), with initial velocity $w=-r\,\sigma'(r)
 =-r\,\partial_r(x)$ and length $r$. So $\grad f(x)=-w$.
 
 \emph{Step 4: the logarithm.} If $B_\delta(x)$ is a normal ball with
@@ -443,7 +475,10 @@ A \emph{Fr\'echet mean} of $x_1,\dots,x_N\in M$ is a minimiser of
 $F(x)=\frac1{2N}\sum_i\dist(x,x_i)^2$.
 \end{definition}
 
-Where the logarithms are defined, $\grad F(x)=-\frac1N\sum_i\Log_x
+At a point $x$ where \cref{optimisation:prop:distance} applies to each
+$x_i$ (that is, $x$ lies in a normal ball around $x_i$, and $x_i$ in a
+normal ball around $x$ of radius larger than $\dist(x,x_i)$; on the unit
+sphere, $\dist(x,x_i)<\pi$ suffices), $\grad F(x)=-\frac1N\sum_i\Log_x
 (x_i)$, so a Fr\'echet mean is a point from which the data, seen through
 the logarithm, average to zero; and gradient descent with the
 exponential retraction and step $\eta$ is
@@ -453,8 +488,11 @@ exponential retraction and step $\eta$ is
 the iteration announced in \cref{ch:geodesics}. With $\eta=1$ it is the
 Euclidean average computed in the tangent space at the current point,
 mapped back to the manifold. In $\R^n$ it reaches the average in one
-step; on a curved manifold it converges at a linear rate that is fast
-when the data are concentrated (\cref{optimisation:fig:frechet}).
+step. On a curved manifold we observe a linear rate, fast when the data
+are concentrated (\cref{optimisation:fig:frechet}); Afsari, Tron and
+Vidal (\emph{On the convergence of gradient descent for finding the
+Riemannian center of mass}, 2013) prove convergence, and give rates,
+for data in a sufficiently small ball.
 
 \begin{figure}[ht]
 \centering
@@ -494,9 +532,12 @@ Karcher, 1977; for sharper
 radii, in terms of an upper bound of the sectional curvature and the
 injectivity radius, see Afsari, \emph{Riemannian $L^p$ center of mass},
 2011). The reason is \emph{geodesic convexity}: a function $f$ is
-geodesically convex on a set $S$ if $t\mapsto f(\gamma(t))$ is convex
-for every geodesic segment $\gamma$ in $S$, which for smooth $f$ means
-$\Hess f\succeq0$ on $S$ (\cref{optimisation:prop:hessian}(ii)). In a
+geodesically convex on an open set $S$ if $t\mapsto f(\gamma(t))$ is
+convex for every geodesic segment $\gamma$ in $S$. For smooth $f$ this
+means $\Hess f\succeq0$ on $S$: along a geodesic, $(f\circ\gamma)''=
+\inner{\Hess f\,[\gamma']}{\gamma'}$ (\cref{optimisation:prop:hessian}%
+(ii)), and conversely every $v\in T_xM$, $x\in S$, is the velocity of a
+short geodesic segment contained in the open set $S$. In a
 small ball, $\frac12\dist(\cdot,p)^2$ is geodesically strictly convex,
 and so is $F$; on complete simply connected manifolds of non-positive
 curvature (\emph{Hadamard manifolds}) this holds globally. Boumal,
@@ -517,8 +558,8 @@ representatives.
 \label{optimisation:def:submersion}
 Let $\pi:\bar M\to M$ be a surjective submersion of Riemannian
 manifolds. At $\bar x\in\bar M$, the \emph{vertical space} is
-$\mathcal V_{\bar x}=\Ker\de\pi_{\bar x}$, the tangent space of the
-fibre, and the \emph{horizontal space} $\mathcal H_{\bar x}$ is its
+$\mathcal V_{\bar x}=\Ker\de\pi_{\bar x}$, and the \emph{horizontal space}
+$\mathcal H_{\bar x}$ is its
 orthogonal complement. The map $\pi$ is a \emph{Riemannian submersion}
 if $\de\pi_{\bar x}:\mathcal H_{\bar x}\to T_{\pi(\bar x)}M$ is an
 isometry for every $\bar x$. For $v\in T_xM$ and $\bar x\in\pi^{-1}(x)$,
@@ -526,10 +567,13 @@ the \emph{horizontal lift} of $v$ at $\bar x$ is the unique
 $\bar v\in\mathcal H_{\bar x}$ with $\de\pi(\bar v)=v$.
 \end{definition}
 
-The restriction of $\de\pi_{\bar x}$ to $\mathcal H_{\bar x}$ is a
-linear bijection onto $T_xM$ (it is onto, and $\mathcal H_{\bar x}$ is
-a complement of its kernel), which is why the lift exists and is
-unique.
+The fibre $\pi^{-1}(x)$ is an embedded submanifold with tangent space
+$\mathcal V_{\bar x}$ at $\bar x$ (\cref{tangent:thm:embedded}(ii), every
+value of a submersion being regular): the vertical vectors are those
+along the fibre. The restriction of $\de\pi_{\bar x}$ to
+$\mathcal H_{\bar x}$ is a linear bijection onto $T_xM$ (it is onto,
+and $\mathcal H_{\bar x}$ is a complement of its kernel), which is why
+the lift exists and is unique.
 
 \begin{proposition}[Quotient metrics]
 \label{optimisation:prop:quotient-metric}
@@ -556,12 +600,20 @@ $\mathcal H_{a\cdot\bar x}$. And $\de\pi(\de\phi_a\bar v)=\de\pi(\bar
 v)=v$, so $\de\phi_a(\bar v)$ is the lift of $v$ at $a\cdot\bar x$;
 inner products of lifts are therefore the same at both points.
 
-\emph{Step 3: smoothness.} A submersion has smooth local sections
-(by the local form of submersions, \cref{tangent:thm:local-forms}): near $x$
-there is $\sigma$ with $\pi\circ\sigma=\id$. Let $\Pi^{\mathcal H}$ be
-the orthogonal projection onto the horizontal space, a smooth bundle map
-(the vertical spaces form a smooth subbundle, the kernel of a map of
-constant rank). Then $\Pi^{\mathcal H}\de\sigma(v)$ is horizontal and
+\emph{Step 3: smoothness.} Fix $\bar x_0$ over $x_0$. By the local form
+of submersions (\cref{tangent:thm:local-forms}(ii)) there are charts
+around $\bar x_0$ and $x_0$ in which $\pi(y^1,\dots,y^{\bar n})=(y^1,
+\dots,y^n)$. Two consequences. First, $\sigma(y^1,\dots,y^n)=(y^1,
+\dots,y^n,0,\dots,0)$ is a smooth local section: $\pi\circ\sigma=\id$
+near $x_0$. Second, the coordinate fields $\partial_{n+1},\dots,
+\partial_{\bar n}$ span the vertical spaces. Applying Gram--Schmidt (for
+the metric of $\bar M$) to $\partial_{n+1},\dots,\partial_{\bar n},
+\partial_1,\dots,\partial_n$ gives a smooth orthonormal frame $E_1,\dots,
+E_{\bar n}$ whose first $\bar n-n$ fields span $\mathcal V$ and whose
+last $n$ span $\mathcal H$. So the orthogonal projection onto the
+horizontal space, $\Pi^{\mathcal H}u=\sum_{j>\bar n-n}\inner u{E_j}E_j$,
+depends smoothly on the point and on $u$. Then $\Pi^{\mathcal H}\de\sigma(v)$ is
+horizontal and
 projects to $\de\pi(\de\sigma(v))-\de\pi(\text{vertical part})=v$, so it
 is the lift of $v$ at $\sigma(x)$, and it depends smoothly on $v$.
 Hence the coefficients of the metric are smooth.
@@ -620,10 +672,29 @@ $\Gr(k,n)$ thus reads, on representatives,
   Y\leftarrow\operatorname{orth}\bigl(Y+2\eta(I-YY\tp)AY\bigr),
 \]
 where $\operatorname{orth}$ returns an orthonormal basis of the column
-space (Gram--Schmidt): the retraction $[Y]\mapsto[Y+H]$ is well defined
-on $\Gr(k,n)$ because $[YQ+HQ]=[Y+H]$, and $HQ$ is the lift of the same
-vector at $YQ$ (Step~2 above). The minimisers are the dominant
-invariant subspaces (\cref{optimisation:exr:brockett}), and
+space (Gram--Schmidt). Here the retraction is $R_{[Y]}(v)=[Y+H]$, with
+$H$ the horizontal lift of $v$ at $Y$. Let us check that it is one.
+\begin{itemize}
+  \item \emph{Defined:} $Y\tp(Y+H)=I$ since $Y\tp H=0$, so $Y+H$ has
+        rank $k$ and $[Y+H]$, its column space, is a point of
+        $\Gr(k,n)$.
+  \item \emph{Independent of $Y$:} at $YQ$ the lift of $v$ is $HQ$
+        (Step~2 of the proof of
+        \cref{optimisation:prop:quotient-metric}), and $[YQ+HQ]=[Y+H]$.
+  \item \emph{Smooth:} the map $\tilde\pi$ sending a matrix of rank $k$
+        to its column space is smooth ($\pi\circ\operatorname{orth}$,
+        Gram--Schmidt being smooth), and near a point $R_{[Y]}(v)=
+        \tilde\pi(\sigma([Y])+H)$, with $\sigma$ a smooth local section
+        of $\pi$ and $H$ the lift of $v$ at $\sigma([Y])$, smooth in
+        $([Y],v)$ by Step~3 of the same proof.
+  \item \emph{Velocity:} $t\mapsto[Y+tH]$ is $\tilde\pi(Y+tH)$, with
+        velocity $\de\tilde\pi_Y(H)=\de\pi_Y(H)=v$ at $t=0$, as
+        $\tilde\pi=\pi$ on $\St(n,k)$ and $H$ is tangent to it.
+\end{itemize}
+When $\lambda_k>\lambda_{k+1}$ for the eigenvalues
+$\lambda_1\ge\dots\ge\lambda_n$ of $A$, the minimiser is the span of
+eigenvectors of $\lambda_1,\dots,\lambda_k$, the dominant invariant
+subspace (\cref{optimisation:exr:brockett}), and
 \cref{optimisation:fig:convergence} shows the linear convergence of
 this iteration, a Riemannian version of the subspace (power) iteration.
 \end{example}
@@ -653,16 +724,23 @@ $P_X(Z)=P_UZ+ZP_V-P_UZP_V$.
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: the vectors listed are tangent.} The curves
-$t\mapsto(U\Sigma+tA)(V+tB)\tp$ have rank $r$ for small $t$ and
-velocity $AV\tp+U\Sigma B\tp$ at $0$. Taking $A=UM+U_p$ and $B=0$, then
-$A=0$ and $\Sigma B\tp=V_p\tp$ ($\Sigma$ is invertible), gives all the
-vectors listed (the tangent space is a vector space).
+\emph{Step 1: the vectors listed are tangent.} For $A\in\R^{m\times
+r}$ and $B\in\R^{n\times r}$, the curve $t\mapsto(U\Sigma+tA)(V+tB)\tp$
+stays in $\mathcal M_r$ for small $t$: $U\Sigma+tA$ and $V+tB$ keep
+rank $r$ (matrices of full column rank form an open set), and the
+product of an $m\times r$ and an $r\times n$ matrix of rank $r$ has rank
+$r$. Its velocity at $0$ is $AV\tp+U\Sigma B\tp$. Taking $A=UM+U_p$ and
+$B=0$ gives $UMV\tp+U_pV\tp$; taking $A=0$ and $B=V_p\Sigma^{-1}$ gives
+$UV_p\tp$. Sums of tangent vectors are tangent.
 
-\emph{Step 2: dimensions.} The listed space is the direct sum of three
-spaces, of dimensions $r^2$, $(m-r)r$ and $(n-r)r$: their sum is
-$r(m+n-r)=\dim T_X\mathcal M_r$, so the listed space is the whole tangent
-space.
+\emph{Step 2: dimensions.} The three spaces $\{UMV\tp\}$, $\{U_pV\tp\}$,
+$\{UV_p\tp\}$ have dimensions $r^2$, $(m-r)r$ and $(n-r)r$ (the maps
+$M\mapsto UMV\tp$, and so on, are injective). Their sum is direct: if
+$UMV\tp+U_pV\tp+UV_p\tp=0$, multiplying by $U\tp$ on the left and $V$
+on the right gives $M=0$, by $I-UU\tp$ on the left and $V$ on the right
+gives $U_p=0$, and then $UV_p\tp=0$ gives $V_p=0$. So the listed space
+has dimension $r(m+n-r)=\dim T_X\mathcal M_r$, and it is the whole
+tangent space.
 
 \emph{Step 3: the normal space.} $Z$ is orthogonal to all three spaces
 iff $U\tp ZV=0$, $P_U^\perp ZV=0$ and $U\tp ZP_V^\perp=0$ (take inner
@@ -710,9 +788,10 @@ algorithms; we describe them and quote their analysis.
 and quasi-Newton methods combine gradients computed at different
 points, which live in different tangent spaces. They need a way to
 carry $T_xM$ to $T_yM$. Parallel transport (\cref{riemannian:def:parallel})
-does it, but is expensive; a \emph{vector transport} is any smooth
-family of linear maps $T_{x\to y}$ that agrees with the identity to
-first order. On a submanifold the simplest is the orthogonal projection
+does it, but is expensive; a \emph{vector transport} is a smooth
+family of linear maps $T_{x\to y}:T_xM\to T_yM$, for $y$ near $x$, with
+$T_{x\to x}=\id$ (Boumal, Section~10.5, gives the precise
+definition). On a submanifold the simplest is the orthogonal projection
 $P_y$ restricted to $T_xM$; on a quotient, the projection of a
 horizontal lift onto the horizontal space at the new point. Conjugate
 gradients then reads $d_{k+1}=-\grad f(x_{k+1})+\beta_kT_{x_k\to
@@ -783,16 +862,6 @@ gradients). \emph{Advanced Calculus for ML}, Chapter~14.
 \end{chaptersummary}
 
 \section*{Exercises}
-
-\begin{exercise}[The Hessian in normal coordinates]
-\label{optimisation:exr:coordinates}
-Show that in normal coordinates centred at $x$ the Christoffel symbols
-vanish at $x$, so that the matrix of $\Hess f(x)$ is the Euclidean
-Hessian of $f$ in these coordinates. Deduce that a critical point with
-$\Hess f(x)\succ0$ is a strict local minimiser.
-\hint{Geodesics through $x$ are straight lines $t\mapsto tv$ in normal
-coordinates; write the geodesic equation at $t=0$.}
-\end{exercise}
 
 \begin{exercise}[Newton's equation on the sphere]
 \label{optimisation:exr:newton-sphere}
