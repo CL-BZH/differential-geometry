@@ -1,1 +1,129 @@
-% Solutions to the exercises of the chapter Tangent Spaces and the Differential (not written yet)
+% Solutions to the exercises of Chapter 6: Tangent Spaces and the
+% Differential
+\solchapter{ch:tangent}{Tangent Spaces and the Differential}
+
+% ---------------------------------------------------------------------
+\solution{tangent:exr:polar}
+The transition map from polar to Cartesian coordinates is
+$(r,\theta)\mapsto(x,y)=(r\cos\theta,r\sin\theta)$. By
+\eqref{tangent:eq:change} (with the roles: old coordinates $(r,\theta)$,
+new coordinates $(x,y)$),
+\begin{align*}
+  \pdat r&=\pd xr\pdat x+\pd yr\pdat y=\cos\theta\pdat x+\sin\theta
+    \pdat y=\frac xr\pdat x+\frac yr\pdat y ,\\
+  \pdat\theta&=\pd x\theta\pdat x+\pd y\theta\pdat y
+    =-r\sin\theta\pdat x+r\cos\theta\pdat y=-y\pdat x+x\pdat y .
+\end{align*}
+By \eqref{tangent:eq:df} applied to the functions $x$ and $y$ in the
+chart $(r,\theta)$:
+$\de x=\cos\theta\,\de r-r\sin\theta\,\de\theta$ and
+$\de y=\sin\theta\,\de r+r\cos\theta\,\de\theta$. As a check,
+$\de x(\partial_\theta)=-r\sin\theta=-y$, the $\partial_x$-component of
+$\partial_\theta$. Note that $\partial/\partial\theta$ has length $r$,
+not $1$: coordinate vectors need not be unit vectors.
+
+% ---------------------------------------------------------------------
+\solution{tangent:exr:det}
+$\GL(n)$ is open in $\R^{n\times n}$, so $T_X\GL(n)=\R^{n\times n}$ and
+$\de\det_X$ is the ordinary derivative, computed in the solution of
+\cref{submanifolds:exr:sl}: $\de\det_X(H)=\det X\,\tr(X^{-1}H)$. Since
+$\de\det_X(X)=n\det X\neq0$, the linear map $\de\det_X:\R^{n\times n}
+\to\R$ is onto at every $X$: $\det$ is a submersion. Every value, in
+particular $1$, is regular, and $\SL(n)=\det^{-1}(1)$ is an embedded
+submanifold of dimension $n^2-1$ by \cref{tangent:thm:embedded}(ii).
+
+% ---------------------------------------------------------------------
+\solution{tangent:exr:second-order}
+By the product rule for second derivatives, at $0$,
+\[
+  \partial_1\partial_2(fg)=f\partial_1\partial_2g+g\partial_1\partial_2f
+  +\partial_1f\,\partial_2g+\partial_2f\,\partial_1g .
+\]
+For $f=x^1$, $g=x^2$ the last two terms give $1$, while
+$f(0)D(g)+g(0)D(f)=0$. So $D$ is not a derivation. For
+$D=\sum_{ij}a_{ij}\partial_i\partial_j|_0$,
+\[
+  D(fg)-f(0)D(g)-g(0)D(f)=\sum_{ij}a_{ij}(\partial_if\,\partial_jg
+  +\partial_jf\,\partial_ig)(0).
+\]
+With $f=x^k$, $g=x^l$ this is $a_{kl}+a_{lk}$. So $D$ is a derivation
+if and only if $a_{kl}+a_{lk}=0$ for all $k,l$ (the condition is also
+sufficient, since then the sum vanishes for all $f,g$). But then
+$D(f)=\sum_{ij}a_{ij}\partial_i\partial_jf(0)=0$ for every $f$, because
+the matrix $(a_{ij})$ is antisymmetric and the Hessian symmetric. So
+the only derivation made of second derivatives is $0$: derivations are
+first-order, as \cref{tangent:thm:derivations} says.
+
+% ---------------------------------------------------------------------
+\solution{tangent:exr:projection}
+In the chart $\varphi_0$ of $\RP^n$, on the open set $\{x^0\neq0\}$,
+$\pi$ reads $\hat\pi(x)=(x^1/x^0,\dots,x^n/x^0)$. Its Jacobian matrix
+has the columns $\partial\hat\pi/\partial x^j=e_j/x^0$ for
+$j=1,\dots,n$ (and a first column we do not need): these $n$ columns are
+independent, so the rank is $n$ and $\de\pi_x$ is surjective. The same
+holds in every chart $\varphi_i$, which cover. The kernel has dimension
+$n+1-n=1$ and contains $x$, because $\pi(x+tx)=\pi(x)$ for small $t$:
+$\Ker\de\pi_x=\R x$.
+
+% ---------------------------------------------------------------------
+\solution{tangent:exr:veronese}
+\emph{Well defined, injective, image.} $F([\lambda x])=F([x])$, and
+$P=xx\tp/\norm x^2$ is the orthogonal projection onto the line $\R x$
+($Pv=x(x\dotp v)/\norm x^2$). It determines the line (its image), so
+$F$ is injective. Its image is the set of orthogonal projections of rank
+$1$: symmetric $P$ with $P^2=P$ and $\tr P=1$.
+
+\emph{Immersion.} Let $G:S^n\to\mathrm{Sym}_{n+1}$, $G(x)=xx\tp$, so that
+$F\circ\pi=G$ with $\pi:S^n\to\RP^n$. For $v\in T_xS^n=x^\perp$,
+$\de G_x(v)=vx\tp+xv\tp$ (the restriction of the derivative of
+$x\mapsto xx\tp$). If it vanishes, apply it to $x$:
+$v(x\dotp x)+x(v\dotp x)=v=0$. So $\de G_x$ is injective. Since
+$\de G_x=\de F_{\pi(x)}\circ\de\pi_x$ and $\de\pi_x$ is an isomorphism
+($\pi$ is a local diffeomorphism, \cref{quotients:ex:antipodal}),
+$\de F_{[x]}$ is injective.
+
+\emph{Embedding.} $\RP^n$ is compact and the target Hausdorff, so the
+continuous injection $F$ is a homeomorphism onto its image
+(\topo{Theorem~20.6}). For $n=2$ this embeds $\RP^2$ in the
+$6$-dimensional space of symmetric $3\times3$ matrices, in fact in the
+$5$-dimensional affine subspace $\tr P=1$.
+
+% ---------------------------------------------------------------------
+\solution{tangent:exr:graph}
+Let $G(p)=(p,F(p))$. It is smooth (its components are). Its differential
+is $\de G_p(v)=(v,\de F_p(v))$, through
+$T_{(p,q)}(M\times N)=T_pM\times T_qN$ (use product charts, in which the
+coordinate vectors of $M$ and $N$ together form a basis); it is
+injective because the first component is $v$. $G$ is a homeomorphism
+onto its image, with inverse the restriction of the projection onto
+$M$. So $G$ is an embedding, and its image, the graph, is an embedded
+submanifold by \cref{tangent:thm:embedded}(i).
+
+% ---------------------------------------------------------------------
+\solution{tangent:exr:open}
+Let $F:M\to N$ be a submersion and $O\subset M$ open, $p\in O$. By
+\cref{tangent:thm:local-forms}(ii) there are charts in which $F$ is the
+projection $(x^1,\dots,x^m)\mapsto(x^1,\dots,x^n)$. Shrinking the chart
+domain inside $O$, its image in the chart is an open set of $\R^m$, and
+the projection of an open set is open; so $F(O)$ contains an open
+neighbourhood of $F(p)$. Hence $F(O)$ is open.
+
+If $M$ is compact and non-empty and $N$ connected, $F(M)$ is open (by
+the above), compact hence closed (\topo{Proposition~20.4 and~20.5}),
+and non-empty: $F(M)=N$.
+
+% ---------------------------------------------------------------------
+\solution{tangent:exr:tangent-curve}
+In a chart $(U,\varphi)$ of $M$ and the corresponding chart
+$\tilde\varphi$ of $TM$ (\cref{tangent:thm:bundle}), the velocity
+$\gamma'(t)$ has components $(\varphi\circ\gamma)'(t)$, so the curve
+reads
+\[
+  t\mapsto\bigl(\varphi(\gamma(t)),(\varphi\circ\gamma)'(t)\bigr)
+  =\bigl(x^1(t),\dots,x^n(t),\dot x^1(t),\dots,\dot x^n(t)\bigr),
+\]
+where $x^i(t)$ are the coordinates of $\gamma(t)$. It is smooth because
+$\varphi\circ\gamma$ is. This is the curve of positions and velocities
+of classical mechanics: second-order differential equations on $M$
+(like the geodesic equation of \cref{ch:geodesics}) are first-order
+equations on $TM$.

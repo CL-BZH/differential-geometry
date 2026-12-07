@@ -1,8 +1,778 @@
-% Chapter: Tangent Spaces and the Differential
+% Chapter 6: Tangent Spaces and the Differential
 \chapter{Tangent Spaces and the Differential}
 \label{ch:tangent}
-\chaptersubtitle{Velocities, derivations, bundles, immersions and submersions}
+\chaptersubtitle{Velocities, derivations, bundles, immersions and
+submersions}
 
-\begin{chapterplan}
-See \texttt{PLAN.md}.
-\end{chapterplan}
+\begin{chapterintro}
+For a submanifold of $\R^n$ the tangent space at $p$ was a subspace of
+$\R^n$: the velocities of curves through $p$. An abstract manifold has
+no ambient $\R^n$ in which velocities could live, so we must say what a
+tangent vector \emph{is} without one. There are two natural answers.
+The first keeps the picture: a tangent vector is a velocity, that is a
+class of curves through $p$ that move at the same velocity when read in
+a chart. The second keeps what tangent vectors are used for: a tangent
+vector is a way of differentiating functions at $p$, a
+\emph{derivation}. We prove that the two answers are the same, and use
+each where it is convenient.
+
+With tangent spaces we can differentiate maps between manifolds. The
+differential $\de F_p$ is the linear map that best approximates $F$
+near $p$, and the inverse function theorem, the rank theorem and the
+regular value theorem carry over from $\R^n$. Gluing all the tangent
+spaces together gives a new manifold, the tangent bundle, which is
+where velocities and vector fields live.
+
+You will learn:
+\begin{itemize}
+  \item tangent vectors as velocities, and the coordinate basis
+        $\partial/\partial x^i$;
+  \item tangent vectors as derivations, and why the two definitions
+        agree;
+  \item the differential of a smooth map, in coordinates the Jacobian
+        matrix;
+  \item the tangent and cotangent bundles;
+  \item immersions, submersions, embeddings and embedded submanifolds;
+        the regular value theorem on manifolds; an embedding of every
+        compact manifold in some $\R^N$.
+\end{itemize}
+\prerequisites{\cref{ch:manifolds}; duality (\linalg{Chapter~4}).}
+\end{chapterintro}
+
+Throughout, $M$ is a manifold of dimension $n$ and $p\in M$. By a
+\emph{curve through $p$} we mean a smooth map
+$\gamma:\left]-\eps,\eps\right[\to M$ with $\gamma(0)=p$. Smoothness of
+a map from an interval is meant in the sense of
+\cref{manifolds:def:smooth-map}: $\varphi\circ\gamma$ is smooth for
+charts $\varphi$.
+
+% =====================================================================
+\section{Tangent vectors as velocities}
+\label{tangent:sec:velocities}
+% =====================================================================
+
+Read in a chart $(U,\varphi)$ around $p$, a curve through $p$ becomes a
+curve $\varphi\circ\gamma$ in $\R^n$, which has a velocity
+$(\varphi\circ\gamma)'(0)\in\R^n$. Another chart gives another vector.
+But whether two curves have the same velocity does not depend on the
+chart.
+
+\begin{lemma}[Same velocity in one chart, same velocity in all]
+\label{tangent:lem:velocity}
+Let $\gamma_1,\gamma_2$ be curves through $p$ and $(U,\varphi)$,
+$(V,\psi)$ charts around $p$. If $(\varphi\circ\gamma_1)'(0)
+=(\varphi\circ\gamma_2)'(0)$, then $(\psi\circ\gamma_1)'(0)
+=(\psi\circ\gamma_2)'(0)$. More precisely,
+\begin{equation}
+\label{tangent:eq:velocity-change}
+  (\psi\circ\gamma)'(0)=D(\psi\circ\varphi^{-1})(\varphi(p))\,
+  (\varphi\circ\gamma)'(0)
+\end{equation}
+for every curve $\gamma$ through $p$.
+\end{lemma}
+
+\begin{proof}
+For small $t$, $\psi\circ\gamma=(\psi\circ\varphi^{-1})\circ
+(\varphi\circ\gamma)$, a composite of maps between open sets of
+Euclidean spaces; apply the chain rule at $t=0$.
+\end{proof}
+
+\begin{definition}[Tangent space]
+\label{tangent:def:tangent}
+Two curves through $p$ are \emph{tangent at $p$} if they have the same
+velocity in one (hence every) chart around $p$. A \emph{tangent vector}
+at $p$ is an equivalence class $[\gamma]$ of curves for this relation,
+and the \emph{tangent space} $T_pM$ is the set of tangent vectors at
+$p$. We also write $\gamma'(0)$ for $[\gamma]$.
+\end{definition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[thick,fill=gray!8] plot[smooth cycle,tension=0.8]
+    coordinates {(-2.2,0.1) (-1.0,1.3) (1.1,1.2) (2.3,0.2)
+      (1.2,-1.0) (-1.1,-0.9)};
+  \node at (-1.9,1.0) {$M$};
+  \coordinate (p) at (0,0.1);
+  \draw[very thick,red!70!black] plot[smooth] coordinates
+    {(-1.4,-0.5) (-0.6,-0.1) (0,0.1) (0.6,0.35) (1.3,0.9)};
+  \draw[very thick,green!50!black] plot[smooth] coordinates
+    {(-1.3,0.05) (-0.6,-0.15) (0,0.1) (0.5,0.4) (0.9,1.0)};
+  \fill (p) circle (1.5pt) node[below right] {$p$};
+  \node[red!70!black] at (1.55,0.75) {$\gamma_1$};
+  \node[green!50!black] at (0.75,1.15) {$\gamma_2$};
+  \draw[->,thick] (0.4,-0.95) -- node[right] {$\varphi$} (0.4,-2.0);
+  \begin{scope}[yshift=-3.3cm]
+    \draw[gray] (-2,-1) rectangle (2,1);
+    \coordinate (q) at (0,0);
+    \draw[very thick,red!70!black] plot[smooth] coordinates
+      {(-1.4,-0.7) (-0.7,-0.3) (0,0) (0.7,0.4) (1.3,0.9)};
+    \draw[very thick,green!50!black] plot[smooth] coordinates
+      {(-1.3,-0.2) (-0.6,-0.3) (0,0) (0.6,0.35) (1.0,0.9)};
+    \draw[->,very thick,blue!70!black] (q) -- (1.1,0.6)
+      node[right] {$(\varphi\circ\gamma_i)'(0)$};
+    \fill (q) circle (1.5pt);
+    \node at (-1.6,0.75) {$\R^n$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Two curves $\gamma_1$, $\gamma_2$ through $p$ that are tangent
+at $p$ (\cref{tangent:def:tangent}): in the chart $\varphi$ they have
+the same velocity (blue), although they are different curves. A
+tangent vector is the class of all such curves; by
+\cref{tangent:lem:velocity}, the class does not depend on the chart.}
+\label{tangent:fig:velocity}
+\end{figure}
+
+\begin{proposition}[Vector space structure]
+\label{tangent:prop:vector-space}
+For a chart $(U,\varphi)$ around $p$, the map
+\[
+  \Phi_\varphi:T_pM\to\R^n,\qquad[\gamma]\mapsto(\varphi\circ\gamma)'(0)
+\]
+is a bijection. The vector space structure of $\R^n$ transported by
+$\Phi_\varphi$ to $T_pM$ does not depend on the chart. So $T_pM$ is a
+vector space of dimension $n$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: bijection.} It is well defined and injective by the
+definition of the equivalence. It is surjective: for $v\in\R^n$, the
+curve $\gamma(t)=\varphi^{-1}(\varphi(p)+tv)$, defined for small $t$, has
+$(\varphi\circ\gamma)'(0)=v$.
+
+\emph{Step 2: independence.} For another chart $\psi$,
+\eqref{tangent:eq:velocity-change} says
+$\Phi_\psi=L\circ\Phi_\varphi$ with $L=D(\psi\circ\varphi^{-1})
+(\varphi(p))$, an invertible linear map. Transporting the operations of
+$\R^n$ by $\Phi_\varphi$ or by $\Phi_\psi$ therefore gives the same
+operations: for instance
+$\Phi_\psi^{-1}(\Phi_\psi a+\Phi_\psi b)=\Phi_\varphi^{-1}L^{-1}
+(L\Phi_\varphi a+L\Phi_\varphi b)=\Phi_\varphi^{-1}(\Phi_\varphi a
++\Phi_\varphi b)$, by linearity of $L$.
+\end{proof}
+
+\begin{definition}[Coordinate vectors]
+\label{tangent:def:coordinate}
+Let $(U,\varphi)$ be a chart with coordinates $x^1,\dots,x^n$. The
+\emph{coordinate vector} $\left.\pdat{x^i}\right|_p\in T_pM$, also
+written $\partial_i|_p$, is $\Phi_\varphi^{-1}(e_i)$: the velocity of
+the coordinate curve $t\mapsto\varphi^{-1}(\varphi(p)+te_i)$. The
+vectors $\partial_1|_p,\dots,\partial_n|_p$ form a basis of $T_pM$, and
+a tangent vector $v$ is written $v=\sum_iv^i\partial_i|_p$, with
+$(v^1,\dots,v^n)=\Phi_\varphi(v)$ its \emph{components} in the chart.
+\end{definition}
+
+If $(V,\psi)$ is another chart, with coordinates $y^1,\dots,y^n$, the
+components change by the Jacobian matrix of the transition map, by
+\eqref{tangent:eq:velocity-change}:
+\begin{equation}
+\label{tangent:eq:change}
+  w^j=\sum_{i=1}^n\pd{y^j}{x^i}(p)\,v^i ,\qquad
+  \pdat{x^i}\Big|_p=\sum_{j=1}^n\pd{y^j}{x^i}(p)\,\pdat{y^j}\Big|_p ,
+\end{equation}
+where $\partial y^j/\partial x^i$ is the partial derivative of the
+$j$-th component of $\psi\circ\varphi^{-1}$ with respect to its $i$-th
+variable, at $\varphi(p)$. The second formula is the first applied to
+$v=\partial/\partial x^i$, whose components are $v^k=\delta^k_i$.
+
+\begin{example}[Submanifolds]
+\label{tangent:ex:submanifold}
+Let $M\subset\R^N$ be a submanifold with the charts of
+\cref{manifolds:ex:first}(iii). The map $[\gamma]\mapsto\gamma'(0)
+\in\R^N$ is well defined (if $\gamma_1,\gamma_2$ are tangent in the
+chart $\psi^{-1}$, then $\gamma_i=\psi\circ(\psi^{-1}\circ\gamma_i)$
+and the chain rule gives $\gamma_1'(0)=D\psi\cdot(\psi^{-1}\circ
+\gamma_1)'(0)=\gamma_2'(0)$), linear (it is $D\psi(t_0)\circ
+\Phi_{\psi^{-1}}$), injective ($D\psi(t_0)$ is), and its image is the
+tangent space of \cref{submanifolds:def:tangent}. So the abstract
+tangent space is canonically isomorphic to the concrete one, and we
+identify them.
+\end{example}
+
+% =====================================================================
+\section{Tangent vectors as derivations}
+\label{tangent:sec:derivations}
+% =====================================================================
+
+What can we do with a tangent vector? Differentiate functions along
+it. For $v=[\gamma]\in T_pM$ and $f\in\Cinf M$, let
+\[
+  v(f)=(f\circ\gamma)'(0) ,
+\]
+the \emph{directional derivative} of $f$ along $v$. It is well defined:
+in a chart, $f\circ\gamma=(f\circ\varphi^{-1})\circ(\varphi\circ\gamma)$,
+so
+\begin{equation}
+\label{tangent:eq:directional}
+  v(f)=\sum_iv^i\,\pd{\hat f}{x^i}(\varphi(p)),\qquad
+  \hat f=f\circ\varphi^{-1},
+\end{equation}
+which depends only on the components $v^i$. In particular
+$\partial_i|_p(f)=\partial\hat f/\partial x^i(\varphi(p))$, which
+justifies the notation. The map $f\mapsto v(f)$ is linear and satisfies
+the product rule $v(fg)=f(p)v(g)+g(p)v(f)$.
+
+\begin{definition}[Derivation]
+\label{tangent:def:derivation}
+A \emph{derivation at $p$} is a linear map $D:\Cinf M\to\R$ with
+$D(fg)=f(p)D(g)+g(p)D(f)$ for all $f,g$. They form a vector space
+$\mathrm{Der}_p(M)$.
+\end{definition}
+
+So every tangent vector defines a derivation. The theorem says that
+there are no others: the product rule captures exactly what a
+directional derivative is.
+
+\begin{lemma}[Hadamard's lemma]
+\label{tangent:lem:hadamard}
+Let $B\subset\R^n$ be an open ball centred at $0$ and $f:B\to\R$
+smooth. There are smooth $g_1,\dots,g_n$ on $B$ with
+$g_i(0)=\partial_if(0)$ and
+\[
+  f(x)=f(0)+\sum_ix^ig_i(x)\qquad(x\in B).
+\]
+\end{lemma}
+
+\begin{proof}
+For $x\in B$, the segment $tx$, $0\le t\le1$, lies in $B$, and
+\[
+  f(x)-f(0)=\int_0^1\frac{\de}{\de t}f(tx)\dd t
+  =\sum_ix^i\int_0^1\partial_if(tx)\dd t .
+\]
+Let $g_i(x)=\int_0^1\partial_if(tx)\dd t$; it is smooth
+(differentiation under the integral sign, the integrand being smooth in
+$(t,x)$ on $[0,1]\times B$) and $g_i(0)=\partial_if(0)$.
+\end{proof}
+
+\begin{theorem}[Tangent vectors are derivations]
+\label{tangent:thm:derivations}
+The map $T_pM\to\mathrm{Der}_p(M)$, $v\mapsto(f\mapsto v(f))$, is a
+linear isomorphism. In a chart, every derivation is
+$D=\sum_iD(x^i)\,\partial_i|_p$, where $x^i$ denotes any smooth
+function on $M$ equal to the $i$-th coordinate near $p$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: properties of a derivation.} (a) $D(1)=0$: $D(1)=D(1\cdot
+1)=2D(1)$; by linearity $D$ kills constants. (b) \emph{Locality}: if
+$f=g$ on a neighbourhood $W$ of $p$, then $D(f)=D(g)$. Indeed, let
+$h=f-g$, and choose by \cref{manifolds:cor:urysohn} a smooth $\psi$
+with $\psi(p)=1$ and $\supp\psi\subset W$ (the closed set $\{p\}$ and
+the open set $W$). Then $\psi h=0$ everywhere, so
+$0=D(\psi h)=\psi(p)D(h)+h(p)D(\psi)=D(h)$, since $h(p)=0$.
+
+\emph{Step 2: coordinate functions.} Take a chart $(U,\varphi)$ with
+$\varphi(p)=0$ and $\varphi(U)$ containing a ball $B$ centred at $0$. By
+\cref{manifolds:cor:urysohn} there are smooth functions on $M$ equal to
+$x^i$ near $p$; by locality $D(x^i)$ does not depend on the choice.
+
+\emph{Step 3: every derivation is a combination of the
+$\partial_i|_p$.} Let $f\in\Cinf M$ and $\hat f=f\circ\varphi^{-1}$ on
+$B$. By Hadamard's lemma, $\hat f(x)=\hat f(0)+\sum_ix^ig_i(x)$, so on
+the neighbourhood $W=\varphi^{-1}(B)$ of $p$,
+$f=f(p)+\sum_ix^i\,(g_i\circ\varphi)$. Extend $g_i\circ\varphi$ and
+$x^i$ to smooth functions on $M$ that agree with them near $p$
+(\cref{manifolds:cor:urysohn}); by locality and the product rule,
+\[
+  D(f)=0+\sum_i\bigl(x^i(p)D(g_i\circ\varphi)+g_i(0)D(x^i)\bigr)
+  =\sum_iD(x^i)\,\partial_i\hat f(0),
+\]
+since $x^i(p)=0$ and $g_i(0)=\partial_i\hat f(0)$. By
+\eqref{tangent:eq:directional} the right-hand side is $v(f)$ for the
+tangent vector $v=\sum_iD(x^i)\partial_i|_p$. So the map is surjective.
+
+\emph{Step 4: injective.} If $v(f)=0$ for all $f$, apply it to
+(extensions of) the coordinate functions: $v(x^j)=\sum_iv^i\partial_i
+x^j=v^j=0$. So $v=0$.
+\end{proof}
+
+\begin{intuition}
+Why does the product rule characterise directional derivatives? A
+derivation only sees the first-order part of a function at $p$:
+constants are killed by (a), and products of two functions vanishing at
+$p$ are killed by the product rule ($D(gh)=g(p)D(h)+h(p)D(g)=0$).
+What is left of $f$ after removing its value and all such products is
+its linear part $\sum_ix^i\partial_i\hat f(0)$, by Hadamard's lemma; and
+a linear function of the linear part is a directional derivative.
+\end{intuition}
+
+From now on we use both descriptions freely: a tangent vector is a
+velocity $\gamma'(0)$, and it acts on functions by $v(f)$. In a chart,
+$v=\sum_iv(x^i)\partial_i|_p$.
+
+% =====================================================================
+\section{The differential}
+\label{tangent:sec:differential}
+% =====================================================================
+
+\begin{definition}[Differential]
+\label{tangent:def:differential}
+Let $F:M\to N$ be smooth and $p\in M$. The \emph{differential} of $F$ at
+$p$ is the map $\de F_p:T_pM\to T_{F(p)}N$,
+\[
+  \de F_p(\gamma'(0))=(F\circ\gamma)'(0) .
+\]
+Equivalently, in terms of derivations, $\de F_p(v)(g)=v(g\circ F)$ for
+$g\in\Cinf N$.
+\end{definition}
+
+\begin{proposition}[The differential in coordinates; chain rule]
+\label{tangent:prop:differential}
+$\de F_p$ is well defined and linear. In charts $\varphi=(x^i)$ around
+$p$ and $\psi=(y^j)$ around $F(p)$, its matrix in the coordinate bases
+is the Jacobian matrix of the local representative
+$\hat F=\psi\circ F\circ\varphi^{-1}$ at $\varphi(p)$:
+\[
+  \de F_p\Bigl(\pdat{x^i}\Big|_p\Bigr)=\sum_j\pd{\hat F^j}{x^i}
+  (\varphi(p))\,\pdat{y^j}\Big|_{F(p)} .
+\]
+If $G:N\to P$ is smooth, $\de(G\circ F)_p=\de G_{F(p)}\circ\de F_p$.
+\end{proposition}
+
+\begin{proof}
+\emph{Coordinates.} $\psi\circ F\circ\gamma=\hat F\circ(\varphi\circ
+\gamma)$ near $0$, so by the chain rule
+$(\psi\circ F\circ\gamma)'(0)=D\hat F(\varphi(p))(\varphi\circ\gamma)'(0)$:
+in components, the components of $\de F_p(v)$ are the Jacobian matrix
+times those of $v$. This shows that $\de F_p(\gamma'(0))$ depends only
+on $\gamma'(0)$, and linearly. \emph{Chain rule:}
+$\de(G\circ F)_p(\gamma'(0))=(G\circ F\circ\gamma)'(0)
+=\de G_{F(p)}((F\circ\gamma)'(0))$. The description by derivations
+follows from $(g\circ F\circ\gamma)'(0)$ being both
+$[F\circ\gamma](g)$ and $[\gamma](g\circ F)$.
+\end{proof}
+
+\begin{theorem}[Inverse function theorem on manifolds]
+\label{tangent:thm:inverse}
+If $F:M\to N$ is smooth and $\de F_p$ is invertible, there are open
+$U\ni p$ and $V\ni F(p)$ such that $F|_U:U\to V$ is a diffeomorphism.
+\end{theorem}
+
+\begin{proof}
+In charts, $D\hat F(\varphi(p))$ is the matrix of $\de F_p$ in bases,
+hence invertible. The inverse function theorem in $\R^n$
+(\acml{Theorem~10.2 and Proposition~10.4}) gives open sets on which
+$\hat F$ is a diffeomorphism; transport them back by the charts.
+\end{proof}
+
+A smooth map with $\de F_p$ invertible at every $p$ is a \emph{local
+diffeomorphism}. The projections $\R^n\to T^n$ and $S^n\to\RP^n$ of
+\cref{ch:quotients} are examples; a local diffeomorphism need not be
+injective.
+
+% =====================================================================
+\section{The tangent and cotangent bundles}
+\label{tangent:sec:bundles}
+% =====================================================================
+
+A velocity is a point together with a tangent vector at that point. The
+set of all of them is the tangent bundle; it is the space in which a
+curve's velocity moves, and in which a vector field takes its values.
+
+\begin{definition}[Tangent bundle]
+\label{tangent:def:bundle}
+The \emph{tangent bundle} of $M$ is the disjoint union
+$TM=\bigsqcup_{p\in M}T_pM$, whose elements we write $(p,v)$ with $v\in
+T_pM$, with the projection $\pi:TM\to M$, $\pi(p,v)=p$.
+\end{definition}
+
+\begin{theorem}[The tangent bundle is a manifold]
+\label{tangent:thm:bundle}
+For each chart $(U,\varphi)$ of $M$ with coordinates $x^i$, let
+\[
+  \tilde\varphi:\pi^{-1}(U)\to\varphi(U)\times\R^n,\qquad
+  \tilde\varphi\Bigl(p,\sum_iv^i\partial_i|_p\Bigr)=(\varphi(p),v^1,
+  \dots,v^n).
+\]
+These maps satisfy the hypotheses of \cref{manifolds:thm:chart-lemma},
+so $TM$ is a manifold of dimension $2n$. The projection $\pi$ is
+smooth.
+\end{theorem}
+
+\begin{proof}
+\emph{(i)} $\tilde\varphi$ is a bijection onto the open set
+$\varphi(U)\times\R^n$, and $\tilde\varphi(\pi^{-1}(U\cap V))
+=\varphi(U\cap V)\times\R^n$ is open. \emph{(ii)} For another chart
+$\psi$, by \eqref{tangent:eq:change},
+\[
+  \tilde\psi\circ\tilde\varphi^{-1}(x,v)=\bigl(\psi\circ\varphi^{-1}(x),
+  D(\psi\circ\varphi^{-1})(x)v\bigr),
+\]
+smooth because the transition map and its derivative are.
+\emph{(iii)} Countably many charts cover $M$, and the corresponding
+$\pi^{-1}(U)$ cover $TM$. \emph{(iv)} Two points $(p,v)$, $(q,w)$ with
+$p\neq q$ lie in $\pi^{-1}(U)$, $\pi^{-1}(V)$ for disjoint chart domains
+$U\ni p$, $V\ni q$ ($M$ is Hausdorff); with $p=q$ they lie in one
+$\pi^{-1}(U)$. In these charts $\pi$ is $(x,v)\mapsto x$, smooth.
+\end{proof}
+
+\begin{example}[Tangent bundles of the circle and of $\R^n$]
+\label{tangent:ex:bundles}
+$T\R^n=\R^n\times\R^n$, with one chart. For the circle $S^1\subset\R^2$,
+$T_pS^1=p^\perp$, and $(p,v)\mapsto(p,\inner v{Jp})$, where $J$ is the
+rotation by $\pi/2$, is a diffeomorphism $TS^1\to S^1\times\R$: the
+tangent bundle of the circle is a cylinder
+(\cref{tangent:fig:circle-bundle}). This is not true for every
+manifold: $TS^2$ is not diffeomorphic to $S^2\times\R^2$, by the
+``hairy ball theorem'' (\cref{ch:integration}).
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \begin{scope}
+    \draw[very thick,blue!70!black] (0,0) circle (1.1);
+    \foreach \a in {0,45,...,315}
+      \draw[thick,red!70!black] ({1.1*cos(\a)-0.8*sin(\a)},
+        {1.1*sin(\a)+0.8*cos(\a)}) -- ({1.1*cos(\a)+0.8*sin(\a)},
+        {1.1*sin(\a)-0.8*cos(\a)});
+    \node at (0,-1.9) {\small tangent lines $T_pS^1$};
+  \end{scope}
+  \draw[->,thick] (2.0,0) -- node[above] {\small rotate each}
+    node[below] {\small line by $\pi/2$} (3.6,0);
+  \begin{scope}[xshift=5.6cm]
+    \draw[thick,red!70!black] (-1.2,1.2) -- (-1.2,-1.2);
+    \draw[thick,red!70!black] (1.2,1.2) -- (1.2,-1.2);
+    \draw[thick] (0,1.2) ellipse (1.2 and 0.3);
+    \draw[thick,dashed] (1.2,-1.2) arc (0:180:1.2 and 0.3);
+    \draw[thick] (-1.2,-1.2) arc (180:360:1.2 and 0.3);
+    \draw[very thick,blue!70!black,dashed] (1.2,0) arc (0:180:1.2 and
+      0.3);
+    \draw[very thick,blue!70!black] (-1.2,0) arc (180:360:1.2 and 0.3);
+    \foreach \a in {200,240,280,320}
+      \draw[red!70!black,thin] ({1.2*cos(\a)},{1.2+0.3*sin(\a)}) --
+        ({1.2*cos(\a)},{-1.2+0.3*sin(\a)});
+    \node at (0,-1.9) {\small $TS^1\cong S^1\times\R$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The tangent bundle of the circle
+(\cref{tangent:ex:bundles}). Left: the tangent lines at a few points,
+drawn in the plane, where they cross each other. In $TS^1$ the tangent
+lines at different points are disjoint; standing each one up
+perpendicular to the plane gives a cylinder, $S^1\times\R$, in which the
+circle (blue) is the zero section $\{(p,0)\}$.}
+\label{tangent:fig:circle-bundle}
+\end{figure}
+
+The tangent bundle is a \emph{vector bundle}: a manifold $E$ with a
+smooth surjection $\pi:E\to M$ whose fibres $E_p=\pi^{-1}(p)$ are vector
+spaces of dimension $r$, such that every point of $M$ has a
+neighbourhood $U$ and a diffeomorphism $\pi^{-1}(U)\to U\times\R^r$
+mapping each fibre $E_p$ linearly onto $\{p\}\times\R^r$ (a \emph{local
+trivialisation}). The charts $\tilde\varphi$ followed by
+$\varphi^{-1}\times\id$ are local trivialisations. A \emph{section} of
+$E$ is a smooth map $s:M\to E$ with $\pi\circ s=\id$: it picks a vector
+in each fibre. Sections of $TM$ are vector fields
+(\cref{ch:vector-fields}).
+
+\begin{definition}[Cotangent space, differential of a function]
+\label{tangent:def:cotangent}
+The \emph{cotangent space} $T_p^*M$ is the dual of $T_pM$; its
+elements are \emph{covectors}. The \emph{differential} of
+$f\in\Cinf M$ at $p$ is the covector
+\[
+  \de f_p(v)=v(f)\qquad(v\in T_pM).
+\]
+\end{definition}
+
+This is the differential of \cref{tangent:def:differential} for
+$F=f:M\to\R$, once $T_{f(p)}\R$ is identified with $\R$. In a chart,
+the differentials $\de x^1_p,\dots,\de x^n_p$ of the coordinate
+functions satisfy $\de x^i_p(\partial_j|_p)=\partial_jx^i=\delta^i_j$:
+they form the \emph{dual basis} of $(\partial_i|_p)$ (\linalg{Chapter~4}).
+Hence
+\begin{equation}
+\label{tangent:eq:df}
+  \de f_p=\sum_i\pd{\hat f}{x^i}(\varphi(p))\,\de x^i_p ,
+\end{equation}
+as one checks by evaluating both sides on $\partial_j|_p$. Under a
+change of coordinates, $\de y^j_p=\sum_i(\partial y^j/\partial x^i)\,
+\de x^i_p$ (apply \eqref{tangent:eq:df} to $f=y^j$): covector components
+change with the transpose of the matrix that changes vector components.
+Exactly as for $TM$, the \emph{cotangent bundle}
+$T^*M=\bigsqcup_pT^*_pM$ is a vector bundle of rank $n$, with charts
+$(p,\sum_i\xi_i\de x^i_p)\mapsto(\varphi(p),\xi_1,\dots,\xi_n)$.
+
+\begin{remark}[Why distinguish vectors and covectors?]
+\label{tangent:rem:covectors}
+In $\R^n$ with its dot product, the gradient of $f$ is a vector and
+$\de f$ is a covector, and the dot product identifies them. On a
+manifold there is no dot product (until \cref{ch:riemannian}), and the
+two transform differently under changes of coordinates. The gradient
+descent update $x\leftarrow x-\eta\nabla f$ adds a covector to a point,
+which only makes sense after choosing an inner product; different
+choices give different algorithms. This is the starting point of the
+natural gradient (\cref{ch:information}).
+\end{remark}
+
+% =====================================================================
+\section{Immersions, submersions and embedded submanifolds}
+\label{tangent:sec:rank}
+% =====================================================================
+
+\begin{definition}[Immersion, submersion, embedding]
+\label{tangent:def:immersion}
+A smooth map $F:M\to N$ is an \emph{immersion} if every $\de F_p$ is
+injective, a \emph{submersion} if every $\de F_p$ is surjective, and an
+\emph{embedding} if it is an immersion and a homeomorphism onto its
+image (with the subspace topology).
+\end{definition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[name=a,width=5.2cm,height=5.2cm,axis equal image,
+      axis lines=none,xmin=-1.3,xmax=1.3,ymin=-1.3,ymax=1.3]
+    \addplot[very thick,blue!70!black,domain=-3.1416:3.1416,
+      samples=150] ({sin(deg(2*x))},{sin(deg(x))});
+    \node at (axis cs:0,-1.25) {\small(a)};
+  \end{axis}
+  \begin{axis}[at={($(a.east)+(0.4cm,0)$)},anchor=west,width=5.2cm,
+      height=5.2cm,axis equal image,axis lines=none,xmin=-1.3,xmax=1.3,
+      ymin=-1.3,ymax=1.3]
+    \addplot[very thick,blue!70!black,domain=-1.5708:3.1416,
+      samples=150] ({sin(deg(2*x))},{sin(deg(x))});
+    \addplot[only marks,mark=*,mark size=1.5pt,red!70!black] coordinates {(0,0)};
+    \node at (axis cs:0,-1.25) {\small(b)};
+  \end{axis}
+\end{tikzpicture}
+\caption{Two immersions of an open interval into $\R^2$, both given by
+$t\mapsto(\sin2t,\sin t)$. (a) On $\left]-\pi,\pi\right[$ the image is
+a figure eight, with a crossing at the origin, which is approached as
+$t\to\pm\pi$: the map is injective but its inverse is not continuous
+at the origin (\cref{surfaces:exr:figure-eight}). (b) On
+$\left]-\pi/2,\pi\right[$ the curve starts near $(0,-1)$ and ends at
+the origin (red), which it also passes through at $t=0$; again
+injective, not an embedding. An embedding of an interval looks like an interval, with
+no point approached from two directions.}
+\label{tangent:fig:immersions}
+\end{figure}
+
+Near a point, immersions and submersions look like the simplest linear
+models: the inclusion $\R^m\to\R^m\times\R^{n-m}$ and the projection
+$\R^m\times\R^{n-m}\to\R^m$.
+
+\begin{theorem}[Local forms]
+\label{tangent:thm:local-forms}
+Let $F:M\to N$ be smooth, $\dim M=m$, $\dim N=n$, $p\in M$.
+\begin{enumerate}
+  \item If $\de F_p$ is injective, there are charts $\varphi$ around
+        $p$ and $\psi$ around $F(p)$ in which
+        $\hat F(x^1,\dots,x^m)=(x^1,\dots,x^m,0,\dots,0)$.
+  \item If $\de F_p$ is surjective, there are charts in which
+        $\hat F(x^1,\dots,x^m)=(x^1,\dots,x^n)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Start with any charts, so that $F$ is replaced by its local
+representative, a smooth map between open sets of $\R^m$ and $\R^n$
+with $p=0$, $F(0)=0$. Write $A=DF(0)$.
+
+(i) \emph{Step 1.} $A$ has rank $m$; after permuting the coordinates of
+$\R^n$, its first $m$ rows are independent. \emph{Step 2.} Define
+$G(x,y)=F(x)+(0,y)$ for $x\in\R^m$ near $0$ and $y\in\R^{n-m}$. Its
+derivative at $0$ is $\begin{psmallmatrix}A_1&0\\A_2&I\end{psmallmatrix}$,
+with $A_1$ the invertible top $m\times m$ block: invertible. By the
+inverse function theorem, $G$ is a diffeomorphism near $0$.
+\emph{Step 3.} $G(x,0)=F(x)$, so with the new chart $G^{-1}\circ\psi$
+on the target, $F$ reads $x\mapsto G^{-1}(F(x))=(x,0)$.
+
+(ii) \emph{Step 1.} $A$ has rank $n$; after permuting the coordinates
+of $\R^m$, its first $n$ columns are independent. \emph{Step 2.} Define
+$H(x)=(F(x),x^{n+1},\dots,x^m)$. Its derivative at $0$ is
+$\begin{psmallmatrix}A_1&A_2\\0&I\end{psmallmatrix}$ with $A_1$
+invertible: invertible, so $H$ is a diffeomorphism near $0$.
+\emph{Step 3.} With the new chart $H\circ\varphi$ on the source, $F$
+reads $F\circ H^{-1}(z)=(z^1,\dots,z^n)$, because the first $n$
+components of $H$ are $F$.
+\end{proof}
+
+\begin{definition}[Embedded submanifold]
+\label{tangent:def:embedded}
+A subset $S$ of a manifold $N$ is an \emph{embedded submanifold} of
+dimension $k$ if every point of $S$ has a chart $(V,\psi)$ of $N$ with
+$\psi(S\cap V)=\psi(V)\cap(\R^k\times\{0\})$ (a \emph{slice chart}).
+\end{definition}
+
+This is \cref{submanifolds:def:submanifold} with charts of $N$ in place
+of diffeomorphisms of open sets of $\R^n$. The restrictions of slice
+charts to $S$, followed by the projection onto $\R^k$, form a smooth
+atlas of $S$ (their transitions are restrictions of transitions of $N$),
+so $S$ is a manifold; the inclusion $S\to N$ is an embedding, and
+$T_pS\subset T_pN$ through its differential.
+
+\begin{theorem}[Images of embeddings and regular level sets]
+\label{tangent:thm:embedded}
+\leavevmode
+\begin{enumerate}
+  \item The image of an embedding $F:M\to N$ is an embedded submanifold,
+        and $F$ is a diffeomorphism onto it.
+  \item If $F:M\to N$ is smooth and $q\in N$ is a regular value (every
+        $\de F_p$ with $F(p)=q$ is surjective), then $F^{-1}(q)$ is an
+        embedded submanifold of dimension $m-n$, with
+        $T_p(F^{-1}(q))=\Ker\de F_p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(ii) By \cref{tangent:thm:local-forms}(ii), near $p\in F^{-1}(q)$ there
+are charts with $\hat F(x)=(x^1,\dots,x^n)$ and $q$ at the origin. In
+the chart $\varphi$, $F^{-1}(q)$ is $\{x^1=\dots=x^n=0\}$; reordering
+the coordinates gives a slice chart, of dimension $m-n$. A curve in
+$F^{-1}(q)$ has $F\circ\gamma$ constant, so its velocity is in
+$\Ker\de F_p$; the dimensions agree ($m-n$).
+
+(i) Let $p\in M$. By \cref{tangent:thm:local-forms}(i) there are charts
+$\varphi$ on $U\ni p$ and $\psi$ on $V\ni F(p)$ with $\hat F(x)=(x,0)$.
+So $\psi(F(U))\subset\R^m\times\{0\}$, but $F(M)\cap V$ might contain
+other points, images of points far from $p$. Since $F$ is a
+homeomorphism onto $F(M)$, $F(U)$ is open in $F(M)$: $F(U)=F(M)\cap O$
+with $O$ open in $N$. Restricting $\psi$ to $V\cap O\cap
+\psi^{-1}(\varphi(U)\times\R^{n-m})$ (an open neighbourhood of $F(p)$)
+gives a slice chart: a point of $F(M)$ in this set is in $F(U)$, so it
+is $F(x)$ with $\psi(F(x))=(\varphi(x),0)$, and conversely every point
+$(u,0)$ of the image with $u\in\varphi(U)$ is $\psi(F(\varphi^{-1}u))$.
+In these charts $F$ reads $x\mapsto x$, so it is a diffeomorphism onto
+its image.
+\end{proof}
+
+\begin{theorem}[Compact manifolds embed in Euclidean space]
+\label{tangent:thm:whitney-compact}
+Every compact manifold $M$ has an embedding into some $\R^N$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: finitely many charts and bumps.} Each point has a chart
+$(U,\varphi)$ and a smaller open set $W\ni p$ with $\bar W\subset U$;
+by compactness finitely many $W_1,\dots,W_k$ cover $M$. By
+\cref{manifolds:cor:urysohn} choose smooth $\rho_i:M\to[0,1]$ with
+$\rho_i=1$ on $\bar W_i$ and $\supp\rho_i\subset U_i$.
+
+\emph{Step 2: the map.} Let $F:M\to\R^{k(n+1)}$,
+\[
+  F=(\rho_1\varphi_1,\dots,\rho_k\varphi_k,\rho_1,\dots,\rho_k),
+\]
+where $\rho_i\varphi_i$, defined as $0$ outside $U_i$, is smooth
+(\cref{manifolds:cor:urysohn}).
+
+\emph{Step 3: injective.} If $F(p)=F(q)$, choose $i$ with $p\in W_i$.
+Then $\rho_i(q)=\rho_i(p)=1$, so $q\in U_i$, and
+$\varphi_i(p)=\rho_i(p)\varphi_i(p)=\rho_i(q)\varphi_i(q)=\varphi_i(q)$.
+Since $\varphi_i$ is injective, $p=q$.
+
+\emph{Step 4: immersion.} For $p\in W_i$, on the neighbourhood $W_i$ the
+component $\rho_i\varphi_i$ equals $\varphi_i$, whose differential is
+injective (it is a chart). So $\de F_p$ is injective.
+
+\emph{Step 5: embedding.} $F$ is a continuous injection from a compact
+space to a Hausdorff space, hence a homeomorphism onto its image
+(\topo{Theorem~20.6}).
+\end{proof}
+
+\begin{mlthread}[Immersions and the dimension of a latent space]
+A decoder $g:\R^k\to\R^N$ of a generative model maps a latent space onto
+a set of generated data. If $g$ is an immersion, its image is locally a
+$k$-dimensional piece of a submanifold, and the rank of the Jacobian
+$Dg(z)$ is the local number of independent directions in which the
+generated data can vary. Measuring this rank (through the singular
+values of $Dg(z)$) is a practical way of estimating the intrinsic
+dimension of what a model has learned, and a rank drop signals
+directions of the latent space that change nothing.
+\end{mlthread}
+
+\begin{sources}
+\textbf{Tu.} \S8 (the tangent space by derivations; the differential;
+velocities), \S11 (the rank of a smooth map: constant rank theorem,
+immersions and submersions), \S9 (regular level sets), \S12 (the
+tangent bundle). \textbf{Gross--Meinrenken.} Chapter~4 (submanifolds,
+rank), Chapter~5 (three definitions of tangent spaces, including the
+one by curves), Sections~9.1 and~9.3 (tangent and cotangent bundles).
+\textbf{Lafontaine.} Sections~2.6 (tangent space by curves), 3.3
+(derivations), 3.5 (the tangent bundle), 3.2 (embedding compact
+manifolds). \textbf{Gorodski.} Sections~1.3--1.4. \textbf{Spivak.}
+Volume~1, Chapters~2--3, which discusses at length the several
+equivalent definitions of the tangent bundle.
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A tangent vector at $p$ is a class of curves with the same
+        velocity in a chart; $T_pM$ is a vector space of dimension $n$
+        with basis $\partial/\partial x^i|_p$, whose components change
+        by the Jacobian of the transition map.
+  \item Equivalently, tangent vectors are derivations at $p$: linear
+        maps on $\Cinf M$ satisfying the product rule (Hadamard's
+        lemma).
+  \item The differential $\de F_p$ maps velocities to velocities; in
+        coordinates it is the Jacobian matrix; the chain rule and the
+        inverse function theorem hold.
+  \item $TM$ and $T^*M$ are vector bundles; covectors such as $\de f$
+        change by the transposed Jacobian.
+  \item Immersions and submersions are locally the inclusion and the
+        projection; images of embeddings and regular level sets are
+        embedded submanifolds; compact manifolds embed in some $\R^N$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+
+\begin{exercise}[Change of coordinates on the plane]
+\label{tangent:exr:polar}
+On $\R^2\setminus\{(x,0):x\le0\}$, with Cartesian coordinates $(x,y)$
+and polar coordinates $(r,\theta)$, express $\partial/\partial r$ and
+$\partial/\partial\theta$ in terms of $\partial/\partial x$,
+$\partial/\partial y$, and $\de x$, $\de y$ in terms of $\de r$,
+$\de\theta$.
+\end{exercise}
+
+\begin{exercise}[The differential of the determinant]
+\label{tangent:exr:det}
+Show that the differential of $\det:\GL(n)\to\R$ at $X$ is
+$H\mapsto\det X\,\tr(X^{-1}H)$, and deduce that $\det$ is a
+submersion. Recover that $\SL(n)$ is an embedded submanifold.
+\end{exercise}
+
+\begin{exercise}[A derivation detects only first order]
+\label{tangent:exr:second-order}
+Let $D:\Cinf{\R^n}\to\R$ be $D(f)=\partial_1\partial_2f(0)$. Is $D$ a
+derivation at $0$? Find the smallest set of conditions on the numbers
+$a_{ij}$ such that $f\mapsto\sum_{ij}a_{ij}\partial_i\partial_jf(0)$ is
+a derivation at $0$.
+\end{exercise}
+
+\begin{exercise}[Projective space is a quotient by a submersion]
+\label{tangent:exr:projection}
+Show that $\pi:\R^{n+1}\setminus\{0\}\to\RP^n$ is a submersion, and
+that $\Ker\de\pi_x=\R x$.
+\end{exercise}
+
+\begin{exercise}[The Veronese embedding]
+\label{tangent:exr:veronese}
+Show that $F([x])=xx\tp/\norm x^2$ is a well-defined embedding of
+$\RP^n$ into the space of symmetric $(n+1)\times(n+1)$ matrices. What
+is the image?
+\hint{The image is the set of orthogonal projections of rank $1$. For
+the immersion property, compute the differential of $x\mapsto xx\tp$ on
+the sphere and use $S^n\to\RP^n$.}
+\end{exercise}
+
+\begin{exercise}[Graphs are embedded]
+\label{tangent:exr:graph}
+Let $F:M\to N$ be smooth. Show that $p\mapsto(p,F(p))$ is an embedding
+of $M$ into $M\times N$, so that the graph of $F$ is an embedded
+submanifold.
+\end{exercise}
+
+\begin{exercise}[Submersions are open]
+\label{tangent:exr:open}
+Show that a submersion is an open map. Deduce that a submersion from a
+compact manifold to a connected manifold is surjective.
+\end{exercise}
+
+\begin{exercise}[Velocity of a curve in the tangent bundle]
+\label{tangent:exr:tangent-curve}
+Let $\gamma$ be a curve in $M$. Show that $t\mapsto(\gamma(t),
+\gamma'(t))$ is a smooth curve in $TM$, where
+$\gamma'(t)=\de\gamma_t(1)$. In a chart, what are its coordinates?
+\end{exercise}
