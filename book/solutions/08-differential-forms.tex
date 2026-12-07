@@ -27,10 +27,13 @@ the divergence (note $\de z\wedge\de x\wedge\de y=\de x\wedge\de y
 At a point $x$, $\mu_x(u,v)=\det(x,u,v)=x\dotp(u\cross v)$ (expand the
 determinant along its first column). So
 $(\sigma^*\mu)(\partial_\theta,\partial_\varphi)=\sigma\dotp(\sigma_\theta
-\cross\sigma_\varphi)=\sigma\dotp\cos\theta\,\sigma=\cos\theta$, using
+\cross\sigma_\varphi)=\sigma\dotp(-\cos\theta\,\sigma)=-\cos\theta$, using
 Example~\ref*{book-surfaces:ex:graphs}(iii), and
-$\sigma^*\mu=\cos\theta\,\de\theta\wedge\de\varphi$: the area form of the
-sphere (Proposition~\ref*{book-surfaces:prop:first}). Next,
+$\sigma^*\mu=-\cos\theta\,\de\theta\wedge\de\varphi=\cos\theta\,
+\de\varphi\wedge\de\theta$: the area form of the sphere
+(Proposition~\ref*{book-surfaces:prop:first}) for the orientation of the
+outward normal, in which $(\partial_\varphi,\partial_\theta)$ is a
+positive basis. Next,
 $\de\mu=(\partial_xx+\partial_yy+\partial_zz)\,\de x\wedge\de y\wedge
 \de z=3\,\de x\wedge\de y\wedge\de z$. For the dilation
 $D_\lambda(x)=\lambda x$, $D_\lambda^*\de x=\lambda\,\de x$ and
@@ -64,9 +67,11 @@ $[fX,Y]=f[X,Y]-(Yf)X$, $[fX,Z]=f[X,Z]-(Zf)X$, the extra terms are
 $-(Yf)\omega(X,Z)+(Zf)\omega(X,Y)+(Yf)\omega(X,Z)-(Zf)\omega(X,Y)=0$.
 By antisymmetry the same holds in $Y$ and $Z$.
 
-\emph{Step 2: coordinates.} It suffices to check the formula for
-$X,Y,Z$ coordinate fields $\partial_i,\partial_j,\partial_k$ (brackets
-vanish) and $\omega=g\,\de x^a\wedge\de x^b$. Then
+\emph{Step 2: coordinates.} By Lemma~\ref*{book-forms:lem:tensorial} and
+as in the proof of Proposition~\ref*{book-forms:prop:invariant}, it
+suffices to check the formula at a point $p$ for $X,Y,Z$ equal to
+coordinate fields $\partial_i,\partial_j,\partial_k$ near $p$ (brackets
+vanish near $p$) and $\omega=g\,\de x^a\wedge\de x^b$. Then
 $\de\omega=\de g\wedge\de x^a\wedge\de x^b$, and expanding the
 determinant of \acml{Theorem~22.14}(iv) along its first row,
 \[

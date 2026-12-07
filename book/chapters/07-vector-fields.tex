@@ -57,10 +57,28 @@ $f$ in the direction $X_p$. In a chart,
 $Xf=\sum_iX^i\,\partial_if$, a smooth function. The map
 $f\mapsto Xf$ is linear and satisfies the product rule
 $X(fg)=f\,Xg+g\,Xf$: it is a \emph{derivation} of the algebra $\Cinf M$.
-Conversely, every derivation $D$ of $\Cinf M$ is a vector field: at
-each $p$, $f\mapsto D(f)(p)$ is a derivation at $p$, hence a tangent
-vector $X_p$ (\cref{tangent:thm:derivations}), and the components
-$X^i=D(x^i)$ are smooth. We shall use both points of view.
+
+\begin{proposition}[Vector fields are derivations]
+\label{vector-fields:prop:derivations}
+For every derivation $D$ of $\Cinf M$ (a linear map with
+$D(fg)=f\,Dg+g\,Df$) there is a unique vector field $X$ with $Xf=Df$
+for all $f$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: pointwise.} At each $p$, $f\mapsto D(f)(p)$ is a
+derivation at $p$, hence a unique tangent vector $X_p$
+(\cref{tangent:thm:derivations}).
+
+\emph{Step 2: smoothness.} Fix $p_0$, a chart around it, and functions
+$\tilde x^i\in\Cinf M$ equal to the coordinates $x^i$ on a
+neighbourhood $W$ of $p_0$ (\cref{manifolds:cor:urysohn}). For $q\in W$,
+by locality (Step~1(b) of the proof of \cref{tangent:thm:derivations}),
+$X^i(q)=X_q(\tilde x^i)=D(\tilde x^i)(q)$. So $X^i=D(\tilde x^i)$ on
+$W$, a smooth function, and $X$ is smooth.
+\end{proof}
+
+We shall use both points of view.
 
 \begin{example}[Vector fields]
 \label{vector-fields:ex:fields}
@@ -93,7 +111,8 @@ $X^i=D(x^i)$ are smooth. We shall use both points of view.
 \begin{definition}[Integral curve]
 \label{vector-fields:def:integral}
 An \emph{integral curve} of $X$ is a smooth curve $\gamma:J\to M$ on an
-open interval $J$ with $\gamma'(t)=X_{\gamma(t)}$ for every $t\in J$.
+open interval $J$ with $\gamma'(t)=X_{\gamma(t)}$ for every $t\in J$
+(the velocity at time $t$ of \cref{tangent:sec:differential}).
 \end{definition}
 
 In a chart, writing $\gamma(t)$ with coordinates $x(t)=(x^1(t),\dots,
@@ -210,8 +229,9 @@ are smooth by (i).
 \caption{The pendulum field $X=y\,\partial_x-\sin x\,\partial_y$
 (\cref{vector-fields:ex:fields}(v), grey arrows) with some integral
 curves (blue): closed curves around the origin (oscillations) and open
-curves above and below (rotations). In red, a disc of radius $0.35$
-and its images by the flow $\theta_t$ at $t=1.5$ and $t=3$: the flow
+curves above and below (rotations). In red, a disc of radius
+$\pendradius$ and its images by the flow $\theta_t$ at $t=\pendtimeB$
+and $t=\pendtimeC$: the flow
 moves it clockwise and shears it, but preserves its area
 ($\pgfmathprintnumber[precision=4]{\pendareaA}$,
 $\pgfmathprintnumber[precision=4]{\pendareaB}$,
@@ -302,10 +322,14 @@ problems disappear.
 \label{vector-fields:def:push}
 Let $F:M\to N$ be smooth, $X\in\VF M$ and $Y\in\VF N$. The fields are
 \emph{$F$-related} if $\de F_p(X_p)=Y_{F(p)}$ for every $p\in M$. If
-$F$ is a diffeomorphism, the \emph{push-forward} $F_*X\in\VF N$ is the
-field $(F_*X)_q=\de F_{F^{-1}(q)}(X_{F^{-1}(q)})$, the unique field
-$F$-related to $X$.
+$F$ is a diffeomorphism, the \emph{push-forward} $F_*X$ is the
+family of tangent vectors $(F_*X)_q=\de F_{F^{-1}(q)}(X_{F^{-1}(q)})$.
 \end{definition}
+
+The push-forward is a smooth vector field: in charts its components are
+$\sum_i(\partial_i\hat F^j\,X^i)\circ\hat F^{-1}$
+(\cref{tangent:prop:differential}), smooth functions. It is the only
+field $F$-related to $X$, because every $q\in N$ is some $F(p)$.
 
 \begin{proposition}[Related fields have related flows]
 \label{vector-fields:prop:related}
@@ -339,7 +363,8 @@ The surprise is that the second-order terms cancel in the commutator.
 \begin{proposition}[The bracket is a vector field]
 \label{vector-fields:prop:bracket}
 For $X,Y\in\VF M$, the map $[X,Y]:f\mapsto X(Yf)-Y(Xf)$ is a derivation
-of $\Cinf M$, hence a vector field, the \emph{Lie bracket} of $X$ and
+of $\Cinf M$, hence a vector field
+(\cref{vector-fields:prop:derivations}), the \emph{Lie bracket} of $X$ and
 $Y$. In a chart,
 \[
   [X,Y]=\sum_j\Bigl(\sum_i\bigl(X^i\partial_iY^j-Y^i\partial_iX^j
@@ -400,9 +425,11 @@ For $X,Y,Z\in\VF M$ and $f,g\in\Cinf M$:
 \end{proposition}
 
 \begin{proof}
-(i) is clear from the definition. (ii) Expand: each of the three
-brackets of brackets is a sum of four terms such as $XYZf$, and the
-twelve terms cancel in pairs. (iii) $[fX,gY]h=fX(gYh)-gY(fXh)
+(i) $[Y,X]f=YXf-XYf=-[X,Y]f$. (ii) Expand:
+$[X,[Y,Z]]f=XYZf-XZYf-YZXf+ZYXf$, and the two cyclic permutations give
+$YZXf-YXZf-ZXYf+XZYf$ and $ZXYf-ZYXf-XYZf+YXZf$. In the sum, each of
+the six words $XYZ$, $XZY$, $YZX$, $ZYX$, $ZXY$, $YXZ$ appears once with
+each sign, so the sum is $0$. (iii) $[fX,gY]h=fX(gYh)-gY(fXh)
 =f(Xg)Yh+fgXYh-g(Yf)Xh-gfYXh$. (iv) By the last statement of
 \cref{vector-fields:prop:related}, for $g\in\Cinf N$,
 $X_1(X_2(g\circ F))=X_1((Y_2g)\circ F)=(Y_1Y_2g)\circ F$, and the same
@@ -458,6 +485,11 @@ $Y(x_3)=Y+tDY\,Y+O(t^2)$. So
   c(t)=x_4=p+t^2(DY\,X-DX\,Y)+O(t^3)=p+t^2[X,Y]_p+O(t^3).
 \]
 \end{proof}
+
+The same four steps, with the time $t$ for $\theta$ and $s$ for $\eta$,
+give $\eta_{-s}\circ\theta_{-t}\circ\eta_s\circ\theta_t(p)=p+ts\,[X,Y]_p
++O((\abs t+\abs s)^3)$: the terms in $t^2$ and in $s^2$ cancel as above,
+and the mixed terms are $ts(DY\,X-DX\,Y)$.
 
 \input{figures/vf-parking}
 \begin{figure}[ht]
@@ -520,18 +552,24 @@ a field $Y$ changes when it is transported back along the flow of $X$.
 \begin{definition}[Lie derivative]
 \label{vector-fields:def:lie-derivative}
 Let $\theta$ be the flow of $X$ and $Y\in\VF M$. The \emph{Lie
-derivative} of $Y$ along $X$ is the vector field
+derivative} of $Y$ along $X$ is the family of tangent vectors
 \[
   (\Lie_XY)_p=\frac{\de}{\de t}\Big|_{t=0}\de(\theta_{-t})_{\theta_t(p)}
   \bigl(Y_{\theta_t(p)}\bigr) .
 \]
-For a function, $\Lie_Xf=\frac{\de}{\de t}|_{t=0}f\circ\theta_t=Xf$.
+For a function, $\Lie_Xf=\frac{\de}{\de t}|_{t=0}f\circ\theta_t$.
 \end{definition}
 
 The expression differentiated is a curve in the single vector space
 $T_pM$: the vector of $Y$ at $\theta_t(p)$, pulled back to $p$ by the
-differential of the flow. That is why it can be differentiated. (It is
-smooth in $t$ because $\theta$ is smooth.)
+differential of the flow. In a chart its components are
+$\sum_k\partial_k\theta^j_{-t}(\theta_t(x))\,Y^k(\theta_t(x))$, smooth
+functions of $(t,x)$ near $(0,\varphi(p))$ by
+\cref{vector-fields:thm:flow}(i); so the derivative exists, and
+$\Lie_XY$ is smooth in $p$ (this also follows from
+\cref{vector-fields:thm:lie-bracket} below): it is a vector field. For a
+function, $\Lie_Xf=Xf$ by the chain rule, since $\theta_0=\id$ and
+$\partial_t\theta_t(p)|_{t=0}=X_p$.
 
 \begin{theorem}[The Lie derivative is the bracket]
 \label{vector-fields:thm:lie-bracket}

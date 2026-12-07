@@ -73,15 +73,20 @@ $\Ker\de\pi_x=\R x$.
 $P=xx\tp/\norm x^2$ is the orthogonal projection onto the line $\R x$
 ($Pv=x(x\dotp v)/\norm x^2$). It determines the line (its image), so
 $F$ is injective. Its image is the set of orthogonal projections of rank
-$1$: symmetric $P$ with $P^2=P$ and $\tr P=1$.
+$1$: symmetric $P$ with $P^2=P$ and $\tr P=1$. Conversely such a $P$ has
+eigenvalues $0$ and $1$ (as $P^2=P$), the eigenvalue $1$ with
+multiplicity $\tr P=1$, so it is the orthogonal projection onto a line
+$\R x$, which is $F([x])$.
 
 \emph{Immersion.} Let $G:S^n\to\mathrm{Sym}_{n+1}$, $G(x)=xx\tp$, so that
-$F\circ\pi=G$ with $\pi:S^n\to\RP^n$. For $v\in T_xS^n=x^\perp$,
+$F\circ\pi=G$ with $\pi:S^n\to\RP^n$. Since $\pi$ is a local
+diffeomorphism (Example~\ref*{book-quotients:ex:antipodal}), locally
+$F=G\circ(\pi|_U)^{-1}$: $F$ is smooth, in particular continuous. For $v\in
+T_xS^n=x^\perp$,
 $\de G_x(v)=vx\tp+xv\tp$ (the restriction of the derivative of
 $x\mapsto xx\tp$). If it vanishes, apply it to $x$:
 $v(x\dotp x)+x(v\dotp x)=v=0$. So $\de G_x$ is injective. Since
-$\de G_x=\de F_{\pi(x)}\circ\de\pi_x$ and $\de\pi_x$ is an isomorphism
-($\pi$ is a local diffeomorphism, Example~\ref*{book-quotients:ex:antipodal}),
+$\de G_x=\de F_{\pi(x)}\circ\de\pi_x$ and $\de\pi_x$ is an isomorphism,
 $\de F_{[x]}$ is injective.
 
 \emph{Embedding.} $\RP^n$ is compact and the target Hausdorff, so the

@@ -164,7 +164,9 @@ $(v^1,\dots,v^n)=\Phi_\varphi(v)$ its \emph{components} in the chart.
 
 If $(V,\psi)$ is another chart, with coordinates $y^1,\dots,y^n$, the
 components change by the Jacobian matrix of the transition map, by
-\eqref{tangent:eq:velocity-change}:
+\eqref{tangent:eq:velocity-change}: if
+$v=\sum_iv^i\,\partial/\partial x^i|_p=\sum_jw^j\,\partial/\partial y^j|_p$,
+then
 \begin{equation}
 \label{tangent:eq:change}
   w^j=\sum_{i=1}^n\pd{y^j}{x^i}(p)\,v^i ,\qquad
@@ -178,13 +180,15 @@ $v=\partial/\partial x^i$, whose components are $v^k=\delta^k_i$.
 \begin{example}[Submanifolds]
 \label{tangent:ex:submanifold}
 Let $M\subset\R^N$ be a submanifold with the charts of
-\cref{manifolds:ex:first}(iii). The map $[\gamma]\mapsto\gamma'(0)
-\in\R^N$ is well defined (if $\gamma_1,\gamma_2$ are tangent in the
+\cref{manifolds:ex:first}(iii), $p\in M$, and $\psi$ a parametrisation
+with $\psi(t_0)=p$. The map $[\gamma]\mapsto\gamma'(0)\in\R^N$ is well
+defined (if $\gamma_1,\gamma_2$ are tangent in the
 chart $\psi^{-1}$, then $\gamma_i=\psi\circ(\psi^{-1}\circ\gamma_i)$
 and the chain rule gives $\gamma_1'(0)=D\psi\cdot(\psi^{-1}\circ
 \gamma_1)'(0)=\gamma_2'(0)$), linear (it is $D\psi(t_0)\circ
-\Phi_{\psi^{-1}}$), injective ($D\psi(t_0)$ is), and its image is the
-tangent space of \cref{submanifolds:def:tangent}. So the abstract
+\Phi_{\psi^{-1}}$), injective ($D\psi(t_0)$ is), and its image
+$\Img D\psi(t_0)$ is the tangent space of \cref{submanifolds:def:tangent},
+by \cref{submanifolds:thm:tangent}. So the abstract
 tangent space is canonically isomorphic to the concrete one, and we
 identify them.
 \end{example}
@@ -240,8 +244,9 @@ For $x\in B$, the segment $tx$, $0\le t\le1$, lies in $B$, and
   =\sum_ix^i\int_0^1\partial_if(tx)\dd t .
 \]
 Let $g_i(x)=\int_0^1\partial_if(tx)\dd t$; it is smooth
-(differentiation under the integral sign, the integrand being smooth in
-$(t,x)$ on $[0,1]\times B$) and $g_i(0)=\partial_if(0)$.
+(differentiation under the integral sign, \acml{Theorem~17.28}, applied
+repeatedly, the integrand being smooth in $(t,x)$ on $[0,1]\times B$)
+and $g_i(0)=\partial_if(0)$.
 \end{proof}
 
 \begin{theorem}[Tangent vectors are derivations]
@@ -313,7 +318,8 @@ $p$ is the map $\de F_p:T_pM\to T_{F(p)}N$,
   \de F_p(\gamma'(0))=(F\circ\gamma)'(0) .
 \]
 Equivalently, in terms of derivations, $\de F_p(v)(g)=v(g\circ F)$ for
-$g\in\Cinf N$.
+$g\in\Cinf N$. By \cref{tangent:prop:differential} below, this does not
+depend on the curve $\gamma$ with given velocity.
 \end{definition}
 
 \begin{proposition}[The differential in coordinates; chain rule]
@@ -328,6 +334,14 @@ $\hat F=\psi\circ F\circ\varphi^{-1}$ at $\varphi(p)$:
 \]
 If $G:N\to P$ is smooth, $\de(G\circ F)_p=\de G_{F(p)}\circ\de F_p$.
 \end{proposition}
+
+\paragraph{Velocity at any time.} For a smooth curve $\gamma:J\to M$ on
+an open interval and $t\in J$, the \emph{velocity} at $t$ is
+$\gamma'(t)=\de\gamma_t(1)\in T_{\gamma(t)}M$, where $1\in\R=T_tJ$: it
+is the class of the curve $s\mapsto\gamma(t+s)$. In a chart its
+components are the derivatives $(\varphi\circ\gamma)'(t)$, and for a
+smooth $F$, $(F\circ\gamma)'(t)=\de F_{\gamma(t)}(\gamma'(t))$ by the
+chain rule.
 
 \begin{proof}
 \emph{Coordinates.} $\psi\circ F\circ\gamma=\hat F\circ(\varphi\circ
@@ -356,7 +370,11 @@ $\hat F$ is a diffeomorphism; transport them back by the charts.
 \end{proof}
 
 A smooth map with $\de F_p$ invertible at every $p$ is a \emph{local
-diffeomorphism}. The projections $\R^n\to T^n$ and $S^n\to\RP^n$ of
+diffeomorphism}. By the theorem, and by the chain rule applied to
+$(F|_U)^{-1}\circ F|_U=\id$ in the other direction, this is the same as
+the notion of \cref{quotients:thm:discrete}: every point has an open
+neighbourhood $U$ such that $F(U)$ is open and $F|_U:U\to F(U)$ is a
+diffeomorphism. The projections $\R^n\to T^n$ and $S^n\to\RP^n$ of
 \cref{ch:quotients} are examples; a local diffeomorphism need not be
 injective.
 
@@ -413,8 +431,9 @@ $T_pS^1=p^\perp$, and $(p,v)\mapsto(p,\inner v{Jp})$, where $J$ is the
 rotation by $\pi/2$, is a diffeomorphism $TS^1\to S^1\times\R$: the
 tangent bundle of the circle is a cylinder
 (\cref{tangent:fig:circle-bundle}). This is not true for every
-manifold: $TS^2$ is not diffeomorphic to $S^2\times\R^2$, by the
-``hairy ball theorem'' (\cref{ch:integration}).
+manifold: there is no diffeomorphism $TS^2\to S^2\times\R^2$ mapping
+each $T_pS^2$ linearly onto $\{p\}\times\R^2$, by the ``hairy ball
+theorem'' (\cref{integration:thm:hairy-ball}).
 \end{example}
 
 \begin{figure}[ht]
@@ -489,9 +508,14 @@ as one checks by evaluating both sides on $\partial_j|_p$. Under a
 change of coordinates, $\de y^j_p=\sum_i(\partial y^j/\partial x^i)\,
 \de x^i_p$ (apply \eqref{tangent:eq:df} to $f=y^j$): covector components
 change with the transpose of the matrix that changes vector components.
-Exactly as for $TM$, the \emph{cotangent bundle}
-$T^*M=\bigsqcup_pT^*_pM$ is a vector bundle of rank $n$, with charts
-$(p,\sum_i\xi_i\de x^i_p)\mapsto(\varphi(p),\xi_1,\dots,\xi_n)$.
+As for $TM$, the \emph{cotangent bundle} $T^*M=\bigsqcup_pT^*_pM$ is a
+vector bundle of rank $n$, with charts
+$(p,\sum_i\xi_i\de x^i_p)\mapsto(\varphi(p),\xi_1,\dots,\xi_n)$. The
+only step that differs from the proof of \cref{tangent:thm:bundle} is the
+transition map: by the formula for $\de y^j_p$, it is
+$(x,\xi)\mapsto(\tau(x),(D\tau(x)^{-1})\tp\xi)$ with $\tau=\psi\circ
+\varphi^{-1}$, smooth because matrix inversion is smooth; conditions
+(i), (iii), (iv) of \cref{manifolds:thm:chart-lemma} hold as for $TM$.
 
 \begin{remark}[Why distinguish vectors and covectors?]
 \label{tangent:rem:covectors}
@@ -522,14 +546,14 @@ image (with the subspace topology).
 \centering
 \begin{tikzpicture}
   \begin{axis}[name=a,width=5.2cm,height=5.2cm,axis equal image,
-      axis lines=none,xmin=-1.3,xmax=1.3,ymin=-1.3,ymax=1.3]
+      axis lines=none,xmin=-1.3,xmax=1.3,ymin=-1.3,ymax=1.3,clip=false]
     \addplot[very thick,blue!70!black,domain=-3.1416:3.1416,
       samples=150] ({sin(deg(2*x))},{sin(deg(x))});
     \node at (axis cs:0,-1.25) {\small(a)};
   \end{axis}
   \begin{axis}[at={($(a.east)+(0.4cm,0)$)},anchor=west,width=5.2cm,
       height=5.2cm,axis equal image,axis lines=none,xmin=-1.3,xmax=1.3,
-      ymin=-1.3,ymax=1.3]
+      ymin=-1.3,ymax=1.3,clip=false]
     \addplot[very thick,blue!70!black,domain=-1.5708:3.1416,
       samples=150] ({sin(deg(2*x))},{sin(deg(x))});
     \addplot[only marks,mark=*,mark size=1.5pt,red!70!black] coordinates
@@ -598,11 +622,38 @@ $\psi(S\cap V)=\psi(V)\cap(\R^k\times\{0\})$ (a \emph{slice chart}).
 \end{definition}
 
 This is \cref{submanifolds:def:submanifold} with charts of $N$ in place
-of diffeomorphisms of open sets of $\R^n$. The restrictions of slice
-charts to $S$, followed by the projection onto $\R^k$, form a smooth
-atlas of $S$ (their transitions are restrictions of transitions of $N$),
-so $S$ is a manifold; the inclusion $S\to N$ is an embedding, and
-$T_pS\subset T_pN$ through its differential.
+of diffeomorphisms of open sets of $\R^n$.
+
+\begin{proposition}[Embedded submanifolds are manifolds]
+\label{tangent:prop:embedded}
+Let $S\subset N$ be an embedded submanifold of dimension $k$, with the
+subspace topology. The maps $\hat\psi=\pi_k\circ\psi|_{S\cap V}$, for
+the slice charts $(V,\psi)$ and $\pi_k:\R^n\to\R^k$ the projection onto
+the first $k$ coordinates, form a smooth atlas of $S$. With it, the
+inclusion $\iota:S\to N$ is an embedding, so $T_pS$ is identified with
+the subspace $\de\iota_p(T_pS)$ of $T_pN$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: topology.} $S$ is Hausdorff and second countable: two
+points of $S$ separated by disjoint open sets of $N$ are separated by
+their traces on $S$, and the traces on $S$ of a countable base of $N$
+form a countable base of $S$.
+
+\emph{Step 2: charts.} $\hat\psi$ is a bijection from the open set
+$S\cap V$ of $S$ onto the open set $\{u\in\R^k:(u,0)\in\psi(V)\}$ of
+$\R^k$, continuous, with continuous inverse $u\mapsto\psi^{-1}(u,0)$: a
+homeomorphism.
+
+\emph{Step 3: transitions.} For two slice charts, $\hat\psi'\circ
+\hat\psi^{-1}(u)=\pi_k\circ\psi'\circ\psi^{-1}(u,0)$, a composite of
+smooth maps. These charts cover $S$, so they form a smooth atlas.
+
+\emph{Step 4: the inclusion.} In the charts $\hat\psi$ and $\psi$,
+$\iota$ reads $u\mapsto(u,0)$: it is smooth, an immersion, and a
+homeomorphism onto its image (the topology of $S$ is the subspace
+topology), so an embedding.
+\end{proof}
 
 \begin{theorem}[Images of embeddings and regular level sets]
 \label{tangent:thm:embedded}
@@ -612,7 +663,7 @@ $T_pS\subset T_pN$ through its differential.
         and $F$ is a diffeomorphism onto it.
   \item If $F:M\to N$ is smooth and $q\in N$ is a regular value (every
         $\de F_p$ with $F(p)=q$ is surjective), then $F^{-1}(q)$ is an
-        embedded submanifold of dimension $m-n$, with
+        embedded submanifold of dimension $\dim M-\dim N$, with
         $T_p(F^{-1}(q))=\Ker\de F_p$.
 \end{enumerate}
 \end{theorem}

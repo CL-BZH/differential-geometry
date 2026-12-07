@@ -45,10 +45,15 @@ and the wedge product (\acml{Chapter~22}; \linalg{Chapter~15}).}
 \label{forms:def:one-form}
 A \emph{covector field}, or \emph{$1$-form}, on $M$ is a smooth section
 $\alpha$ of the cotangent bundle $T^*M$: at each $p$ a linear form
-$\alpha_p:T_pM\to\R$, depending smoothly on $p$. In a chart,
-$\alpha=\sum_i\alpha_i\,\de x^i$ with smooth component functions
-$\alpha_i=\alpha(\partial_i)$. The set of $1$-forms is $\Forms1M$.
+$\alpha_p:T_pM\to\R$, depending smoothly on $p$. The set of $1$-forms
+is $\Forms1M$.
 \end{definition}
+
+In a chart, $\alpha=\sum_i\alpha_i\,\de x^i$ with component functions
+$\alpha_i=\alpha(\partial_i)$, and $\alpha$ is smooth if and only if the
+$\alpha_i$ are: in the chart of $T^*M$, $\alpha$ reads $x\mapsto(x,
+\alpha_1,\dots,\alpha_n)$. So $1$-forms are the differential forms of
+degree $1$ of \cref{forms:def:form} below.
 
 The basic example is the differential of a function,
 $\de f=\sum_i\partial_if\,\de x^i$ (\cref{tangent:eq:df}). A $1$-form
@@ -69,7 +74,7 @@ linear in $f$ over $\Cinf M$.
     \addplot[->,very thick,red!70!black] coordinates
       {(0.75,0.5) (1.05,0.7)};
     \addplot[->,very thick,green!50!black] coordinates
-      {(-1.0,-0.95) (-1.285,-0.65)};
+      {(-1.0,-1.02) (-1.204,-0.82)};
   \end{axis}
   \begin{axis}[at={($(a.east)+(0.6cm,0)$)},anchor=west,width=6.4cm,
       height=6.4cm,axis equal image,axis lines=none,xmin=-2,xmax=2,
@@ -161,7 +166,7 @@ the right object to add up over a $k$-dimensional surface.
 \begin{definition}[Pull-back]
 \label{forms:def:pullback}
 Let $F:M\to N$ be smooth and $\omega\in\Forms kN$. The
-\emph{pull-back} $F^*\omega\in\Forms kM$ is
+\emph{pull-back} $F^*\omega$ is the family of $k$-linear forms
 \[
   (F^*\omega)_p(v_1,\dots,v_k)=\omega_{F(p)}\bigl(\de F_p(v_1),\dots,
   \de F_p(v_k)\bigr),
@@ -171,12 +176,15 @@ and $F^*f=f\circ F$ for a function.
 
 Unlike vector fields, forms can be pulled back by any smooth map, not
 only by diffeomorphisms: measuring a parallelepiped of $M$ by first
-pushing it to $N$ always makes sense. The pull-back is linear, respects
-wedge products, $F^*(\omega\wedge\eta)=F^*\omega\wedge F^*\eta$, and
-$(G\circ F)^*=F^*\circ G^*$ (from the definitions and the chain rule).
-In coordinates it is a substitution: if $y=\hat F(x)$, then
-$F^*\de y^j=\de(y^j\circ F)=\sum_i(\partial\hat F^j/\partial x^i)
-\de x^i$, and one expands.
+pushing it to $N$ always makes sense. In charts, the pull-back is the
+pull-back of forms on open sets of $\R^n$, by the local representative
+of $F$; so \acml{Proposition~23.3} gives the rules: $F^*\omega$ is smooth,
+hence a $k$-form, the pull-back is linear, respects wedge products,
+$F^*(\omega\wedge\eta)=F^*\omega\wedge F^*\eta$, satisfies
+$(G\circ F)^*=F^*\circ G^*$, and $F^*\de y^j=\de(y^j\circ F)$. In
+coordinates it is a substitution: if $y=\hat F(x)$, then
+$F^*\de y^j=\sum_i(\partial\hat F^j/\partial x^i)\de x^i$, and one
+expands.
 
 \begin{example}[Polar coordinates]
 \label{forms:ex:polar}
@@ -191,7 +199,7 @@ using $\de r\wedge\de r=\de\theta\wedge\de\theta=0$ and
 $\de\theta\wedge\de r=-\de r\wedge\de\theta$. The factor $r$ is the
 Jacobian determinant of polar coordinates: for top-degree forms, the
 pull-back multiplies by the Jacobian determinant
-(\acml{Theorem~22.23}).
+(\acml{Definition~22.22 and Theorem~22.23}).
 \end{example}
 
 % =====================================================================
@@ -254,6 +262,54 @@ The coordinate formula hides the meaning of $\de$. Here is an invariant
 formula. It shows that $\de\alpha$ is ``the part of the derivative of
 $\alpha$ that does not depend on how vectors are extended''.
 
+The proof uses a principle that will come back with connections and
+curvature (\cref{ch:riemannian,ch:curvature}): an expression that is
+linear over $\Cinf M$, not just over $\R$, is a pointwise object.
+
+\begin{lemma}[Tensoriality]
+\label{forms:lem:tensorial}
+Let $A$ be a map that takes $k$ vector fields and $l$ $1$-forms on $M$
+and returns a smooth function, linear over $\Cinf M$ in each argument.
+\begin{enumerate}
+  \item The value $A(X_1,\dots,\theta_l)(p)$ depends only on the values
+        $X_1(p),\dots,\theta_l(p)$ of the arguments at $p$.
+  \item The same holds for a map that returns a vector field: if
+        $B(X_1,\dots,\theta_l)$ is a vector field, linear over $\Cinf M$
+        in each argument, its value at $p$ depends only on the values
+        of the arguments at $p$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: a bump function.} Fix $p$, a chart $(U,\varphi)$ around
+it, and $\psi\in\Cinf M$ equal to $1$ on a neighbourhood of $p$, with
+support in $U$ (\cref{manifolds:cor:urysohn}). For a function $g$ on
+$U$, the function $\psi g$, extended by $0$ outside $U$, is smooth on
+$M$; likewise for the fields $\psi\partial_j$ and the forms
+$\psi\,\de x^j$.
+
+\emph{Step 2: an argument that vanishes at $p$ gives $0$ at $p$.} By
+linearity in each argument separately, it suffices to show: if
+$X_1(p)=0$, then $A(X_1,\dots)(p)=0$. On $U$, $X_1=\sum_jX_1^j
+\partial_j$, so on $M$
+\[
+  \psi^2X_1=\sum_j(\psi X_1^j)(\psi\partial_j) ,
+\]
+both sides being $0$ outside $U$. By linearity over $\Cinf M$,
+\[
+  \psi(p)^2A(X_1,\dots)(p)=\sum_j(\psi X_1^j)(p)\,A(\psi\partial_j,
+  \dots)(p)=0 ,
+\]
+since $X_1^j(p)=0$; and $\psi(p)=1$. For a $1$-form
+argument, the same with $\psi^2\theta=\sum_j(\psi\theta_j)(\psi\,
+\de x^j)$.
+
+\emph{Step 3: vector-valued maps.} A tangent vector $v\in T_pM$ is
+determined by the numbers $\de x^j_p(v)$. Apply (i) to the map
+$(X_1,\dots,\theta_l,\theta)\mapsto\theta(B(X_1,\dots,\theta_l))$, which
+is linear over $\Cinf M$ in all arguments, with $\theta=\psi\,\de x^j$.
+\end{proof}
+
 \begin{proposition}[Invariant formula for $\de$ of a $1$-form]
 \label{forms:prop:invariant}
 For $\alpha\in\Forms1M$ and $X,Y\in\VF M$,
@@ -274,11 +330,14 @@ $[fX,Y]=f[X,Y]-(Yf)X$ (\cref{vector-fields:prop:bracket-properties}),
 the terms $-(Yf)\alpha(X)$ and $+(Yf)\alpha(X)$ cancelling. Both sides
 are antisymmetric, so the same holds in $Y$.
 
-\emph{Step 2: reduce to a computation in coordinates.} A
-$\Cinf M$-bilinear expression is determined at $p$ by the values of
-$X,Y$ at $p$, so we may work in a chart with $X=\partial_i$ and
-$Y=\partial_j$; then $[X,Y]=0$. Both sides are also linear in $\alpha$,
-and local, so we may take $\alpha=g\,\de x^k$. Then
+\emph{Step 2: reduce to a computation in coordinates.} By
+\cref{forms:lem:tensorial}, both sides at $p$ depend only on $X_p$ and
+$Y_p$; so we may take $X=\psi\partial_i$ and $Y=\psi\partial_j$, with
+$\psi$ as in the proof of the lemma. These equal $\partial_i$, $\partial_j$
+near $p$, so $[X,Y]=0$ near $p$. Both sides are also linear in
+$\alpha$, and at $p$ they depend only on $\alpha$ near $p$ (they involve
+$\alpha$ and its first derivatives at $p$); writing $\alpha=\sum_k
+\alpha_k\,\de x^k$ near $p$, we may take $\alpha=g\,\de x^k$ near $p$. Then
 $\de\alpha=\de g\wedge\de x^k$ and
 $\de\alpha(\partial_i,\partial_j)=\partial_ig\,\delta^k_j
 -\partial_jg\,\delta^k_i$, while the right side is
@@ -312,10 +371,16 @@ exact}. Globally, it is not so.
 \begin{example}[The angle form]
 \label{forms:ex:angle}
 On $\R^2\setminus\{0\}$, let
-$\omega=(-y\,\de x+x\,\de y)/(x^2+y^2)$. A computation gives
-$\de\omega=0$. On the plane minus a half-line, $\omega=\de\theta$ for a
-continuous determination $\theta$ of the polar angle (by
-\cref{forms:ex:polar} run backwards: $P^*\omega=\de\theta$). But
+$\omega=(-y\,\de x+x\,\de y)/(x^2+y^2)$. With $r^2=x^2+y^2$,
+\[
+  \de\omega=\Bigl(\partial_x\frac x{r^2}+\partial_y\frac y{r^2}\Bigr)
+  \de x\wedge\de y=\frac{2r^2-2x^2-2y^2}{r^4}\,\de x\wedge\de y=0 .
+\]
+By \cref{forms:ex:polar}, $P^*(-y\,\de x+x\,\de y)=-r\sin\theta(\cos
+\theta\,\de r-r\sin\theta\,\de\theta)+r\cos\theta(\sin\theta\,\de r+r
+\cos\theta\,\de\theta)=r^2\,\de\theta$, so $P^*\omega=\de\theta$: on the
+plane minus a half-line, $\omega=\de\theta$ for a continuous
+determination $\theta$ of the polar angle. But
 $\omega$ is not exact on $\R^2\setminus\{0\}$: if $\omega=\de f$, then
 along $\gamma(t)=(\cos t,\sin t)$, $(f\circ\gamma)'(t)=\de f(\gamma'(t))
 =\omega(\gamma'(t))=1$, so $f(\gamma(2\pi))-f(\gamma(0))=2\pi\neq0$,
@@ -351,8 +416,11 @@ $\omega\in\Forms kM$ along $X$ is
 \end{definition}
 
 The curve $t\mapsto(\theta_t^*\omega)_p$ lies in the single vector space
-$\Ext^kT_p^*M$ and is smooth (because $\theta$ is), so the derivative
-makes sense. It measures how $\omega$ changes along the flow, as seen
+$\Ext^kT_p^*M$. In a chart, the coefficients of $\theta_t^*\omega$ are
+smooth functions of $(t,x)$ (\acml{Proposition~23.3} and
+\cref{vector-fields:thm:flow}(i)), so the derivative exists, and
+$\Lie_X\omega$, whose coefficients are their $t$-derivatives at $0$, is
+a smooth $k$-form. It measures how $\omega$ changes along the flow, as seen
 by an observer carried by the flow.
 
 \begin{theorem}[Cartan's formula]
@@ -454,8 +522,17 @@ $\de e_i=\sum_j\omega_i^je_j$.
 Since $e_i\dotp e_j$ is constant, differentiating gives
 $\omega_i^j=-\omega_j^i$, and $\omega_i^i=0$. Also
 $\de\iota=\vartheta^1e_1+\vartheta^2e_2$: a tangent vector $v$ is
-$\vartheta^1(v)e_1+\vartheta^2(v)e_2$. The coframe depends only on the
-first fundamental form: $\mathrm I=(\vartheta^1)^2+(\vartheta^2)^2$.
+$\vartheta^1(v)e_1+\vartheta^2(v)e_2$, so $\mathrm I=(\vartheta^1)^2+
+(\vartheta^2)^2$. Conversely, the frame can be chosen from $\mathrm I$
+alone: Gram--Schmidt from $\sigma_u,\sigma_v$ gives $e_1=\sigma_u/\sqrt E$,
+$e_2=(E\sigma_v-F\sigma_u)/\sqrt{E(EG-F^2)}$, and then (evaluate on
+$\sigma_u$, $\sigma_v$)
+\begin{equation}
+\label{forms:eq:coframe}
+  \sigma^*\vartheta^1=\sqrt E\,\de u+\frac F{\sqrt E}\,\de v,\qquad
+  \sigma^*\vartheta^2=\sqrt{\frac{EG-F^2}E}\,\de v ,
+\end{equation}
+which involve only $E,F,G$.
 The forms $\omega_1^3,\omega_2^3$ encode the second fundamental form:
 $\omega_i^3(v)=\de e_i(v)\dotp e_3=-e_i\dotp\de e_3(v)=e_i\dotp W(v)
 =\mathrm{II}(v,e_i)$ for the normal $e_3$.
@@ -518,9 +595,19 @@ $\mathrm{II}(e_k,e_i)$ on $e_k$), and
 since $K=\det W$ (\cref{surfaces:def:principal}). With Step~3,
 $\de\omega=-K\vartheta^1\wedge\vartheta^2$.
 
-\emph{Step 5: intrinsic.} The coframe is determined by the first
-fundamental form (up to the choice of the orthonormal frame), $\omega$
-by the coframe (Step~2), and $K$ by $\de\omega$.
+\emph{Step 5: intrinsic.} Let $\sigma$, $\tilde\sigma$ be parametrisations
+on the same open set $V\subset\R^2$ with the same $E,F,G$, with the
+Gram--Schmidt frames. By \eqref{forms:eq:coframe},
+$\sigma^*\vartheta^i=\tilde\sigma^*\tilde\vartheta^i$ on $V$. Pull-backs
+commute with $\de$ and $\wedge$, so $\sigma^*\omega$ and
+$\tilde\sigma^*\tilde\omega$ both satisfy the equations of (i) for this
+common coframe on $V$; the argument of Step~2 (which is pure algebra)
+shows $\sigma^*\omega=\tilde\sigma^*\tilde\omega$. Pulling back (ii),
+$(K\circ\sigma)\,\sigma^*(\vartheta^1\wedge\vartheta^2)=-\de(\sigma^*\omega)
+=(\tilde K\circ\tilde\sigma)\,\tilde\sigma^*(\tilde\vartheta^1\wedge
+\tilde\vartheta^2)$, and the two area forms are equal and nowhere zero;
+so $K\circ\sigma=\tilde K\circ\tilde\sigma$, which is the Theorema
+Egregium (\cref{surfaces:thm:egregium}).
 \end{proof}
 
 \begin{example}[The sphere]
@@ -601,7 +688,7 @@ Let $\mu=x\,\de y\wedge\de z+y\,\de z\wedge\de x+z\,\de x\wedge\de y$ on
 $\R^3$, and $\sigma$ the latitude--longitude parametrisation of the unit
 sphere. Compute $\sigma^*\mu$. Compute $\de\mu$, and the pull-back of
 $\mu/\norm x^3$ to $\R^3\setminus\{0\}$ by the dilation $x\mapsto
-\lambda x$.
+\lambda x$, $\lambda>0$.
 \end{exercise}
 
 \begin{exercise}[The angle form]
