@@ -24,7 +24,7 @@ distribution p goes to p_2 (1,0) + p_3 (1/2, sqrt(3)/2).
    densities are tabulated.
 
 Writes, in book/figures/:
-  info-m.dat, info-e.dat, info-fisher.dat, info-E.dat   columns x y;
+  info-m.dat, info-e.dat, info-fisher.dat, info-family.dat   columns x y;
   info-pts-a.dat    p and q of part 1, info-pts-b.dat  p, q*, r of
                     part 2 (columns x y label);
   info-proj.dat, info-pr.dat   the segments p q* and p r of part 2;
@@ -87,7 +87,8 @@ for _ in range(100):
 tstar = (lo + hi) / 2
 qs = egeo(q0, q1, tstar)
 r = egeo(q0, q1, tstar + 0.8)
-write("info-E.dat", [egeo(q0, q1, t) for t in np.linspace(-0.6, 1.6, 45)])
+write("info-family.dat",
+      [egeo(q0, q1, t) for t in np.linspace(-0.6, 1.6, 45)])
 with open(OUT + "info-pts-a.dat", "w") as f:
     f.write("x y label\n")
     for pt, lab in [(p, "p"), (q, "q")]:

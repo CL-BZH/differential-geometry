@@ -513,7 +513,7 @@ D(q^*\,\|\,r)>D(p\,\|\,q^*)$ for $r\neq q^*$.
 \begin{tikzpicture}
   \begin{axis}[simplex]
     \addplot[gray] coordinates {(0,0) (1,0) (0.5,0.8660) (0,0)};
-    \addplot[red!70!black,thick] table {figures/info-E.dat};
+    \addplot[red!70!black,thick] table {figures/info-family.dat};
     \addplot[blue!70!black,thick] table {figures/info-proj.dat};
     \addplot[blue!70!black,dashed] table {figures/info-pr.dat};
     \addplot[only marks,mark=*,mark size=1.4pt,
@@ -664,7 +664,8 @@ By the chain rule, $\partial L/\partial\theta^i=(\partial\eta_j/
 
 So natural gradient descent in $\theta$, with step size $\eps$, is
 $\theta\leftarrow\theta-\eps\nabla_\eta L$: a step computed in one
-chart and taken in the dual one. Read the other way, it is mirror descent with the potential
+chart and taken in the dual one. Read the other way, it is mirror descent with
+the potential
 $A$ (\acml{Theorem~15.26}). This is how natural-gradient variational
 inference is implemented for exponential-family approximations: the
 gradient with respect to the expectation parameters is often easy to

@@ -532,7 +532,8 @@ image (with the subspace topology).
       ymin=-1.3,ymax=1.3]
     \addplot[very thick,blue!70!black,domain=-1.5708:3.1416,
       samples=150] ({sin(deg(2*x))},{sin(deg(x))});
-    \addplot[only marks,mark=*,mark size=1.5pt,red!70!black] coordinates {(0,0)};
+    \addplot[only marks,mark=*,mark size=1.5pt,red!70!black] coordinates
+    {(0,0)};
     \node at (axis cs:0,-1.25) {\small(b)};
   \end{axis}
 \end{tikzpicture}
@@ -543,7 +544,8 @@ $t\to\pm\pi$: the map is injective but its inverse is not continuous
 at the origin (\cref{surfaces:exr:figure-eight}). (b) On
 $\left]-\pi/2,\pi\right[$ the curve starts near $(0,-1)$ and ends at
 the origin (red), which it also passes through at $t=0$; again
-injective, not an embedding. An embedding of an interval looks like an interval, with
+injective, not an embedding. An embedding of an interval looks like an interval,
+with
 no point approached from two directions.}
 \label{tangent:fig:immersions}
 \end{figure}
