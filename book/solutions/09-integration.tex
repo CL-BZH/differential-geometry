@@ -1,1 +1,117 @@
-% Solutions to the exercises of the chapter Integration and Stokes' Theorem (not written yet)
+% Solutions to the exercises of Chapter 9: Integration and Stokes'
+% Theorem
+\solchapter{ch:integration}{Integration and Stokes' Theorem}
+
+% ---------------------------------------------------------------------
+\solution{integration:exr:hypersurface}
+Let $p\in M$ and $(v_1,\dots,v_n)$ a basis of $T_pM=\Ker\de g_p$. Since
+$\de g_p(\nabla g(p))=\norm{\nabla g(p)}^2>0$, the vector $\nabla g(p)$
+is not in $T_pM$, so $(\nabla g(p),v_1,\dots,v_n)$ is a basis of
+$\R^{n+1}$ and
+\[
+  (\intp{\nabla g}\Omega)(v_1,\dots,v_n)=\Omega(\nabla g,v_1,\dots,v_n)
+  =\det(\nabla g,v_1,\dots,v_n)\neq0 .
+\]
+So the restriction of $\intp{\nabla g}\Omega$ to $M$ (its pull-back by
+the inclusion) is non-zero at every point: a volume form. It orients
+$M$ by ``the gradient first'', the boundary orientation of the region
+$\{g\le c\}$ when this is a manifold with boundary.
+
+% ---------------------------------------------------------------------
+\solution{integration:exr:sphere}
+In the positive chart of \cref{integration:ex:sphere},
+$\sigma^*\mu=\cos\theta\,\de\theta\wedge\de\varphi$ and $z=\sin\theta$,
+so
+\[
+  \int_{S^2}z^2\mu=\int_{-\pi}^{\pi}\int_{-\pi/2}^{\pi/2}\sin^2\theta
+  \cos\theta\dd\theta\dd\varphi=2\pi\Bigl[\frac{\sin^3\theta}3
+  \Bigr]_{-\pi/2}^{\pi/2}=\frac{4\pi}3 .
+\]
+The rotation $R$ exchanging the $x$- and $z$-axes (for instance
+$(x,y,z)\mapsto(z,y,-x)$, of determinant $1$) maps $S^2$ to itself,
+preserves $\mu$ (it preserves $\de x\wedge\de y\wedge\de z$ and the
+position field) and the orientation, and pulls $z^2$ back to $x^2$. By
+\cref{integration:prop:integral}, $\int x^2\mu=\int z^2\mu$; likewise
+for $y^2$. The sum is $3\cdot\frac{4\pi}3=4\pi=\int_{S^2}\mu$, as it
+should be since $x^2+y^2+z^2=1$ on the sphere.
+
+% ---------------------------------------------------------------------
+\solution{integration:exr:area}
+$\de\bigl(\tfrac12(x\,\de y-y\,\de x)\bigr)=\tfrac12(\de x\wedge\de y
+-\de y\wedge\de x)=\de x\wedge\de y$. By Stokes (Green),
+$\mathrm{Area}(D)=\int_D\de x\wedge\de y=\frac12\oint_{\partial D}
+x\,\de y-y\,\de x$, with $\partial D$ oriented anticlockwise
+(\cref{integration:fig:boundary}). For the ellipse, parametrise the
+boundary positively by $(a\cos t,b\sin t)$: $x\,\de y-y\,\de x
+=(ab\cos^2t+ab\sin^2t)\dd t$, and the area is
+$\frac12\int_0^{2\pi}ab\dd t=\pi ab$.
+
+% ---------------------------------------------------------------------
+\solution{integration:exr:antipodal}
+Let $L=-I$ on $\R^{n+1}$, $\Omega=\de x^0\wedge\dots\wedge\de x^n$ and
+$P$ the position field, $P_x=x$. Then $L^*\de x^i=-\de x^i$, so
+$L^*\Omega=(-1)^{n+1}\Omega$. For vectors $v_1,\dots,v_n$ at $x$,
+\[
+  (L^*\intp P\Omega)_x(v_1,\dots,v_n)=\Omega_{-x}(P_{-x},-v_1,\dots,-v_n)
+  =\Omega(-x,-v_1,\dots,-v_n)=(-1)^{n+1}\Omega(x,v_1,\dots,v_n),
+\]
+that is $L^*(\intp P\Omega)=(-1)^{n+1}\intp P\Omega$. Since $A$ is the
+restriction of $L$ to $S^n$ and pull-backs commute with restriction,
+$A^*\mu=(-1)^{n+1}\mu$. For $n$ even the antipodal map reverses the
+orientation of $S^n$; for $n$ odd it preserves it (on $S^1$ it is the
+rotation by $\pi$).
+
+% ---------------------------------------------------------------------
+\solution{integration:exr:brouwer}
+Assume $f(x)\neq x$ for all $x\in\bar B$, and let $u(x)=x-f(x)\neq0$.
+The points $x+tu$, $t\ge0$, of the ray from $f(x)$ through $x$, beyond
+$x$, are on the sphere when
+\[
+  \norm u^2t^2+2(x\dotp u)t+\norm x^2-1=0 .
+\]
+The reduced discriminant is $\Delta=(x\dotp u)^2-\norm u^2(\norm x^2-1)$.
+If $\norm x<1$, $\Delta\ge-\norm u^2(\norm x^2-1)>0$. If $\norm x=1$,
+$x\dotp u=1-x\dotp f(x)>0$, because $\abs{x\dotp f(x)}\le\norm{f(x)}
+\le1$ with equality only if $f(x)=x$; so $\Delta>0$. By continuity
+$\Delta>0$ on a neighbourhood of $\bar B$, and the larger root
+$t(x)=(-x\dotp u+\sqrt\Delta)/\norm u^2$ is smooth there. It is $\ge0$
+(for $\norm x<1$ the product of the roots, $(\norm x^2-1)/\norm u^2$,
+is negative). Then $r(x)=x+t(x)u(x)$ is smooth with $\norm{r(x)}=1$. If
+$\norm x=1$, the roots are $0$ and $-2x\dotp u/\norm u^2<0$, so
+$t(x)=0$ and $r(x)=x$. So $r$ is a smooth retraction of $\bar B$ onto
+$S^{n-1}$, contradicting \cref{integration:thm:brouwer}.
+
+% ---------------------------------------------------------------------
+\solution{integration:exr:solid-angle}
+With $\Omega=\de x\wedge\de y\wedge\de z$ and $\rho=\norm x$,
+$\de\mu=3\Omega$ (\cref{forms:exr:sphere}) and
+$\de(\rho^{-3})=-3\rho^{-5}(x\,\de x+y\,\de y+z\,\de z)$. Since
+$(x\,\de x+y\,\de y+z\,\de z)\wedge\mu=(x^2+y^2+z^2)\Omega=\rho^2\Omega$,
+\[
+  \de\eta=\de(\rho^{-3})\wedge\mu+\rho^{-3}\de\mu
+  =-3\rho^{-3}\Omega+3\rho^{-3}\Omega=0 .
+\]
+The dilation $D_R(x)=Rx$ maps the unit sphere onto the sphere of radius
+$R$, preserving the outward orientation, and $D_R^*\eta=\eta$
+(\cref{forms:exr:sphere}); so $\int_{S_R}\eta=\int_{S^2}\eta
+=\int_{S^2}\mu=4\pi$ (on the unit sphere $\rho=1$). If $\eta$ were
+exact, its integral over the compact manifold without boundary $S^2$
+would vanish (\cref{integration:cor:exact}). So $\eta$ is closed but not
+exact on $\R^3\setminus\{0\}$, and $H^2(\R^3\setminus\{0\})\neq0$.
+
+$\R^3$ minus the closed half-line $\{(0,0,z):z\le0\}$ is star-shaped
+with respect to $(0,0,1)$: the segment from $(0,0,1)$ to a point $p$
+not on the half-line meets the $z$-axis only at $(0,0,1)$ if $p$ is off
+the axis, and stays in $\{z>0\}$ if $p$ is on the axis above $0$. By
+Poincaré's lemma, $\eta$ is exact there.
+
+% ---------------------------------------------------------------------
+\solution{integration:exr:torus}
+Let $\gamma_1(t)=[t,0]$ and $\gamma_2(t)=[0,t]$, closed curves
+parametrised by $[0,1]$, that is maps $S^1=\R/\Z\to T^2$. Then
+$\int\gamma_1^*\de x=\int_0^1\de t=1$, $\int\gamma_1^*\de y=0$,
+$\int\gamma_2^*\de x=0$, $\int\gamma_2^*\de y=1$. If
+$a\,\de x+b\,\de y=\de f$ were exact, its integrals over $\gamma_1$ and
+$\gamma_2$ would vanish (\cref{integration:cor:exact}), giving $a=0$ and
+$b=0$. So no non-trivial combination of $\de x$ and $\de y$ is exact:
+the classes are independent, and $\dim H^1(T^2)\ge2$ (in fact $=2$).

@@ -1,8 +1,756 @@
-% Chapter: Integration and Stokes' Theorem
+% Chapter 9: Integration and Stokes' Theorem
 \chapter{Integration and Stokes' Theorem}
 \label{ch:integration}
-\chaptersubtitle{Orientation, integrals of forms, Stokes' theorem and de Rham cohomology}
+\chaptersubtitle{Orientation, integrals of forms, Stokes' theorem and de
+Rham cohomology}
 
-\begin{chapterplan}
-See \texttt{PLAN.md}.
-\end{chapterplan}
+\begin{chapterintro}
+Differential forms are the objects that can be integrated on a
+manifold without any further structure: an $n$-form on an
+$n$-dimensional manifold assigns a signed volume to small
+parallelepipeds, and adding these up gives a number that does not
+depend on the charts. Only one choice is needed: an orientation, to fix
+the signs. The central result is Stokes' theorem,
+\[
+  \int_M\de\omega=\int_{\partial M}\omega ,
+\]
+which contains the fundamental theorem of calculus, Green's theorem,
+the divergence theorem and the classical Stokes theorem as special
+cases. It turns the local information of $\de$ into global
+information, and with it we can detect holes in manifolds (de Rham
+cohomology) and prove that every vector field on the sphere $S^2$
+vanishes somewhere.
+
+You will learn:
+\begin{itemize}
+  \item orientations of manifolds, orientable and non-orientable
+        manifolds (the M\"obius band);
+  \item manifolds with boundary and the induced orientation of the
+        boundary;
+  \item the integral of a compactly supported $n$-form;
+  \item Stokes' theorem, with a complete proof;
+  \item first applications: Brouwer's fixed point theorem, the hairy
+        ball theorem, and the de Rham cohomology groups.
+\end{itemize}
+\prerequisites{\cref{ch:forms}; partitions of unity
+(\cref{manifolds:sec:partitions}); the change of variables formula
+(\acml{Theorem~20.1}).}
+\end{chapterintro}
+
+% =====================================================================
+\section{Orientation}
+\label{integration:sec:orientation}
+% =====================================================================
+
+An \emph{orientation} of a real vector space $V$ of dimension $n\ge1$ is
+a class of ordered bases, two bases being in the same class if the
+matrix passing from one to the other has positive determinant; there
+are two classes (\acml{Definition~22.27}). Equivalently, it is the
+choice of the non-zero elements of the line $\Ext^nV^*$ that are called
+positive: $\mu(e_1,\dots,e_n)>0$ on positive bases. For $\R^n$ the
+standard orientation is the class of $(e_1,\dots,e_n)$.
+
+\begin{definition}[Orientation of a manifold]
+\label{integration:def:orientation}
+An \emph{orientation} of a manifold $M$ of dimension $n\ge1$ is a choice
+of orientation of each $T_pM$ such that every point has a chart
+$(U,\varphi)$ with $(\partial_1|_q,\dots,\partial_n|_q)$ positive for
+all $q\in U$ (a \emph{positive chart}). $M$ is \emph{orientable} if it
+has an orientation.
+\end{definition}
+
+Two positive charts have a transition map with positive Jacobian
+determinant: by \eqref{tangent:eq:change}, the Jacobian matrix is the
+matrix passing between two positive coordinate bases. Conversely, an
+atlas whose transition maps all have positive Jacobian determinant
+defines an orientation. Forms give the most convenient description.
+
+\begin{proposition}[Orientations and volume forms]
+\label{integration:prop:volume-form}
+A manifold is orientable if and only if it has a \emph{volume form}: an
+$n$-form $\mu$ with $\mu_p\neq0$ for every $p$. Each volume form
+defines the orientation for which $\mu$ is positive, and two volume
+forms define the same orientation if and only if $\mu'=f\mu$ with
+$f>0$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: a volume form orients.} Declare a basis of $T_pM$ positive
+if $\mu_p$ is positive on it. In a chart around $p$ on a connected
+domain, $\mu=g\,\de x^1\wedge\dots\wedge\de x^n$ with $g$ continuous
+and never zero, hence of constant sign; if negative, replace $x^1$ by
+$-x^1$. The chart is then positive.
+
+\emph{Step 2: an orientation gives a volume form.} Cover $M$ by
+positive charts $(U_\alpha,\varphi_\alpha)$ and take a subordinate
+partition of unity $(\psi_\alpha)$ (\cref{manifolds:thm:partition}). Let
+$\mu=\sum_\alpha\psi_\alpha\,\de x_\alpha^1\wedge\dots\wedge
+\de x_\alpha^n$, each term extended by $0$ outside $U_\alpha$. On a
+positive basis at $p$, each term is $\ge0$ (each
+$\de x^1_\alpha\wedge\dots\wedge\de x^n_\alpha$ is positive on positive
+bases), and at least one is $>0$ (some $\psi_\alpha(p)>0$). So $\mu_p$
+is positive on positive bases, in particular non-zero. Here the
+convexity of the set of positive $n$-forms at each point is what makes
+the partition of unity work.
+
+\emph{Step 3: comparison.} Two volume forms satisfy $\mu'=f\mu$ with
+$f$ smooth and never zero (both span the line $\Ext^nT_p^*M$); they
+define the same orientation where $f>0$.
+\end{proof}
+
+\begin{example}[Orientable manifolds]
+\label{integration:ex:orientable}
+\leavevmode
+\begin{enumerate}
+  \item $\R^n$, with $\de x^1\wedge\dots\wedge\de x^n$; open subsets of
+        oriented manifolds; products of oriented manifolds.
+  \item A level set $M=g^{-1}(c)\subset\R^{n+1}$ of a regular value:
+        $\mu=\intp N(\de x^1\wedge\dots\wedge\de x^{n+1})$ restricted to
+        $M$, with $N=\nabla g$, is a volume form, because $\nabla g(p)$
+        is transverse to $T_pM$ (\cref{integration:exr:hypersurface}).
+        In particular spheres are orientable.
+  \item A Lie group (\cref{ch:lie-groups}) is orientable: a volume form
+        at the identity can be transported by left translations.
+\end{enumerate}
+\end{example}
+
+\begin{example}[The M\"obius band is not orientable]
+\label{integration:ex:mobius}
+Let $\Z$ act on the strip $\R\times\left]-1,1\right[$ by
+$k\cdot(x,y)=(x+k,(-1)^ky)$. This is a covering action (as in
+\cref{quotients:ex:torus}), and the quotient is the \emph{M\"obius
+band} $B$. Suppose $B$ had a volume form $\mu$. Its pull-back to the
+strip is $f\,\de x\wedge\de y$ with $f$ continuous and never zero, and
+it is invariant under the generator $g(x,y)=(x+1,-y)$, because
+$\pi\circ g=\pi$. But
+\[
+  g^*(f\,\de x\wedge\de y)=(f\circ g)\,\de x\wedge(-\de y)
+  =-(f\circ g)\,\de x\wedge\de y ,
+\]
+so $f\circ g=-f$: $f$ takes both signs on the connected strip, and
+vanishes somewhere by the intermediate value theorem. Contradiction. The
+same argument, with the glide reflection $b$, shows that the Klein
+bottle of \cref{quotients:ex:klein} is not orientable.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[width=11cm,height=9cm,view={25}{40},axis lines=none,
+      xmin=-1.5,xmax=1.5,ymin=-1.5,ymax=1.5,zmin=-0.7,zmax=0.7,
+      colormap/blackwhite,z buffer=sort]
+    \addplot3[surf,shader=faceted,draw=blue!50!black,
+      colormap={pale}{rgb255=(200,215,245) rgb255=(235,240,250)},
+      domain=0:360,y domain=-0.4:0.4,samples=49,samples y=5]
+      ({(1+y*cos(x/2))*cos(x)},{(1+y*cos(x/2))*sin(x)},{y*sin(x/2)});
+    \foreach \u in {0,60,120,180,240,300,360}{
+      \edef\temp{\noexpand\addplot3[->,very thick,red!70!black]
+        coordinates {({cos(\u)},{sin(\u)},0)
+        ({cos(\u)+0.45*sin(\u/2)*cos(\u)},
+         {sin(\u)+0.45*sin(\u/2)*sin(\u)},{-0.45*cos(\u/2)})};}
+      \temp}
+  \end{axis}
+\end{tikzpicture}
+\caption{The M\"obius band (\cref{integration:ex:mobius}), here
+embedded in $\R^3$ as $((1+v\cos\frac u2)\cos u,(1+v\cos\frac u2)
+\sin u,v\sin\frac u2)$. The unit normal $\sigma_u\cross\sigma_v$ along
+the central circle (red), computed from this formula, turns
+continuously as $u$ goes from $0$ to $2\pi$, and comes back pointing
+the opposite way: there is no continuous choice of normal, hence of
+orientation.}
+\label{integration:fig:mobius}
+\end{figure}
+
+% =====================================================================
+\section{Manifolds with boundary}
+\label{integration:sec:boundary}
+% =====================================================================
+
+Stokes' theorem relates a manifold to its boundary, so we need spaces
+that have one: a closed ball, a hemisphere with its equator, a
+cylinder with its two end circles. They are modelled on the closed
+half-space $\mathbb H^n=\{x\in\R^n:x^n\ge0\}$, whose boundary is
+$\partial\mathbb H^n=\{x^n=0\}=\R^{n-1}\times\{0\}$.
+
+\begin{definition}[Manifold with boundary]
+\label{integration:def:boundary}
+A \emph{manifold with boundary} of dimension $n$ is a Hausdorff, second
+countable space $M$ with an atlas of homeomorphisms $\varphi:U\to
+\varphi(U)$ onto open subsets of $\mathbb H^n$, whose transition maps
+are smooth (a map on an open subset of $\mathbb H^n$ is smooth if it is
+locally the restriction of a smooth map on an open set of $\R^n$). A
+point $p$ is a \emph{boundary point} if $\varphi(p)\in\partial\mathbb
+H^n$ for a chart $\varphi$, and an \emph{interior point} otherwise. The
+boundary points form the \emph{boundary} $\partial M$.
+\end{definition}
+
+\begin{lemma}[The boundary is well defined]
+\label{integration:lem:boundary}
+If $\varphi(p)\in\partial\mathbb H^n$ for one chart, then
+$\psi(p)\in\partial\mathbb H^n$ for every chart $\psi$ around $p$.
+\end{lemma}
+
+\begin{proof}
+Suppose $a=\varphi(p)\in\partial\mathbb H^n$ but $b=\psi(p)$ has
+$b^n>0$. The transition $\tau=\varphi\circ\psi^{-1}$ is defined on a
+neighbourhood of $b$ that is open in $\R^n$ (since $b$ is not on
+$\partial\mathbb H^n$), and it is smooth with smooth inverse
+$\psi\circ\varphi^{-1}$ (in the sense of local extensions), so by the
+chain rule $D\tau(b)$ is invertible. By the inverse function theorem,
+$\tau$ maps a small open ball around $b$ onto an open neighbourhood of
+$a$ in $\R^n$. But $\tau$ takes values in $\mathbb H^n$, and every
+neighbourhood of $a$ in $\R^n$ contains points with $x^n<0$.
+Contradiction.
+\end{proof}
+
+All the notions of the previous chapters (smooth maps, tangent spaces of
+dimension $n$, also at boundary points, vector fields, forms, partitions
+of unity) carry over with the same definitions. The boundary $\partial
+M$ is a manifold of dimension $n-1$, without boundary: the restrictions
+of the boundary charts to $\partial M$, followed by
+$(x^1,\dots,x^{n-1},0)\mapsto(x^1,\dots,x^{n-1})$, form an atlas.
+
+\begin{definition}[Outward vectors, boundary orientation]
+\label{integration:def:boundary-orientation}
+Let $p\in\partial M$. A vector $v\in T_pM$ is \emph{outward} if, in a
+boundary chart, its $n$-th component is negative. If $M$ is oriented,
+the \emph{boundary orientation} of $\partial M$ declares a basis
+$(v_1,\dots,v_{n-1})$ of $T_p\partial M$ positive when
+$(N,v_1,\dots,v_{n-1})$ is a positive basis of $T_pM$ for an outward
+vector $N$.
+\end{definition}
+
+The definition does not depend on the outward vector $N$: two outward
+vectors differ by a positive multiple plus a vector tangent to
+$\partial M$, which does not change the sign of the determinant. The
+rule is ``outward normal first''.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \begin{scope}
+    \fill[blue!8] (0,0) circle (1.4);
+    \draw[very thick,blue!70!black,postaction={decorate},
+      decoration={markings,mark=at position 0.125 with {\arrow{>}},
+        mark=at position 0.625 with {\arrow{>}}}] (0,0) circle (1.4);
+    \coordinate (p) at (45:1.4);
+    \draw[->,thick,red!70!black] (p) -- ++(45:0.7) node[right] {$N$};
+    \draw[->,thick,green!50!black] (p) -- ++(135:0.7)
+      node[above] {$v$};
+    \node at (0,0) {$M$};
+    \node[below] at (0,-1.5) {\small(a) the disc in $\R^2$};
+  \end{scope}
+  \begin{scope}[xshift=5.2cm]
+    \fill[blue!8] (-2,0) rectangle (2,1.6);
+    \draw[very thick,blue!70!black] (-2,0) -- (2,0);
+    \draw[->,thick,red!70!black] (0,0) -- (0,-0.8)
+      node[right] {$N=-e_n$};
+    \draw[->,thick,green!50!black] (0,0) -- (0.9,0)
+      node[above] {\small$e_1$};
+    \node at (-1.2,1.0) {$\mathbb H^2$};
+    \node[below] at (0,-1.0) {\small(b) the half-plane};
+  \end{scope}
+\end{tikzpicture}
+\caption{The boundary orientation
+(\cref{integration:def:boundary-orientation}): $v$ is positive on
+$\partial M$ if $(N,v)$ is positive, with $N$ outward. (a) For the disc,
+the boundary circle is traversed anticlockwise. (b) For $\mathbb
+H^2=\{x^2\ge0\}$ the outward vector is $-e_2$, and $(-e_2,e_1)$ is
+positive, so the boundary $\R\times\{0\}$ is oriented by $e_1$; in
+dimension $n$, $\partial\mathbb H^n$ is oriented by $(-1)^n$ times the
+standard orientation of $\R^{n-1}$.}
+\label{integration:fig:boundary}
+\end{figure}
+
+For $\mathbb H^n$: $\det(-e_n,e_1,\dots,e_{n-1})=-(-1)^{n-1}=(-1)^n$
+(moving $e_n$ to the last position takes $n-1$ transpositions), so the
+standard basis $(e_1,\dots,e_{n-1})$ of $\partial\mathbb H^n$ is
+positive exactly when $n$ is even. This sign will appear in the proof of
+Stokes' theorem.
+
+% =====================================================================
+\section{Integrals of forms}
+\label{integration:sec:integral}
+% =====================================================================
+
+Let $M$ be an oriented manifold of dimension $n$ (possibly with
+boundary) and $\omega$ an $n$-form with compact support. We define
+$\int_M\omega$ in two steps: first when the support lies in a single
+chart, then in general with a partition of unity.
+
+\begin{lemma}[Integral in a chart]
+\label{integration:lem:chart}
+Let $\omega$ have compact support in the domain $U$ of a positive chart
+$\varphi$, and write $(\varphi^{-1})^*\omega=f\,\de x^1\wedge\dots
+\wedge\de x^n$ on $\varphi(U)$. The number
+$\int_{\varphi(U)}f\,\de x^1\cdots\de x^n$ (a Lebesgue or Riemann
+integral of a continuous function with compact support) does not depend
+on the positive chart.
+\end{lemma}
+
+\begin{proof}
+Let $\psi$ be another positive chart on $V\supset\supp\omega$, and
+$(\psi^{-1})^*\omega=g\,\de y^1\wedge\dots\wedge\de y^n$. Let
+$\tau=\psi\circ\varphi^{-1}$ on $\varphi(U\cap V)$. Then
+$(\varphi^{-1})^*\omega=\tau^*(\psi^{-1})^*\omega$, and the pull-back of
+a top-degree form multiplies by the Jacobian determinant
+(\acml{Theorem~22.23}):
+\[
+  f=(g\circ\tau)\det D\tau\qquad\text{on }\varphi(U\cap V).
+\]
+Since both charts are positive, $\det D\tau>0$, so
+$f=(g\circ\tau)\abs{\det D\tau}$, and the change of variables formula
+(\acml{Theorem~20.1}) gives $\int f=\int g$ (both integrands vanish
+outside the images of $U\cap V$, which contain the support).
+\end{proof}
+
+This is where the orientation is needed: the change of variables
+formula has $\abs{\det D\tau}$, while forms transform with $\det
+D\tau$. They agree when the charts are positive.
+
+\begin{definition}[Integral of a form]
+\label{integration:def:integral}
+Let $\omega$ be an $n$-form with compact support. Choose a cover of $M$
+by positive charts and a subordinate partition of unity $(\psi_\alpha)$.
+Then
+\[
+  \int_M\omega=\sum_\alpha\int_M\psi_\alpha\omega ,
+\]
+where each term is defined by \cref{integration:lem:chart}.
+\end{definition}
+
+\begin{proposition}[The integral is well defined]
+\label{integration:prop:integral}
+Only finitely many terms of the sum are non-zero, and the result does
+not depend on the charts and the partition of unity. The integral is
+linear; it changes sign if the orientation is reversed; and if
+$F:N\to M$ is an orientation-preserving diffeomorphism,
+$\int_NF^*\omega=\int_M\omega$.
+\end{proposition}
+
+\begin{proof}
+\emph{Finiteness.} The compact support meets only finitely many of the
+supports of the $\psi_\alpha$ (each of its points has a neighbourhood
+meeting finitely many, and finitely many such neighbourhoods cover it).
+
+\emph{Independence.} Let $(\chi_\beta)$ be another partition of unity
+subordinate to positive charts. Each $\psi_\alpha\chi_\beta\omega$ has
+compact support in the domain of a positive chart, so by linearity of
+the integral in one chart (\cref{integration:lem:chart}),
+\[
+  \sum_\alpha\int\psi_\alpha\omega
+  =\sum_\alpha\int\Bigl(\sum_\beta\chi_\beta\Bigr)\psi_\alpha\omega
+  =\sum_{\alpha,\beta}\int\chi_\beta\psi_\alpha\omega
+  =\sum_\beta\int\chi_\beta\omega ,
+\]
+all sums being finite.
+
+\emph{Properties.} Linearity is clear. Reversing the orientation
+replaces positive charts by charts composed with $x^1\mapsto-x^1$,
+which changes the sign of $f$ in \cref{integration:lem:chart}. For the
+diffeomorphism, the charts $\varphi\circ F$ are positive charts of $N$,
+and $((\varphi\circ F)^{-1})^*F^*\omega=(\varphi^{-1})^*\omega$.
+\end{proof}
+
+\begin{example}[Integrals on the sphere]
+\label{integration:ex:sphere}
+Orient $S^2$ as the boundary of the closed unit ball: by ``outward
+normal first'', a basis $(v_1,v_2)$ of $T_pS^2$ is positive when
+$(p,v_1,v_2)$ is a positive basis of $\R^3$. For the
+latitude--longitude parametrisation $\sigma(\theta,\varphi)$,
+$\det(\sigma,\sigma_\theta,\sigma_\varphi)=\sigma\dotp(\sigma_\theta
+\cross\sigma_\varphi)=\cos\theta>0$ (\cref{surfaces:ex:graphs}), so the
+inverse of $\sigma$ is a positive chart. It misses a meridian, which
+does not contribute to integrals (it is contained in the image of a
+chart as a set of measure zero).
+For the form $\mu$ of \cref{forms:exr:sphere},
+$\sigma^*\mu=\cos\theta\,\de\theta\wedge\de\varphi$ and
+\[
+  \int_{S^2}\mu=\int_{-\pi}^{\pi}\int_{-\pi/2}^{\pi/2}\cos\theta\dd\theta
+  \dd\varphi=4\pi ,
+\]
+the area of the sphere.
+\end{example}
+
+% =====================================================================
+\section{Stokes' theorem}
+\label{integration:sec:stokes}
+% =====================================================================
+
+\begin{theorem}[Stokes' theorem]
+\label{integration:thm:stokes}
+Let $M$ be an oriented manifold of dimension $n$ with boundary, with
+$\partial M$ given the boundary orientation, and $\omega$ an
+$(n-1)$-form with compact support on $M$. Then
+\[
+  \int_M\de\omega=\int_{\partial M}\iota^*\omega ,
+\]
+where $\iota:\partial M\to M$ is the inclusion. If $\partial M=
+\emptyset$, the right-hand side is $0$.
+\end{theorem}
+
+\begin{proof}
+The idea: both sides are linear in $\omega$, so a partition of unity
+reduces the theorem to forms supported in one chart; in a chart the
+theorem is the fundamental theorem of calculus, one coordinate at a
+time.
+
+\emph{Step 1: reduction to one chart.} Take positive charts covering
+$M$ and a subordinate partition of unity $(\psi_\alpha)$. Then
+$\omega=\sum_\alpha\psi_\alpha\omega$, a finite sum on the support of
+$\omega$, and both sides are linear. So we may assume $\omega$ has
+compact support in the domain of a positive chart $\varphi$, and,
+transporting by $\varphi$ (both sides are invariant by
+\cref{integration:prop:integral} and the commutation of $\de$ with
+pull-backs), that $M$ is $\R^n$ or $\mathbb H^n$ and $\omega$ has
+compact support in it. Write
+\[
+  \omega=\sum_{i=1}^n\omega_i\,\de x^1\wedge\dots\wedge
+  \widehat{\de x^i}\wedge\dots\wedge\de x^n ,\qquad
+  \de\omega=\Bigl(\sum_{i=1}^n(-1)^{i-1}\partial_i\omega_i\Bigr)
+  \de x^1\wedge\dots\wedge\de x^n ,
+\]
+the sign coming from moving $\de x^i$ to its place in
+$\de x^i\wedge\de x^1\wedge\dots\widehat{\de x^i}\dots\wedge\de x^n$.
+Choose $R$ with $\supp\omega\subset[-R,R]^n$.
+
+\emph{Step 2: $M=\R^n$.} By Fubini, integrate the $i$-th term first in
+$x^i$:
+$\int_{-R}^R\partial_i\omega_i\,\de x^i=\omega_i(\dots,R,\dots)
+-\omega_i(\dots,-R,\dots)=0$. So $\int\de\omega=0$, and
+$\partial M=\emptyset$.
+
+\emph{Step 3: $M=\mathbb H^n$, the left side.} For $i<n$, the same
+argument kills the $i$-th term (the variable $x^i$ ranges over all of
+$\R$). For $i=n$, $x^n$ ranges over $[0,R]$, and
+\[
+  \int_0^R\partial_n\omega_n\,\de x^n=\omega_n(x',R)-\omega_n(x',0)
+  =-\omega_n(x',0),\qquad x'=(x^1,\dots,x^{n-1}).
+\]
+So $\int_{\mathbb H^n}\de\omega=(-1)^{n-1}\cdot\bigl(-\int_{\R^{n-1}}
+\omega_n(x',0)\dd x'\bigr)=(-1)^n\int_{\R^{n-1}}\omega_n(x',0)\dd x'$.
+
+\emph{Step 4: the right side.} On $\partial\mathbb H^n$, $x^n=0$, so
+$\iota^*\de x^n=0$ and only the term $i=n$ survives:
+$\iota^*\omega=\omega_n(x',0)\,\de x^1\wedge\dots\wedge\de x^{n-1}$.
+The boundary orientation is $(-1)^n$ times the standard one
+(\cref{integration:fig:boundary}), so
+$\int_{\partial\mathbb H^n}\iota^*\omega=(-1)^n\int\omega_n(x',0)\dd x'$,
+which is the left side.
+\end{proof}
+
+\begin{intuition}
+Why should the integral of $\de\omega$ over $M$ only depend on $\omega$
+at the boundary? Cut $M$ into many small cells. On each cell, $\de\omega$
+is approximately the flux of $\omega$ through the cell's boundary (the
+intuition after \cref{forms:prop:invariant}). Adding up, each interior
+wall is crossed twice with opposite orientations and cancels; only the
+outer walls remain. Stokes' theorem is this telescoping, made exact.
+\end{intuition}
+
+\begin{example}[The classical theorems]
+\label{integration:ex:classical}
+\leavevmode
+\begin{enumerate}
+  \item $n=1$, $M=[a,b]$, $\omega=f$: $\partial M=\{a,b\}$ with $b$
+        positive and $a$ negative (the outward direction at $b$ is $+1$,
+        at $a$ it is $-1$), and the theorem says
+        $\int_a^bf'=f(b)-f(a)$.
+  \item $n=2$, $M\subset\R^2$ a compact domain, $\omega=P\,\de x
+        +Q\,\de y$: Green's theorem $\iint_M(Q_x-P_y)\dd x\dd y
+        =\oint_{\partial M}P\,\de x+Q\,\de y$.
+  \item $n=3$ with the dictionary of \cref{forms:ex:vector-calculus}:
+        the divergence theorem (for $2$-forms) and the Kelvin--Stokes
+        theorem for surfaces with boundary (for $1$-forms on a surface
+        in $\R^3$); see \acml{Chapter~25}.
+\end{enumerate}
+\end{example}
+
+\begin{corollary}[Integrals of exact forms]
+\label{integration:cor:exact}
+If $M$ is compact and oriented without boundary, $\int_M\de\eta=0$ for
+every $(n-1)$-form $\eta$. If $\gamma:S^1\to M$ is a closed curve and
+$\alpha=\de f$ is exact, $\int_{S^1}\gamma^*\alpha=0$.
+\end{corollary}
+
+\begin{proof}
+Stokes with $\partial M=\emptyset$; for the curve,
+$\gamma^*\de f=\de(f\circ\gamma)$ on $S^1$.
+\end{proof}
+
+This gives a test for non-exactness: if a closed $1$-form has a
+non-zero integral around some loop, it is not exact. The angle form
+$\omega$ of \cref{forms:ex:angle} has integral $2\pi$ around the unit
+circle. On the torus $T^2=\R^2/\Z^2$, the forms $\de x$ and $\de y$
+(well defined because invariant by integer translations) are closed,
+and have integral $1$ around the two circles $t\mapsto[t,0]$ and
+$t\mapsto[0,t]$: they are not exact, although they look like
+differentials of the coordinates.
+
+% =====================================================================
+\section{Two topological consequences}
+\label{integration:sec:applications}
+% =====================================================================
+
+Stokes' theorem gives a quick proof of two classical facts of topology,
+in their smooth versions. Both use the following lemma: integrals of
+closed forms cannot change under a smooth deformation.
+
+\begin{lemma}[Homotopy invariance of integrals]
+\label{integration:lem:homotopy}
+Let $M$ be compact and oriented without boundary, of dimension $n$,
+$\omega$ a closed $n$-form on a manifold $N$, and $H:[0,1]\times M\to N$
+smooth. Then $\int_MH_0^*\omega=\int_MH_1^*\omega$, where
+$H_t=H(t,\cdot)$.
+\end{lemma}
+
+\begin{proof}
+The product $[0,1]\times M$ is a compact oriented manifold with
+boundary $\{0,1\}\times M$ (product orientation, $\partial_t$ first).
+At $\{1\}\times M$ the outward vector is $\partial_t$, so the boundary
+orientation of $\{1\}\times M$ is that of $M$; at $\{0\}\times M$ the
+outward vector is $-\partial_t$, and the orientation is the opposite.
+The form $H^*\omega$ is closed ($\de H^*\omega=H^*\de\omega=0$). By
+Stokes,
+\[
+  0=\int_{[0,1]\times M}\de H^*\omega=\int_MH_1^*\omega-\int_M
+  H_0^*\omega .
+\]
+\end{proof}
+
+\begin{theorem}[No smooth retraction; Brouwer]
+\label{integration:thm:brouwer}
+There is no smooth map $r:\bar B\to S^{n-1}$ from the closed unit ball
+of $\R^n$ to its boundary sphere with $r(x)=x$ on $S^{n-1}$.
+Consequently every smooth map $f:\bar B\to\bar B$ has a fixed point.
+\end{theorem}
+
+\begin{proof}
+\emph{No retraction.} Let $\mu$ be a volume form on $S^{n-1}$ with
+$\int_{S^{n-1}}\mu>0$ (\cref{integration:prop:volume-form}; for
+instance the restriction of $\intp x(\de x^1\wedge\dots\wedge\de x^n)$).
+It is closed, being of top degree on $S^{n-1}$. If $r$ existed, then
+$r\circ\iota=\id$ on $S^{n-1}=\partial\bar B$, and by Stokes,
+\[
+  0<\int_{S^{n-1}}\mu=\int_{\partial\bar B}\iota^*r^*\mu
+  =\int_{\bar B}\de(r^*\mu)=\int_{\bar B}r^*\de\mu=0 ,
+\]
+since $\de\mu$ is an $n$-form on the $(n-1)$-manifold $S^{n-1}$, hence
+zero. Contradiction.
+
+\emph{Fixed points.} If $f(x)\neq x$ for all $x$, send $x$ to the point
+$r(x)$ where the ray from $f(x)$ through $x$ leaves the ball. This $r$
+is smooth (solving a quadratic equation with positive discriminant,
+\cref{integration:exr:brouwer}) and is a retraction: contradiction.
+\end{proof}
+
+(The theorem holds for continuous maps too, by approximating them by
+smooth ones; we do not need it.)
+
+\begin{theorem}[Hairy ball theorem]
+\label{integration:thm:hairy-ball}
+Every vector field on an even-dimensional sphere $S^{n}$ ($n$ even)
+vanishes somewhere. In particular $TS^2$ is not diffeomorphic to
+$S^2\times\R^2$ by a diffeomorphism that is linear on the fibres.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: normalise.} Suppose $X$ is a vector field on
+$S^n\subset\R^{n+1}$ with $X_p\neq0$ for all $p$. Replacing it by
+$X/\norm X$, we may assume $\norm{X_p}=1$, with $X_p\perp p$.
+
+\emph{Step 2: a homotopy from the identity to the antipodal map.} Let
+$H(t,p)=\cos(\pi t)\,p+\sin(\pi t)\,X_p$. Since $p$ and $X_p$ are
+orthonormal, $\norm{H(t,p)}=1$: $H$ is a smooth map
+$[0,1]\times S^n\to S^n$ with $H_0=\id$ and $H_1=A$, the antipodal map
+$A(p)=-p$.
+
+\emph{Step 3: the antipodal map reverses the orientation when $n$ is
+even.} With the volume form $\mu=\iota^*\intp x(\de x^0\wedge\dots
+\wedge\de x^n)$ of $S^n$ (where $x$ is the position field), the linear
+map $-I$ of $\R^{n+1}$ pulls $\de x^0\wedge\dots\wedge\de x^n$ back to
+$(-1)^{n+1}$ times itself and preserves the position field (it maps the
+vector $p$ at the point $p$ to the vector $-p$ at the point $-p$), so
+$A^*\mu=(-1)^{n+1}\mu$ (\cref{integration:exr:antipodal}).
+
+\emph{Step 4: contradiction.} By \cref{integration:lem:homotopy},
+$\int_{S^n}\mu=\int A^*\mu=(-1)^{n+1}\int_{S^n}\mu=-\int_{S^n}\mu$ for
+$n$ even, but $\int\mu>0$.
+
+\emph{Step 5: the tangent bundle.} A diffeomorphism $TS^2\to S^2\times
+\R^2$, linear on each fibre, would turn the section $p\mapsto(p,e_1)$
+into a vector field on $S^2$ vanishing nowhere.
+\end{proof}
+
+On odd spheres there are nowhere vanishing fields: on $S^1$, the
+rotation field; on $S^3\subset\C^2$, $X_{(z,w)}=(iz,iw)$.
+
+% =====================================================================
+\section{De Rham cohomology}
+\label{integration:sec:de-rham}
+% =====================================================================
+
+Closed forms modulo exact forms measure the failure of Poincaré's lemma
+on the whole manifold, that is, holes.
+
+\begin{definition}[De Rham cohomology]
+\label{integration:def:de-rham}
+The $k$-th \emph{de Rham cohomology group} of $M$ is the quotient vector
+space
+\[
+  H^k(M)=\frac{\{\omega\in\Forms kM:\de\omega=0\}}{\{\de\eta:\eta\in
+  \Forms{k-1}M\}} .
+\]
+\end{definition}
+
+\begin{proposition}[First computations]
+\label{integration:prop:cohomology}
+\leavevmode
+\begin{enumerate}
+  \item $H^0(M)$ is the space of locally constant functions; its
+        dimension is the number of connected components of $M$.
+  \item $H^k(\R^n)=0$ for $k\ge1$ (Poincaré's lemma); $H^k(M)=0$ for
+        $k>\dim M$.
+  \item $H^1(S^1)\cong\R$, the isomorphism being $[\alpha]\mapsto
+        \int_{S^1}\alpha$.
+  \item If $M$ is compact, connected, oriented, without boundary, the
+        map $H^n(M)\to\R$, $[\omega]\mapsto\int_M\omega$, is well
+        defined and surjective.
+  \item If $F:M\to N$ is smooth, $F^*$ induces a linear map
+        $H^k(N)\to H^k(M)$; smoothly homotopic maps induce the same map.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) There are no exact $0$-forms other than $0$ ($\Forms{-1}=0$), and
+$\de f=0$ means $f$ locally constant.
+
+(ii) Poincaré's lemma (\acml{Theorem~23.24}); and there are no non-zero
+forms of degree $>\dim M$.
+
+(iii) \emph{Well defined:} exact forms have integral $0$
+(\cref{integration:cor:exact}). \emph{Surjective:} $\int_{S^1}c\,\de
+\theta=2\pi c$, where $\de\theta$ is the angle form restricted to
+$S^1$. \emph{Injective:} let $\alpha$ be a $1$-form with $\int\alpha=0$,
+and $\gamma(t)=(\cos t,\sin t)$. Then $\gamma^*\alpha=g(t)\,\de t$ with
+$g$ $2\pi$-periodic and $\int_0^{2\pi}g=0$, so $G(t)=\int_0^tg$ is
+$2\pi$-periodic and defines a smooth $f$ on $S^1$ with
+$f(\gamma(t))=G(t)$; then $\de f=\alpha$ (compare pull-backs by the
+local diffeomorphism $\gamma$).
+
+(iv) Well defined by \cref{integration:cor:exact}. Surjective: a
+non-negative bump form in a positive chart has positive integral, and
+scaling gives any value. (Every $n$-form on an $n$-dimensional manifold
+is closed, so the map is defined on all of $H^n(M)$.)
+
+(v) $F^*$ maps closed forms to closed forms and exact forms to exact
+forms, since it commutes with $\de$. The homotopy statement is the
+homotopy invariance of de Rham cohomology, which we quote (Tu,
+\S27 and \S29; Lafontaine, Section~7.7); \cref{integration:lem:homotopy}
+is its consequence for top-degree integrals.
+\end{proof}
+
+The map of (iv) is in fact an isomorphism, $H^n(M)\cong\R$ (Tu,
+\S24--\S28; Lafontaine, Section~7.3; Gorodski, Section~4.5), and for the
+torus $H^1(T^2)\cong\R^2$, spanned by the classes of $\de x$ and $\de y$
+(Tu, \S28). These are the first steps of a large theory, which links
+the analysis of forms to the topology of the manifold; we shall meet it
+again in the Gauss--Bonnet theorem (\cref{ch:curvature}).
+
+\begin{mlthread}[Integration by parts on manifolds]
+Score matching fits a probability density $p_\theta$ by matching its
+score $\nabla\log p_\theta$ to that of the data, and the trick that
+makes it computable is an integration by parts that removes the
+unknown data density: $\int f\,\divg X=-\int\de f(X)$ when the
+boundary terms vanish. On a compact manifold without boundary, Stokes'
+theorem guarantees exactly this, $\int_M\de(\intp{fX}\mu)=0$, and it is
+what makes score-based generative models work on spheres, tori and
+rotation groups (directional statistics, protein backbones, robot
+orientations), with the divergence of \cref{ch:laplacian}.
+\end{mlthread}
+
+\begin{sources}
+\textbf{Tu.} \S21 (orientations), \S22 (manifolds with boundary), \S23
+(integration, Stokes' theorem), \S24--\S29 (de Rham cohomology).
+\textbf{Guillemin--Haine.} Chapters~3--5 (integration of forms, forms on
+manifolds, cohomology via forms). \textbf{Lafontaine.} Sections~6.2--6.6
+(orientation, integration, Stokes, Brouwer's theorem) and Chapter~7
+(cohomology and degree). \textbf{Gross--Meinrenken.} Chapter~8
+(integration, Stokes, winding numbers and degrees). \textbf{Gorodski.}
+Chapter~4. \textbf{Fortney.} Chapters~7 and~11 (a visual development of
+Stokes' theorem on chains). \textbf{Edwards.} Chapters~3 and~6.
+\emph{Advanced Calculus for ML}, Chapter~24, proves Stokes' theorem for
+domains with smooth boundary inside a manifold.
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item An orientation is a consistent choice of positive bases,
+        equivalently a volume form up to positive multiples. The
+        M\"obius band and the Klein bottle are not orientable.
+  \item Manifolds with boundary are modelled on $\mathbb H^n$; the
+        boundary is a manifold of dimension $n-1$, oriented by ``outward
+        normal first''.
+  \item The integral of a compactly supported $n$-form is defined with
+        positive charts and a partition of unity; positivity of the
+        charts reconciles $\det D\tau$ with $\abs{\det D\tau}$.
+  \item Stokes: $\int_M\de\omega=\int_{\partial M}\omega$, proved by
+        reducing to a chart and applying the fundamental theorem of
+        calculus.
+  \item Consequences: Brouwer's fixed point theorem, the hairy ball
+        theorem, and the first de Rham cohomology groups, such as
+        $H^1(S^1)\cong\R$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+
+\begin{exercise}[Orienting a hypersurface]
+\label{integration:exr:hypersurface}
+Let $M=g^{-1}(c)\subset\R^{n+1}$ with $c$ a regular value, and
+$\Omega=\de x^1\wedge\dots\wedge\de x^{n+1}$. Show that the restriction
+of $\intp{\nabla g}\Omega$ to $M$ is a volume form of $M$.
+\end{exercise}
+
+\begin{exercise}[The sign for the sphere]
+\label{integration:exr:sphere}
+With the outward orientation of $S^2$ and the area form $\mu$ of
+\cref{integration:ex:sphere}, compute $\int_{S^2}z^2\,\mu$. Without
+computing, explain why $\int_{S^2}x^2\,\mu$ has the same value, and
+check the sum $\int(x^2+y^2+z^2)\mu$.
+\end{exercise}
+
+\begin{exercise}[Area enclosed by a curve]
+\label{integration:exr:area}
+Use Green's theorem to show that a compact domain $D\subset\R^2$ with
+smooth boundary has area $\frac12\oint_{\partial D}x\,\de y-y\,\de x$.
+Compute the area of the ellipse $x^2/a^2+y^2/b^2\le1$ this way.
+\end{exercise}
+
+\begin{exercise}[The antipodal map]
+\label{integration:exr:antipodal}
+Complete Step~3 of the proof of \cref{integration:thm:hairy-ball}:
+show that $A^*\mu=(-1)^{n+1}\mu$ for the antipodal map $A$ of $S^n$.
+\end{exercise}
+
+\begin{exercise}[Brouwer's retraction]
+\label{integration:exr:brouwer}
+Complete the proof of \cref{integration:thm:brouwer}: write
+$r(x)=x+t(x)(x-f(x))$ and show that $t(x)\ge0$ is the larger root of a
+quadratic equation with positive discriminant, hence smooth in $x$, and
+that $r$ is a retraction.
+\end{exercise}
+
+\begin{exercise}[A closed form on the punctured space]
+\label{integration:exr:solid-angle}
+Show that $\eta=\mu/\norm x^3$, with $\mu$ as in
+\cref{forms:exr:sphere}, is closed on $\R^3\setminus\{0\}$, that its
+integral over every sphere centred at $0$ is $4\pi$, and deduce that it
+is not exact. Is its restriction to $\R^3$ minus a half-line exact?
+\end{exercise}
+
+\begin{exercise}[Cohomology of the torus]
+\label{integration:exr:torus}
+Show that the classes of $\de x$ and $\de y$ in $H^1(T^2)$ are linearly
+independent.
+\end{exercise}
