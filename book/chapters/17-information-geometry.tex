@@ -68,8 +68,9 @@ Recall from \acml{Chapter~15}:
         (\acml{Theorem~15.7});
   \item the \emph{Kullback--Leibler divergence}
         $D(p\,\|\,q)=\mathbb E_p[\ell_y(p)-\ell_y(q)]$ is non-negative,
-        zero only for $p=q$, and its Hessian at $q=p$ is the Fisher
-        metric (\acml{Theorem~15.14});
+        zero only when the two distributions coincide
+        (\acml{Proposition~15.12}), and its Hessian at $q=p$ is the
+        Fisher metric (\acml{Theorem~15.14});
   \item the \emph{natural gradient} is the Riemannian gradient for the
         Fisher metric (\acml{Definition~15.15}).
 \end{itemize}
@@ -146,17 +147,18 @@ Two connections $\nabla,\nabla^*$ on a Riemannian manifold $(M,g)$ are
 \]
 \end{definition}
 
-The Levi-Civita connection is dual to itself; in general
-$\nabla^*$ is determined by $\nabla$ (the formula gives
-$\inner Y{\nabla^*_XZ}$ for all $Y$), and $(\nabla^*)^*=\nabla$. In
-coordinates, with the \emph{Christoffel symbols of the first kind}
+The Levi-Civita connection is dual to itself (this is compatibility).
+In coordinates, with the \emph{Christoffel symbols of the first kind}
 $\Gamma_{ij,k}=\inner{\nabla_{\partial_i}\partial_j}{\partial_k}$,
-duality reads $\partial_ig_{jk}=\Gamma_{ij,k}+\Gamma^*_{ik,j}$.
+duality with $X=\partial_i$, $Y=\partial_j$, $Z=\partial_k$ reads
+$\partial_ig_{jk}=\Gamma_{ij,k}+\Gamma^*_{ik,j}$.
 
 \begin{proposition}[Properties of dual connections]
 \label{information:prop:dual}
 Let $\nabla,\nabla^*$ be dual.
 \begin{enumerate}
+  \item[(o)] $\nabla^*$ is the only connection dual to $\nabla$, and
+        $\nabla$ is dual to $\nabla^*$: $(\nabla^*)^*=\nabla$.
   \item $\frac12(\nabla+\nabla^*)$ is compatible with $g$; if $\nabla$
         and $\nabla^*$ are symmetric, it is the Levi-Civita connection.
   \item If $V$ is $\nabla$-parallel and $W$ is $\nabla^*$-parallel along
@@ -168,6 +170,11 @@ Let $\nabla,\nabla^*$ be dual.
 \end{proposition}
 
 \begin{proof}
+\emph{(o).} The duality identity gives $\inner Y{\nabla^*_XZ}=X\inner
+YZ-\inner{\nabla_XY}Z$ for every $Y$, which determines $\nabla^*_XZ$.
+Exchanging the names $Y$ and $Z$ in it gives $X\inner YZ=\inner
+{\nabla^*_XY}Z+\inner Y{\nabla_XZ}$: $\nabla$ is dual to $\nabla^*$.
+
 \emph{(i).} Write the duality identity, and the same identity with $Y$
 and $Z$ exchanged, $X\inner ZY=\inner{\nabla_XZ}Y+\inner Z
 {\nabla^*_XY}$. Adding them,
@@ -179,11 +186,13 @@ which is compatibility for $\frac12(\nabla+\nabla^*)$. The average of
 two symmetric connections is symmetric, so by uniqueness
 (\cref{riemannian:thm:levi-civita}) it is Levi-Civita.
 
-\emph{(ii).} Along a curve, duality gives $\frac{\de}{\de t}\inner VW
-=\inner{D_tV}W+\inner V{D^*_tW}$ (check it in coordinates with
-\cref{riemannian:prop:along}: both sides are $\frac{\de}{\de t}
-(g_{jk}V^jW^k)$ once $\partial_ig_{jk}=\Gamma_{ij,k}+\Gamma^*_{ik,j}$ is
-used). Both terms vanish.
+\emph{(ii).} Along a curve $x(t)$, in a chart, $\inner VW=g_{jk}V^j
+W^k$ has derivative $\dot x^i\partial_ig_{jk}V^jW^k+g_{jk}\dot V^jW^k
++g_{jk}V^j\dot W^k$. By \eqref{riemannian:eq:along}, $\inner{D_tV}W=
+g_{jk}\dot V^jW^k+\dot x^i\Gamma_{ij,k}V^jW^k$ and $\inner V{D^*_tW}=
+g_{jk}V^j\dot W^k+\dot x^i\Gamma^*_{ik,j}V^jW^k$. Since $\partial_i
+g_{jk}=\Gamma_{ij,k}+\Gamma^*_{ik,j}$, $\frac{\de}{\de t}\inner VW=
+\inner{D_tV}W+\inner V{D^*_tW}$. Both terms vanish.
 
 \emph{(iii).} Apply duality twice:
 \[
@@ -226,9 +235,16 @@ where $\nabla$ is the Levi-Civita connection of the Fisher metric. The
 \emph{mixture} (or $m$-) connection is $\nabla^{(-1)}$.
 \end{definition}
 
-$T$ is a tensor because $\de\ell_y$ is a covector, and a connection plus
-a tensor is a connection, so $\nabla^{(\alpha)}$ is well defined; it is
-symmetric because $T$ is.
+$T$ is a tensor because $\de\ell_y$ is a covector, and it is smooth (in
+a chart its components $\mathbb E[\partial_i\ell\,\partial_j\ell\,
+\partial_k\ell]$ are). So the definition makes sense: $\nabla^{(\alpha)}
+=\nabla+A$, where the vector field $A(X,Y)$ is defined by $\inner{A(X,Y)}
+Z=-\frac\alpha2T(X,Y,Z)$ for all $Z$. This is a connection, because
+adding to a connection a map $A$ that is linear over $\Cinf M$ in both
+arguments preserves the three rules of
+\cref{riemannian:def:connection}: in the product rule,
+$A(X,fY)=fA(X,Y)$ adds no derivative of $f$. It is symmetric because
+$\nabla$ is and $A(X,Y)=A(Y,X)$, $T$ being symmetric.
 
 \begin{proposition}[The $\alpha$-connections in coordinates]
 \label{information:prop:alpha}
@@ -341,9 +357,12 @@ great circle in the coordinates $2\sqrt\rho$ (\acml{Proposition~15.9}).
 \label{information:sec:dually-flat}
 % =====================================================================
 
-In an exponential family $\nabla^{(1)}$ is flat, so by
-\cref{information:prop:dual}(iii) its dual $\nabla^{(-1)}$ is flat too.
-Where are its affine coordinates? The answer holds in general.
+A connection is \emph{flat} if its curvature vanishes; it is the case
+when its Christoffel symbols vanish in some chart
+(\cref{curvature:eq:coordinates}). In an exponential family
+$\nabla^{(1)}$ is flat, so by \cref{information:prop:dual}(iii) its dual
+$\nabla^{(-1)}$ is flat too. Where are its affine coordinates? The
+answer holds in general.
 
 \begin{theorem}[Dually flat structure]
 \label{information:thm:dually-flat}
@@ -415,9 +434,13 @@ is $\varphi(\eta)=\theta\tp\eta-A(\theta)=\mathbb E_\theta[\ln\rho-\ln
 h]$, the negative entropy relative to $h$. For the simplex,
 $\eta_i=\rho(i)$: the mixture coordinates.
 
-\begin{definition}[Canonical divergence]
+\begin{definition}[Dually flat manifold, canonical divergence]
 \label{information:def:canonical}
-On a dually flat manifold as in \cref{information:thm:dually-flat}, the
+A \emph{dually flat manifold} is a Riemannian manifold $(M,g)$ with dual
+symmetric connections $\nabla,\nabla^*$ and a chart $\theta$ defined on
+all of $M$, with values in a convex set, in which the Christoffel
+symbols of $\nabla$ vanish (an \emph{affine chart}). With $\psi$, $\eta$
+and $\varphi$ as in \cref{information:thm:dually-flat}, its
 \emph{canonical divergence} is
 $D(p\,\|\,q)=\psi(\theta_q)+\varphi(\eta_p)-\theta_q^i\eta_{p,i}$.
 \end{definition}
@@ -432,18 +455,47 @@ $\theta_p$ (a \emph{Bregman divergence}): $D\ge0$, with equality only for
 $p=q$, by strict convexity. For an exponential family this is exactly
 the Kullback--Leibler divergence $D(p\,\|\,q)$ (\acml{Theorem~15.20}).
 
+\begin{lemma}[The canonical divergence is well defined]
+\label{information:lem:canonical}
+$D$ does not depend on the choice of the potential $\psi$, nor on the
+choice of the affine chart $\theta$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: the potential.} Two functions with Hessian $(g_{ij})$ in
+the chart $\theta$ differ by a function with zero Hessian on a convex
+set, that is, by an affine function $a+b_i\theta^i$. In the Bregman
+expression above, the affine part cancels: $(a+b_i\theta_q^i)-(a+b_i
+\theta_p^i)-b_i(\theta_q-\theta_p)^i=0$.
+
+\emph{Step 2: the chart.} Let $\theta'$ be another affine chart. The
+fields $\partial_i$ and $\partial'_j$ are $\nabla$-parallel, and
+$\partial'_j=J^i_j\partial_i$ with $J^i_j=\partial\theta^i/\partial
+\theta'^j$. So $0=\nabla_X\partial'_j=X(J^i_j)\,\partial_i$ for all $X$:
+the Jacobian is constant on the connected set $M$, and $\theta=B\theta'
++c$ is an affine function of $\theta'$. Then $\psi\circ\theta$, written
+as a function of $\theta'$, has Hessian $B\tp(g_{ij})B=(g'_{ij})$: it is
+a potential for the chart $\theta'$. And the Bregman expression is
+unchanged by an affine change of variables, since
+$\partial_i\psi(\theta_q-\theta_p)^i$ is the derivative of $\psi$ in the
+direction from $p$ to $q$, whatever the coordinates. By Step~1, any other
+potential for $\theta'$ gives the same $D$.
+\end{proof}
+
 \begin{theorem}[Generalised Pythagorean theorem]
 \label{information:thm:pythagoras}
 For $p,q,r$ in a dually flat manifold,
 \[
   D(p\,\|\,r)=D(p\,\|\,q)+D(q\,\|\,r)-\inner uw ,
 \]
-where $u\in T_qM$ is the velocity at $q$ of the $\nabla$-geodesic from
-$q$ to $r$ (components $\theta_r-\theta_q$ in the chart $\theta$) and
-$w$ that of the $\nabla^*$-geodesic from $q$ to $p$ (components
-$\eta_p-\eta_q$ in the chart $\eta$). In particular, if these two
-geodesics are orthogonal at $q$, $D(p\,\|\,r)=D(p\,\|\,q)+
-D(q\,\|\,r)$.
+where $u\in T_qM$ has components $\theta_r-\theta_q$ in the chart
+$\theta$ and $w\in T_qM$ has components $\eta_p-\eta_q$ in the chart
+$\eta$. Here $u$ is the velocity at $q$ of the $\nabla$-geodesic $t\mapsto
+\theta_q+t(\theta_r-\theta_q)$ from $q$ to $r$ (it stays in the convex
+domain), and $w$ that of the $\nabla^*$-geodesic $t\mapsto\eta_q+t(\eta_p
+-\eta_q)$ from $q$ to $p$ when this segment lies in the domain of the
+chart $\eta$. In particular, if $\inner uw=0$, $D(p\,\|\,r)=D(p\,\|\,q)
++D(q\,\|\,r)$.
 \end{theorem}
 
 \begin{proof}
@@ -506,7 +558,8 @@ D(q^*\,\|\,r)>D(p\,\|\,q^*)$ for $r\neq q^*$.
     \addplot[green!45!black,thick,dashed] table {figures/info-fisher.dat};
     \addplot[only marks,mark=*,mark size=1.4pt,
       nodes near coords,point meta=explicit symbolic,
-      nodes near coords style={font=\small,anchor=north east}]
+      visualization depends on={value \thisrow{anchor}\as\labanchor},
+      nodes near coords style={font=\small,anchor=\labanchor}]
       table[meta=label] {figures/info-pts-a.dat};
   \end{axis}
 \end{tikzpicture}\hfill
@@ -518,7 +571,8 @@ D(q^*\,\|\,r)>D(p\,\|\,q^*)$ for $r\neq q^*$.
     \addplot[blue!70!black,dashed] table {figures/info-pr.dat};
     \addplot[only marks,mark=*,mark size=1.4pt,
       nodes near coords,point meta=explicit symbolic,
-      nodes near coords style={font=\small,anchor=south west}]
+      visualization depends on={value \thisrow{anchor}\as\labanchor},
+      nodes near coords style={font=\small,anchor=\labanchor}]
       table[meta=label] {figures/info-pts-b.dat};
     \node[red!70!black,font=\small] at (axis cs:0.16,0.36) {$S$};
   \end{axis}
@@ -545,7 +599,10 @@ D(q^*\,\|\,r)$ (\cref{information:thm:pythagoras}). Computed by
 
 Let $\mathcal Y$ be finite, $M$ the simplex of positive distributions on
 $\mathcal Y$ (\cref{information:ex:simplex}), and $S\subset M$ an
-exponential family $\rho(y;\theta)=h(y)\exp(\theta\tp T(y)-A(\theta))$.
+exponential family $\rho(y;\theta)=h(y)\exp(\theta\tp T(y)-A(\theta))$,
+$\theta\in\R^d$ (on a finite set $A$ is finite for every $\theta$),
+where the vectors $T(y)-T(y_0)$, $y\in\mathcal Y$, span $\R^d$ for a
+fixed $y_0$ (so that $\theta\mapsto\rho_\theta$ is injective).
 In the natural coordinates of $M$, $\ln(\rho(y)/\rho(y_0))=\ln
 (h(y)/h(y_0))+\theta\tp(T(y)-T(y_0))$ is affine in $\theta$: $S$ is
 $e$-flat in $M$.
@@ -561,8 +618,23 @@ so the maximum likelihood estimate is the point of $S$ closest to
 $\hat p$ in Kullback--Leibler divergence: the $m$-projection of $\hat p$
 on $S$. By \cref{information:thm:projection}, it is characterised by an
 orthogonality, which here is the \emph{moment matching} condition
-$\mathbb E_{\hat\theta}[T]=\frac1N\sum_nT(y_n)$
-(\cref{information:exr:mle}). \Cref{information:fig:simplex} (right)
+\[
+  \mathbb E_{\hat\theta}[T]=\frac1N\sum_nT(y_n)=\mathbb E_{\hat p}[T].
+\]
+Indeed, use the natural coordinates $\theta_M^y=\ln(\rho(y)/\rho(y_0))$
+of $M$, $y\neq y_0$, whose dual coordinates are $\eta_{M,y}=\rho(y)$
+(\cref{information:ex:simplex}). The tangent space of $S$ at
+$q^*=\rho_{\hat\theta}$ is spanned by the vectors $u_a$ with components
+$T_a(y)-T_a(y_0)$ in the chart $\theta_M$, and $w$ has components
+$\hat p(y)-q^*(y)$ in the chart $\eta_M$. By
+\cref{information:thm:dually-flat}(iii),
+\[
+  \inner{u_a}w=\sum_{y\neq y_0}\bigl(T_a(y)-T_a(y_0)\bigr)\bigl(\hat
+  p(y)-q^*(y)\bigr)=\mathbb E_{\hat p}[T_a]-\mathbb E_{q^*}[T_a] ,
+\]
+where the sum may include $y_0$ (its term is $0$) and the terms in
+$T_a(y_0)$ cancel because $\hat p$ and $q^*$ both have total mass $1$.
+\Cref{information:fig:simplex} (right)
 shows a projection on a one-dimensional exponential family of the
 simplex and checks the Pythagorean theorem numerically.
 
@@ -597,9 +669,16 @@ $1$-form with these two properties). Then $\de\omega=\sigma^{-2}\de x
 $\de\omega=-K\vartheta^1\wedge\vartheta^2$ gives $K=-\frac12$.
 \end{proof}
 
-So the geodesics are the images of the hyperbolic ones: vertical lines
-($\mu$ fixed) and half-ellipses $\{(\mu/\sqrt2-c)^2+\sigma^2=R^2\}$.
-The shortest way from $\mathcal N(-\mu_0,\sigma^2)$ to $\mathcal N(\mu_0,
+Multiplying a metric by a constant does not change its Levi-Civita
+connection (the Christoffel symbols \eqref{riemannian:eq:christoffel}
+are unchanged), so the geodesics are, up to speed, the images of the
+hyperbolic ones (\cref{geodesics:ex:models}(v)): vertical lines ($\mu$
+fixed) and half-ellipses $\{(\mu/\sqrt2-c)^2+\sigma^2=R^2\}$. In the
+hyperbolic plane, which is complete with negative curvature, every
+geodesic segment is the unique minimising curve between its end points
+(Lee, \emph{Introduction to Riemannian Manifolds}, Theorem~12.8 and
+Proposition~12.9, which we quote). So the shortest way from $\mathcal
+N(-\mu_0,\sigma^2)$ to $\mathcal N(\mu_0,
 \sigma^2)$ goes through wider distributions
 (\cref{information:fig:gaussian}): when $\sigma$ is large, moving the
 mean is cheap. The Gaussian family is also an exponential family, with
@@ -613,7 +692,8 @@ Flatness is a property of a connection, not of a metric alone.
   \begin{axis}[width=6.4cm,height=5.4cm,axis lines=left,
       xlabel={$\mu$},ylabel={$\sigma$},xmin=-2,xmax=2,ymin=0,ymax=1.4,
       title={\small the $(\mu,\sigma)$ half-plane}]
-    \addplot[gray,dashed] coordinates {(-1.5,0.5) (1.5,0.5)};
+    \addplot[gray,dashed] coordinates {(-\infomu,\infosigma)
+      (\infomu,\infosigma)};
     \addplot[blue!70!black,thick] table[x=mu,y=sigma]
       {figures/info-gauss-geo.dat};
     \addplot[only marks,mark=*,mark size=1.6pt,red!70!black]
@@ -631,8 +711,9 @@ Flatness is a property of a connection, not of a metric alone.
         {figures/info-gauss-dens.dat};}
   \end{axis}
 \end{tikzpicture}
-\caption{The Fisher geodesic from $\mathcal N(-1.5,0.5^2)$ to
-$\mathcal N(1.5,0.5^2)$. Left: in the $(\mu,\sigma)$ half-plane it is a
+\caption{The Fisher geodesic from $\mathcal N(-\infomu,\infosigma^2)$ to
+$\mathcal N(\infomu,\infosigma^2)$. Left: in the $(\mu,\sigma)$ half-plane it is
+a
 half-ellipse, rising to $\sigma=\infotop$; the red points are equally
 spaced for the Fisher distance, and its length is \infofisher. The
 dashed path, at fixed $\sigma$, has Fisher length \infoflat. Right: the
@@ -664,9 +745,12 @@ By the chain rule, $\partial L/\partial\theta^i=(\partial\eta_j/
 
 So natural gradient descent in $\theta$, with step size $\eps$, is
 $\theta\leftarrow\theta-\eps\nabla_\eta L$: a step computed in one
-chart and taken in the dual one. Read the other way, it is mirror descent with
-the potential
-$A$ (\acml{Theorem~15.26}). This is how natural-gradient variational
+chart and taken in the dual one. Read in the expectation parameters, it
+is mirror descent with the dual potential $\varphi$
+(\cref{information:thm:dually-flat}(iv)): since $\theta=\nabla
+\varphi(\eta)$, the step reads $\nabla\varphi(\eta_{k+1})=\nabla
+\varphi(\eta_k)-\eps\nabla_\eta L(\eta_k)$ (\acml{Theorem~15.26}). This is how
+natural-gradient variational
 inference is implemented for exponential-family approximations: the
 gradient with respect to the expectation parameters is often easy to
 compute, and no Fisher matrix is ever inverted.
@@ -754,12 +838,10 @@ that the canonical divergence is $\sum_y\rho_p(y)\ln(\rho_p(y)/
 
 \begin{exercise}[Moment matching]
 \label{information:exr:mle}
-In the setting of \cref{information:sec:mle}, show that the
-orthogonality condition of \cref{information:thm:projection} for
-$q^*=\rho_{\hat\theta}$ is $\mathbb E_{\hat\theta}[T]=\mathbb E_{\hat p}
-[T]$.
-\hint{Compute the derivative of $D(\hat p\,\|\,\rho_\theta)$ in
-$\theta$ directly.}
+In the setting of \cref{information:sec:mle}, recover the moment
+matching condition $\mathbb E_{\hat\theta}[T]=\mathbb E_{\hat p}[T]$
+directly, by differentiating $D(\hat p\,\|\,\rho_\theta)$ with respect
+to $\theta$, without the projection theorem.
 \end{exercise}
 
 \begin{exercise}[Distances between Gaussians]

@@ -24,7 +24,8 @@ perturbations X (+) tau = X Exp(tau).
 Writes, in book/figures/:
   est-samples.dat, est-banana.dat, est-ellipse.dat   columns x y;
   est-truth.dat, est-dead.dat, est-opt.dat           columns x y;
-  est.tex   macros (iterations, RMS position errors).
+  est.tex   macros (iterations, RMS position errors, and the parameters
+            of both experiments).
 
 Run from the repository root:  python3 tools/estimation_data.py
 """
@@ -221,5 +222,13 @@ with open(OUT + "est.tex", "w") as f:
     f.write("\\newcommand{\\estdead}{%.3f}\n" % rms(dead))
     f.write("\\newcommand{\\estopt}{%.3f}\n" % rms(est))
     f.write("\\newcommand{\\estsamples}{%d}\n" % M)
+    # parameters of the two experiments, quoted in the captions
+    f.write("\\newcommand{\\eststeps}{%d}\n" % K)
+    f.write("\\newcommand{\\eststep}{%g}\n" % u[0])
+    f.write("\\newcommand{\\estsdspeed}{%g}\n" % np.sqrt(Q[0, 0]))
+    f.write("\\newcommand{\\estsdside}{%g}\n" % np.sqrt(Q[1, 1]))
+    f.write("\\newcommand{\\estsdheading}{%g}\n" % np.sqrt(Q[2, 2]))
+    f.write("\\newcommand{\\estposes}{%d}\n" % N)
+    f.write("\\newcommand{\\estfree}{%d}\n" % (N - 1))
 print("GN iterations", its, "RMS dead reckoning %.4f optimised %.4f"
       % (rms(dead), rms(est)))

@@ -89,21 +89,25 @@ qs = egeo(q0, q1, tstar)
 r = egeo(q0, q1, tstar + 0.8)
 write("info-family.dat",
       [egeo(q0, q1, t) for t in np.linspace(-0.6, 1.6, 45)])
+# the last column is the TikZ anchor of each label, chosen to keep the
+# label off the curves drawn through the point
 with open(OUT + "info-pts-a.dat", "w") as f:
-    f.write("x y label\n")
-    for pt, lab in [(p, "p"), (q, "q")]:
-        f.write("%.4f %.4f $%s$\n" % (tuple(xy(pt)) + (lab,)))
+    f.write("x y label anchor\n")
+    for pt, lab, anc in [(p, "p", "north west"), (q, "q", "south")]:
+        f.write("%.4f %.4f $%s$ {%s}\n" % (tuple(xy(pt)) + (lab, anc)))
 with open(OUT + "info-pts-b.dat", "w") as f:
-    f.write("x y label\n")
-    for pt, lab in [(p2, "p"), (qs, "q^*"), (r, "r")]:
-        f.write("%.4f %.4f $%s$\n" % (tuple(xy(pt)) + (lab,)))
+    f.write("x y label anchor\n")
+    for pt, lab, anc in [(p2, "p", "south west"), (qs, "q^*", "south east"),
+                         (r, "r", "south west")]:
+        f.write("%.4f %.4f $%s$ {%s}\n" % (tuple(xy(pt)) + (lab, anc)))
 write("info-proj.dat", [p2, qs])
 write("info-pr.dat", [p2, r])
 d_pr, d_pq, d_qr = KL(p2, r), KL(p2, qs), KL(qs, r)
 assert abs(d_pr - d_pq - d_qr) < 1e-9
 # ---------------------------------------------------------------- 3
 s2 = np.sqrt(2.0)
-x1, x2, sg = -1.5 / s2, 1.5 / s2, 0.5
+MU0, SG0 = 1.5, 0.5                   # end points N(-+MU0, SG0^2)
+x1, x2, sg = -MU0 / s2, MU0 / s2, SG0
 c, R = (x1 + x2) / 2, np.hypot((x2 - x1) / 2, sg)
 ph1 = np.arctan2(sg, x2 - c)          # angle of the right end point
 ph2 = np.pi - ph1                     # angle of the left end point
@@ -142,6 +146,8 @@ with open(OUT + "info.tex", "w") as f:
     f.write("\\newcommand{\\infofisher}{%.3f}\n" % fisher)
     f.write("\\newcommand{\\infotop}{%.3f}\n" % (R))
     # Fisher length of the path with sigma fixed: |delta mu| / sigma
-    f.write("\\newcommand{\\infoflat}{%.3f}\n" % (3.0 / sg))
+    f.write("\\newcommand{\\infoflat}{%.3f}\n" % (2 * MU0 / sg))
+    f.write("\\newcommand{\\infomu}{%g}\n" % MU0)
+    f.write("\\newcommand{\\infosigma}{%g}\n" % SG0)
 print("t* = %.6f  D(p||r) = %.6f  D(p||q*) + D(q*||r) = %.6f + %.6f"
       % (tstar, d_pr, d_pq, d_qr))

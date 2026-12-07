@@ -1,4 +1,4 @@
-x y label
-0.7750 0.1299 $p$
-0.4760 0.2478 $q^*$
-0.5444 0.6960 $r$
+x y label anchor
+0.7750 0.1299 $p$ {south west}
+0.4760 0.2478 $q^*$ {south east}
+0.5444 0.6960 $r$ {south west}

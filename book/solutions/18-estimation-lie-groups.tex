@@ -92,14 +92,20 @@ relative size $O(\theta)$.
 
 % ---------------------------------------------------------------------
 \solution{estimation:exr:compound}
-\emph{The matrices.} $\Exp(u)$ is the translation by $(\ell,0)$, and
-by the formula of the previous solution $\Ad_{\Exp(u)^{-1}}$ maps
-$(\rho_1,\rho_2,\theta)$ to $(\rho_1,\rho_2+\ell\theta,\theta)$. The
-right Jacobian at $u$ (rotation part zero) is obtained from the series:
-$\ad_u(\rho,\theta)$ is the $\lie{se}(2)$ bracket of a pure translation
-$(\ell,0)$ with $(\rho,\theta)$, equal to $(0,-\ell\theta,0)$, and
-$\ad_u^2=0$; so $J_r(u)=I-\frac12\ad_u$ maps the noise $(0,0,w)$ to
-$(0,\frac\ell2w,w)$.
+\emph{The matrices.} Write $X=\begin{psmallmatrix}R&t\\0&1
+\end{psmallmatrix}$ and $\tau^\wedge=\begin{psmallmatrix}\theta J&\rho\\
+0&0\end{psmallmatrix}$, with $J$ the rotation by $\pi/2$. Then
+$X\tau^\wedge X^{-1}=\begin{psmallmatrix}\theta J&R\rho-\theta Jt\\0&0
+\end{psmallmatrix}$ ($R$ commutes with $J$). Now $\Exp(u)$ is the
+translation by $(\ell,0)$, so $\Exp(u)^{-1}$ has $R=I$, $t=(-\ell,0)$,
+and $\Ad_{\Exp(u)^{-1}}$ maps $(\rho_1,\rho_2,\theta)$ to $(\rho_1,
+\rho_2+\ell\theta,\theta)$. For the right Jacobian, $\ad_u(\rho,\theta)$
+is the bracket $[u^\wedge,\tau^\wedge]=u^\wedge\tau^\wedge-\tau^\wedge
+u^\wedge$; here $u^\wedge\tau^\wedge=0$ and $\tau^\wedge u^\wedge=
+\begin{psmallmatrix}0&\theta J(\ell,0)\tp\\0&0\end{psmallmatrix}$, so
+$\ad_u(\rho,\theta)=(0,-\ell\theta,0)$, and $\ad_u^2=0$. By
+Theorem~\ref*{book-estimation:thm:jr}, $J_r(u)=I-\frac12\ad_u$, which
+maps the noise $(0,0,w)$ to $(0,\frac\ell2w,w)$.
 
 \emph{The recursion.} Write the error as $(\rho_1,y,\theta)$. Then
 $\theta_{k+1}=\theta_k+w_k$ and $y_{k+1}=y_k+\ell\theta_k+\frac\ell2w_k$,

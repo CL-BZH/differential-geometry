@@ -46,9 +46,18 @@ $E_1,\dots,E_m$ of $\lie g$. For $\tau\in\R^m$ write $\tau^\wedge=\sum
 \[
   \Exp(\tau)=\exp(\tau^\wedge),\qquad\Log=\Exp^{-1}\ \text{near }I .
 \]
-For $\SO(3)$, $\tau^\wedge=\sk\tau$; for $\SE(3)$, $\tau=(\rho,\omega)$
-and $\tau^\wedge=\begin{psmallmatrix}\sk\omega&\rho\\0&0
-\end{psmallmatrix}$ (\cref{lie-groups:prop:se3-exp}). With a
+Precisely, $\de\Exp_0$ is the isomorphism $\tau\mapsto\tau^\wedge$
+(the velocity of $t\mapsto\exp(t\tau^\wedge)$), so by the inverse
+function theorem $\Exp$ maps a neighbourhood of $0$ diffeomorphically
+onto a neighbourhood of $I$, and $\Log$ is the inverse on it; for
+$\SO(3)$ we take the principal logarithm of \cref{lie-groups:prop:log},
+defined for $\tr R\neq-1$. For $\SO(3)$, $\tau^\wedge=\sk\tau$; for
+$\SE(3)$, $\tau=(\rho,\omega)$ and $\tau^\wedge=\begin{psmallmatrix}
+\sk\omega&\rho\\0&0\end{psmallmatrix}$ (\cref{lie-groups:prop:se3-exp});
+for $\SE(2)$, $\tau=(\rho_1,\rho_2,\theta)$ and $\tau^\wedge=
+\begin{psmallmatrix}\theta J&\rho\\0&0\end{psmallmatrix}$ with $J=
+\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$, the twist $(v,\omega)
+=(\rho,\theta)$ of \cref{lie-groups:ex:se2}. With a
 bi-invariant metric, as on $\SO(3)$, $\Exp$ is the Riemannian
 exponential at $I$ (\cref{ch:geodesics}). We use the same letter $\Ad_X$
 for the $m\times m$ matrix of the adjoint in these coordinates:
@@ -82,10 +91,28 @@ that is, the derivative at $0$ of $\tau\mapsto f(X\oplus\tau)\ominus
 f(X)$.
 \end{definition}
 
-It is the matrix of the differential $\de f_X$ in the bases
-$XE_i$ of $T_XG$ and $f(X)E'_j$ of $T_{f(X)}H$. In particular the
-\emph{chain rule} holds: $\frac{D(g\circ f)}{DX}=\frac{Dg}{DY}
-\frac{Df}{DX}$ with $Y=f(X)$, since $\de(g\circ f)=\de g\circ\de f$.
+\begin{lemma}[The Jacobian is the differential]
+\label{estimation:lem:jacobian}
+$\frac{Df}{DX}$ is the matrix of the differential $\de f_X$ in the bases
+$(XE_i)$ of $T_XG$ and $(f(X)E'_j)$ of $T_{f(X)}H$, where $(E'_j)$ is the
+basis of the Lie algebra of $H$. In particular the \emph{chain rule}
+holds: $\frac{D(g\circ f)}{DX}=\frac{Dg}{DY}\frac{Df}{DX}$ with
+$Y=f(X)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: the two charts.} The map $\tau\mapsto X\Exp(\tau)$ has
+differential at $0$ sending $e_i$ to $XE_i$ (velocity of $t\mapsto
+X\exp(tE_i)$). The map $Z\mapsto\Log(f(X)^{-1}Z)$ has differential at
+$f(X)$ sending $f(X)E'_j$ to $e_j$, as the inverse of the previous
+kind of map for $H$.
+
+\emph{Step 2: compose.} $\tau\mapsto f(X\oplus\tau)\ominus f(X)$ is the
+composite of the first map, $f$, and the second map. By the chain rule
+for differentials, its derivative at $0$ is $\de f_X$ written in the two
+bases. The chain rule for Jacobians follows from $\de(g\circ f)_X=\de
+g_Y\circ\de f_X$, written in these bases.
+\end{proof}
 
 \begin{proposition}[Elementary Jacobians]
 \label{estimation:prop:elementary}
@@ -192,12 +219,18 @@ $J_r$ becomes singular (\cref{estimation:exr:det}), which is why
 estimators keep their parameters small by re-centring at every step.
 \end{intuition}
 
-For inverting $J_r$, which is needed below, there is a closed form,
-which one checks by multiplication:
-$J_r(\omega)^{-1}=I+\frac12\sk\omega+\bigl(\frac1{\theta^2}-
-\frac{1+\cos\theta}{2\theta\sin\theta}\bigr)\sk\omega^2$ for
-$0<\theta<2\pi$ (Sol\`a--Deray--Atchuthan, Appendix~B; Barfoot,
-Section~7.1). For $\SE(2)$ and $\SE(3)$ the Jacobians are also explicit
+For inverting $J_r$, which is needed below, there is a closed form:
+\[
+  J_r(\omega)^{-1}=I+\frac12\sk\omega+\Bigl(\frac1{\theta^2}-
+  \frac{\cot(\theta/2)}{2\theta}\Bigr)\sk\omega^2\qquad(0<\theta<2\pi)
+\]
+(Sol\`a--Deray--Atchuthan, Appendix~B; Barfoot, Section~7.1). One checks
+it by multiplying by $J_r(\omega)=I-a\sk\omega+b\sk\omega^2$ and
+reducing the powers with $\sk\omega^3=-\theta^2\sk\omega$: the
+coefficients of $\sk\omega$ and $\sk\omega^2$ in the product vanish, by
+the half-angle identities $1-\cos\theta=2\sin^2(\theta/2)$ and
+$\sin\theta=2\sin(\theta/2)\cos(\theta/2)$. For $\SE(2)$ and $\SE(3)$ the
+Jacobians are also explicit
 (the same appendices).
 
 % =====================================================================
@@ -296,10 +329,11 @@ a Gaussian in the tangent space, mapped by $\Exp$, can
   \end{axis}
 \end{tikzpicture}
 \caption{The banana distribution. A robot starting at the origin and
-facing the $x$-axis drives ten steps of length $0.2$ with noisy speed
-and heading (heading noise $0.12$ per step); the grey dots are the final
-positions of \estsamples\
-simulations. The blue curve is the image, under $\tau\mapsto\bar X
+facing the $x$-axis drives \eststeps\ steps of length \eststep\ with
+noisy speed and heading (standard deviations \estsdspeed\ forward,
+\estsdside\ sideways and \estsdheading\ in heading, per step); the grey
+dots are the final positions of \estsamples\ simulations. The blue curve is the
+image, under $\tau\mapsto\bar X
 \oplus\tau$, of the two-standard-deviation ellipse of the compounded
 covariance (\cref{estimation:prop:propagation}(iii)) in the plane of its
 two largest principal directions: it follows the curved cloud. The red
@@ -337,15 +371,19 @@ and set $X\leftarrow X\oplus\delta$ (componentwise $X_i\leftarrow X_i
 \end{definition}
 
 This is the Riemannian Gauss--Newton method of Absil--Mahony--Sepulchre
-(Section~8.4) with the retraction $X\oplus\delta$: the Euclidean
+(Section~8.4.1) with the retraction $X\oplus\delta$: the Euclidean
 algorithm applied, at each step, to the pull-back $\delta\mapsto
 r(X\oplus\delta)$ on the vector space $\R^{mn}$, recentred after the
-step so that $\delta$ stays small. As in $\R^n$, it converges locally
-quadratically when the residuals vanish at the solution, and linearly
-when they are small; Levenberg--Marquardt adds a damping term to the
-matrix for robustness. Near the optimum, the inverse of the matrix of
-the normal equations approximates the covariance of the estimate, in
-the frame of the estimate (the \emph{Laplace approximation}).
+step so that $\delta$ stays small. We quote their analysis. When the
+Jacobian of the residuals has full rank, the step is a descent
+direction; the method converges superlinearly to a non-degenerate
+minimiser at which the residuals vanish, and in general only linearly.
+Levenberg--Marquardt adds a damping term to the matrix for robustness.
+Near the optimum, the inverse of the matrix of the normal equations
+approximates the covariance of the estimate, in the frame of the
+estimate: this is the \emph{Laplace approximation} of the posterior by
+a Gaussian at its mode (Bishop, \emph{Pattern Recognition and Machine
+Learning}, Section~4.4), here in the tangent space.
 
 \paragraph{Pose graphs.} In pose-graph SLAM the unknowns are poses
 $X_1,\dots,X_n\in\SE(2)$ or $\SE(3)$, and each measurement $Z_{ij}$ is a
@@ -368,9 +406,16 @@ With $r=r_{ij}$,
 
 \begin{proof}
 \emph{Step 1: the residual is a logarithm.} Let $E=Z_{ij}^{-1}X_i^{-1}
-X_j$, so $r=\Log(E)$. By \cref{estimation:def:jr}, $\Exp(r+J_r(r)^{-1}
-u)=E\Exp(u+o(u))$; so $\Log(E\Exp(u))=r+J_r(r)^{-1}u+o(u)$: the Jacobian
-of $\Log$ at $E$ is $J_r(r)^{-1}$.
+X_j$, assumed in the domain of $\Log$, so $r=\Log(E)$. The map
+$u\mapsto\Log(E\Exp(u))$ is smooth near $0$ with value $r$ at $0$; call
+$D$ its derivative there, so $\Log(E\Exp(u))=r+Du+o(u)$. Apply $\Exp$
+and \cref{estimation:def:jr} with $\delta=Du+o(u)$:
+\[
+  E\Exp(u)=\Exp(r+Du+o(u))=E\Exp\bigl(J_r(r)Du+o(u)\bigr) .
+\]
+Cancel $E$ and apply $\Log$ (near $I$): $u=J_r(r)Du+o(u)$, so
+$J_r(r)D=I$. The square matrix $J_r(r)$ is therefore invertible and the
+Jacobian of $\Log$ at $E$ is $D=J_r(r)^{-1}$.
 
 \emph{Step 2: perturb $X_j$.} $Z_{ij}^{-1}X_i^{-1}X_j\Exp(\delta)=
 E\Exp(\delta)$, so by Step~1 the Jacobian is $J_r(r)^{-1}$.
@@ -405,10 +450,11 @@ accumulated error over the whole loop.
     \addlegendentry{Gauss--Newton}
   \end{axis}
 \end{tikzpicture}
-\caption{Pose-graph optimisation on $\SE(2)$: $24$ poses on a circle,
+\caption{Pose-graph optimisation on $\SE(2)$: \estposes\ poses on a circle,
 noisy odometry between consecutive poses and one loop closure from the
 last pose to the first. Composing the odometry (red) drifts: the root
-mean square position error is \estdead. Gauss--Newton on $\SE(2)^{23}$
+mean square position error is \estdead. Gauss--Newton on
+$\SE(2)^{\estfree}$
 (the first pose fixed), with the Jacobians of
 \cref{estimation:prop:relative}, converges in \estits\ iterations and
 reduces the error to \estopt. Computed by
@@ -536,8 +582,8 @@ bi-invariant metric.
 \begin{exercise}[Compounding along a straight line]
 \label{estimation:exr:compound}
 In $\SE(2)$ with $u=(\ell,0,0)$ and $Q=\diag(0,0,q)$ (heading noise
-only), take $J_r(u)Q J_r(u)\tp$ as in the text and show by induction
-that after $k$ steps the variance of the sideways component of the error
+only), take $J_r(u)Q J_r(u)\tp$ as in the text and show that after
+$k$ steps the variance of the sideways component of the error
 grows like $q\ell^2k^3/3$ for large $k$.
 \hint{Compute $\Ad_{\Exp(u)^{-1}}$ and follow the heading and sideways
 components.}

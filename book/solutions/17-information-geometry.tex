@@ -68,18 +68,15 @@ $\psi(\theta_q)=A(\theta_q)=-\ln\rho_q(0)$ and $\theta_q^i\eta_{p,i}=
 
 % ---------------------------------------------------------------------
 \solution{information:exr:mle}
-\emph{The derivative.} $D(\hat p\,\|\,\rho_\theta)=\sum_y\hat p(y)\ln
+$D(\hat p\,\|\,\rho_\theta)=\sum_y\hat p(y)\ln
 \hat p(y)-\sum_y\hat p(y)\bigl(\ln h(y)+\theta\tp T(y)-A(\theta)\bigr)$,
 so its gradient in $\theta$ is $-\mathbb E_{\hat p}[T]+\de A(\theta)\tp=
 \mathbb E_\theta[T]-\mathbb E_{\hat p}[T]$
 (Theorem~15.20 of \emph{Advanced Calculus for ML}).
 
-\emph{The orthogonality.} By Step~1 of the proof of
-Theorem~\ref*{book-information:thm:projection}, the derivative of
-$D(\hat p\,\|\,\cdot)$ at $q^*$ along a tangent vector $u$ of $S$ is
-$-\inner uw$. As $\theta$ is a chart of $S$, the vectors $u$ are all the
-directions of $\theta$, so $w\perp T_{q^*}S$ iff the gradient above
-vanishes, that is iff $\mathbb E_{\hat\theta}[T]=\mathbb E_{\hat p}[T]$.
+The maximum likelihood estimate minimises this strictly convex function
+of $\theta$ (its Hessian is $\de^2A=(g_{ij})$), so it is the point where
+the gradient vanishes: $\mathbb E_{\hat\theta}[T]=\mathbb E_{\hat p}[T]$.
 
 % ---------------------------------------------------------------------
 \solution{information:exr:gaussian}
