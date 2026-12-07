@@ -28,7 +28,7 @@ You will learn:
 \end{itemize}
 \prerequisites{Differential and integral calculus in one variable, the
 dot and cross products of $\R^3$, and existence of solutions of linear
-differential equations (\acml{Chapter~26}).}
+differential equations (\cref{analysis:sec:ode}).}
 \end{chapterintro}
 
 Throughout this chapter, $\R^n$ carries its dot product
@@ -1073,13 +1073,10 @@ antisymmetric matrix depending smoothly on $s$.
 
 \emph{Step 1: solve for the frame.} Consider the linear differential
 equation $F'(s)=F(s)A(s)$ for a $3\times3$ matrix $F$, with $F(s_0)=I$.
-Its right-hand side is linear in $F$; on any bounded open subinterval
-$I'$ containing $s_0$ with closure in $I$, $A$ is bounded, by $\alpha$ say, and
-the
-right-hand side is $\alpha$-Lipschitz in $F$. So there is a unique
-solution on $I'$ (\acml{Corollary~26.7}(iv)), and these solutions agree
-on overlaps by uniqueness (\acml{Corollary~26.7}(i)), so they define a
-solution on $I$. It is smooth: $F$ is differentiable, so $F'=FA$ is
+It is a linear equation in the space of $3\times3$ matrices, with a
+continuous coefficient $A$, so it has a unique solution defined on all
+of $I$ (\cref{analysis:thm:ode}(i), (ii) and~(iv)). It is smooth: $F$ is
+differentiable, so $F'=FA$ is
 continuous and $F$ is $C^1$; if $F$ is $C^m$ then $F'=FA$ is $C^m$ and
 $F$ is $C^{m+1}$.
 

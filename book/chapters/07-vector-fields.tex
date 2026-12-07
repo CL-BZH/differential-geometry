@@ -31,7 +31,8 @@ You will learn:
         flows to commute.
 \end{itemize}
 \prerequisites{\cref{ch:tangent}; existence and uniqueness of solutions
-of ordinary differential equations (\acml{Chapter~26}).}
+of ordinary differential equations
+(\cref{analysis:sec:ode,analysis:sec:smooth}).}
 \end{chapterintro}
 
 % =====================================================================
@@ -140,11 +141,9 @@ Let $X\in\VF M$ and $p\in M$.
 
 \begin{proof}
 (i) In a chart around $p$, the right-hand side of
-\eqref{vector-fields:eq:ode} is smooth, hence locally Lipschitz, and
-the Picard--Lindel\"of theorem (\acml{Theorem~26.2 and
-Corollary~26.7}) gives a solution with $x(0)=\varphi(p)$; then
-$\gamma=\varphi^{-1}\circ x$. It is smooth, by the bootstrap argument
-of Step~1 of the proof of \cref{curves:thm:fundamental}.
+\eqref{vector-fields:eq:ode} is smooth, and \cref{analysis:thm:ode}
+gives a solution with $x(0)=\varphi(p)$, smooth by part~(v) of that
+theorem; then $\gamma=\varphi^{-1}\circ x$.
 
 (ii) Let $\gamma_1,\gamma_2$ be integral curves through $p$, defined on
 $J_1\ni0$ and $J_2\ni0$, and $S=\{t\in J_1\cap J_2:\gamma_1(t)
@@ -152,7 +151,7 @@ $J_1\ni0$ and $J_2\ni0$, and $S=\{t\in J_1\cap J_2:\gamma_1(t)
 set where two continuous maps to a Hausdorff space agree. It is open:
 if $\gamma_1(t_0)=\gamma_2(t_0)$, both curves solve the same ODE in a
 chart around this point with the same initial value at $t_0$, so they
-agree near $t_0$ by uniqueness in $\R^n$ (\acml{Corollary~26.7}(i)).
+agree near $t_0$ by uniqueness in $\R^n$ (\cref{analysis:thm:ode}(i)).
 The interval $J_1\cap J_2$ is connected, so $S=J_1\cap J_2$.
 
 (iii) Let $J_p$ be the union of the intervals of all integral curves
@@ -187,15 +186,6 @@ Let $X\in\VF M$ with flow $\theta$.
 \end{theorem}
 
 \begin{proof}
-(i) is the theorem on smooth dependence of the solutions of an ODE on
-the initial conditions, which we quote: in $\R^n$, for a smooth
-right-hand side, the set of $(t,x_0)$ for which the maximal solution
-starting at $x_0$ is defined at time $t$ is open, and the solution is a
-smooth function of $(t,x_0)$ there (Lafontaine, Sections~1.9 and~3.6;
-\acml{Theorem~26.12} proves the $C^1$ case for globally Lipschitz
-fields). Covering a compact piece of an integral curve by finitely many
-charts carries this over to $M$ (Lafontaine, Section~3.6).
-
 (ii) \emph{The group law.} Fix $(t,p)\in\mathcal D$ and let
 $q=\theta_t(p)$. The curve $s\mapsto\gamma_p(s+t)$, defined for
 $s\in J_p-t$, is an integral curve (its velocity is
@@ -203,6 +193,55 @@ $\gamma_p'(s+t)=X_{\gamma_p(s+t)}$) and passes through $q$ at $s=0$. By
 maximality, $J_p-t\subset J_q$ and $\gamma_q(s)=\gamma_p(s+t)$, which is
 the group law. Applying the same to $q$ and $-t$ (note
 $\gamma_q(-t)=p$) gives $J_q+t\subset J_p$; hence equality.
+
+(i) We first treat one chart, then chain charts along an integral
+curve; the group law (ii), whose proof does not use (i), lets us
+compose.
+
+\emph{Step 1: in one chart.} Let $(U,\varphi)$ be a chart and $\hat X$
+the local representative of $X$ on $\varphi(U)$. By
+\cref{analysis:thm:smooth}, its flow $\hat\theta$ has an open domain
+$\hat{\mathcal D}$ and is smooth. For $(s,x)\in\hat{\mathcal D}$,
+$s'\mapsto\varphi^{-1}(\hat\theta(s',x))$ is an integral curve of $X$
+through $q=\varphi^{-1}(x)$, so by maximality $s\in J_q$ and
+$\theta(s,q)=\varphi^{-1}(\hat\theta(s,\varphi(q)))$. So on the open set
+$W=\{(s,q):q\in U,\ (s,\varphi(q))\in\hat{\mathcal D}\}$, which lies in
+$\mathcal D$, $\theta$ is smooth. The set $W$ contains $(s,q)$ as soon
+as $\gamma_q([0,s])\subset U$ (or $\gamma_q([s,0])$ if $s<0$), because
+then $\varphi\circ\gamma_q$ is a solution of the equation in $\varphi(U)$
+on that interval.
+
+\emph{Step 2: chaining.} Let $(t_0,p_0)\in\mathcal D$, say $t_0>0$ (the
+case $t_0<0$ is the same, and $t_0=0$ is Step~1 with a chart at $p_0$).
+The compact interval $[0,t_0]$ is covered by the open sets
+$\gamma_{p_0}^{-1}(U)$, $U$ a chart domain; by the Lebesgue number
+lemma (\topo{Lemma~11.2}) there are $0=s_0<s_1<\dots<s_m=t_0$ and charts
+$(U_i,\varphi_i)$
+with $\gamma_{p_0}([s_{i-1},s_i])\subset U_i$. Let $\theta^{(i)}$ be the
+map of Step~1 for $U_i$, smooth on its open set $W_i$, which contains
+$(s_i-s_{i-1},\gamma_{p_0}(s_{i-1}))$: for $q=\gamma_{p_0}(s_{i-1})$,
+$\gamma_q(s)=\gamma_{p_0}(s+s_{i-1})$ by (ii), so $\gamma_q([0,s_i-
+s_{i-1}])\subset U_i$, and the end of Step~1 applies. Define, for $(t,p)$ near
+$(t_0,p_0)$,
+\[
+  q_0=p,\quad q_i=\theta^{(i)}(s_i-s_{i-1},q_{i-1})\ (1\le i<m),\quad
+  \Theta(t,p)=\theta^{(m)}(t-s_{m-1},q_{m-1}) .
+\]
+At $(t_0,p_0)$ every argument is the point of $W_i$ named above (by
+induction, $q_i=\gamma_{p_0}(s_i)$); by continuity, all the arguments
+stay in the open sets $W_i$ for $(t,p)$ in a neighbourhood $N$ of
+$(t_0,p_0)$, and $\Theta$ is smooth on $N$, as a composite of smooth
+maps.
+
+\emph{Step 3: $\Theta=\theta$.} Let $(t,p)\in N$; $q_0=\theta_{s_0}(p)$.
+If $(s_{i-1},p)\in
+\mathcal D$ and $q_{i-1}=\theta_{s_{i-1}}(p)$, then Step~1 gives
+$s_i-s_{i-1}\in J_{q_{i-1}}=J_p-s_{i-1}$ (group law), so $s_i\in J_p$,
+and $q_i=\theta_{s_i-s_{i-1}}(\theta_{s_{i-1}}(p))=\theta_{s_i}(p)$, for
+$i<m$. The same argument with $t-s_{m-1}$ in place of $s_m-s_{m-1}$
+gives $(t,p)\in\mathcal D$ and $\Theta(t,p)=\theta(t,p)$. So
+$N\subset\mathcal D$, and $\theta$ is smooth on $N$. As $(t_0,p_0)$ was
+arbitrary, $\mathcal D$ is open and $\theta$ is smooth.
 
 (iii) $M_t$ is open as a slice of the open set $\mathcal D$. By (ii),
 $\theta_t$ maps $M_t$ into $M_{-t}$ and $\theta_{-t}\circ\theta_t=\id$
@@ -247,7 +286,7 @@ in \texttt{tools/vector\_fields\_data.py}.}
 \leavevmode
 \begin{enumerate}
   \item The linear field $X_x=Ax$ on $\R^n$ is complete, with flow
-        $\theta_t(x)=e^{tA}x$ (\acml{Theorem~26.8}). For the rotation
+        $\theta_t(x)=e^{tA}x$ (\cref{analysis:thm:exp}). For the rotation
         field of \cref{vector-fields:ex:fields}(ii), $e^{tA}$ is the
         rotation by the angle $t$.
   \item On $\R$, $X=x^2\partial_x$ has integral curves

@@ -10,11 +10,11 @@ function over a manifold: unit vectors (the dominant eigenvector),
 orthonormal frames (PCA, orthogonal weight matrices), subspaces
 (subspace tracking), matrices of fixed rank (matrix completion,
 low-rank adaptation), rotations and poses (registration, SLAM),
-probability distributions (\cref{ch:information}). \emph{Advanced
-Calculus for ML}, Chapter~14, set up Riemannian gradient descent: take
-a step along $-\grad f$ in the tangent space, and come back to the
-manifold with a \emph{retraction}. This chapter builds on it with the
-tools of the last four chapters.
+probability distributions (\cref{ch:information}). The basic method
+is Riemannian gradient descent: take a step along $-\grad f$ in the
+tangent space, and come back to the manifold with a \emph{retraction}.
+We set it up and prove its convergence, then go further with the tools
+of the last four chapters.
 
 The Levi-Civita connection gives the \emph{Riemannian Hessian} at every
 point, not only at critical points, and with it Newton's method, which
@@ -27,6 +27,8 @@ give the geometry behind low-rank matrix completion.
 
 You will learn:
 \begin{itemize}
+  \item retractions, and the convergence of Riemannian gradient
+        descent;
   \item the Riemannian gradient and Hessian, and how to compute them on
         submanifolds;
   \item second-order retractions and Riemannian Newton's method, with
@@ -37,8 +39,7 @@ You will learn:
   \item the geometry of the manifold of fixed-rank matrices;
   \item what other algorithms (conjugate gradients, trust regions) need.
 \end{itemize}
-\prerequisites{\cref{ch:homogeneous,ch:riemannian,ch:geodesics};
-\emph{Advanced Calculus for ML}, Chapter~14.}
+\prerequisites{\cref{ch:homogeneous,ch:riemannian,ch:geodesics}.}
 \end{chapterintro}
 
 % =====================================================================
@@ -61,23 +62,106 @@ containing every $(x,0)$, such that the curve $t\mapsto R_x(tv)$ passes
 through $x$ at $t=0$ with velocity $v$.
 \end{definition}
 
-This is \acml{Definition~14.9}. The exponential map is a retraction:
-$\Exp_x(tv)=\gamma_v(t)$ has velocity $v$ at $0$, and $\Exp$ is smooth
-on an open set containing the zero section (\cref{geodesics:def:exp}).
-On a submanifold $M\subset\R^N$, $R_x(v)=\varrho(x+v)$ is a retraction
-whenever $\varrho$ is a smooth map from a neighbourhood of $M$ onto $M$
-that fixes $M$ (\acml{Proposition~14.10}): on the sphere,
-$R_x(v)=(x+v)/\norm{x+v}$; on $\St(n,k)$, the $Q$ factor of a QR
-decomposition, or the polar factor. \emph{Riemannian gradient descent}
-iterates
+The exponential map is a retraction: $\Exp_x(tv)=\gamma_v(t)$ has
+velocity $v$ at $0$, and $\Exp$ is smooth on an open set containing the
+zero section (\cref{geodesics:def:exp}). It is rarely the cheapest one.
+On a submanifold, projecting back is enough.
+
+\begin{proposition}[Projection retractions]
+\label{optimisation:prop:projection}
+Let $M\subset\R^N$ be a submanifold, $\mathcal N$ an open set
+containing $M$, and $\varrho:\mathcal N\to M$ a smooth map with
+$\varrho(x)=x$ for $x\in M$. Then $R_x(v)=\varrho(x+v)$, defined on
+$\mathcal O=\{(x,v)\in TM:x+v\in\mathcal N\}$, is a retraction.
+\end{proposition}
+
+\begin{proof}
+The map $(x,v)\mapsto x+v$ is smooth on $TM$: in the chart of $TM$
+given by a parametrisation $\psi$ of $M$ (\cref{tangent:ex:submanifold}),
+$(x,v)=(\psi(t),D\psi(t)w)$, so the map reads $(t,w)\mapsto\psi(t)+
+D\psi(t)w$. Hence $\mathcal O$ is open, it contains every $(x,0)$, and
+$R$ is smooth. For $v\in T_xM$, choose a curve $c$ in $M$ with
+$c(0)=x$ and $c'(0)=v$. Since $\varrho\circ c=c$, $D\varrho(x)v=v$, so
+the velocity of $t\mapsto\varrho(x+tv)$ at $0$ is $D\varrho(x)v=v$.
+\end{proof}
+
+\begin{example}[Projection retractions]
+\label{optimisation:ex:projection}
+\leavevmode
+\begin{enumerate}
+  \item On the sphere, $\varrho(y)=y/\norm y$ on $\R^n\setminus\{0\}$
+        gives $R_x(v)=(x+v)/\norm{x+v}$.
+  \item On $\St(n,k)$, let $\varrho(Y)$ be the $Q$ factor of the
+        Gram--Schmidt (QR) decomposition of a matrix $Y$ of rank $k$:
+        it is smooth, its formulas dividing only by non-zero norms, and
+        it fixes the matrices with orthonormal columns.
+  \item Also on $\St(n,k)$, the \emph{polar factor}
+        $\varrho(Y)=Y(Y\tp Y)^{-1/2}$. It has orthonormal columns, as
+        $(Y\tp Y)^{-1/2}Y\tp Y(Y\tp Y)^{-1/2}=I$, and fixes $\St(n,k)$.
+        It is smooth because the square root is smooth on symmetric
+        positive definite matrices: $Q\mapsto Q^2$ is a bijection of
+        that open set of symmetric matrices onto itself (onto by the
+        spectral theorem; one-to-one because if $Q^2=P$, then $Q$
+        commutes with $P$, so preserves its eigenspaces, on each of
+        which $Q^2=\mu I$ with $Q$ positive definite forces
+        $Q=\sqrt\mu\,I$), whose differential $H\mapsto QH+HQ$ is invertible (in
+        an eigenbasis of $Q$ it multiplies the entry $H_{ij}$ by
+        $\lambda_i+\lambda_j>0$), so the inverse function theorem
+        (\cref{analysis:thm:inverse}) makes its inverse smooth.
+\end{enumerate}
+\end{example}
+
+\emph{Riemannian gradient descent} iterates
+\begin{equation}
+\label{optimisation:eq:rgd}
+  x_{k+1}=R_{x_k}\bigl(-\eta_k\grad f(x_k)\bigr) .
+\end{equation}
+
+\begin{theorem}[Convergence of Riemannian gradient descent]
+\label{optimisation:thm:rgd}
+Let $f$ be bounded below on $M$, with infimum $f_*$, and $L>0$ such
+that, for every $x\in M$ and $s=-\frac1L\grad f(x)$, $(x,s)$ lies in
+the domain of $R$ and
+\begin{equation}
+\label{optimisation:eq:descent}
+  f\bigl(R_x(s)\bigr)\le f(x)+\de f_x(s)+\frac L2\norm s^2 .
+\end{equation}
+Then the iterates of \eqref{optimisation:eq:rgd} with $\eta_k=1/L$
+satisfy
 \[
-  x_{k+1}=R_{x_k}\bigl(-\eta_k\grad f(x_k)\bigr) ,
+  f(x_{k+1})\le f(x_k)-\frac1{2L}\norm{\grad f(x_k)}^2,\qquad
+  \min_{0\le k<K}\norm{\grad f(x_k)}^2\le\frac{2L\bigl(f(x_0)-f_*\bigr)}
+  K .
 \]
-and \acml{Theorem~14.12} shows that, if $f$ is bounded below and the
-pull-backs $f\circ R_x$ satisfy a uniform quadratic upper bound with
-constant $L$, the step $\eta=1/L$ decreases $f$ by at least
-$\norm{\grad f(x_k)}^2/2L$ at each step, so that the smallest gradient
-among the first $K$ iterates is $O(1/\sqrt K)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: one step.} With $s=-\frac1L\grad f(x_k)$, $\de f_{x_k}(s)
+=\inner{\grad f(x_k)}s=-\frac1L\norm{\grad f(x_k)}^2$ and $\frac L2
+\norm s^2=\frac1{2L}\norm{\grad f(x_k)}^2$. Insert them in
+\eqref{optimisation:eq:descent}.
+
+\emph{Step 2: sum.} Adding the inequalities of Step~1 for $k=0,\dots,
+K-1$, the values of $f$ telescope:
+\[
+  \frac1{2L}\sum_{k<K}\norm{\grad f(x_k)}^2\le f(x_0)-f(x_K)\le f(x_0)
+  -f_* .
+\]
+The smallest of $K$ numbers is at most their mean.
+\end{proof}
+
+The hypothesis \eqref{optimisation:eq:descent} is the Riemannian form
+of an $L$-Lipschitz gradient: it bounds the second derivative of the
+pull-back $s\mapsto f(R_x(s))$ along the step. On a compact manifold,
+with a retraction defined on all of $TM$, it holds for some $L$. Boumal
+(Lemma~10.57, which we quote; his assumption A4.3 is
+\eqref{optimisation:eq:descent}) gives a constant $L_1$ with
+$\abs{f(R_x(s))-f(x)-\de f_x(s)}\le\frac{L_1}2\norm s^2$ for all
+$\norm s\le\norm{\grad f(x)}$; with $L=\max(L_1,1)$, the step $s=-\frac1L
+\grad f(x)$ has $\norm s\le\norm{\grad f(x)}$, so the hypothesis holds.
+The bound says that the gradient
+becomes small; with more assumptions near a minimiser the convergence
+is linear (\cref{optimisation:fig:convergence}).
 
 \begin{proposition}[Gradient on a Riemannian submanifold]
 \label{optimisation:prop:gradient}
@@ -162,8 +246,8 @@ $\nabla_v\grad f=(v^i\partial_iX^k+\Gamma^k_{ij}v^iX^j)\partial_k$
 every curve.
 \end{proof}
 
-So (iv) is the Hessian of \acml{Proposition~14.18}, and a local
-minimiser $x$ has $\Hess f(x)\succeq0$ (apply (ii) along geodesics).
+So a local minimiser $x$ has $\Hess f(x)\succeq0$ (apply (ii) along
+geodesics).
 Conversely, a critical point with $\Hess f(x)\succ0$ is a strict local
 minimiser. Indeed, in normal coordinates centred at $x$, $g_{ij}(x)=
 \delta_{ij}$ and $\Gamma^k_{ij}(x)=0$ (\cref{geodesics:prop:normal}),
@@ -231,12 +315,19 @@ For the Rayleigh quotient, $\bar H=2A$ and $x\dotp\bar G=2\rho(x)$, so
 \[
   \Hess f(x)[v]=2\bigl(P_x(Av)-\rho(x)v\bigr) .
 \]
-At an eigenvector $x$ with eigenvalue $\lambda$, the Hessian has the
-eigenvalues $2(\mu-\lambda)$, where $\mu$ runs over the other
-eigenvalues (with the eigenvectors orthogonal to $x$). It is positive
-definite only at an eigenvector of the smallest eigenvalue, if it is
-simple: all other critical points are saddles or maxima
-(\acml{Theorem~14.20}).
+Let $u_1,\dots,u_n$ be an orthonormal basis of eigenvectors of $A$,
+with eigenvalues $\lambda_1,\dots,\lambda_n$. At the critical point
+$x=u_i$, $\rho(x)=\lambda_i$, and for $j\neq i$, $Au_j=\lambda_ju_j$ is
+tangent, so $\Hess f(u_i)[u_j]=2(\lambda_j-\lambda_i)u_j$: the Hessian
+has the eigenvalues $2(\lambda_j-\lambda_i)$, $j\neq i$. If some
+$\lambda_j<\lambda_i$, then along the geodesic $t\mapsto\cos t\,u_i+
+\sin t\,u_j$, $f$ has second derivative $2(\lambda_j-\lambda_i)<0$ at
+$t=0$ (\cref{optimisation:prop:hessian}(ii)), so $u_i$ is not a local
+minimiser. If $\lambda_i$ is the smallest eigenvalue and is simple, the
+Hessian is positive definite and $\pm u_i$ are strict local minimisers.
+So, with a simple smallest eigenvalue, every other critical point is a
+saddle or a maximum: gradient descent cannot be trapped in a spurious
+local minimum.
 
 % =====================================================================
 \section{Newton's method}
@@ -706,7 +797,8 @@ this iteration, a Riemannian version of the subspace (power) iteration.
 
 The set $\mathcal M_r$ of $m\times n$ matrices of rank $r$ is a
 submanifold of $\R^{m\times n}$ of dimension $r(m+n-r)$
-(\cref{homogeneous:thm:fixed-rank}, \acml{Theorem~12.14}). We give it
+(\cref{submanifolds:prop:fixed-rank,homogeneous:thm:fixed-rank}). We
+give it
 the Frobenius metric. A point is stored in factored form
 $X=U\Sigma V\tp$ (thin SVD, $U\in\St(m,r)$, $V\in\St(n,r)$), never as
 an $m\times n$ array; write $P_U=UU\tp$, $P_U^\perp=I-UU\tp$, and

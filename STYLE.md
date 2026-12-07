@@ -33,7 +33,8 @@ Labels are prefixed with the chapter prefix: `prefix:sec:...`,
 `surfaces`, `submanifolds`, `manifolds`, `quotients`, `tangent`,
 `vector-fields`, `forms`, `integration`, `lie-groups`, `homogeneous`,
 `riemannian`, `geodesics`, `curvature`, `laplacian`, `optimisation`,
-`information`, `estimation`. Cross references in the book use `\cref`.
+`information`, `estimation`, and `analysis` for Appendix A. Cross
+references in the book use `\cref`.
 
 Each exercise has a solution in `book/solutions/NN-slug.tex`, introduced
 by `\solution{prefix:exr:name}`. The solutions volume reads the numbers
@@ -71,9 +72,10 @@ the book are written `Theorem~\ref*{book-prefix:thm:name}`, not with
 Results of *Advanced Calculus for Machine Learning* (`\acml{...}`),
 *Topology* (`\topo{...}`), *Linear Algebra* (`\linalg{...}`), *Real
 Analysis* (`\realan{...}`) and *Measure Theory* (`\measure{...}`) are
-cited by number and not proved again. Where the present book goes
-deeper than *Advanced Calculus for ML* (Riemannian optimisation, the
-natural gradient), it says so and builds on the earlier chapter.
+cited by number and not proved again. The book is independent of
+*Advanced Calculus for ML* for its geometry: cite it only for analysis
+in R^n, through Appendix A (`\cref{analysis:...}`), and in the sources
+boxes as further reading.
 
 ## Environments
 

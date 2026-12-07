@@ -23,3 +23,12 @@
 \include{chapters/16-optimisation}
 \include{chapters/17-information-geometry}
 \include{chapters/18-estimation-lie-groups}
+
+\appendix
+% cleveref's own \appendix patch is lost with recent TeX Live; name the
+% types explicitly so that \cref prints "Appendix A", "Appendix A.4"
+\crefalias{chapter}{appendix}
+\crefalias{section}{subappendix}
+\clearpage\phantomsection
+\addcontentsline{toc}{part}{Appendix}
+\include{chapters/A-analysis}

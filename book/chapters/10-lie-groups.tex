@@ -36,7 +36,7 @@ You will learn:
 \end{itemize}
 \prerequisites{\cref{ch:submanifolds,ch:tangent,ch:vector-fields}; the
 matrix exponential (\linalg{Section~8.5};
-\acml{Theorem~26.8}).}
+\cref{analysis:thm:exp}).}
 \end{chapterintro}
 
 % =====================================================================
@@ -284,7 +284,7 @@ $\det e^\xi=e^{\tr\xi}$.
 
 \begin{proof}
 $\gamma(t)=e^{t\xi}$ satisfies $\gamma'=\xi\gamma=\gamma\xi$
-(\acml{Theorem~26.8}; $\xi$ commutes with its own powers), that is,
+(\cref{analysis:thm:exp}; $\xi$ commutes with its own powers), that is,
 $\gamma'(t)=\xi^L_{\gamma(t)}$ with $\xi^L_g=g\xi$, and $\gamma(0)=I$.
 So $\gamma=\gamma_\xi$. For a subgroup $G$, the integral curve of
 $\xi^L$ in $G$ is also one in $\GL(n)$, hence the same curve. If
@@ -292,7 +292,7 @@ $\xi\eta=\eta\xi$, then $\eta$ commutes with $e^{t\xi}$ (with each
 partial sum), so $f(t)=e^{t\xi}e^{t\eta}$ has
 $f'=\xi f+e^{t\xi}\eta e^{t\eta}=(\xi+\eta)f$ and $f(0)=I$; by
 uniqueness $f(t)=e^{t(\xi+\eta)}$. The determinant formula is
-\acml{Theorem~26.8}(iii).
+\cref{analysis:thm:exp}(iii).
 \end{proof}
 
 \begin{example}[The exponential is not always onto]

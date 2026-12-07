@@ -421,13 +421,15 @@ $T_{\gamma(a)}M\to T_{\gamma(b)}M$, the \emph{parallel transport}.
 a chart, $D_tV=0$ is, by \eqref{riemannian:eq:along}, the linear system
 $\dot V^k=-\Gamma^k_{ij}(x(t))\dot x^iV^j$ with continuous coefficients
 on $[c,d]$. For each initial value at $c$ it has a unique solution on
-the whole of $[c,d]$ (linear equations have global solutions,
-\acml{Corollary~26.7}(iv)), and the solution depends linearly on the
+the whole of $[c,d]$ (extend the coefficients continuously to $\R$,
+constant outside $[c,d]$, and apply \cref{analysis:thm:ode}(iv): linear
+equations have global solutions), and the solution depends linearly on the
 initial value.
 
 \emph{Step 2: chaining.} The sets $\gamma^{-1}(U)$, for $U$ a chart
 domain, form an open cover of the compact interval $[a,b]$; by the
-Lebesgue number lemma there is a subdivision $a=t_0<t_1<\dots<t_m=b$
+Lebesgue number lemma (\topo{Lemma~11.2}) there is a subdivision
+$a=t_0<t_1<\dots<t_m=b$
 with each $\gamma([t_{i-1},t_i])$ in one chart domain. Solve on
 $[t_0,t_1]$ with $V(a)=v$, then on $[t_1,t_2]$ with the value reached
 at $t_1$, and so on. The result is parallel on $[a,b]$; it is unique,

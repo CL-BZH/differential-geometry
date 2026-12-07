@@ -35,7 +35,7 @@ You will learn:
   \item why we need manifolds that are not subsets of $\R^n$.
 \end{itemize}
 \prerequisites{\cref{ch:surfaces}; the inverse and implicit function
-theorems (\acml{Theorems~10.2 and~10.6}).}
+theorems (\cref{analysis:thm:inverse,analysis:thm:implicit}).}
 \end{chapterintro}
 
 \emph{Smooth} means $C^\infty$. For an open set $V\subset\R^n$ and a
@@ -44,18 +44,15 @@ n$ matrix. A \emph{diffeomorphism} between open sets of $\R^n$ is a
 smooth bijection whose inverse is smooth. We identify $\R^k$ with the
 subspace $\R^k\times\{0\}$ of $\R^n=\R^k\times\R^{n-k}$.
 
-We use two results of \emph{Advanced Calculus for ML}. The
-\emph{inverse function theorem} (\acml{Theorem~10.2 and
-Proposition~10.4}): if $f$ is smooth near $a$ and $Df(a)$ is
-invertible, then $f$ restricts to a diffeomorphism from an open
-neighbourhood of $a$ onto an open neighbourhood of $f(a)$. The
-\emph{implicit function theorem} (\acml{Theorem~10.6}): if
-$G:\R^k\times\R^{m}\to\R^m$ is smooth near $(a,b)$, $G(a,b)=0$ and
-the partial derivative $D_2G(a,b)$ is invertible, then near $(a,b)$
-the equation $G(x,y)=0$ is equivalent to $y=\varphi(x)$ for a unique
-map $\varphi$, which is smooth (the proof there gives $C^1$; smoothness
-follows from the formula for $D\varphi$ by induction, as in
-Step~2 of the proof of \cref{curves:prop:arc-length}).
+We use two results of analysis, recalled in \cref{ch:analysis}. The
+\emph{inverse function theorem} (\cref{analysis:thm:inverse}): if $f$
+is smooth near $a$ and $Df(a)$ is invertible, then $f$ restricts to a
+diffeomorphism from an open neighbourhood of $a$ onto an open
+neighbourhood of $f(a)$. The \emph{implicit function theorem}
+(\cref{analysis:thm:implicit}): if $G:\R^k\times\R^{m}\to\R^m$ is
+smooth near $(a,b)$, $G(a,b)=0$ and the partial derivative $D_2G(a,b)$
+is invertible, then near $(a,b)$ the equation $G(x,y)=0$ is equivalent
+to $y=\varphi(x)$ for a unique map $\varphi$, which is smooth.
 
 % =====================================================================
 \section{Submanifolds}
@@ -363,6 +360,40 @@ that $I_k$ is a regular value. So $\St(n,k)$ is a submanifold of
 dimension $nk-\frac{k(k+1)}2$. It contains the sphere ($k=1$) and the
 orthogonal group ($k=n$) as special cases.
 \end{example}
+
+Not every submanifold is conveniently a level set: the matrices of a
+given rank are better seen as a graph.
+
+\begin{proposition}[Matrices of fixed rank]
+\label{submanifolds:prop:fixed-rank}
+For $1\le r\le\min(m,n)$, the set $\mathcal M_r$ of $m\times n$ real
+matrices of rank $r$ is a submanifold of $\R^{m\times n}$ of dimension
+$r(m+n-r)$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: a block form.} Let $X_0\in\mathcal M_r$. It has an
+invertible $r\times r$ submatrix. Permuting rows and columns, a linear
+isomorphism of $\R^{m\times n}$ that preserves the rank and permutes the
+coordinates, we may assume that it is the top left block. Write
+$X=\begin{psmallmatrix}A&B\\C&D\end{psmallmatrix}$ with $A$ of size
+$r\times r$, and let $W$ be the open set where $A$ is invertible.
+
+\emph{Step 2: rank on $W$.} For $X\in W$,
+\[
+  \begin{pmatrix}I&0\\-CA^{-1}&I\end{pmatrix}X\begin{pmatrix}I&-A^{-1}B
+  \\0&I\end{pmatrix}=\begin{pmatrix}A&0\\0&D-CA^{-1}B\end{pmatrix} ,
+\]
+and multiplying by invertible matrices does not change the rank. So
+$\operatorname{rank}X=r+\operatorname{rank}(D-CA^{-1}B)$, and $X\in
+\mathcal M_r$ if and only if $D=CA^{-1}B$.
+
+\emph{Step 3: a graph.} So $\mathcal M_r\cap W$ is the graph of the
+smooth map $(A,B,C)\mapsto CA^{-1}B$, defined on the open set of
+$(A,B,C)$ with $A$ invertible, in a space of dimension $r^2+r(n-r)+
+(m-r)r=r(m+n-r)$. By \cref{submanifolds:thm:four}(c), $\mathcal M_r$ is
+a submanifold of that dimension near $X_0$.
+\end{proof}
 
 \begin{mlthread}[Constraint sets]
 Many models constrain their parameters to a submanifold. Embeddings

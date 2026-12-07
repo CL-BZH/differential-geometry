@@ -6,12 +6,12 @@ families}
 
 \begin{chapterintro}
 A parametric family of probability distributions is a manifold whose
-points are distributions. \emph{Advanced Calculus for ML}, Chapter~15,
-gave it a Riemannian metric, the \emph{Fisher metric}, showed that it is
-the Hessian of the Kullback--Leibler divergence, and used it to define
-the \emph{natural gradient}, a gradient descent that does not depend on
-the parametrisation. This chapter brings the rest of differential
-geometry to bear on statistical models.
+points are distributions. It carries a Riemannian metric, the
+\emph{Fisher metric}, which is the Hessian of the Kullback--Leibler
+divergence and defines the \emph{natural gradient}, a gradient descent
+that does not depend on the parametrisation. We set these up first,
+then bring the rest of differential geometry to bear on statistical
+models.
 
 The Fisher metric has a Levi-Civita connection, but the connections that
 matter in statistics are two others, the \emph{exponential} and the
@@ -27,6 +27,8 @@ connection, flat for the two dual ones.
 
 You will learn:
 \begin{itemize}
+  \item statistical models, the score, the Fisher metric, the
+        Kullback--Leibler divergence and exponential families;
   \item why the Fisher metric is the natural metric: information
         monotonicity and Chentsov's theorem;
   \item dual connections, and the $\alpha$-connections of a statistical
@@ -39,8 +41,8 @@ You will learn:
   \item the geometry of the Gaussian family, and the natural gradient in
         dual coordinates.
 \end{itemize}
-\prerequisites{\cref{ch:riemannian,ch:geodesics,ch:curvature};
-\emph{Advanced Calculus for ML}, Chapter~15.}
+\prerequisites{\cref{ch:riemannian,ch:geodesics,ch:curvature}; expected
+values of discrete random variables.}
 \end{chapterintro}
 
 % =====================================================================
@@ -48,32 +50,141 @@ You will learn:
 \label{information:sec:fisher}
 % =====================================================================
 
-We use the setting of \acml{Definition~15.1}: a \emph{statistical
-model} is a manifold $M$ with, for each $p\in M$, a distribution on a
-set $\mathcal Y$ of outcomes with positive mass function or density
-$\rho(y;p)$, depending smoothly on $p$. We write $\ell_y(p)=\ln
-\rho(y;p)$ and $\mathbb E_p$ for the expectation at $p$. To keep the
-analysis simple, $\mathcal Y$ is finite, or the densities are regular
-enough to differentiate under the integral sign; all the results below
-are about finitely many derivatives of such integrals. In a chart
-$\theta$ we write $\partial_i=\partial/\partial\theta^i$.
+\begin{definition}[Statistical model]
+\label{information:def:model}
+A \emph{statistical model} is a manifold $M$ together with, for each
+$p\in M$, a probability distribution on a set $\mathcal Y$ of outcomes,
+given by a positive mass function $\rho(y;p)$ that depends smoothly on
+$p$. We write $\ell_y(p)=\ln\rho(y;p)$ for the \emph{log-likelihood},
+$\mathbb E_p$ for the expectation at $p$, and, in a chart $\theta$,
+$\partial_i=\partial/\partial\theta^i$.
+\end{definition}
 
-Recall from \acml{Chapter~15}:
-\begin{itemize}
-  \item the score has mean zero: $\mathbb E_p[\partial_i\ell]=0$
-        (\acml{Lemma~15.4});
-  \item the \emph{Fisher metric} is $g_{ij}=\mathbb E[\partial_i\ell\,
-        \partial_j\ell]=-\mathbb E[\partial_i\partial_j\ell]$, a
-        Riemannian metric when the scores are linearly independent
-        (\acml{Theorem~15.7});
-  \item the \emph{Kullback--Leibler divergence}
-        $D(p\,\|\,q)=\mathbb E_p[\ell_y(p)-\ell_y(q)]$ is non-negative,
-        zero only when the two distributions coincide
-        (\acml{Proposition~15.12}), and its Hessian at $q=p$ is the
-        Fisher metric (\acml{Theorem~15.14});
-  \item the \emph{natural gradient} is the Riemannian gradient for the
-        Fisher metric (\acml{Definition~15.15}).
-\end{itemize}
+To keep the analysis simple, we let $\mathcal Y$ be finite, so that
+expectations are finite sums. For a family of densities, such as the
+Gaussians of \cref{information:sec:gaussian}, the sums become integrals
+and every argument below goes through as long as one may differentiate
+under the integral sign (\cref{analysis:thm:differentiation}), which we
+assume.
+
+\begin{lemma}[The score]
+\label{information:lem:score}
+The \emph{score} $\de\ell_y$ has mean zero, $\mathbb E_p[\partial_i
+\ell]=0$, and $\mathbb E_p[\partial_i\partial_j\ell]=-\mathbb E_p[
+\partial_i\ell\,\partial_j\ell]$.
+\end{lemma}
+
+\begin{proof}
+Differentiate $\sum_y\rho(y;p)=1$, using $\partial_i\rho=\rho\,
+\partial_i\ell$: $0=\sum_y\rho\,\partial_i\ell=\mathbb E[\partial_i
+\ell]$. Differentiate again: $0=\sum_y\partial_j(\rho\,\partial_i\ell)=
+\sum_y\rho\,(\partial_j\ell\,\partial_i\ell+\partial_i\partial_j\ell)$.
+\end{proof}
+
+\begin{definition}[Fisher metric]
+\label{information:def:fisher}
+The \emph{Fisher metric} of a statistical model is $g_p(u,v)=\mathbb
+E_p[\de\ell(u)\,\de\ell(v)]$ for $u,v\in T_pM$. In a chart,
+$g_{ij}=\mathbb E[\partial_i\ell\,\partial_j\ell]=-\mathbb E[\partial_i
+\partial_j\ell]$ (\cref{information:lem:score}). The model is
+\emph{regular} if $g_p$ is positive definite for every $p$.
+\end{definition}
+
+$g$ is a smooth symmetric $2$-tensor field, and $g_p(u,u)=\mathbb
+E_p[(\de\ell(u))^2]\ge0$. As all masses are positive, $g_p(u,u)=0$ if
+and only if $\de\ell_y(u)=0$ for every outcome $y$: a regular model is
+one in which no direction leaves all the log-likelihoods unchanged to
+first order, and its Fisher metric is a Riemannian metric.
+
+\begin{definition}[Kullback--Leibler divergence, natural gradient]
+\label{information:def:kl}
+The \emph{Kullback--Leibler divergence} of $p,q\in M$ is
+$D(p\,\|\,q)=\mathbb E_p[\ell_y(p)-\ell_y(q)]$. The \emph{natural
+gradient} of a function $L$ on a regular model is its Riemannian
+gradient for the Fisher metric; in a chart its components are
+$F^{-1}\nabla_\theta L$, with $F=(g_{ij})$ the \emph{Fisher matrix}
+(\cref{riemannian:def:gradient}).
+\end{definition}
+
+\begin{proposition}[The divergence and the metric]
+\label{information:prop:kl}
+$D(p\,\|\,q)\ge0$, with equality if and only if the distributions at
+$p$ and $q$ coincide. For fixed $p$, the function $q\mapsto D(p\,\|\,
+q)$ has zero differential at $q=p$, and in a chart its Hessian there is
+$(g_{ij}(p))$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: positivity.} Since $\ln x\le x-1$, with equality only for
+$x=1$,
+\[
+  -D(p\,\|\,q)=\sum_y\rho(y;p)\ln\frac{\rho(y;q)}{\rho(y;p)}\le\sum_y
+  \rho(y;p)\Bigl(\frac{\rho(y;q)}{\rho(y;p)}-1\Bigr)=1-1=0 ,
+\]
+with equality only if $\rho(y;q)=\rho(y;p)$ for every $y$.
+
+\emph{Step 2: derivatives.} In a chart, $\partial_iD(p\,\|\,\cdot)(q)=
+-\mathbb E_p[\partial_i\ell(q)]$ and $\partial_i\partial_jD(p\,\|\,
+\cdot)(q)=-\mathbb E_p[\partial_i\partial_j\ell(q)]$. At $q=p$ these are
+$0$ and $g_{ij}(p)$, by \cref{information:lem:score}.
+\end{proof}
+
+So, to second order, $D(p\,\|\,q)$ is half the squared Fisher length of
+the displacement from $p$ to $q$: the Fisher metric is the
+infinitesimal form of the divergence.
+
+\begin{definition}[Exponential family]
+\label{information:def:exponential}
+An \emph{exponential family} is a model $\rho(y;\theta)=h(y)\exp(\theta
+\tp T(y)-A(\theta))$, $\theta$ in an open set $\Theta\subset\R^d$, with
+$h>0$, a \emph{sufficient statistic} $T:\mathcal Y\to\R^d$, and the
+\emph{log-partition function} $A(\theta)=\ln\sum_yh(y)e^{\theta\tp
+T(y)}$; the coordinates $\theta$ are its \emph{natural parameters}.
+\end{definition}
+
+\begin{proposition}[Exponential families]
+\label{information:prop:exponential}
+In an exponential family:
+\begin{enumerate}
+  \item $\nabla A(\theta)=\mathbb E_\theta[T]$, and the Fisher matrix
+        is $g_{ij}=\partial_i\partial_jA$, the covariance matrix of $T$;
+        the model is regular when no non-zero $u$ makes $u\tp T$
+        constant;
+  \item $D(\theta_1\,\|\,\theta_2)=A(\theta_2)-A(\theta_1)-\nabla
+        A(\theta_1)\tp(\theta_2-\theta_1)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $\ell=\ln h+\theta\tp T-A(\theta)$, so $\partial_i\ell=T_i-\partial_i
+A$, whose mean is zero (\cref{information:lem:score}): $\partial_iA=
+\mathbb E[T_i]$. Then $\partial_i\partial_j\ell=-\partial_i\partial_jA$
+does not depend on $y$, so $g_{ij}=-\mathbb E[\partial_i\partial_j\ell]
+=\partial_i\partial_jA$; and $g_{ij}=\mathbb E[(T_i-\mathbb E T_i)(T_j-
+\mathbb ET_j)]$ is the covariance. $u\tp(g_{ij})u$ is the variance of
+$u\tp T$, zero only when $u\tp T$ is constant.
+
+(ii) $D(\theta_1\,\|\,\theta_2)=\mathbb E_{\theta_1}[(\theta_1-
+\theta_2)\tp T]-A(\theta_1)+A(\theta_2)$, and $\mathbb E_{\theta_1}[T]=
+\nabla A(\theta_1)$.
+\end{proof}
+
+\begin{proposition}[The simplex is a piece of sphere]
+\label{information:prop:simplex}
+Let $M$ be the open simplex of positive distributions $p=(p_y)$ on a
+finite set $\mathcal Y$. Its Fisher metric is $g_p(u,v)=\sum_yu_yv_y/
+p_y$ for tangent vectors ($\sum_yu_y=0$), and $p\mapsto(2\sqrt{p_y})_y$
+is an isometry onto the part of the sphere of radius $2$ in $\R^{
+\mathcal Y}$ with all coordinates positive.
+\end{proposition}
+
+\begin{proof}
+Here $\ell_y(p)=\ln p_y$, so $\de\ell_y(u)=u_y/p_y$ and $g_p(u,v)=\sum_y
+p_y(u_y/p_y)(v_y/p_y)$. The map $\Phi(p)=(2\sqrt{p_y})_y$ is smooth with
+smooth inverse $z\mapsto(z_y^2/4)$, its image is the positive part of
+the sphere $\sum_yz_y^2=4$, and $\de\Phi_p(u)=(u_y/\sqrt{p_y})_y$, whose
+Euclidean inner products are $\sum_yu_yv_y/p_y$.
+\end{proof}
 
 Why this metric? A statistic $S:\mathcal Y\to\mathcal Z$ summarises the
 data; a summary cannot contain more information than the data, and a
@@ -300,7 +411,7 @@ $T$.
 \begin{proposition}[Exponential families are $e$-flat]
 \label{information:prop:e-flat}
 In an exponential family $\rho(y;\theta)=h(y)\exp(\theta\tp T(y)-
-A(\theta))$ (\acml{Definition~15.19}), the Christoffel symbols of
+A(\theta))$ (\cref{information:def:exponential}), the Christoffel symbols of
 $\nabla^{(1)}$ vanish in the natural parameters. So $\nabla^{(1)}$ is
 flat, its geodesics are the straight lines $\theta(t)=\theta_0+tu$, and
 $g_{ij}=\partial_i\partial_jA$.
@@ -348,7 +459,11 @@ vector of $y\in\{1,\dots,n-1\}$ and $A(\theta)=\ln(1+\sum_ie^{\theta^i})$.
 So the simplex carries two flat structures, the $e$-geodesics
 $\rho_t\propto\rho_0^{1-t}\rho_1^t$ and the $m$-geodesics, straight
 segments; neither is the geodesic of the Fisher metric, which is a
-great circle in the coordinates $2\sqrt\rho$ (\acml{Proposition~15.9}).
+great circle in the coordinates $2\sqrt\rho$
+(\cref{information:prop:simplex} and \cref{geodesics:prop:basic}(iv);
+on the sphere of radius $2$, a great circle at constant speed has
+$\gamma''=-c\gamma$, normal to the sphere, as in
+\cref{geodesics:ex:models}(ii)).
 \Cref{information:fig:simplex} draws the three.
 \end{example}
 
@@ -393,7 +508,8 @@ because $\nabla^*$ is symmetric. So $\partial_ig_{jk}=\partial_kg_{ji}$.
 
 \emph{Step 2: two integrations.} For fixed $j$, Step~1 says that the
 $1$-form $g_{jk}\de\theta^k$ is closed; on a convex set it is exact
-(Poincar\'e's lemma, \acml{Theorem~23.24}): $g_{jk}=\partial_k\eta_j$
+(Poincar\'e's lemma, \cref{forms:thm:poincare}, after a translation
+bringing a point of the convex set to $0$): $g_{jk}=\partial_k\eta_j$
 for some functions $\eta_j$. Then $\partial_k\eta_j=g_{jk}=g_{kj}=
 \partial_j\eta_k$, so $\eta_j\de\theta^j$ is closed, and
 $\eta_j=\partial_j\psi$ for some $\psi$. Hence $\partial_j\partial_k\psi
@@ -429,7 +545,8 @@ $(g_{jk})$ of Step~3.
 
 For an exponential family, $\psi=A$, the dual coordinates are the
 \emph{expectation parameters} $\eta=\de A(\theta)=\mathbb E_\theta[T]$
-(\acml{Theorem~15.20}), and $\nabla^*=\nabla^{(-1)}$. The dual potential
+(\cref{information:prop:exponential}), and $\nabla^*=\nabla^{(-1)}$. The dual
+potential
 is $\varphi(\eta)=\theta\tp\eta-A(\theta)=\mathbb E_\theta[\ln\rho-\ln
 h]$, the negative entropy relative to $h$. For the simplex,
 $\eta_i=\rho(i)$: the mixture coordinates.
@@ -453,7 +570,8 @@ Since $\varphi(\eta_p)=\theta_p^i\eta_{p,i}-\psi(\theta_p)$,
 the gap at $\theta_q$ between $\psi$ and its tangent plane at
 $\theta_p$ (a \emph{Bregman divergence}): $D\ge0$, with equality only for
 $p=q$, by strict convexity. For an exponential family this is exactly
-the Kullback--Leibler divergence $D(p\,\|\,q)$ (\acml{Theorem~15.20}).
+the Kullback--Leibler divergence $D(p\,\|\,q)$
+(\cref{information:prop:exponential}(ii), with $\psi=A$).
 
 \begin{lemma}[The canonical divergence is well defined]
 \label{information:lem:canonical}
@@ -749,7 +867,8 @@ chart and taken in the dual one. Read in the expectation parameters, it
 is mirror descent with the dual potential $\varphi$
 (\cref{information:thm:dually-flat}(iv)): since $\theta=\nabla
 \varphi(\eta)$, the step reads $\nabla\varphi(\eta_{k+1})=\nabla
-\varphi(\eta_k)-\eps\nabla_\eta L(\eta_k)$ (\acml{Theorem~15.26}). This is how
+\varphi(\eta_k)-\eps\nabla_\eta L(\eta_k)$, which is the definition of
+mirror descent with the potential $\varphi$. This is how
 natural-gradient variational
 inference is implemented for exponential-family approximations: the
 gradient with respect to the expectation parameters is often easy to
@@ -768,7 +887,7 @@ Kullback--Leibler divergence (Amari, Section~8.1; Csisz\'ar and
 Tusn\'ady). \emph{Variational inference} minimises $D(q\,\|\,p)$ over a
 tractable family, the reverse of maximum likelihood: an $e$-type
 projection, which explains its mode-seeking behaviour. Natural gradient
-methods (\acml{Chapter~15}; Amari, Chapter~12) and their Kronecker
+methods (Amari, Chapter~12) and their Kronecker
 factored approximations apply the Fisher metric to neural networks.
 \end{mlthread}
 

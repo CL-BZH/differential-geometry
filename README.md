@@ -15,16 +15,24 @@ statements, proofs, examples and exercises are written for this book.
   proofs and a figure wherever a picture helps. Each chapter ends with
   exercises; the solutions are in a separate volume.
 
-**Prerequisites.** [*Advanced Calculus for Machine
-Learning*](https://github.com/CL-BZH/advanced-calculus-for-ml)
-(differential, inverse and implicit function theorems, differential
-equations, forms on open sets of R^n, first steps in Riemannian
-optimisation and the natural gradient),
+**Prerequisites.** The geometry does not depend on the other books of
+the series: differential forms, Poincaré's lemma, flows, Riemannian
+optimisation and the Fisher metric are all developed here (the few
+theorems only quoted are attributed where they appear). The book builds
+on
 [*Topology*](https://github.com/CL-BZH/topology) (Hausdorff and compact
-spaces, quotient topologies) and [*Linear
-Algebra*](https://github.com/CL-BZH/linear-algebra) (duality, inner
-products, the exterior algebra). Their results are cited by number and
-not proved again.
+spaces, quotient topologies), [*Linear
+Algebra*](https://github.com/CL-BZH/linear-algebra) (duality,
+determinants, inner products, the exterior algebra) and, for analysis
+in R^n only, [*Advanced Calculus for Machine
+Learning*](https://github.com/CL-BZH/advanced-calculus-for-ml) (inverse
+and implicit function theorems, change of variables, existence of
+solutions of differential equations), with differentiation under the
+integral sign from [*Measure
+Theory*](https://github.com/CL-BZH/measure-theory). The analytic results are
+collected in Appendix A, which also proves the smooth dependence of
+solutions on initial values. Results of other books are cited by number
+and not proved again.
 
 **Status: in progress.** All chapters are *drafted* (written, not yet
 checked). `PLAN.md` records the plan of the book and the state of the
@@ -57,6 +65,7 @@ The PDFs are rebuilt by GitHub Actions on every push to `main`:
 | 16 | Optimisation on Manifolds | drafted | Boumal 3–11, Absil et al. 3–8 |
 | 17 | Information Geometry | drafted | Amari 1–3, 6, 8, 12 |
 | 18 | Estimation on Lie Groups | drafted | Solà et al., Barfoot 7–9 |
+| A | Results from Analysis | drafted | Lafontaine 1, 3; Lee (ISM) D |
 
 The textbooks: A. Pressley, *Elementary Differential Geometry*; K. Tapp,
 *Differential Geometry of Curves and Surfaces*; P. V. Araújo,

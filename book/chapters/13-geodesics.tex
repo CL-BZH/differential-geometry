@@ -419,7 +419,10 @@ variations if and only if it is a geodesic.
 \emph{Step 1: differentiate under the integral.} The integrand
 $\frac12\norm{\partial_t\Gamma}^2$ is smooth on $\left]-\eps,\eps\right[
 \times[a,b]$, so we may differentiate under the integral sign
-(\acml{Theorem~17.28}). With $T=\partial_t\Gamma$ and $S=\partial_s
+(\cref{analysis:thm:differentiation}, with as integrable bound the
+maximum of $\abs{\partial_s\frac12\norm{\partial_t\Gamma}^2}$ on
+$[-\eps',\eps']\times[a,b]$ for some $\eps'<\eps$). With $T=\partial_t\Gamma$
+and $S=\partial_s
 \Gamma$, $\partial_s\frac12\norm T^2=\inner{D_sT}T=\inner{D_tS}T$ (the
 product rule \cref{riemannian:prop:product-along} along $s\mapsto
 \Gamma(s,t)$, and the symmetry lemma of the proof of

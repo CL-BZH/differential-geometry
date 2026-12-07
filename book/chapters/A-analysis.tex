@@ -1,0 +1,352 @@
+% Appendix A: Results from Analysis
+\chapter{Results from Analysis}
+\label{ch:analysis}
+\chaptersubtitle{The analysis in $\R^n$ that the book uses, and the
+smooth dependence of solutions on initial values}
+
+\begin{chapterintro}
+Differential geometry rests on a few theorems of analysis in $\R^n$
+that are not geometry: the inverse and implicit function theorems, the
+change of variables formula, differentiation under the integral sign,
+and the basic theory of ordinary differential equations. This appendix
+states them in the form in which the book uses them, and says where
+they are proved in the series: \emph{Advanced Calculus for ML}
+(Chapters~9, 10, 17, 20 and~26), \emph{Measure Theory} (Chapter~6) and
+\emph{Linear Algebra} (Chapter~8).
+
+One result is proved here in full, because the series does not prove
+it elsewhere: the solutions of a differential equation with a smooth
+right-hand side depend smoothly on their initial values
+(\cref{analysis:sec:smooth}). It is what makes flows smooth
+(\cref{ch:vector-fields}), and with them the exponential map of a
+Riemannian manifold (\cref{ch:geodesics}).
+\prerequisites{calculus in $\R^n$.}
+\end{chapterintro}
+
+Throughout, \emph{smooth} means $C^\infty$, $U$ is an open subset of
+$\R^n$, $\abs\cdot$ is the Euclidean norm and $\norm\cdot$ the
+corresponding operator norm of matrices.
+
+% =====================================================================
+\section{Inverse and implicit functions}
+\label{analysis:sec:inverse}
+% =====================================================================
+
+\begin{theorem}[Inverse function theorem]
+\label{analysis:thm:inverse}
+Let $f:U\to\R^n$ be smooth and $a\in U$ with $Df(a)$ invertible. There
+are open sets $V\ni a$ and $W\ni f(a)$ such that $f$ restricts to a
+bijection $V\to W$ whose inverse is smooth.
+\end{theorem}
+
+This is \acml{Theorem~10.2}, with \acml{Proposition~10.4} for the
+smoothness of the inverse.
+
+\begin{theorem}[Implicit function theorem]
+\label{analysis:thm:implicit}
+Let $\Omega\subset\R^k\times\R^m$ be open, $G:\Omega\to\R^m$ smooth,
+and $(a,b)\in\Omega$ with $G(a,b)=0$ and $D_2G(a,b)$ invertible. There
+are open sets $U_0\ni a$ and $W_0\ni b$ with $U_0\times W_0\subset\Omega$
+and a smooth map $\varphi:U_0\to W_0$ such that, for $(x,y)\in U_0\times
+W_0$, $G(x,y)=0$ if and only if $y=\varphi(x)$.
+\end{theorem}
+
+\acml{Theorem~10.6} gives $\varphi$ of class $C^1$, with
+\[
+  D\varphi(x)=-D_2G\bigl(x,\varphi(x)\bigr)^{-1}D_1G\bigl(x,\varphi(x)
+  \bigr) .
+\]
+The right-hand side is then
+of class $C^1$, so $\varphi$ is $C^2$; by induction, if $\varphi$ is
+$C^k$ the right-hand side is $C^k$ and $\varphi$ is $C^{k+1}$.
+
+\begin{lemma}[Lipschitz on compact sets]
+\label{analysis:lem:lipschitz}
+A map $F:U\to\R^m$ of class $C^1$ is Lipschitz on every compact set
+$K\subset U$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: a margin.} If $U\neq\R^n$, the distance from the compact
+set $K$ to the closed set $\R^n\setminus U$ is positive; let $\rho>0$
+be smaller than it (any $\rho>0$ if $U=\R^n$). The set $K_\rho$ of
+points at distance $\le\rho$ from $K$ is closed and bounded, hence
+compact, and contained in $U$; let $M$ bound $\norm{DF}$ on it.
+
+\emph{Step 2: near points.} If $x,y\in K$ and $\abs{x-y}\le\rho$, the
+segment $[x,y]$ lies in the ball $\bar B(x,\rho)\subset K_\rho$, and the
+mean value inequality (\acml{Theorem~9.3}) gives $\abs{F(x)-F(y)}\le
+M\abs{x-y}$.
+
+\emph{Step 3: far points.} If $\abs{x-y}>\rho$, then $\abs{F(x)-F(y)}
+\le2\sup_K\abs F\le\frac{2\sup_K\abs F}\rho\abs{x-y}$. So $F$ is
+Lipschitz on $K$, with constant $\max(M,2\sup_K\abs F/\rho)$.
+\end{proof}
+
+% =====================================================================
+\section{Integrals}
+\label{analysis:sec:integrals}
+% =====================================================================
+
+\begin{theorem}[Change of variables]
+\label{analysis:thm:change}
+Let $g:U\to V$ be a diffeomorphism between open sets of $\R^n$. For
+every measurable $f:V\to[0,\infty]$,
+\[
+  \int_Vf(y)\dd y=\int_Uf\bigl(g(x)\bigr)\abs{\det Dg(x)}\dd x ,
+\]
+and a measurable $f:V\to\R$ is integrable on $V$ if and only if
+$(f\circ g)\abs{\det Dg}$ is integrable on $U$, the formula then
+holding.
+\end{theorem}
+
+This is \acml{Theorem~20.1}.
+
+\begin{theorem}[Differentiation under the integral sign]
+\label{analysis:thm:differentiation}
+Let $(X,\mu)$ be a measure space, $I\subset\R$ an open interval and
+$f:X\times I\to\R$ with $f(\cdot,t)$ integrable for each $t$. If
+$\partial_tf(x,t)$ exists for all $x$ and $t$, and $\abs{\partial_t
+f(x,t)}\le h(x)$ for an integrable $h$, then $F(t)=\int f(x,t)
+\dd\mu(x)$ is differentiable, with $F'(t)=\int\partial_tf(x,t)\dd\mu(x)$.
+\end{theorem}
+
+This is \measure{Theorem~6.20}; see also \acml{Theorem~17.28}. We use
+it through the following corollary.
+
+\begin{corollary}[Integrals depending on a parameter]
+\label{analysis:cor:parameter}
+Let $g:[0,1]\times U\to\R$ be continuous, and suppose that all partial
+derivatives of $g$ with respect to the variables $x\in U$, of all
+orders, exist and are continuous on $[0,1]\times U$. Then
+$G(x)=\int_0^1g(t,x)\dd t$ is smooth on $U$, and every partial derivative
+of $G$ is obtained by differentiating under the integral sign:
+$\partial^\alpha G(x)=\int_0^1\partial_x^\alpha g(t,x)\dd t$.
+\end{corollary}
+
+\begin{proof}
+\emph{Step 1: one derivative.} Fix $x\in U$, an index $i$, and $r>0$
+with $\bar B(x,r)\subset U$. The continuous function $\partial_ig$ is
+bounded, by $M$ say, on the compact set $[0,1]\times\bar B(x,r)$.
+Apply \cref{analysis:thm:differentiation} to $(t,s)\mapsto g(t,x+se_i)$
+for $s\in\left]-r,r\right[$, with the constant $M$ as integrable bound
+on $[0,1]$: $\partial_iG(x)$ exists and equals $\int_0^1\partial_ig(t,x)
+\dd t$.
+
+\emph{Step 2: continuity.} $\partial_ig$ is uniformly continuous on
+$[0,1]\times\bar B(x,r)$, so $y\mapsto\int_0^1\partial_ig(t,y)\dd t$ is
+continuous at $x$. So $G$ is $C^1$.
+
+\emph{Step 3: induction.} The partial derivatives $\partial_iG$ are
+integrals of the same kind, with $\partial_ig$ in place of $g$, which
+satisfies the same hypotheses. Steps~1--2 applied to them show that $G$
+is $C^2$, and so on.
+\end{proof}
+
+% =====================================================================
+\section{Ordinary differential equations}
+\label{analysis:sec:ode}
+% =====================================================================
+
+Let $J$ be an open interval and $X:J\times U\to\R^n$ continuous and
+\emph{locally Lipschitz in $x$}: every point of $J\times U$ has a
+neighbourhood on which $\abs{X(t,x)-X(t,y)}\le L\abs{x-y}$ for some
+$L$. By \cref{analysis:lem:lipschitz}, this holds if $X$ is of class
+$C^1$. A \emph{solution} of $x'=X(t,x)$ is a differentiable curve
+$x:I\to U$ on an interval $I\subset J$ with $x'(t)=X(t,x(t))$ for all
+$t\in I$.
+
+\begin{theorem}[Existence and uniqueness]
+\label{analysis:thm:ode}
+\leavevmode
+\begin{enumerate}
+  \item Two solutions on the same interval that agree at one time are
+        equal.
+  \item For every $(t_0,a)\in J\times U$ there is a unique solution with
+        $x(t_0)=a$ defined on a largest interval, which is open: the
+        \emph{maximal solution}.
+  \item If the interval of a maximal solution has an end $b$ that lies
+        in $J$, the solution does not stay in any compact subset of $U$
+        near $b$: for every compact $K\subset U$ and every $t'$ in the
+        interval, $x(t)\notin K$ for some $t$ between $t'$ and $b$.
+  \item If $U=\R^n$ and $X(t,x)=A(t)x+c(t)$ with $A$ and $c$
+        continuous on $J$ (a \emph{linear} equation), every maximal
+        solution is defined on all of $J$.
+  \item If $X$ is smooth, so are the solutions.
+\end{enumerate}
+\end{theorem}
+
+Parts (i)--(iii) are \acml{Theorem~26.2 and Corollary~26.7}. Part (iv)
+is \acml{Corollary~26.7}(iv), applied on each open interval $J'$ whose
+closure is a compact subset of $J$: there $X$ is Lipschitz in $x$ with
+constant $\sup_{J'}\norm A$, so the maximal solutions are defined on
+$J'$. By (i), the maximal solution on $J$ extends each of them, so it
+is defined on every such $J'$ containing $t_0$, hence on their union
+$J$. For (v): a solution is
+continuous, so $x'=X(t,x)$ is continuous and $x$ is $C^1$; if $x$ is
+$C^k$, then $X(t,x(t))$ is $C^k$, so $x$ is $C^{k+1}$.
+
+\begin{lemma}[Gr\"onwall]
+\label{analysis:lem:gronwall}
+Let $u:[0,T]\to[0,\infty)$ be continuous and $c,L\ge0$. If
+$u(t)\le c+L\int_0^tu(s)\dd s$ for all $t$, then $u(t)\le ce^{Lt}$ for
+all $t$.
+\end{lemma}
+
+This is \acml{Lemma~26.4}.
+
+\begin{theorem}[The matrix exponential]
+\label{analysis:thm:exp}
+For a real $n\times n$ matrix $A$, the series $e^{tA}=\sum_k
+t^kA^k/k!$ converges for every $t$, and:
+\begin{enumerate}
+  \item $\Phi(t)=e^{tA}$ is the solution of $\Phi'=A\Phi$, $\Phi(0)=I$;
+        as $A$ commutes with $e^{tA}$, also $\Phi'=\Phi A$;
+  \item $e^{(s+t)A}=e^{sA}e^{tA}$, so $e^{tA}$ is invertible with
+        inverse $e^{-tA}$;
+  \item $\det e^{A}=e^{\tr A}$.
+\end{enumerate}
+\end{theorem}
+
+This is \acml{Theorem~26.8}; the convergence of the series is also
+\linalg{Lemma~8.18}. Parts (i) and~(ii) hold for complex matrices too,
+by viewing $\C^n$ as $\R^{2n}$.
+
+% =====================================================================
+\section{Smooth dependence on initial values}
+\label{analysis:sec:smooth}
+% =====================================================================
+
+Let $F:U\to\R^n$ be smooth. For $x\in U$, let $t\mapsto\varphi(t,x)$,
+defined on the open interval $J_x\ni0$, be the maximal solution of
+$y'=F(y)$ with $y(0)=x$ (\cref{analysis:thm:ode} with $X(t,y)=F(y)$
+and $J=\R$). Let $\mathcal D=\{(t,x):x\in U,\ t\in J_x\}$. Solving the
+equation backwards in time is solving $y'=-F(y)$: the solutions of the
+latter are the curves $t\mapsto\varphi(-t,x)$. So every estimate proved
+below for $t\ge0$ also holds for $t\le0$, applied to $-F$.
+
+\begin{theorem}[Smooth dependence on initial values]
+\label{analysis:thm:smooth}
+The set $\mathcal D$ is open in $\R\times U$, and $\varphi:\mathcal D\to
+U$ is smooth. Moreover the derivative of $\varphi$ with respect to $x$
+is the solution of the \emph{variational equation}: $D_x\varphi(t,x)
+=\Psi(t)$, where $\Psi'(t)=DF(\varphi(t,x))\Psi(t)$ and $\Psi(0)=I$.
+\end{theorem}
+
+The idea is simple. Two solutions that start close stay close for a
+while, by Gr\"onwall's lemma: this gives openness and continuity. The
+derivative with respect to $x$ should solve the linearised equation,
+and Gr\"onwall again shows that it does. Then the pair formed by the
+solution and its derivative is itself the solution of a smooth
+differential equation, so it is continuous, and an induction gives all
+the derivatives.
+
+\begin{proof}
+\emph{Step 1: a tube around a solution.} Fix $(t_0,x_0)\in\mathcal D$.
+The interval $J_{x_0}$ is open and contains $0$ and $t_0$, so it
+contains an interval $[a,b]$ with $a<0<b$ and $a<t_0<b$. Let $T=\max(b,
+-a)$. The set $C=\varphi([a,b],x_0)$ is compact, as a continuous image
+of a compact interval. Choose $r>0$ such that the set $K$ of points at
+distance $\le r$ from $C$ lies in $U$ (as in Step~1 of the proof of
+\cref{analysis:lem:lipschitz}); $K$ is compact. By
+\cref{analysis:lem:lipschitz}, $F$ is Lipschitz on $K$, with a constant
+$L$; and $DF$ is bounded on $K$, by $M$, and uniformly continuous there.
+Let $K'\subset K$ be the set of points at distance $\le r/2$ from $C$,
+and $\delta=\frac r2e^{-LT}$.
+
+\emph{Step 2: nearby solutions stay in the tube.} Let $x\in B(x_0,
+\delta)$. We show that $[a,b]\subset J_x$ and
+\begin{equation}
+\label{analysis:eq:gronwall}
+  \abs{\varphi(t,x)-\varphi(t,x_0)}\le e^{L\abs t}\abs{x-x_0}
+  <\frac r2\qquad(a\le t\le b) .
+\end{equation}
+Consider $t\ge0$. Let $S$ be the set of $s\in[0,b]\cap J_x$ such that
+$\varphi(t,x)\in K$ for all $t\in[0,s]$; it is an interval containing
+$0$, and let $s^*$ be its supremum. For $s\in S$ and $t\in[0,s]$, both
+$\varphi(t,x)$ and $\varphi(t,x_0)$ lie in $K$, so
+$u(t)=\abs{\varphi(t,x)-\varphi(t,x_0)}$ satisfies
+\[
+  u(t)\le\abs{x-x_0}+\int_0^t\abs{F(\varphi(\tau,x))-F(\varphi(\tau,
+  x_0))}\dd\tau\le\abs{x-x_0}+L\int_0^tu(\tau)\dd\tau ,
+\]
+and Gr\"onwall's lemma gives \eqref{analysis:eq:gronwall} on $[0,s]$;
+in particular $\varphi(t,x)\in K'$ there. Now if $s^*$ were not in
+$J_x$, it would be an end of $J_x$ near which the solution stays in the
+compact set $K'$, which \cref{analysis:thm:ode}(iii) forbids. So
+$s^*\in J_x$, and by continuity $\varphi([0,s^*],x)\subset K'$, so
+$s^*\in S$. If $s^*<b$, the point $\varphi(s^*,x)\in K'$ is at distance
+$\ge r/2$ from the outside of $K$, so by continuity the solution stays
+in $K$ a little beyond $s^*$, against the definition of $s^*$. Hence
+$s^*=b$. The same argument for $-F$ treats $t\in[a,0]$.
+
+\emph{Step 3: openness and continuity.} By Step~2, $\left]a,b\right[
+\times B(x_0,\delta)\subset\mathcal D$, a neighbourhood of $(t_0,x_0)$:
+$\mathcal D$ is open. For $(t,x)$ in it,
+\[
+  \abs{\varphi(t,x)-\varphi(t_0,x_0)}\le e^{LT}\abs{x-x_0}+\abs{\varphi(
+  t,x_0)-\varphi(t_0,x_0)} ,
+\]
+which tends to $0$ as $(t,x)\to(t_0,x_0)$: $\varphi$ is continuous.
+
+\emph{Step 4: the derivative in $x$.} Keep $x\in B(x_0,\delta)$, let
+$A(t)=DF(\varphi(t,x))$, continuous on the open interval $J_x\supset
+[a,b]$, and let $\Psi$ solve $\Psi'=A\Psi$, $\Psi(0)=I$, a linear
+equation, so $\Psi$ is defined on all of $J_x$
+(\cref{analysis:thm:ode}(iv) with $J=J_x$). For $h$ with $x+h\in
+B(x_0,\delta)$, let $w(t)=\varphi(t,x+h)-\varphi(t,x)-\Psi(t)h$. Then
+$w(0)=0$ and
+\[
+  w'(t)=A(t)w(t)+R(t),\qquad R(t)=F(y)-F(z)-DF(z)(y-z) ,
+\]
+with $y=\varphi(t,x+h)$ and $z=\varphi(t,x)$. By Step~2, applied to $x$
+and to $x+h$, both lie in $K'$; then the Gr\"onwall argument of Step~2,
+with $x$ in place of $x_0$, gives $\abs{y-z}\le e^{LT}\abs h$. When
+$e^{LT}\abs h<
+r/2$, the segment $[z,y]$ lies in the ball $\bar B(z,r/2)\subset K$, and
+the mean value inequality applied to $u\mapsto F(u)-DF(z)u$ on it gives
+$\abs{R(t)}\le\omega(e^{LT}\abs h)\,e^{LT}\abs h$, where
+\[
+  \omega(\rho)=\sup\{\norm{DF(u)-DF(v)}:u,v\in K,\ \abs{u-v}\le\rho\}
+\]
+tends to $0$ with $\rho$, by uniform continuity. Hence, for $0\le t\le
+b$,
+\[
+  \abs{w(t)}\le\int_0^t\bigl(M\abs{w(\tau)}+\abs{R(\tau)}\bigr)\dd\tau
+  \le T\omega(e^{LT}\abs h)e^{LT}\abs h+M\int_0^t\abs{w(\tau)}\dd\tau ,
+\]
+and Gr\"onwall's lemma gives $\abs{w(t)}\le Te^{(L+M)T}\omega(e^{LT}
+\abs h)\abs h$, which is $o(\abs h)$; likewise for $a\le t\le0$. So
+$x\mapsto\varphi(t,x)$ is differentiable, with derivative $\Psi(t)$.
+
+\emph{Step 5: $\varphi$ is $C^1$.} On the open set $U\times\R^{n\times
+n}$ consider the smooth field $G(y,\Psi)=(F(y),DF(y)\Psi)$. For
+$(t,x)\in\mathcal D$, the curve $t\mapsto(\varphi(t,x),D_x\varphi(t,
+x))$, defined on all of $J_x$ by Step~4, solves $y'=F(y)$,
+$\Psi'=DF(y)\Psi$ with initial value $(x,I)$. So it is the solution of
+$z'=G(z)$ through $(x,I)$, and its maximal interval is exactly $J_x$:
+the first component of a solution of $z'=G(z)$ solves $y'=F(y)$, so
+that interval lies in $J_x$, and the curve above is defined on all of
+$J_x$. Hence $(t,x)\in\mathcal D$ if and only if $(t,(x,I))$ lies in
+the flow domain of $G$, and by Step~3 applied to $G$, the curve depends
+continuously on $(t,x)\in\mathcal D$. Thus $D_x\varphi$ is continuous on
+$\mathcal
+D$, and so is $\partial_t\varphi=F\circ\varphi$. A map whose partial
+derivatives exist and are continuous is $C^1$.
+
+\emph{Step 6: induction.} Suppose that, for every open set and every
+smooth field on it, the map $\varphi$ is $C^k$ on its domain; Step~5 is
+the case $k=1$. Apply this to $G$: the map $(t,x)\mapsto(\varphi(t,x),
+D_x\varphi(t,x))$, the composite of the solution map of $G$ with
+$(t,x)\mapsto(t,(x,I))$, is $C^k$. So $D_x\varphi$ is $C^k$, and so is
+$\partial_t\varphi=F\circ\varphi$. All the first partial derivatives of
+$\varphi$ are $C^k$, hence $\varphi$ is $C^{k+1}$. So $\varphi$ is
+smooth.
+\end{proof}
+
+\begin{sources}
+\textbf{Lafontaine.} Sections~1.9 and~3.6 (flows of vector fields).
+\textbf{Lee}, \emph{Introduction to Smooth Manifolds}, Appendix~D
+(the same theorem with a different proof). \emph{Advanced Calculus for
+ML}, Chapter~26, proves the $C^1$ case for globally Lipschitz fields.
+\end{sources}

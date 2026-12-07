@@ -34,7 +34,7 @@ You will learn:
 \end{itemize}
 \prerequisites{\cref{ch:forms}; partitions of unity
 (\cref{manifolds:sec:partitions}); the change of variables formula
-(\acml{Theorem~20.1}).}
+(\cref{analysis:thm:change}).}
 \end{chapterintro}
 
 % =====================================================================
@@ -45,7 +45,10 @@ You will learn:
 An \emph{orientation} of a real vector space $V$ of dimension $n\ge1$ is
 a class of ordered bases, two bases being in the same class if the
 matrix passing from one to the other has positive determinant; there
-are two classes (\acml{Definition~22.27}). Equivalently, it is the
+are two classes (\linalg{Definition~5.22}): the change-of-basis
+matrices have non-zero determinants, multiplicative under composition,
+so a basis is in the class of $(e_i)$ or in that of $(-e_1,e_2,\dots,
+e_n)$, according to the sign. Equivalently, it is the
 choice of the non-zero elements of the line $\Ext^nV^*$ that are called
 positive: $\mu(e_1,\dots,e_n)>0$ on positive bases. For $\R^n$ the
 standard orientation is the class of $(e_1,\dots,e_n)$.
@@ -369,13 +372,13 @@ $(\psi^{-1})^*\omega=g\,\de y^1\wedge\dots\wedge\de y^n$. Let
 $\tau=\psi\circ\varphi^{-1}$ on $\varphi(U\cap V)$. Then
 $(\varphi^{-1})^*\omega=\tau^*(\psi^{-1})^*\omega$, and the pull-back of
 a top-degree form multiplies by the Jacobian determinant
-(\acml{Definition~22.22 and Theorem~22.23}):
+(\cref{forms:lem:linear}(ii)):
 \[
   f=(g\circ\tau)\det D\tau\qquad\text{on }\varphi(U\cap V).
 \]
 Since both charts are positive, $\det D\tau>0$, so
 $f=(g\circ\tau)\abs{\det D\tau}$, and the change of variables formula
-(\acml{Theorem~20.1}) gives $\int f=\int g$ (both integrands vanish
+(\cref{analysis:thm:change}) gives $\int f=\int g$ (both integrands vanish
 outside the images of $U\cap V$, which contain the support). For
 boundary charts, apply it to the interiors, which $\tau$ exchanges by
 \cref{integration:lem:boundary}; the hyperplane $x^n=0$ has measure
@@ -574,7 +577,7 @@ outer walls remain. Stokes' theorem is this telescoping, made exact.
   \item $n=3$ with the dictionary of \cref{forms:ex:vector-calculus}:
         the divergence theorem (for $2$-forms) and the Kelvin--Stokes
         theorem for surfaces with boundary (for $1$-forms on a surface
-        in $\R^3$); see \acml{Chapter~25}.
+        in $\R^3$).
 \end{enumerate}
 \end{example}
 
@@ -756,7 +759,7 @@ space
 (i) There are no exact $0$-forms other than $0$ ($\Forms{-1}=0$), and
 $\de f=0$ means $f$ locally constant.
 
-(ii) Poincaré's lemma (\acml{Theorem~23.24}); and there are no non-zero
+(ii) Poincaré's lemma (\cref{forms:thm:poincare}); and there are no non-zero
 forms of degree $>\dim M$.
 
 (iii) \emph{Well defined:} exact forms have integral $0$
@@ -811,7 +814,8 @@ manifolds, cohomology via forms). \textbf{Lafontaine.} Sections~6.2--6.6
 Chapter~4. \textbf{Fortney.} Chapters~7 and~11 (a visual development of
 Stokes' theorem on chains). \textbf{Edwards.} Chapters~3 and~6.
 \emph{Advanced Calculus for ML}, Chapter~24, proves Stokes' theorem for
-domains with smooth boundary inside a manifold.
+domains with smooth boundary inside a manifold, and Chapter~25 relates
+it to the theorems of vector calculus.
 \end{sources}
 
 \begin{chaptersummary}

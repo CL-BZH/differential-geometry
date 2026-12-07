@@ -29,11 +29,19 @@ Nothing is copied: statements, proofs, examples and exercises are our own.
   connectedness, quotient topology, covering spaces where needed.
 - *Linear Algebra*: duality, inner products, the spectral theorem, the
   tensor and exterior algebras (Chapters 4, 9–10, 13–15).
-- *Advanced Calculus for Machine Learning*: the differential, the
-  inverse and implicit function theorems, the rank theorem, ODE
-  existence and uniqueness, forms on open sets of R^n. Cite by number,
-  do not prove again.
-- *Real Analysis*, *Measure Theory*: integrals, change of variables.
+- *Advanced Calculus for Machine Learning*: analysis in R^n only (the
+  inverse and implicit function theorems, change of variables, ODE
+  existence and uniqueness, the matrix exponential), stated with
+  references in Appendix A. The geometry does not depend on it: the
+  exterior algebra comes from *Linear Algebra*, and differential forms,
+  Poincaré's lemma, retractions and the convergence of Riemannian
+  gradient descent, the Fisher metric and exponential families are
+  developed in the book (decision of December 2026). Appendix A also
+  proves the smooth dependence of solutions on initial values, which no
+  other book of the series proves.
+- *Measure Theory*: integrals, differentiation under the integral sign
+  (the change of variables formula is taken from *Advanced Calculus for
+  ML*, Theorem 20.1).
 
 ## Design decisions
 
@@ -87,6 +95,7 @@ Nothing is copied: statements, proofs, examples and exercises are our own.
 | 16 | 16-optimisation | Riemannian Hessian, Newton's method (local quadratic convergence), second-order retractions, Fréchet mean, Riemannian submersions and the Grassmannian, fixed-rank matrices, vector transport and trust regions (quoted) | reviewed |
 | 17 | 17-information-geometry | information monotonicity, dual connections, alpha-connections, e/m-flat families, dually flat structure, Pythagorean and projection theorems, MLE as a projection, Gaussians as a hyperbolic plane, natural gradient in dual coordinates | reviewed |
 | 18 | 18-estimation-lie-groups | plus/minus and Jacobians on Lie groups, right and left Jacobians of Exp, Gaussians on groups and compounding, Gauss–Newton on groups, pose graphs, filtering (brief) | reviewed |
+| A | A-analysis | results from analysis in R^n with references; smooth dependence of solutions on initial values (proved) | reviewed |
 
 Machine-learning threads (mlthread boxes): optimisation on Grassmann and
 fixed-rank manifolds, natural gradient and information geometry,

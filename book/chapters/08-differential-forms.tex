@@ -15,12 +15,14 @@ a derivative, the exterior derivative $\de$, which needs no extra
 structure and commutes with every smooth map. Gradient, curl and
 divergence are three faces of $\de$.
 
-\emph{Advanced Calculus for ML} (Chapters~22--23) develops the algebra
-of alternating forms and the exterior derivative; here we recall the
-results, add what is specific to manifolds (pull-backs by arbitrary
-maps, the invariant formula for $\de$, Cartan's formula with Lie
-derivatives), and use forms to prove the Theorema Egregium a second
-time, with Cartan's moving frames.
+We take the algebra of alternating forms from the exterior algebra of
+\emph{Linear Algebra}, build the exterior derivative on manifolds,
+pull forms back by arbitrary smooth maps, prove the invariant formula
+for $\de$, Cartan's formula with Lie derivatives and Poincaré's lemma,
+and use forms to prove the Theorema Egregium a second time, with
+Cartan's moving frames. \emph{Advanced Calculus for ML} (Chapters~22--23)
+treats forms on open sets of $\R^n$, for a reader who wants a gentler
+first pass.
 
 You will learn:
 \begin{itemize}
@@ -29,11 +31,11 @@ You will learn:
   \item the exterior derivative, its invariant formula, closed and
         exact forms;
   \item the interior product, the Lie derivative of forms and Cartan's
-        formula $\Lie_X=\de\intp X+\intp X\de$;
+        formula $\Lie_X=\de\intp X+\intp X\de$; Poincaré's lemma;
   \item moving frames, and the structure equations of a surface.
 \end{itemize}
-\prerequisites{\cref{ch:tangent,ch:vector-fields}; alternating forms
-and the wedge product (\acml{Chapter~22}; \linalg{Chapter~15}).}
+\prerequisites{\cref{ch:tangent,ch:vector-fields}; the exterior
+algebra and determinants (\linalg{Chapters~5 and~15}).}
 \end{chapterintro}
 
 % =====================================================================
@@ -130,19 +132,61 @@ A \emph{differential $k$-form} is an alternating covariant $k$-tensor
 field. The space of $k$-forms is $\Forms kM$, with $\Forms0M=\Cinf M$.
 \end{definition}
 
-At each point, $\omega_p$ is an element of the space
-$\Ext^kT_p^*M$ of alternating $k$-linear forms on $T_pM$, and we use
-the algebra of these spaces from \acml{Chapter~22}: the \emph{wedge
-product} (\acml{Definition~22.13}), associative, bilinear and graded
-commutative, $\eta\wedge\omega=(-1)^{kl}\omega\wedge\eta$
-(\acml{Theorem~22.14}); for covectors,
+At each point, $\omega_p$ is an alternating $k$-linear form on
+$T_pM$. To compute with such forms we use the exterior algebra of
+\linalg{Chapter~15}, through the following identification.
+
+\begin{lemma}[Alternating forms and the exterior power]
+\label{forms:lem:alternating}
+Let $V$ be a real vector space of dimension $n$ and $\mathrm{Alt}^kV$
+the space of alternating $k$-linear forms on $V$. There is a unique
+linear map $\Phi:\Ext^kV^*\to\mathrm{Alt}^kV$ with
+\[
+  \Phi(\alpha^1\wedge\dots\wedge\alpha^k)(v_1,\dots,v_k)=\det\bigl[
+  \alpha^i(v_j)\bigr] ,
+\]
+and it is an isomorphism.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: the map.} For fixed $v_1,\dots,v_k$, the right-hand side
+is $k$-linear and alternating in $(\alpha^1,\dots,\alpha^k)$ (they index
+the rows of the determinant), so by the universal property
+(\linalg{Definition~15.1}) it is a linear function of $\alpha^1\wedge
+\dots\wedge\alpha^k\in\Ext^kV^*$; and it is $k$-linear and alternating
+in $(v_1,\dots,v_k)$ (the columns) for decomposable elements, hence
+for all elements of $\Ext^kV^*$, which are sums of decomposable ones.
+This defines $\Phi$, unique since
+the decomposable elements span.
+
+\emph{Step 2: a bound on $\dim\mathrm{Alt}^kV$.} Fix a basis $(e_i)$ of
+$V$. By multilinearity, an alternating form $\omega$ is determined by
+its values on lists of basis vectors, and by the alternating property
+by its values $\omega(e_J)=\omega(e_{j_1},\dots,e_{j_k})$ for
+$J=\{j_1<\dots<j_k\}$. So $\omega\mapsto(\omega(e_J))_J$ is injective,
+and $\dim\mathrm{Alt}^kV\le\binom nk$.
+
+\emph{Step 3: isomorphism.} With $(e^i)$ the dual basis and $e^I=e^{i_1}
+\wedge\dots\wedge e^{i_k}$, $\Phi(e^I)(e_J)$ is the determinant of the
+matrix $(e^{i_r}(e_{j_s}))$, which is $1$ if $I=J$ and has a zero row
+otherwise. So the $\binom nk$ forms $\Phi(e^I)$ are independent. As the
+$e^I$ form a basis of $\Ext^kV^*$ (\linalg{Theorem~15.3}), $\Phi$ maps a
+basis to an independent family of $\binom nk\ge\dim\mathrm{Alt}^kV$
+elements: it is an isomorphism.
+\end{proof}
+
+We identify $\Ext^kT_p^*M$ with $\mathrm{Alt}^kT_pM$ in this way. The
+\emph{wedge product} of \linalg{Proposition~15.5} is then a product of
+alternating forms: bilinear, associative and graded commutative,
+$\eta\wedge\omega=(-1)^{kl}\omega\wedge\eta$ for $\omega$ of degree $k$
+and $\eta$ of degree $l$; for covectors,
 \[
   (\alpha^1\wedge\dots\wedge\alpha^k)(v_1,\dots,v_k)
   =\det\bigl[\alpha^i(v_j)\bigr] ;
 \]
-and the basis $\de x^{i_1}\wedge\dots\wedge\de x^{i_k}$, $i_1<\dots<i_k$,
-of $\Ext^kT_p^*M$ (\acml{Theorem~22.16}). So in a chart every $k$-form
-is
+and the forms $\de x^{i_1}\wedge\dots\wedge\de x^{i_k}$, $i_1<\dots<
+i_k$, form a basis of $\Ext^kT_p^*M$ (Step~3 above). So in a chart
+every $k$-form is
 \[
   \omega=\sum_{i_1<\dots<i_k}\omega_{i_1\dots i_k}\,\de x^{i_1}\wedge
   \dots\wedge\de x^{i_k},
@@ -176,15 +220,60 @@ and $F^*f=f\circ F$ for a function.
 
 Unlike vector fields, forms can be pulled back by any smooth map, not
 only by diffeomorphisms: measuring a parallelepiped of $M$ by first
-pushing it to $N$ always makes sense. In charts, the pull-back is the
-pull-back of forms on open sets of $\R^n$, by the local representative
-of $F$; so \acml{Proposition~23.3} gives the rules: $F^*\omega$ is smooth,
-hence a $k$-form, the pull-back is linear, respects wedge products,
-$F^*(\omega\wedge\eta)=F^*\omega\wedge F^*\eta$, satisfies
-$(G\circ F)^*=F^*\circ G^*$, and $F^*\de y^j=\de(y^j\circ F)$. In
-coordinates it is a substitution: if $y=\hat F(x)$, then
-$F^*\de y^j=\sum_i(\partial\hat F^j/\partial x^i)\de x^i$, and one
-expands.
+pushing it to $N$ always makes sense. At one point the pull-back is
+linear algebra.
+
+\begin{lemma}[Pulling back alternating forms]
+\label{forms:lem:linear}
+Let $L:V\to W$ be linear, and $L^*\omega(v_1,\dots,v_k)=\omega(Lv_1,
+\dots,Lv_k)$ for $\omega\in\Ext^kW^*$.
+\begin{enumerate}
+  \item $L^*(\alpha^1\wedge\dots\wedge\alpha^k)=(\alpha^1\circ L)\wedge
+        \dots\wedge(\alpha^k\circ L)$ for covectors $\alpha^i$, and
+        $L^*(\omega\wedge\eta)=L^*\omega\wedge L^*\eta$.
+  \item If $W=V$ has dimension $n$ and $\omega\in\Ext^nV^*$, then
+        $L^*\omega=(\det L)\,\omega$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Both sides of the first identity take the value $\det[\alpha^i(L
+v_j)]$ on $(v_1,\dots,v_k)$. Hence the second identity holds when
+$\omega$ and $\eta$ are wedges of covectors; both sides are bilinear in
+$(\omega,\eta)$, and such wedges span, so it holds in general.
+
+(ii) $\Ext^nV^*$ is a line (\linalg{Theorem~15.3}), so it suffices to
+take $\omega=e^1\wedge\dots\wedge e^n$ for a basis $(e_i)$ with dual
+basis $(e^i)$. Then $L^*\omega(e_1,\dots,e_n)=\det[e^i(Le_j)]$, the
+determinant of the matrix of $L$, while $\omega(e_1,\dots,e_n)=1$.
+\end{proof}
+
+\begin{proposition}[Rules for the pull-back]
+\label{forms:prop:pullback}
+Let $F:M\to N$ and $G:N\to P$ be smooth.
+\begin{enumerate}
+  \item $F^*$ is linear and $F^*(\omega\wedge\eta)=F^*\omega\wedge
+        F^*\eta$.
+  \item $(G\circ F)^*=F^*\circ G^*$.
+  \item $F^*\de f=\de(f\circ F)$ for $f\in\Cinf N$.
+  \item $F^*\omega$ is smooth: it is a $k$-form. In coordinates, if
+        $y=\hat F(x)$, then $F^*\de y^j=\sum_i(\partial\hat F^j/\partial
+        x^i)\de x^i$, and $F^*\omega$ is obtained by substituting and
+        expanding.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) holds at each point by \cref{forms:lem:linear}(i), with $L=\de
+F_p$. (ii) $\de(G\circ F)_p=\de G_{F(p)}\circ\de F_p$ (chain rule), and
+$(L_2L_1)^*=L_1^*L_2^*$ from the definition. (iii) $(F^*\de f)_p(v)=\de
+f(\de F_p(v))=\de(f\circ F)_p(v)$ by the chain rule. (iv) In charts, by
+(iii) with $f=y^j$, $F^*\de y^j=\de(\hat F^j)=\sum_i\partial_i\hat F^j\,
+\de x^i$, with smooth coefficients. By (i), $F^*(g\,\de y^{j_1}\wedge
+\dots\wedge\de y^{j_k})=(g\circ F)\,F^*\de y^{j_1}\wedge\dots\wedge
+F^*\de y^{j_k}$, which expands into a combination of the $\de x^I$ with
+smooth coefficients.
+\end{proof}
 
 \begin{example}[Polar coordinates]
 \label{forms:ex:polar}
@@ -199,7 +288,8 @@ using $\de r\wedge\de r=\de\theta\wedge\de\theta=0$ and
 $\de\theta\wedge\de r=-\de r\wedge\de\theta$. The factor $r$ is the
 Jacobian determinant of polar coordinates: for top-degree forms, the
 pull-back multiplies by the Jacobian determinant
-(\acml{Definition~22.22 and Theorem~22.23}).
+(\cref{forms:lem:linear}(ii), with $L=\de P$ and both tangent spaces
+identified with $\R^2$ by the coordinate bases).
 \end{example}
 
 % =====================================================================
@@ -233,17 +323,63 @@ Moreover $\de$ commutes with pull-backs: $F^*(\de\omega)=\de(F^*\omega)$
 for every smooth map $F$.
 \end{theorem}
 
-This is \acml{Theorems~23.8 and~23.10}, proved there for manifolds in
-exactly this setting; we recall the idea. Uniqueness: (i)--(iii) force
-$\de(\de x^{i_1}\wedge\dots\wedge\de x^{i_k})=0$ and then
-\eqref{forms:eq:d} by the product rule. Existence: define $\de$ by
-\eqref{forms:eq:d} in each chart; the formula satisfies (i)--(iii) in
-the chart (for (iii), $\de\de f=\sum_{i,j}\partial_j\partial_if\,
-\de x^j\wedge\de x^i=0$ by symmetry of second derivatives against
-antisymmetry of $\wedge$), and by uniqueness two charts give the same
-result on their overlap. The commutation with pull-backs holds on
-functions (chain rule) and on the $\de y^j$ (both sides vanish), and
-both sides behave in the same way with respect to wedge products.
+\begin{proof}
+In \eqref{forms:eq:d} the indices $i_1<\dots<i_k$ are increasing, but
+the formula stays true for any list $(i_1,\dots,i_k)$: reordering the
+list multiplies both sides by the same sign, and a list with a
+repetition gives $0$ on both sides.
+
+\emph{Step 1: in one chart.} On the domain $U$ of a chart, define
+$\de_U$ by \eqref{forms:eq:d}. It is linear and, by construction, local.
+(i): for a function, $\de_Uf=\sum_i\partial_if\,\de x^i$, the
+differential. (ii): by linearity, take $\omega=f\,\de x^I$ and
+$\eta=g\,\de x^J$, so that $\omega\wedge\eta=fg\,\de x^I\wedge\de x^J$.
+Then
+\[
+  \de_U(\omega\wedge\eta)=(g\,\de f+f\,\de g)\wedge\de x^I\wedge\de x^J
+  =\de f\wedge\de x^I\wedge g\,\de x^J+(-1)^kf\,\de x^I\wedge\de g\wedge
+  \de x^J ,
+\]
+moving the $1$-form $\de g$ past the $k$ factors of $\de x^I$; this is
+$\de_U\omega\wedge\eta+(-1)^k\omega\wedge\de_U\eta$. (iii): for a
+function, $\de_U\de_Uf=\sum_{i,j}\partial_j\partial_if\,\de x^j\wedge
+\de x^i=0$, since the coefficients are symmetric in $(i,j)$ and
+$\de x^j\wedge\de x^i$ antisymmetric. By \eqref{forms:eq:d}, $\de_U(\de
+x^I)=0$, and then (ii) gives $\de_U\de_U(f\,\de x^I)=\de_U(\de f\wedge
+\de x^I)=\de_U\de_Uf\wedge\de x^I-\de f\wedge\de_U\de x^I=0$.
+
+\emph{Step 2: the formula is forced.} Let $W$ be an open subset of $U$
+and $\de'$ an operator on the forms of $W$ satisfying (i)--(iii). The
+coordinates $x^i$ are functions on $W$, and $\de'x^i=\de x^i$ by (i).
+By (iii), $\de'\de x^i=0$, and then by (ii) and induction on $k$,
+$\de'(\de x^{i_1}\wedge\dots\wedge\de x^{i_k})=0$. By (ii) again,
+$\de'(f\,\de x^I)=\de f\wedge\de x^I$: $\de'$ is given by
+\eqref{forms:eq:d}. In particular, an operator $\de$ satisfying
+(i)--(iv) on all manifolds is given, on each chart domain $U$ (to which
+it restricts by (iv)), by \eqref{forms:eq:d}: it is unique.
+
+\emph{Step 3: existence.} Let $(U,\varphi)$ and $(V,\psi)$ be two charts.
+On $W=U\cap V$, the operator $\de_V$ satisfies (i)--(iii) by Step~1
+(applied to the restricted chart). By Step~2 applied with the chart
+$\varphi$, it is given on $W$ by \eqref{forms:eq:d} in the coordinates
+of $\varphi$: $\de_V=\de_U$ on $W$. So the definitions in the charts
+agree on overlaps and define $\de\omega$ on $M$, a smooth form, with
+(i)--(iv) because they hold in each chart.
+
+\emph{Step 4: pull-backs.} Let $F:M\to N$ be smooth. Both sides of
+$F^*\de\omega=\de F^*\omega$ are local, so we may take $\omega=g\,\de
+y^{j_1}\wedge\dots\wedge\de y^{j_k}$ in a chart of $N$, and work on the
+preimage of its domain. By \cref{forms:prop:pullback},
+$F^*\omega=(g\circ F)\,\de(y^{j_1}\circ F)\wedge\dots\wedge\de(y^{j_k}
+\circ F)$. A wedge of differentials of functions has $\de=0$, by (ii)
+and (iii); so by (ii),
+\[
+  \de F^*\omega=\de(g\circ F)\wedge\de(y^{j_1}\circ F)\wedge\dots
+  \wedge\de(y^{j_k}\circ F)=F^*\bigl(\de g\wedge\de y^{j_1}\wedge\dots
+  \wedge\de y^{j_k}\bigr)=F^*\de\omega ,
+\]
+using \cref{forms:prop:pullback}(i) and~(iii) once more.
+\end{proof}
 
 \begin{example}[Vector calculus]
 \label{forms:ex:vector-calculus}
@@ -255,7 +391,6 @@ function $f$ with the $3$-form $f\,\de x\wedge\de y\wedge\de z$. Then
 $1$-forms is the curl, $\de$ on $2$-forms is the divergence
 (\cref{forms:exr:vector-calculus}). The identity $\de\de=0$ contains
 both $\operatorname{curl}\grad=0$ and $\divg\operatorname{curl}=0$.
-\acml{Chapter~25} develops this dictionary in detail.
 \end{example}
 
 The coordinate formula hides the meaning of $\de$. Here is an invariant
@@ -363,10 +498,10 @@ $\omega=\de\eta$ for some form $\eta$, a \emph{potential} of $\omega$.
 
 Every exact form is closed, since $\de\de=0$. Locally the converse
 holds: on a star-shaped open set of $\R^n$, every closed form of degree
-$k\ge1$ is exact (Poincaré's lemma, \acml{Theorem~23.24}). Since every
-point of a manifold has a neighbourhood diffeomorphic to a ball, and
-$\de$ commutes with pull-backs, \emph{every closed form is locally
-exact}. Globally, it is not so.
+$k\ge1$ is exact (Poincaré's lemma, \cref{forms:thm:poincare} below).
+Since every point of a manifold has a neighbourhood diffeomorphic to a
+ball, and $\de$ commutes with pull-backs, \emph{every closed form is
+locally exact}. Globally, it is not so.
 
 \begin{example}[The angle form]
 \label{forms:ex:angle}
@@ -399,12 +534,37 @@ $\omega$, with $k\ge1$, is the $(k-1)$-form defined by
 \[
   (\intp X\omega)(X_2,\dots,X_k)=\omega(X,X_2,\dots,X_k) ;
 \]
-on functions, $\intp Xf=0$. It is an antiderivation
-(\acml{Proposition~23.22}):
+on functions, $\intp Xf=0$.
+
+\begin{lemma}[The interior product is an antiderivation]
+\label{forms:lem:interior}
+For covectors, $\intp v(\alpha^1\wedge\dots\wedge\alpha^k)=\sum_{j=1}^k
+(-1)^{j-1}\alpha^j(v)\,\alpha^1\wedge\dots\wedge\widehat{\alpha^j}\wedge
+\dots\wedge\alpha^k$, the hat marking an omitted factor. For forms
+$\omega$ of degree $k$ and $\eta$,
 \[
   \intp X(\omega\wedge\eta)=\intp X\omega\wedge\eta+(-1)^k\omega\wedge
   \intp X\eta .
 \]
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: covectors.} Evaluate both sides of the first formula on
+$(v_2,\dots,v_k)$. The left side is the determinant of the matrix
+$[\alpha^i(v_l)]$ with $v_1=v$. Expanding it along its first column
+(\linalg{Theorem~5.17}) gives $\sum_j(-1)^{j+1}\alpha^j(v)$ times the
+determinant of the matrix without row $j$ and column $1$, which is the
+value of $\alpha^1\wedge\dots\wedge\widehat{\alpha^j}\wedge\dots\wedge
+\alpha^k$ on $(v_2,\dots,v_k)$.
+
+\emph{Step 2: the antiderivation.} The identity is pointwise and
+bilinear in $(\omega,\eta)$, so it suffices to check it for
+$\omega=\alpha^1\wedge\dots\wedge\alpha^k$ and $\eta=\alpha^{k+1}\wedge
+\dots\wedge\alpha^{k+l}$. By Step~1 applied to $\omega\wedge\eta$, the
+terms with $j\le k$ give $\intp X\omega\wedge\eta$, and the terms with
+$j=k+j'$ carry the sign $(-1)^{k+j'-1}=(-1)^k(-1)^{j'-1}$ and give
+$(-1)^k\omega\wedge\intp X\eta$.
+\end{proof}
 
 \begin{definition}[Lie derivative of a form]
 \label{forms:def:lie}
@@ -417,7 +577,7 @@ $\omega\in\Forms kM$ along $X$ is
 
 The curve $t\mapsto(\theta_t^*\omega)_p$ lies in the single vector space
 $\Ext^kT_p^*M$. In a chart, the coefficients of $\theta_t^*\omega$ are
-smooth functions of $(t,x)$ (\acml{Proposition~23.3} and
+smooth functions of $(t,x)$ (\cref{forms:prop:pullback}(iv) and
 \cref{vector-fields:thm:flow}(i)), so the derivative exists, and
 $\Lie_X\omega$, whose coefficients are their $t$-derivatives at $0$, is
 a smooth $k$-form. It measures how $\omega$ changes along the flow, as seen
@@ -488,6 +648,68 @@ flow changes volumes, as found in \cref{vector-fields:exr:liouville}.
 This will be the definition of the divergence on a Riemannian manifold
 (\cref{ch:laplacian}).
 \end{example}
+
+Cartan's formula also gives a short proof of Poincaré's lemma. The idea:
+shrink $\omega$ to the origin by the maps $x\mapsto tx$; the derivative
+of this family is the Lie derivative along the radial field, which, for
+a closed form, is exact by Cartan's formula; integrating from $t=0$ to
+$t=1$ writes $\omega$ as an exact form.
+
+\begin{theorem}[Poincaré's lemma]
+\label{forms:thm:poincare}
+Let $U\subset\R^n$ be open and star-shaped with respect to $0$ ($tx\in
+U$ for $x\in U$ and $t\in[0,1]$), and $\omega=\sum_I\omega_I\,\de x^I$ a
+closed $k$-form on $U$, $k\ge1$. Then $\omega=\de\eta$, where
+\[
+  \eta=\sum_I\sum_{r=1}^k(-1)^{r-1}\Bigl(\int_0^1t^{k-1}\omega_I(tx)\dd t
+  \Bigr)x^{i_r}\,\de x^{i_1}\wedge\dots\wedge\widehat{\de x^{i_r}}\wedge
+  \dots\wedge\de x^{i_k} .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: shrinking.} For $t\in\left]0,1\right]$ let $\rho_t(x)=tx$.
+As $\rho_t^*\de x^i=t\,\de x^i$, $\rho_t^*\omega=\sum_It^k\omega_I(tx)\,
+\de x^I$, whose coefficients are smooth in $(t,x)$ on $[0,1]\times U$.
+Their $t$-derivatives are $kt^{k-1}\omega_I(tx)+t^k\sum_jx^j\partial_j
+\omega_I(tx)$, so
+\[
+  \frac{\de}{\de t}\rho_t^*\omega=\frac1t\,\rho_t^*\beta ,\qquad
+  \beta=\sum_I\Bigl(\sum_jx^j\partial_j\omega_I+k\,\omega_I\Bigr)\de
+  x^I .
+\]
+
+\emph{Step 2: $\beta$ is exact.} Let $E=\sum_jx^j\partial_j$ be the radial
+field. By Step~1 of the proof of \cref{forms:thm:cartan}, $\Lie_E$ is a
+derivation commuting with $\de$, and $\Lie_Ex^i=Ex^i=x^i$; so
+$\Lie_E\de x^i=\de x^i$, $\Lie_E\de x^I=k\,\de x^I$, and
+$\Lie_E\omega=\beta$. By Cartan's formula and $\de\omega=0$,
+$\beta=\de(\intp E\omega)$. Since pull-backs commute with $\de$, for
+$0<t\le1$,
+\[
+  \frac{\de}{\de t}\rho_t^*\omega=\de g_t,\qquad g_t=\frac1t\rho_t^*
+  (\intp E\omega) .
+\]
+
+\emph{Step 3: the potential.} By \cref{forms:lem:interior}, $\intp E
+\omega=\sum_I\sum_r(-1)^{r-1}x^{i_r}\omega_I\,\de x^{I\setminus i_r}$,
+writing $\de x^{I\setminus i_r}$ for the wedge without $\de x^{i_r}$. So
+$g_t$ has the coefficients $t^{k-1}x^{i_r}\omega_I(tx)$: they extend to
+$t=0$ ($k\ge1$) and are smooth in $(t,x)$ on $[0,1]\times U$. The form
+$\eta=\int_0^1g_t\dd t$ (integrating the coefficients) is the form of
+the statement; it is smooth, and $\de\eta=\int_0^1\de g_t\dd t$
+(\cref{analysis:cor:parameter}).
+
+\emph{Step 4: integrate.} The coefficients of $\de g_t$ and of
+$\frac{\de}{\de t}\rho_t^*\omega$ are continuous on $[0,1]\times U$ and
+agree for $t>0$ (Step~2), hence also at $t=0$. So
+\[
+  \de\eta=\int_0^1\frac{\de}{\de t}\rho_t^*\omega\dd t=\rho_1^*\omega-
+  \rho_0^*\omega=\omega ,
+\]
+the coefficients $t^k\omega_I(tx)$ of $\rho_t^*\omega$ being $\omega_I$
+at $t=1$ and $0$ at $t=0$.
+\end{proof}
 
 % =====================================================================
 \section{Moving frames and the Theorema Egregium}

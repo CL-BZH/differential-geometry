@@ -72,7 +72,7 @@ $D(\hat p\,\|\,\rho_\theta)=\sum_y\hat p(y)\ln
 \hat p(y)-\sum_y\hat p(y)\bigl(\ln h(y)+\theta\tp T(y)-A(\theta)\bigr)$,
 so its gradient in $\theta$ is $-\mathbb E_{\hat p}[T]+\de A(\theta)\tp=
 \mathbb E_\theta[T]-\mathbb E_{\hat p}[T]$
-(Theorem~15.20 of \emph{Advanced Calculus for ML}).
+(Proposition~\ref*{book-information:prop:exponential}).
 
 The maximum likelihood estimate minimises this strictly convex function
 of $\theta$ (its Hessian is $\de^2A=(g_{ij})$), so it is the point where
