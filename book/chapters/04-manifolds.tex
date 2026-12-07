@@ -1,8 +1,887 @@
-% Chapter: Smooth Manifolds
+% Chapter 4: Smooth Manifolds
 \chapter{Smooth Manifolds}
 \label{ch:manifolds}
 \chaptersubtitle{Charts, atlases, smooth maps and partitions of unity}
 
-\begin{chapterplan}
-See \texttt{PLAN.md}.
-\end{chapterplan}
+\begin{chapterintro}
+A submanifold of $\R^n$ is covered by parametrisations whose changes
+are smooth (\cref{submanifolds:prop:transition}). An abstract manifold
+keeps exactly this structure and forgets the ambient space: it is a
+space covered by \emph{charts}, bijections onto open sets of $\R^n$,
+whose changes are smooth. Calculus is done in the charts, and the
+smoothness of the changes guarantees that the answers do not depend on
+the chart.
+
+Two topological conditions, Hausdorff and second countable, exclude
+pathological examples. The second one is what makes
+\emph{partitions of unity} exist: smooth functions that cut a global
+problem into local pieces, each solved in a chart. They are the main
+tool for passing from local to global, and we shall use them to build
+Riemannian metrics, to integrate, and to embed manifolds in $\R^N$.
+
+You will learn:
+\begin{itemize}
+  \item topological manifolds, charts, smooth atlases and smooth
+        structures;
+  \item examples: open sets, submanifolds, spheres by stereographic
+        projection, products, projective spaces;
+  \item how to build a manifold from charts on a bare set;
+  \item smooth functions and maps, diffeomorphisms;
+  \item bump functions and partitions of unity.
+\end{itemize}
+\prerequisites{\cref{ch:submanifolds}; topological spaces, Hausdorff
+and second countable spaces, compactness (\topo{Chapters~13, 14, 20
+and~21}).}
+\end{chapterintro}
+
+% =====================================================================
+\section{Topological manifolds}
+\label{manifolds:sec:topological}
+% =====================================================================
+
+\begin{definition}[Topological manifold]
+\label{manifolds:def:topological}
+A \emph{topological manifold of dimension $n$} is a topological space
+$M$ such that
+\begin{enumerate}
+  \item $M$ is \emph{Hausdorff}: two distinct points have disjoint
+        neighbourhoods (\topo{Definition~21.1});
+  \item $M$ is \emph{second countable}: its topology has a countable
+        base (\topo{Definition~14.9});
+  \item $M$ is \emph{locally Euclidean of dimension $n$}: every point
+        has an open neighbourhood $U$ with a homeomorphism $\varphi$
+        from $U$ onto an open subset of $\R^n$.
+\end{enumerate}
+The pair $(U,\varphi)$ is a \emph{chart}, and the components
+$x^1,\dots,x^n$ of $\varphi$ are \emph{local coordinates}.
+\end{definition}
+
+The coordinates carry upper indices, $x^i$; this is the convention of
+the subject, and it will make formulas balance in \cref{ch:riemannian}.
+A chart is the inverse of a parametrisation: where the cartographer
+draws a page of the atlas, the chart sends a region of the Earth to the
+page.
+
+Condition (iii) is the heart of the definition. Why the other two?
+Without them strange spaces would be manifolds, on which the familiar
+tools fail.
+
+\begin{example}[The line with two origins]
+\label{manifolds:ex:two-origins}
+Take two copies of $\R$, and glue them along $\R\setminus\{0\}$: the
+quotient of $\R\times\{1,2\}$ by $(x,1)\sim(x,2)$ for $x\neq0$
+(\cref{manifolds:fig:two-origins}). Every point has a neighbourhood
+homeomorphic to an interval, and the space is second countable, but
+the two origins $0_1$ and $0_2$ cannot be separated: every
+neighbourhood of $0_1$ contains a punctured interval around $0$, and so
+does every neighbourhood of $0_2$. In this space a sequence can have
+two limits ($1/k\to0_1$ and $1/k\to0_2$), and a solution of a
+differential equation is not determined by its initial value. The
+Hausdorff condition excludes it.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[very thick,blue!70!black] (-3,0) -- (-0.08,0);
+  \draw[very thick,blue!70!black] (0.08,0) -- (3,0);
+  \fill[blue!70!black] (0,0.35) circle (1.8pt) node[above] {$0_1$};
+  \fill[blue!70!black] (0,-0.35) circle (1.8pt) node[below] {$0_2$};
+  \draw[blue!70!black,dashed] (-0.6,0) -- (0,0.35) -- (0.6,0);
+  \draw[blue!70!black,dashed] (-0.6,0) -- (0,-0.35) -- (0.6,0);
+  \draw[red!70!black,thick] (-0.9,0.12) -- (0.9,0.12);
+  \draw[green!50!black,thick] (-0.9,-0.12) -- (0.9,-0.12);
+  \node[red!70!black] at (1.5,0.35) {\small near $0_1$};
+  \node[green!50!black] at (1.5,-0.38) {\small near $0_2$};
+\end{tikzpicture}
+\caption{The line with two origins (\cref{manifolds:ex:two-origins}).
+Away from $0$ it is the real line; at $0$ there are two points. A
+neighbourhood of $0_1$ (red) and a neighbourhood of $0_2$ (green) both
+contain all points $x\neq0$ close to $0$, so they always meet: the
+space is not Hausdorff.}
+\label{manifolds:fig:two-origins}
+\end{figure}
+
+Second countability excludes spaces that are ``too big'', such as an
+uncountable disjoint union of lines. Its role is less visible but
+essential: it gives the partitions of unity of
+\cref{manifolds:sec:partitions}, hence Riemannian metrics and
+integration. It holds for every subset of $\R^N$ (with the induced
+topology), so submanifolds satisfy it.
+
+% =====================================================================
+\section{Smooth structures}
+\label{manifolds:sec:smooth}
+% =====================================================================
+
+On a topological manifold we know which functions are continuous, but
+not which are differentiable: a function $f$ is smooth ``in a chart''
+if $f\circ\varphi^{-1}$ is smooth, and two charts can disagree. We
+therefore select a family of charts that agree with each other.
+
+\begin{definition}[Smooth compatibility, atlas]
+\label{manifolds:def:atlas}
+Two charts $(U,\varphi)$ and $(V,\psi)$ of a topological manifold $M$
+are \emph{smoothly compatible} if $U\cap V=\emptyset$, or if the
+\emph{transition map}
+\[
+  \psi\circ\varphi^{-1}:\varphi(U\cap V)\to\psi(U\cap V)
+\]
+is a diffeomorphism between these open subsets of $\R^n$. A \emph{smooth
+atlas} is a family of pairwise compatible charts whose domains cover
+$M$. It is \emph{maximal} if it contains every chart compatible with all
+its charts.
+\end{definition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[thick,fill=gray!8] plot[smooth cycle,tension=0.8]
+    coordinates {(-2.6,0.2) (-1.2,1.4) (1.2,1.3) (2.7,0.3)
+      (1.4,-1.1) (-1.3,-1.0)};
+  \node at (-2.3,1.1) {$M$};
+  \draw[red!70!black,thick,fill=red!10,fill opacity=0.6]
+    (-0.55,0.15) ellipse (1.05 and 0.75);
+  \draw[green!50!black,thick,fill=green!10,fill opacity=0.6]
+    (0.55,0.05) ellipse (1.05 and 0.7);
+  \node[red!70!black] at (-1.25,0.25) {$U$};
+  \node[green!50!black] at (1.25,0.05) {$V$};
+  \node at (0,0.12) {\small$U\cap V$};
+  % chart phi
+  \begin{scope}[xshift=-3.3cm,yshift=-3.6cm]
+    \draw[gray] (-1.3,-1) rectangle (1.3,1);
+    \draw[red!70!black,thick,fill=red!10] (0,0) circle (0.85);
+    \fill[blue!20] (0.15,-0.25) -- (0.85,0) arc (0:60:0.85) --
+      cycle;
+    \node[red!70!black] at (-0.5,0.55) {\small$\varphi(U)$};
+    \node at (-1.0,-1.25) {$\R^n$};
+  \end{scope}
+  \begin{scope}[xshift=3.3cm,yshift=-3.6cm]
+    \draw[gray] (-1.3,-1) rectangle (1.3,1);
+    \draw[green!50!black,thick,fill=green!10] (0,0) ellipse (0.95 and
+      0.7);
+    \fill[blue!20] (-0.95,0) arc (180:120:0.95 and 0.7) --
+      (-0.1,0.1) -- cycle;
+    \node[green!50!black] at (0.45,-0.25) {\small$\psi(V)$};
+    \node at (1.0,-1.25) {$\R^n$};
+  \end{scope}
+  \draw[->,thick,red!70!black] (-0.9,-0.75) -- node[left] {$\varphi$}
+    (-2.6,-2.5);
+  \draw[->,thick,green!50!black] (0.9,-0.75) -- node[right] {$\psi$}
+    (2.6,-2.5);
+  \draw[->,thick,blue!70!black] (-1.8,-3.3) to[bend left=12]
+    node[above] {$\psi\circ\varphi^{-1}$} (1.8,-3.3);
+\end{tikzpicture}
+\caption{Two charts $(U,\varphi)$ and $(V,\psi)$ of a manifold $M$. On
+the overlap $U\cap V$ they give two sets of coordinates, related by the
+transition map $\psi\circ\varphi^{-1}$ from the shaded part of
+$\varphi(U)$ to the shaded part of $\psi(V)$, a map between open sets
+of $\R^n$. Compatibility asks that it be a diffeomorphism.}
+\label{manifolds:fig:charts}
+\end{figure}
+
+Compatibility is a condition on maps between open sets of $\R^n$, where
+smoothness has its usual meaning. That is the whole trick: we never
+differentiate on $M$ itself.
+
+\begin{proposition}[Maximal atlases]
+\label{manifolds:prop:maximal}
+Every smooth atlas $\mathcal A$ of $M$ is contained in a unique maximal
+smooth atlas: the set $\bar{\mathcal A}$ of all charts of $M$ that are
+compatible with every chart of $\mathcal A$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: $\bar{\mathcal A}$ contains $\mathcal A$ and covers $M$},
+because the charts of $\mathcal A$ are compatible with each other.
+
+\emph{Step 2: the charts of $\bar{\mathcal A}$ are compatible with each
+other.} This is the only point that needs an argument: two charts
+$(U,\varphi)$, $(V,\psi)$ are each compatible with $\mathcal A$, but we
+must show they are compatible with each other. Let $x\in\varphi(U\cap
+V)$ and $p=\varphi^{-1}(x)$. Choose a chart $(W,\chi)\in\mathcal A$
+with $p\in W$. On the open set $\varphi(U\cap V\cap W)$, which contains
+$x$,
+\[
+  \psi\circ\varphi^{-1}=(\psi\circ\chi^{-1})\circ(\chi\circ\varphi^{-1}),
+\]
+a composite of smooth maps. So $\psi\circ\varphi^{-1}$ is smooth near
+every point of its domain, hence smooth. By symmetry, so is its inverse
+$\varphi\circ\psi^{-1}$.
+
+\emph{Step 3: maximality and uniqueness.} A chart compatible with every
+chart of $\bar{\mathcal A}$ is in particular compatible with
+$\mathcal A$, so it is in $\bar{\mathcal A}$: $\bar{\mathcal A}$ is
+maximal. If $\mathcal B\supset\mathcal A$ is a maximal atlas, its
+charts are compatible with $\mathcal A$, so
+$\mathcal B\subset\bar{\mathcal A}$; and $\bar{\mathcal A}\subset
+\mathcal B$ because each chart of $\bar{\mathcal A}$ is compatible with
+all of $\mathcal B$ (Step~2 applied to the atlas $\mathcal B$) and
+$\mathcal B$ is maximal.
+\end{proof}
+
+\begin{definition}[Smooth manifold]
+\label{manifolds:def:smooth}
+A \emph{smooth structure} on a topological manifold is a maximal smooth
+atlas. A \emph{smooth manifold} is a topological manifold with a smooth
+structure. Its charts are the charts of the maximal atlas; by
+\cref{manifolds:prop:maximal}, the structure is determined by any
+atlas contained in it.
+\end{definition}
+
+In practice one gives a small atlas, often with finitely many charts,
+and lets \cref{manifolds:prop:maximal} complete it. Henceforth
+``manifold'' means smooth manifold, and ``chart'' means a chart of its
+smooth structure.
+
+\begin{example}[First examples]
+\label{manifolds:ex:first}
+\leavevmode
+\begin{enumerate}
+  \item $\R^n$, with the atlas $\{(\R^n,\id)\}$. More generally a
+        finite-dimensional real vector space $E$, with the charts given
+        by the linear isomorphisms $E\to\R^n$ (coordinates in a basis);
+        two such charts differ by an invertible linear map, which is
+        smooth.
+  \item An open subset $O$ of a manifold $M$, with the charts
+        $(U\cap O,\varphi|_{U\cap O})$. For instance the
+        \emph{general linear group} $\GL(n)$, the set of invertible
+        matrices, is open in $\R^{n\times n}$ (it is the set where the
+        continuous function $\det$ is non-zero), hence a manifold of
+        dimension $n^2$.
+  \item A submanifold $M\subset\R^n$ of dimension $k$
+        (\cref{ch:submanifolds}), with the charts $\psi^{-1}:M\cap V\to
+        \Omega$ given by the parametrisations of
+        \cref{submanifolds:thm:four}(d). They are homeomorphisms onto
+        open sets of $\R^k$, and the transition maps are smooth by
+        \cref{submanifolds:prop:transition}. $M$ is Hausdorff and
+        second countable as a subspace of $\R^n$.
+\end{enumerate}
+\end{example}
+
+\begin{example}[Spheres by stereographic projection]
+\label{manifolds:ex:stereographic}
+Let $S^n\subset\R^{n+1}$ be the unit sphere, $N=(0,\dots,0,1)$ the
+north pole and $S=-N$ the south pole. Project from $N$ onto the
+hyperplane $x^{n+1}=0$: the line from $N$ through $p\in S^n\setminus
+\{N\}$ meets it at
+\[
+  \sigma_N(p)=\frac{(p^1,\dots,p^n)}{1-p^{n+1}}
+\]
+(\cref{manifolds:fig:stereographic}). Similarly
+$\sigma_S(p)=(p^1,\dots,p^n)/(1+p^{n+1})$ projects from $S$.
+\begin{enumerate}
+  \item \emph{$\sigma_N$ is a bijection onto $\R^n$}, with inverse
+        \[
+          \sigma_N^{-1}(u)=\frac{(2u,\norm u^2-1)}{\norm u^2+1} .
+        \]
+        Indeed, the point $(2u,\norm u^2-1)/(\norm u^2+1)$ has norm $1$
+        (because $4\norm u^2+(\norm u^2-1)^2=(\norm u^2+1)^2$), and
+        applying $\sigma_N$ to it gives $2u/(\norm u^2+1)$ divided by
+        $1-(\norm u^2-1)/(\norm u^2+1)=2/(\norm u^2+1)$, that is $u$.
+  \item \emph{The transition map.} On $\sigma_N(S^n\setminus\{N,S\})=
+        \R^n\setminus\{0\}$,
+        \[
+          \sigma_S\circ\sigma_N^{-1}(u)=\frac{2u/(\norm u^2+1)}
+          {1+(\norm u^2-1)/(\norm u^2+1)}=\frac u{\norm u^2} ,
+        \]
+        the inversion in the unit sphere: smooth, and its own inverse.
+\end{enumerate}
+So $\{(S^n\setminus\{N\},\sigma_N),(S^n\setminus\{S\},\sigma_S)\}$ is a
+smooth atlas with two charts. It defines the same smooth structure as
+the submanifold structure of \cref{manifolds:ex:first}(iii), because
+$\sigma_N^{-1}$ and $\sigma_S^{-1}$ are parametrisations in the sense
+of \cref{submanifolds:thm:four}(d) (smooth immersions, homeomorphisms
+onto open subsets), hence compatible with all the others by
+\cref{submanifolds:prop:transition}. One chart cannot suffice: $S^n$ is
+compact and $\R^n$ is not, so they are not homeomorphic.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.5]
+  \draw[->,gray] (-2.6,0) -- (2.8,0) node[right] {$\R^n$};
+  \draw[very thick,blue!70!black] (0,0) circle (1);
+  \coordinate (N) at (0,1);
+  \fill (N) circle (1.2pt) node[above] {$N$};
+  \fill (0,-1) circle (1.2pt) node[below] {$S$};
+  % p at angle -30 degrees: (cos, sin) = (0.866, -0.5)
+  \coordinate (p) at ({cos(-30)},{sin(-30)});
+  \coordinate (q) at ({cos(-30)/(1-sin(-30))},0);
+  \draw[red!70!black,thick] (N) -- ($(N)!1.35!(p)$);
+  \fill (p) circle (1.2pt) node[below left] {$p$};
+  \fill[red!70!black] (q) circle (1.2pt);
+  \node[red!70!black,above right] at (q) {$\sigma_N(p)$};
+  % p' at angle 60 degrees, outside the unit disc after projection
+  \coordinate (p2) at ({cos(60)},{sin(60)});
+  \coordinate (q2) at ({cos(60)/(1-sin(60))},0);
+  \draw[green!50!black,thick] (N) -- (q2);
+  \fill (p2) circle (1.2pt) node[above right] {$p'$};
+  \fill[green!50!black] (q2) circle (1.2pt);
+  \node[green!50!black,below] at (q2) {$\sigma_N(p')$};
+\end{tikzpicture}
+\caption{Stereographic projection from the north pole $N$
+(\cref{manifolds:ex:stereographic}): $\sigma_N(p)$ is where the line
+from $N$ through $p$ meets the equatorial plane. The southern
+hemisphere goes inside the unit ball, the northern one outside, and
+$\sigma_N(p)\to\infty$ as $p\to N$: the chart misses exactly one
+point.}
+\label{manifolds:fig:stereographic}
+\end{figure}
+
+\begin{example}[Different structures, same manifold]
+\label{manifolds:ex:cube}
+On $\R$, the chart $\psi(x)=x^3$ is a homeomorphism, so $\{(\R,\psi)\}$
+is an atlas. It is not compatible with $\{(\R,\id)\}$, because
+$\id\circ\psi^{-1}(y)=y^{1/3}$ is not differentiable at $0$. So $\R$
+carries two different smooth structures. They are nevertheless
+diffeomorphic (\cref{manifolds:exr:cube}): the identity is not a
+diffeomorphism between them, but $\psi$ is. On $\R^n$ for $n\ne4$, and
+on $S^n$ for $n\le3$, all smooth structures are diffeomorphic; but
+Milnor showed in 1956 that $S^7$ carries smooth structures not
+diffeomorphic to the standard one (\emph{exotic spheres}), and $\R^4$
+carries uncountably many. We quote these facts; they play no role in
+what follows.
+\end{example}
+
+% =====================================================================
+\section{Building a manifold from charts}
+\label{manifolds:sec:chart-lemma}
+% =====================================================================
+
+Often one starts with a bare set, without a topology: the set of lines
+through the origin, or of $k$-dimensional subspaces of $\R^n$. If we
+can describe it by charts with smooth transitions, the charts
+themselves define a topology, and the set becomes a manifold. The next
+result says when this works.
+
+\begin{theorem}[Manifolds from charts]
+\label{manifolds:thm:chart-lemma}
+Let $M$ be a set, and $(U_\alpha,\varphi_\alpha)_{\alpha\in A}$ a family
+of subsets $U_\alpha\subset M$ with injective maps
+$\varphi_\alpha:U_\alpha\to\R^n$, such that
+\begin{enumerate}
+  \item each $\varphi_\alpha(U_\alpha)$ is open in $\R^n$, and each
+        $\varphi_\alpha(U_\alpha\cap U_\beta)$ is open;
+  \item each transition map $\varphi_\beta\circ\varphi_\alpha^{-1}:
+        \varphi_\alpha(U_\alpha\cap U_\beta)\to\varphi_\beta(U_\alpha\cap
+        U_\beta)$ is smooth;
+  \item countably many of the $U_\alpha$ cover $M$;
+  \item for distinct $p,q\in M$, either some $U_\alpha$ contains both,
+        or there are disjoint $U_\alpha\ni p$ and $U_\beta\ni q$.
+\end{enumerate}
+Then $M$ has a unique topology and smooth structure for which the
+$(U_\alpha,\varphi_\alpha)$ are charts.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the topology.} Declare $W\subset M$ open if
+$\varphi_\alpha(W\cap U_\alpha)$ is open in $\R^n$ for every $\alpha$.
+The empty set and $M$ are open (by (i)), and unions and finite
+intersections of open sets are open, because $\varphi_\alpha$ is
+injective, so it commutes with unions and intersections. This is the
+only topology that can work: if the $\varphi_\alpha$ are to be
+homeomorphisms onto open sets, an open $W$ must have
+$\varphi_\alpha(W\cap U_\alpha)$ open, and conversely such a $W$ is the
+union of the $W\cap U_\alpha$, each open.
+
+\emph{Step 2: each $U_\alpha$ is open and $\varphi_\alpha$ is a
+homeomorphism onto $\varphi_\alpha(U_\alpha)$.} For each $\beta$,
+$\varphi_\beta(U_\alpha\cap U_\beta)$ is open by (i), so $U_\alpha$ is
+open. Let $O\subset\varphi_\alpha(U_\alpha)$ be open in $\R^n$ and
+$W=\varphi_\alpha^{-1}(O)$. Then
+\[
+  \varphi_\beta(W\cap U_\beta)
+  =(\varphi_\beta\circ\varphi_\alpha^{-1})\bigl(O\cap
+   \varphi_\alpha(U_\alpha\cap U_\beta)\bigr)
+  =(\varphi_\alpha\circ\varphi_\beta^{-1})^{-1}\bigl(O\cap
+   \varphi_\alpha(U_\alpha\cap U_\beta)\bigr),
+\]
+the preimage of an open set under the continuous map
+$\varphi_\alpha\circ\varphi_\beta^{-1}$ defined on the open set
+$\varphi_\beta(U_\alpha\cap U_\beta)$; so it is open, and $W$ is open.
+Hence $\varphi_\alpha$ is continuous on $U_\alpha$ when $U_\alpha$ has
+the subspace topology (open sets of $\R^n$ pull back to open sets). It
+is open: an open subset of $U_\alpha$ is $W\cap U_\alpha$ with $W$ open,
+and its image is open by definition of the topology. A continuous open
+bijection is a homeomorphism.
+
+\emph{Step 3: Hausdorff.} Let $p\neq q$. If they lie in one $U_\alpha$,
+take disjoint open balls around $\varphi_\alpha(p)$ and
+$\varphi_\alpha(q)$ in $\varphi_\alpha(U_\alpha)$; their preimages are
+disjoint open sets (Step~2). Otherwise (iv) gives disjoint open sets
+$U_\alpha\ni p$, $U_\beta\ni q$.
+
+\emph{Step 4: second countable.} Each $\varphi_\alpha(U_\alpha)$ has a
+countable base (the balls with rational centres and radii contained in
+it), whose preimages form a countable base of $U_\alpha$. The union of
+these bases over the countably many $U_\alpha$ of (iii) is a countable
+base of $M$.
+
+\emph{Step 5: the smooth structure.} By (ii) the charts are pairwise
+compatible (each transition is smooth, and its inverse is another
+transition). They form a smooth atlas, contained in a unique maximal
+one (\cref{manifolds:prop:maximal}).
+\end{proof}
+
+\begin{example}[Real projective space]
+\label{manifolds:ex:projective}
+Let $\RP^n$ be the set of lines through $0$ in $\R^{n+1}$. Write
+$[x]=[x^0:\dots:x^n]$ for the line spanned by $x\neq0$; so
+$[x]=[\lambda x]$ for $\lambda\neq0$ (\emph{homogeneous coordinates}).
+For $i=0,\dots,n$, let $U_i=\{[x]:x^i\neq0\}$ and
+\[
+  \varphi_i([x])=\Bigl(\frac{x^0}{x^i},\dots,\widehat{\frac{x^i}{x^i}},
+  \dots,\frac{x^n}{x^i}\Bigr)\in\R^n ,
+\]
+where the hat means that this entry is omitted. It does not depend on
+the representative $x$ of the line. Geometrically, $\varphi_i$ records
+where the line meets the affine hyperplane $x^i=1$.
+\begin{enumerate}
+  \item $\varphi_i$ is a bijection from $U_i$ onto $\R^n$: its inverse
+        sends $u$ to the line through the point with $x^i=1$ and the
+        other coordinates given by $u$.
+  \item For $i<j$, say $i=0$, $j=1$ (the other cases differ only by
+        notation): $\varphi_0(U_0\cap U_1)=\{u:u^1\neq0\}$, open, and
+        \[
+          \varphi_1\circ\varphi_0^{-1}(u^1,\dots,u^n)
+          =\Bigl(\frac1{u^1},\frac{u^2}{u^1},\dots,\frac{u^n}{u^1}\Bigr),
+        \]
+        smooth on $\{u^1\neq0\}$.
+  \item The $n+1$ sets $U_i$ cover $\RP^n$, since a non-zero $x$ has a
+        non-zero coordinate.
+  \item Condition (iv) of the theorem needs more charts. The lines
+        $[1:0:\dots:0]$ and $[0:1:0:\dots:0]$ lie in no common $U_i$,
+        and the sets $U_i$ are never disjoint. The remedy is to use the
+        charts defined in the same way from an arbitrary basis of
+        $\R^{n+1}$ instead of the standard one
+        (\cref{manifolds:exr:projective}). Two distinct lines $[x]$,
+        $[y]$ lie in a common chart domain of this larger family:
+        choose a linear form $\ell$ with $\ell(x)\neq0$ and
+        $\ell(y)\neq0$ (possible, since the forms vanishing on $x$ and
+        the forms vanishing on $y$ are two hyperplanes of the dual
+        space, and two hyperplanes do not cover a vector space), and a
+        basis whose first dual vector is $\ell$.
+\end{enumerate}
+By \cref{manifolds:thm:chart-lemma} applied to the larger family,
+$\RP^n$ is a manifold of dimension $n$, and the charts $\varphi_i$
+belong to its smooth structure. In \cref{ch:quotients} we shall see that this
+topology is the
+quotient topology of $(\R^{n+1}\setminus\{0\})/\R^*$, and that $\RP^n$
+is compact.
+\end{example}
+
+\begin{example}[Products]
+\label{manifolds:ex:products}
+If $M$ and $N$ are manifolds of dimensions $m$ and $n$, then $M\times N$
+is a manifold of dimension $m+n$, with the charts
+$(U\times V,\varphi\times\psi)$: the transition maps are products of
+transition maps, hence smooth, and the product topology is Hausdorff
+and second countable. The \emph{torus} $T^n=S^1\times\dots\times S^1$
+is an example.
+\end{example}
+
+% =====================================================================
+\section{Smooth maps}
+\label{manifolds:sec:maps}
+% =====================================================================
+
+\begin{definition}[Smooth map]
+\label{manifolds:def:smooth-map}
+Let $M$ and $N$ be manifolds. A map $F:M\to N$ is \emph{smooth} if for
+every $p\in M$ there are charts $(U,\varphi)$ around $p$ and
+$(V,\psi)$ around $F(p)$ with $F(U)\subset V$ such that the \emph{local
+representative}
+\[
+  \hat F=\psi\circ F\circ\varphi^{-1}:\varphi(U)\to\psi(V)
+\]
+is smooth. The set of smooth functions $M\to\R$ is written $\Cinf M$.
+A \emph{diffeomorphism} is a smooth bijection with smooth inverse.
+\end{definition}
+
+\begin{proposition}[Independence of the charts]
+\label{manifolds:prop:smooth-map}
+If $F$ is smooth, it is continuous, and its local representative is
+smooth in \emph{every} pair of charts $(U',\varphi')$, $(V',\psi')$ with
+$F(U')\subset V'$. Composites of smooth maps are smooth.
+\end{proposition}
+
+\begin{proof}
+\emph{Continuity.} Near $p$, $F=\psi^{-1}\circ\hat F\circ\varphi$ is a
+composite of continuous maps.
+
+\emph{Other charts.} Near $\varphi'(p)$,
+\[
+  \psi'\circ F\circ\varphi'^{-1}=(\psi'\circ\psi^{-1})\circ\hat F
+  \circ(\varphi\circ\varphi'^{-1}) ,
+\]
+a composite of a transition map, a smooth map and a transition map,
+defined on an open neighbourhood of $\varphi'(p)$ (here we use
+continuity of $F$ to know that $F^{-1}(V\cap V')$ is open). Since
+smoothness is local, the representative is smooth everywhere.
+
+\emph{Composites.} If $F:M\to N$ and $G:N\to P$ are smooth, then in
+charts around $p$, $F(p)$ and $G(F(p))$, chosen so that the images fit
+(again by continuity), the representative of $G\circ F$ is the composite
+of the representatives.
+\end{proof}
+
+\begin{intuition}
+This is exactly the reason for asking the transition maps to be
+smooth: smoothness read in one chart is then smoothness read in any
+chart. A notion that survives the change of charts is a notion
+\emph{on the manifold}. The same pattern will recur for every
+definition of the book: define in a chart, check invariance under
+changes of charts.
+\end{intuition}
+
+\begin{example}[Smooth maps]
+\label{manifolds:ex:maps}
+\leavevmode
+\begin{enumerate}
+  \item A chart $\varphi:U\to\varphi(U)$ is a diffeomorphism (its
+        representative in the charts $\varphi$ and $\id$ is the
+        identity). So the charts are exactly the diffeomorphisms from
+        open subsets of $M$ onto open subsets of $\R^n$.
+  \item If $M\subset\R^N$ is a submanifold, the restriction of a smooth
+        function on an open set of $\R^N$ is smooth on $M$; conversely
+        a smooth function on $M$ has smooth local extensions
+        (\cref{submanifolds:prop:smooth-param}). The two notions of
+        smoothness of \cref{ch:submanifolds} and of this chapter agree.
+  \item The projection $\pi:\R^{n+1}\setminus\{0\}\to\RP^n$,
+        $x\mapsto[x]$, is smooth: in the chart $\varphi_i$ its
+        representative is $x\mapsto(x^j/x^i)_{j\neq i}$ on the open set
+        $\{x^i\neq0\}$.
+\end{enumerate}
+\end{example}
+
+% =====================================================================
+\section{Bump functions and partitions of unity}
+\label{manifolds:sec:partitions}
+% =====================================================================
+
+On a manifold there is no global coordinate system, so we often build
+objects in charts and glue them together. Gluing needs functions that
+are equal to $1$ on one region, $0$ on another, and smooth in between.
+Analytic functions cannot do this (an analytic function that vanishes
+on an open set of a connected domain vanishes everywhere); smooth
+functions can.
+
+\begin{lemma}[A smooth function that starts flat]
+\label{manifolds:lem:flat}
+The function $h(t)=e^{-1/t}$ for $t>0$, $h(t)=0$ for $t\le0$, is smooth
+on $\R$.
+\end{lemma}
+
+\begin{proof}
+On $t>0$ and $t<0$ it is clearly smooth; the question is at $0$.
+
+\emph{Step 1: the form of the derivatives.} By induction, for $t>0$,
+$h^{(k)}(t)=P_k(1/t)e^{-1/t}$ for a polynomial $P_k$: true for $k=0$
+with $P_0=1$, and differentiating $P_k(1/t)e^{-1/t}$ gives
+$(-P_k'(1/t)/t^2+P_k(1/t)/t^2)e^{-1/t}$, of the same form.
+
+\emph{Step 2: they tend to $0$.} For every $m$, $s^me^{-s}\to0$ as
+$s\to+\infty$, so with $s=1/t$, $t^{-m}e^{-1/t}\to0$ as $t\to0^+$.
+Hence $h^{(k)}(t)\to0$ as $t\to0^+$.
+
+\emph{Step 3: the derivatives at $0$ exist and vanish.} By induction:
+if $h^{(k)}$ exists on $\R$ with $h^{(k)}(0)=0$, then
+$(h^{(k)}(t)-0)/t$ is $0$ for $t<0$ and $t^{-1}P_k(1/t)e^{-1/t}\to0$
+for $t\to0^+$ (Step~2 with the polynomial $sP_k(s)$). So
+$h^{(k+1)}(0)=0$, and $h^{(k+1)}$ is continuous at $0$ by Step~2.
+\end{proof}
+
+\begin{lemma}[Bump functions]
+\label{manifolds:lem:bump}
+For $0<r<R$ there is a smooth function $H:\R^n\to[0,1]$ with $H=1$ on
+the closed ball $\bar B(0,r)$, $H>0$ exactly on the open ball $B(0,R)$.
+\end{lemma}
+
+\begin{proof}
+Let $g(t)=h(R-t)/(h(R-t)+h(t-r))$. The denominator never vanishes
+(for $t<R$ the first term is positive, for $t>r$ the second), so $g$ is
+smooth, $g=1$ for $t\le r$, $0<g\le1$ for $t<R$ and $g=0$ for $t\ge R$.
+Let $H(x)=g(\norm x)$. It is smooth away from $0$ (where $\norm x$ is
+smooth) and equal to $1$ on the ball $B(0,r)$, hence smooth there too.
+\end{proof}
+
+\begin{definition}[Support, partition of unity]
+\label{manifolds:def:partition}
+The \emph{support} $\supp f$ of a function $f:M\to\R$ is the closure of
+$\{f\neq0\}$. A family of subsets of $M$ is \emph{locally finite} if
+every point has a neighbourhood meeting only finitely many of them. A
+\emph{smooth partition of unity subordinate to} an open cover
+$(U_\alpha)_{\alpha\in A}$ of $M$ is a family $(\psi_\alpha)_{\alpha\in
+A}$ of smooth functions $\psi_\alpha:M\to[0,1]$ such that
+\begin{enumerate}
+  \item $\supp\psi_\alpha\subset U_\alpha$ for every $\alpha$;
+  \item the family $(\supp\psi_\alpha)$ is locally finite;
+  \item $\sum_\alpha\psi_\alpha=1$ on $M$.
+\end{enumerate}
+\end{definition}
+
+By (ii), near each point only finitely many $\psi_\alpha$ are non-zero,
+so the sum in (iii) is a finite sum near each point, and smooth.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[name=top,width=12cm,height=3.8cm,axis lines=left,
+      xmin=0,xmax=6,ymin=0,ymax=1.15,ytick={0,1},xtick={0,1,...,6},
+      xticklabels={},ylabel={$f_i$}]
+    \addplot[thick,red!70!black] table[x=x,y=f1]
+      {figures/manifolds-partition.dat};
+    \addplot[thick,green!50!black] table[x=x,y=f2]
+      {figures/manifolds-partition.dat};
+    \addplot[thick,blue!70!black] table[x=x,y=f3]
+      {figures/manifolds-partition.dat};
+    \addplot[thick,violet] table[x=x,y=f4]
+      {figures/manifolds-partition.dat};
+  \end{axis}
+  \begin{axis}[at={($(top.south)+(0,-0.4cm)$)},anchor=north,width=12cm,
+      height=4.2cm,axis lines=left,xmin=0,xmax=6,ymin=0,ymax=1.15,
+      ytick={0,1},xtick={0,1,...,6},ylabel={$\psi_i$}]
+    \addplot[thick,red!70!black] table[x=x,y=p1]
+      {figures/manifolds-partition.dat};
+    \addplot[thick,green!50!black] table[x=x,y=p2]
+      {figures/manifolds-partition.dat};
+    \addplot[thick,blue!70!black] table[x=x,y=p3]
+      {figures/manifolds-partition.dat};
+    \addplot[thick,violet] table[x=x,y=p4]
+      {figures/manifolds-partition.dat};
+    \addplot[thick,dashed,black] table[x=x,y=sum]
+      {figures/manifolds-partition.dat};
+  \end{axis}
+\end{tikzpicture}
+\caption{A partition of unity on $[0,6]$ subordinate to the cover by
+$\left]-1,2\right[$, $\left]1,4\right[$, $\left]3,6\right[$,
+$\left]5,7\right[$. Top: smooth bumps $f_i$, positive exactly on the
+$i$-th interval (built from \cref{manifolds:lem:flat}). Bottom: the
+normalised functions $\psi_i=f_i/\sum_jf_j$; they are smooth, each
+vanishes outside its interval, and their sum (dashed) is $1$
+everywhere. This is Step~4 of the proof of
+\cref{manifolds:thm:partition} (computed by
+\texttt{tools/manifolds\_data.py}).}
+\label{manifolds:fig:partition}
+\end{figure}
+
+\begin{theorem}[Existence of partitions of unity]
+\label{manifolds:thm:partition}
+For every open cover of a manifold $M$ there is a smooth partition of
+unity subordinate to it.
+\end{theorem}
+
+\begin{proof}
+The idea is in \cref{manifolds:fig:partition}: put a bump inside each
+set of the cover and divide by the sum. Two difficulties: there may be
+uncountably many sets, and an infinite sum of bumps need not be smooth,
+or even finite. Second countability lets us choose countably many bumps
+whose supports are locally finite.
+
+\emph{Step 1: coordinate balls.} Call \emph{regular ball} a set
+$B=\varphi^{-1}(B(x,r))$, where $(U,\varphi)$ is a chart and the closed
+ball $\bar B(x,R)\subset\varphi(U)$ for some $R>r$. Its closure in $M$
+is compact: $K=\varphi^{-1}(\bar B(x,r))$ is compact (continuous image
+of a compact set), hence closed in the Hausdorff space $M$
+(\topo{Proposition~20.5}); so $\bar B\subset K$ is compact, as a closed
+subset of a compact set (\topo{Proposition~20.4}). Every open set $W$
+of $M$ is a union of regular balls contained in $W$.
+
+\emph{Step 2: an exhaustion by compact sets.} Since $M$ is second
+countable, every open cover of $M$ has a countable subcover
+(\topo{Proposition~14.10}); so $M$ is the union of countably many
+regular balls $B_1,B_2,\dots$. Let $K_1=\bar B_1$. If $K_j$ is a
+compact set, it is covered by finitely many $B_i$; let $m_j$ be the
+smallest $m\ge j+1$ with $K_j\subset B_1\cup\dots\cup B_m$, and
+$K_{j+1}=\bar B_1\cup\dots\cup\bar B_{m_j}$. Then each $K_j$ is compact,
+$K_j\subset\operatorname{int}K_{j+1}$, and $\bigcup_jK_j=M$ (because
+$B_j\subset K_j$). Put $K_0=K_{-1}=\emptyset$.
+
+\emph{Step 3: countably many bumps, locally finite.} Let
+$(U_\alpha)$ be the open cover. For each $j\ge1$, the set
+$K_j\setminus\operatorname{int}K_{j-1}$ is compact (closed in $K_j$),
+and contained in the open set $O_j=\operatorname{int}K_{j+1}\setminus
+K_{j-2}$. Each of its points $p$ lies in some $U_{\alpha(p)}$ and in a
+regular ball $B_p=\varphi^{-1}(B(x,r))\subset U_{\alpha(p)}\cap O_j$
+(Step~1); by \cref{manifolds:lem:bump} (translated to the centre $x$)
+there is a smooth $f_p$ on $M$, equal to $H\circ\varphi$ on the chart
+domain and to $0$ elsewhere, which is $>0$ on a neighbourhood of $p$
+and has support in $\varphi^{-1}(\bar B(x,R))\subset U_{\alpha(p)}\cap
+O_j$. (It is smooth on $M$ because it is smooth on the chart domain and
+vanishes on the open complement of its compact support.) By
+compactness, finitely many of these neighbourhoods cover
+$K_j\setminus\operatorname{int}K_{j-1}$. Collect the corresponding
+finitely many bumps for each $j$: a countable family $(f_k)$.
+
+\emph{Local finiteness.} A point of $\operatorname{int}K_j$ has the
+neighbourhood $\operatorname{int}K_j$, which misses $O_i$ for $i\ge
+j+2$ (since $O_i$ avoids $K_{i-2}\supset K_j$). So it meets only the
+supports of the bumps of stages $i\le j+1$: finitely many.
+
+\emph{Step 4: normalise.} Let $f=\sum_kf_k$: near each point a finite
+sum of smooth functions, so smooth. It is positive everywhere, because
+every point lies in some $K_j\setminus\operatorname{int}K_{j-1}$, where
+one of the stage-$j$ bumps is positive. So $g_k=f_k/f$ is smooth,
+$\sum_kg_k=1$, and $\supp g_k=\supp f_k\subset U_{\alpha(k)}$.
+
+\emph{Step 5: one function per open set.} For each $\alpha$ let
+$\psi_\alpha=\sum_{k:\alpha(k)=\alpha}g_k$ (zero if no $k$ is assigned
+to $\alpha$). By local finiteness it is smooth, its support is the union
+of the supports of its terms (a locally finite union of closed sets is
+closed), contained in $U_\alpha$, the supports are locally finite, and
+$\sum_\alpha\psi_\alpha=\sum_kg_k=1$.
+\end{proof}
+
+\begin{corollary}[Smooth Urysohn functions and extensions]
+\label{manifolds:cor:urysohn}
+Let $A\subset M$ be closed and $U\supset A$ open. There is a smooth
+$\psi:M\to[0,1]$ with $\psi=1$ on $A$ and $\supp\psi\subset U$. If
+$f$ is a smooth function on $U$, the function equal to $\psi f$ on $U$
+and to $0$ outside $U$ is smooth on $M$ and equals $f$ on $A$.
+\end{corollary}
+
+\begin{proof}
+Take a partition of unity $(\psi_0,\psi_1)$ subordinate to the cover
+$\{U,M\setminus A\}$ and $\psi=\psi_0$: on $A$, $\psi_1=0$ because
+$\supp\psi_1\subset M\setminus A$, so $\psi_0=1$. For the extension,
+$\psi f$ is smooth on $U$ and vanishes on $U\setminus\supp\psi$, so the
+extended function is smooth on the open sets $U$ and
+$M\setminus\supp\psi$, which cover $M$.
+\end{proof}
+
+\begin{intuition}
+A partition of unity is a way to take a weighted average of local
+choices. If in each chart we can choose something (an inner product, a
+vector field, a function) and the possible choices form a convex set,
+then $\sum_\alpha\psi_\alpha\cdot(\text{choice in }U_\alpha)$ is a global
+choice. This is how we shall prove that every manifold has a Riemannian
+metric (\cref{ch:riemannian}): an average of inner products is an inner
+product.
+\end{intuition}
+
+We end with a fact we shall not prove, which closes the circle with
+\cref{ch:submanifolds}.
+
+\begin{theorem}[Whitney's embedding theorem]
+\label{manifolds:thm:whitney}
+Every manifold of dimension $n$ is diffeomorphic to a closed
+submanifold of $\R^{2n}$.
+\end{theorem}
+
+A weaker version, for compact manifolds and with $\R^N$ for some large
+$N$, has a short proof with bump functions, which we give in
+\cref{tangent:thm:whitney-compact}; Lafontaine, Section~3.2, also
+proves the compact case. The general theorem, with $\R^{2n+1}$ instead
+of $\R^{2n}$, is proved in Lee's \emph{Introduction to Smooth
+Manifolds} (Chapter~6); the sharp version in $\R^{2n}$ is due to
+Whitney (1944).
+
+\begin{mlthread}[The manifold hypothesis]
+The \emph{manifold hypothesis} of machine learning says that natural
+high-dimensional data (images, sounds) concentrate near a submanifold
+of low dimension of the data space: the images of a face, as the
+lighting and the pose vary, form a family with a handful of parameters.
+Methods of \emph{manifold learning} (Isomap, locally linear embedding,
+diffusion maps, the latent spaces of autoencoders) try to recover
+charts of this manifold from samples. They are local by nature: each
+builds coordinates on small neighbourhoods and glues them, which is the
+picture of an atlas, and the gluing step often uses weights summing to
+one, like a partition of unity.
+\end{mlthread}
+
+\begin{sources}
+\textbf{Tu.} \S5 (manifolds, the line with two origins), \S6 (smooth
+maps), \S13 (bump functions, partitions of unity); Appendix~C (general
+existence of partitions of unity). \textbf{Gross--Meinrenken.}
+Chapter~2 (atlases, examples including projective spaces), Chapter~3
+(smooth maps), Appendix~C. \textbf{Lafontaine.} Sections~2.2--2.5 and
+3.2 (bump functions, embedding compact manifolds). \textbf{Gorodski.}
+Sections~1.2 and~1.5. \textbf{Spivak.} Volume~1, Chapters~1--2.
+\textbf{Sasane}, \emph{A Mathematical Introduction to General
+Relativity}, Chapter~1, gives a careful elementary account of charts
+and atlases. \emph{Advanced Calculus for ML}, Chapter~13, introduces
+charts and atlases more briefly.
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A topological manifold is a Hausdorff, second countable space
+        locally homeomorphic to $\R^n$. Hausdorff excludes the line with
+        two origins; second countability gives partitions of unity.
+  \item A smooth structure is a maximal atlas of charts with smooth
+        transition maps; any atlas determines one.
+  \item Examples: open sets of manifolds ($\GL(n)$), submanifolds,
+        spheres with two stereographic charts, products, projective
+        spaces built from charts on a bare set.
+  \item Smooth maps are those whose local representatives are smooth;
+        this does not depend on the charts.
+  \item Bump functions exist, and every open cover has a smooth
+        partition of unity subordinate to it.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+
+\begin{exercise}[Two structures on the line]
+\label{manifolds:exr:cube}
+Let $\R_\psi$ denote $\R$ with the smooth structure of the chart
+$\psi(x)=x^3$ (\cref{manifolds:ex:cube}). Show that
+$\psi:\R_\psi\to\R$ is a diffeomorphism onto $\R$ with its standard
+structure, but that $\id:\R_\psi\to\R$ is not.
+\end{exercise}
+
+\begin{exercise}[Charts of projective space]
+\label{manifolds:exr:projective}
+Let $(e_0,\dots,e_n)$ be a basis of $\R^{n+1}$, with dual basis
+$(e^0,\dots,e^n)$. Let $U_e=\{[x]:e^0(x)\neq0\}$ and
+$\varphi_e([x])=(e^1(x)/e^0(x),\dots,e^n(x)/e^0(x))$. For the standard
+basis this is the chart $\varphi_0$ of \cref{manifolds:ex:projective}.
+\begin{enumerate}
+  \item Show that these charts, for all bases, satisfy (i)--(iv) of
+        \cref{manifolds:thm:chart-lemma} (countably many are enough for
+        (iii)).
+  \item Show that they are compatible with the charts $\varphi_i$ of
+        \cref{manifolds:ex:projective}, so that they define the same
+        smooth structure.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[The real projective line]
+\label{manifolds:exr:rp1}
+Show that $\RP^1$ is diffeomorphic to the circle $S^1$.
+\hint{Send the line spanned by $(\cos\theta,\sin\theta)$ to
+$(\cos2\theta,\sin2\theta)$.}
+\end{exercise}
+
+\begin{exercise}[Graphs]
+\label{manifolds:exr:graph}
+Let $F:M\to N$ be smooth. Show that its graph
+$\{(p,F(p)):p\in M\}$ is a manifold of the same dimension as $M$, with
+a single family of charts coming from those of $M$, and that the map
+$p\mapsto(p,F(p))$ is a diffeomorphism from $M$ onto it.
+\end{exercise}
+
+\begin{exercise}[Connected manifolds are path connected]
+\label{manifolds:exr:path}
+Show that a connected manifold is path connected, and even that any two
+of its points can be joined by a smooth curve.
+\hint{The set of points that can be joined to a given point is open and
+closed.}
+\end{exercise}
+
+\begin{exercise}[Locally finite families]
+\label{manifolds:exr:locally-finite}
+Show that a locally finite family of supports on a compact manifold is
+finite (up to empty supports), and give an example of a partition of
+unity on $\R$ with infinitely many non-zero functions.
+\end{exercise}
+
+\begin{exercise}[A smooth function with prescribed zero set]
+\label{manifolds:exr:zero-set}
+Show that for every closed set $A\subset\R^n$ there is a smooth function
+$f:\R^n\to[0,\infty[$ with $A=f^{-1}(0)$.
+\hint{Write the complement of $A$ as a countable union of open balls
+$B(x_k,r_k)$ and use bumps $b_k>0$ exactly on $B(x_k,r_k)$, with
+coefficients making $\sum_kc_kb_k$ converge with all its derivatives.}
+\end{exercise}

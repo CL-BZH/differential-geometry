@@ -1,1 +1,149 @@
-% Solutions to the exercises of the chapter Smooth Manifolds (not written yet)
+% Solutions to the exercises of Chapter 4: Smooth Manifolds
+\solchapter{ch:manifolds}{Smooth Manifolds}
+
+% ---------------------------------------------------------------------
+\solution{manifolds:exr:cube}
+Use the single charts $\psi$ of $\R_\psi$ and $\id$ of $\R$. The local
+representative of $\psi:\R_\psi\to\R$ is $\id\circ\psi\circ\psi^{-1}
+=\id$, smooth; that of its inverse $\psi^{-1}:\R\to\R_\psi$ is
+$\psi\circ\psi^{-1}\circ\id=\id$, smooth. So $\psi$ is a
+diffeomorphism. The representative of $\id:\R_\psi\to\R$ is
+$\id\circ\id\circ\psi^{-1}(y)=y^{1/3}$, which is not differentiable at
+$0$; by \cref{manifolds:prop:smooth-map} (representatives in any pair
+of charts are smooth if the map is), $\id$ is not smooth. The two
+structures are different but diffeomorphic: what matters is not the
+atlas, but the atlas up to diffeomorphism.
+
+% ---------------------------------------------------------------------
+\solution{manifolds:exr:projective}
+\begin{enumerate}
+  \item For a basis $e$, write $x(u)=e_0+\sum_{i\ge1}u^ie_i$ for
+        $u\in\R^n$. Then $\varphi_e$ is a bijection from $U_e$ onto
+        $\R^n$ with inverse $u\mapsto[x(u)]$: a line with $e^0\neq0$
+        meets the affine hyperplane $\{e^0=1\}$ in exactly one point,
+        $x(u)$. For another basis $f$,
+        $\varphi_e(U_e\cap U_f)=\{u:f^0(x(u))\neq0\}$, the complement
+        of the zero set of an affine function of $u$, which is open.
+        On it,
+        \[
+          \varphi_f\circ\varphi_e^{-1}(u)=\Bigl(\frac{f^1(x(u))}
+          {f^0(x(u))},\dots,\frac{f^n(x(u))}{f^0(x(u))}\Bigr),
+        \]
+        quotients of affine functions with non-vanishing denominator:
+        smooth. This gives (i) and (ii). For (iii), the $n+1$ charts
+        $\varphi_i$, which are among the $\varphi_e$ (take the basis
+        $(e_i,e_0,\dots,\widehat{e_i},\dots,e_n)$), cover $\RP^n$.
+        Condition (iv) was checked in \cref{manifolds:ex:projective}.
+  \item Each $\varphi_i$ is one of the $\varphi_e$, so it is compatible
+        with all of them by (ii).
+\end{enumerate}
+
+% ---------------------------------------------------------------------
+\solution{manifolds:exr:rp1}
+\emph{The map.} A line in $\R^2$ is spanned by $(\cos\theta,\sin\theta)$
+for an angle $\theta$ determined modulo $\pi$; then $2\theta$ is
+determined modulo $2\pi$, and $F([\cos\theta:\sin\theta])
+=(\cos2\theta,\sin2\theta)$ is a well-defined bijection
+$\RP^1\to S^1$.
+
+\emph{Smoothness of $F$.} In the chart $\varphi_0$, the line
+$[1:t]$ is spanned by $(\cos\theta,\sin\theta)$ with $\theta=\arctan
+t$, and the double-angle formulas give
+\[
+  F\circ\varphi_0^{-1}(t)=\Bigl(\frac{1-t^2}{1+t^2},\frac{2t}{1+t^2}
+  \Bigr),
+\]
+smooth into $\R^2$, hence into the submanifold $S^1$
+(\cref{manifolds:ex:maps}(ii)). In the chart $\varphi_1$, $[s:1]$ gives
+$((s^2-1)/(s^2+1),2s/(s^2+1))$, also smooth.
+
+\emph{Smoothness of the inverse.} The half-angle formula
+$(1+\cos2\theta,\sin2\theta)=2\cos\theta(\cos\theta,\sin\theta)$ shows
+$F^{-1}(a,b)=[1+a:b]$ when $(a,b)\neq(-1,0)$; in the chart $\varphi_0$
+this is $b/(1+a)$, the restriction to $S^1$ of a smooth function on the
+open set $\{a>-1\}$ of $\R^2$. Likewise $F^{-1}(a,b)=[b:1-a]$ when
+$(a,b)\neq(1,0)$, which reads $b/(1-a)$ in the chart $\varphi_1$. By
+\cref{manifolds:ex:maps}(ii), $F^{-1}$ is smooth.
+
+% ---------------------------------------------------------------------
+\solution{manifolds:exr:graph}
+Let $\Gamma\subset M\times N$ be the graph, with the subspace topology,
+and $G(p)=(p,F(p))$. Then $G:M\to\Gamma$ is a continuous bijection
+whose inverse is the restriction of the projection onto $M$, also
+continuous: a homeomorphism. $\Gamma$ is Hausdorff and second countable
+as a subspace of $M\times N$. For each chart $(U,\varphi)$ of $M$, the
+pair $(G(U),\varphi\circ G^{-1})$ is a chart of $\Gamma$, and the
+transition maps between two of them are $\varphi'\circ G^{-1}\circ
+G\circ\varphi^{-1}=\varphi'\circ\varphi^{-1}$, those of $M$. So these
+charts form a smooth atlas, and $\dim\Gamma=\dim M$. In the charts
+$\varphi$ of $M$ and $\varphi\circ G^{-1}$ of $\Gamma$, the
+representatives of $G$ and $G^{-1}$ are the identity: $G$ is a
+diffeomorphism. (We shall see in \cref{ch:tangent} that $\Gamma$ is
+moreover an embedded submanifold of $M\times N$.)
+
+% ---------------------------------------------------------------------
+\solution{manifolds:exr:path}
+\emph{Step 1: a smooth step.} Let $s(t)=h(t)/(h(t)+h(1-t))$ with $h$
+from \cref{manifolds:lem:flat}. It is smooth on $\R$, $s=0$ for $t\le0$,
+$s=1$ for $t\ge1$, and all its derivatives vanish at $0$ and $1$.
+
+\emph{Step 2: flat-ended curves concatenate.} Call a smooth curve
+$c:\R\to M$ \emph{flat-ended} from $p$ to $q$ if $c(t)=p$ for $t\le0$
+and $c(t)=q$ for $t\ge1$. If $c_1$ goes from $p$ to $q$ and $c_2$ from
+$q$ to $r$, the curve equal to $c_1(2t)$ for $t\le\frac12$ and to
+$c_2(2t-1)$ for $t\ge\frac12$ is smooth (near $t=\frac12$ both
+definitions give the constant $q$) and goes from $p$ to $r$.
+
+\emph{Step 3: inside a chart.} If $(U,\varphi)$ is a chart with
+$\varphi(U)$ containing a ball $B$, two points $q,r$ with
+$\varphi(q),\varphi(r)\in B$ are joined by
+$c(t)=\varphi^{-1}\bigl(\varphi(q)+s(t)(\varphi(r)-\varphi(q))\bigr)$,
+flat-ended (the segment stays in the convex ball).
+
+\emph{Step 4: open and closed.} Fix $p$ and let $A$ be the set of points
+joined to $p$ by a flat-ended curve; $p\in A$ (constant curve). If
+$q\in A$, take a chart ball around $q$: every point of it is in $A$ by
+Steps~2 and~3, so $A$ is open. If $q\notin A$, no point of a chart ball
+around $q$ is in $A$ (otherwise $q$ would be), so the complement is
+open. As $M$ is connected and $A\neq\emptyset$, $A=M$. A flat-ended
+curve restricted to $[0,1]$ is in particular a continuous path, so $M$
+is path connected.
+
+% ---------------------------------------------------------------------
+\solution{manifolds:exr:locally-finite}
+Every point $p$ of a compact manifold has an open neighbourhood $W_p$
+meeting only finitely many supports. Finitely many $W_p$ cover $M$, and
+each support that is not empty meets one of them; so only finitely
+many supports are non-empty.
+
+On $\R$, let $f_k$ be smooth, positive exactly on $\left]k-1,k+1\right[$
+(for instance $f_k(x)=h(x-k+1)h(k+1-x)$), for $k\in\Z$. A point $x$ has
+the neighbourhood $\left]x-1,x+1\right[$, which meets at most three of
+the intervals $\left]k-1,k+1\right[$, so the family of supports
+$[k-1,k+1]$ is locally finite, and $f=\sum_kf_k$ is smooth and positive.
+Then $\psi_k=f_k/f$ is a partition of unity with infinitely many
+non-zero functions, subordinate to the cover by the intervals.
+
+% ---------------------------------------------------------------------
+\solution{manifolds:exr:zero-set}
+If $A=\R^n$ take $f=0$. Otherwise the open set $\R^n\setminus A$ is the
+union of the countably many open balls $B_k=B(x_k,r_k)$ with rational
+centre and rational radius contained in it. Let
+$b_k(x)=h(r_k^2-\norm{x-x_k}^2)$, smooth, positive exactly on $B_k$ and
+zero elsewhere, with compact support. For each $k$, let
+\[
+  m_k=1+\max_{\abs\alpha\le k}\sup_{\R^n}\abs{\partial^\alpha b_k},
+\]
+finite because each $\partial^\alpha b_k$ is continuous with compact
+support, and $c_k=2^{-k}/m_k$. For every multi-index $\alpha$, the
+series $\sum_kc_k\partial^\alpha b_k$ is dominated, for $k\ge\abs\alpha$,
+by $\sum_k2^{-k}$: it converges uniformly. A series of $C^1$ functions
+which converges, together with the series of its partial derivatives,
+uniformly, can be differentiated term by term (apply the one-variable
+theorem, \realan{Chapter~9}, in each variable). By induction on
+$\abs\alpha$, $f=\sum_kc_kb_k$ is smooth. It is $\ge0$; it is positive
+at every point of $\R^n\setminus A$, which lies in some $B_k$; and it
+vanishes on $A$, where every $b_k$ vanishes. So $f^{-1}(0)=A$.
+
+This is in sharp contrast with analytic functions, whose zero sets are
+very special: with smooth functions, every closed set is a zero set.
