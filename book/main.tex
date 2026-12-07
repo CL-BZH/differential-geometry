@@ -1,0 +1,28 @@
+% =====================================================================
+%  Differential Geometry -- main file
+%  Build:  latexmk -pdf main.tex      (or: make)
+% =====================================================================
+\documentclass[11pt,a4paper,openany]{book}
+\input{../tex/packages}
+\input{../tex/style}
+\setlist[enumerate,1]{label=(\roman*)}
+
+% Build only some chapters:  make chapter CH=chapters/01-curves
+\InputIfFileExists{includeonly.tex}{}{}
+
+\title{\Huge\bfseries Differential Geometry\\[0.4em]
+  \Large Manifolds, Lie Groups and Riemannian Geometry\\[0.3em]
+  \large with applications to learning and estimation}
+\author{Christophe Louargant}
+\date{\today}
+
+\begin{document}
+\frontmatter
+\maketitle
+\input{frontmatter/preface}
+\tableofcontents
+
+\mainmatter
+\input{chapters}
+
+\end{document}
