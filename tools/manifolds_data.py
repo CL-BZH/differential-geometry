@@ -1,10 +1,10 @@
 """Data of the figures of Chapter 4 (Smooth manifolds).
 
 Writes book/figures/manifolds-partition.dat: a smooth partition of unity
-on [0, 6] subordinate to the cover by the intervals
-  ]-1, 2[, ]1, 4[, ]3, 6[, ]5, 7[,
-built as in the proof of the existence theorem: a bump f_i > 0 on each
-interval, zero outside, and psi_i = f_i / sum_j f_j.  Columns: x, the
+on ]0, 6[ subordinate to the cover by ]-2, 3[, ]0, 5[, ]2, 7[, ]4, 8[,
+built as in the proof of the existence theorem: bumps f_i positive
+exactly on ]-1, 2[, ]1, 4[, ]3, 6[, ]5, 7[ (so that the support of f_i
+lies in the i-th open set), and psi_i = f_i / sum_j f_j.  Columns: x, the
 four bumps f_1..f_4, the four functions psi_1..psi_4 and their sum.
 
 Run from the repository root:  python3 tools/manifolds_data.py

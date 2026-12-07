@@ -52,9 +52,10 @@ point of $[0,1[$ is within $1/N$ of one of them.
 
 \emph{Step 2: every orbit is dense.} The orbit of $[x_0,y_0]$ contains
 the points $[x_0+m,y_0+\alpha m]=[x_0,y_0+\alpha m]$, dense in the circle
-$\{[x_0,y]\}$ by Step~1, and then its images under the flow, which
-sweep out a dense subset of $T^2$: for $[x,y]$, take $t=x-x_0$ and use
-that $[x_0,y_0+\alpha m+\dots]$ approximates $[x_0,y-\alpha t]$.
+$\{[x_0,y]\}$ by Step~1. Given $[x,y]$ and $\eps>0$, let $t=x-x_0$ and
+choose $m$ by Step~1 with $y_0+\alpha m$ within $\eps$ of $y-\alpha t$
+modulo $1$. The point $(t+m)\cdot[x_0,y_0]=[x,y_0+\alpha m+\alpha t]$ of
+the orbit is then within $\eps$ of $[x,y]$.
 
 \emph{Step 3: the orbit space.} Let $V$ be a non-empty open set of
 $T^2/\R$. Then $\pi^{-1}(V)$ is a non-empty open subset of $T^2$ that

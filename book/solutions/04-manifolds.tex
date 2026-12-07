@@ -17,28 +17,22 @@ atlas, but the atlas up to diffeomorphism.
 
 % ---------------------------------------------------------------------
 \solution{manifolds:exr:projective}
-\begin{enumerate}
-  \item For a basis $e$, write $x(u)=e_0+\sum_{i\ge1}u^ie_i$ for
-        $u\in\R^n$. Then $\varphi_e$ is a bijection from $U_e$ onto
-        $\R^n$ with inverse $u\mapsto[x(u)]$: a line with $e^0\neq0$
-        meets the affine hyperplane $\{e^0=1\}$ in exactly one point,
-        $x(u)$. For another basis $f$,
-        $\varphi_e(U_e\cap U_f)=\{u:f^0(x(u))\neq0\}$, the complement
-        of the zero set of an affine function of $u$, which is open.
-        On it,
-        \[
-          \varphi_f\circ\varphi_e^{-1}(u)=\Bigl(\frac{f^1(x(u))}
-          {f^0(x(u))},\dots,\frac{f^n(x(u))}{f^0(x(u))}\Bigr),
-        \]
-        quotients of affine functions with non-vanishing denominator:
-        smooth. This gives (i) and (ii). For (iii), the $n+1$ charts
-        $\varphi_i$, which are among the $\varphi_e$ (take the basis
-        $(e_i,e_0,\dots,\widehat{e_i},\dots,e_n)$), cover $\RP^n$.
-        Condition (iv) was checked in
-        Example~\ref*{book-manifolds:ex:projective}.
-  \item Each $\varphi_i$ is one of the $\varphi_e$, so it is compatible
-        with all of them by (ii).
-\end{enumerate}
+Let $i<j$ and $u\in\varphi_i(U_i\cap U_j)$. The point of the line
+$\varphi_i^{-1}(u)$ with $x^i=1$ is $x(u)$, whose coordinates are $1$ at
+position $i$ and the entries of $u$ at the other positions, in order:
+$x^k=u^{k+1}$ for $k<i$ and $x^k=u^k$ for $k>i$. In particular
+$x^j=u^j$, and $\varphi_i(U_i\cap U_j)=\{u:u^j\neq0\}$, which is open.
+The transition map divides by $x^j$ and omits the entry $j$:
+\[
+  \varphi_j\circ\varphi_i^{-1}(u)=\Bigl(\frac{x^0}{u^j},\dots,
+  \widehat{\frac{x^j}{u^j}},\dots,\frac{x^n}{u^j}\Bigr),
+\]
+whose entries are $1/u^j$ (at the position of $x^i$) and the $u^k/u^j$,
+$k\neq j$: quotients of smooth functions by a function that does not
+vanish, hence smooth on $\{u^j\neq0\}$. The case $i>j$ is the same with
+the roles of the indices exchanged ($x^j=u^{j+1}$ then). For $i=0$,
+$j=1$ this is the map $(1/u^1,u^2/u^1,\dots,u^n/u^1)$ of
+Example~\ref*{book-manifolds:ex:projective}.
 
 % ---------------------------------------------------------------------
 \solution{manifolds:exr:rp1}
@@ -55,8 +49,10 @@ t$, and the double-angle formulas give
   F\circ\varphi_0^{-1}(t)=\Bigl(\frac{1-t^2}{1+t^2},\frac{2t}{1+t^2}
   \Bigr),
 \]
-smooth into $\R^2$, hence into the submanifold $S^1$
-(Example~\ref*{book-manifolds:ex:maps}(ii)). In the chart $\varphi_1$, $[s:1]$
+smooth into $\R^2$, hence into $S^1$: composed with a chart of $S^1$,
+which is locally the restriction of a smooth map on an open set of
+$\R^2$ (Proposition~\ref*{book-submanifolds:prop:local-inverse}), it is
+smooth. In the chart $\varphi_1$, $[s:1]$
 gives
 $((s^2-1)/(s^2+1),2s/(s^2+1))$, also smooth.
 
@@ -94,9 +90,11 @@ $s=1$ for $t\ge1$, and all its derivatives vanish at $0$ and $1$.
 \emph{Step 2: flat-ended curves concatenate.} Call a smooth curve
 $c:\R\to M$ \emph{flat-ended} from $p$ to $q$ if $c(t)=p$ for $t\le0$
 and $c(t)=q$ for $t\ge1$. If $c_1$ goes from $p$ to $q$ and $c_2$ from
-$q$ to $r$, the curve equal to $c_1(2t)$ for $t\le\frac12$ and to
-$c_2(2t-1)$ for $t\ge\frac12$ is smooth (near $t=\frac12$ both
-definitions give the constant $q$) and goes from $p$ to $r$.
+$q$ to $r$, the curve equal to $c_1(3t)$ for $t\le\frac12$ and to
+$c_2(3t-2)$ for $t\ge\frac12$ is smooth: $c_1(3t)=q$ for $t\ge\frac13$
+and $c_2(3t-2)=q$ for $t\le\frac23$, so both definitions give the
+constant $q$ on $\left]\frac13,\frac23\right[$. It is flat-ended from $p$
+to $r$.
 
 \emph{Step 3: inside a chart.} If $(U,\varphi)$ is a chart with
 $\varphi(U)$ containing a ball $B$, two points $q,r$ with
@@ -122,11 +120,12 @@ many supports are non-empty.
 
 On $\R$, let $f_k$ be smooth, positive exactly on $\left]k-1,k+1\right[$
 (for instance $f_k(x)=h(x-k+1)h(k+1-x)$), for $k\in\Z$. A point $x$ has
-the neighbourhood $\left]x-1,x+1\right[$, which meets at most three of
-the intervals $\left]k-1,k+1\right[$, so the family of supports
-$[k-1,k+1]$ is locally finite, and $f=\sum_kf_k$ is smooth and positive.
-Then $\psi_k=f_k/f$ is a partition of unity with infinitely many
-non-zero functions, subordinate to the cover by the intervals.
+the neighbourhood $\left]x-1,x+1\right[$, which meets the support
+$[k-1,k+1]$ only if $\abs{x-k}<2$, that is for at most four values of
+$k$; so the family of supports is locally finite, and $f=\sum_kf_k$ is
+smooth and positive. Then $\psi_k=f_k/f$ is a partition of unity with
+infinitely many non-zero functions, subordinate to the cover by the
+intervals $\left]k-2,k+2\right[$.
 
 % ---------------------------------------------------------------------
 \solution{manifolds:exr:zero-set}

@@ -163,7 +163,9 @@ B\subset V$ and a smooth $h:A\to B$ such that, for $(x',x'')\in A\times
 B$, $g(x',x'')=0$ if and only if $x''=h(x')$. That is (c).
 
 \emph{(c)$\Rightarrow$(d): parametrise the graph.} Let $\Omega=A$,
-$V=A\times B$ (permuted back) and $\psi(x)=(x,h(x))$. Then $\psi$ is
+$V=A\times B$ and $\psi(x)=(x,h(x))$, both read in the permuted
+coordinates (that is, composed with the permutation of coordinates that
+undoes the one of (c)). Then $\psi$ is
 smooth, and $D\psi(x)=\begin{psmallmatrix}I_k\\Dh(x)\end{psmallmatrix}$
 is injective. It is a bijection from $A$ onto $M\cap V$, whose inverse
 $(x,h(x))\mapsto x$ is the restriction of the projection onto the first
@@ -317,9 +319,14 @@ origin, where $Dg=(2x,-2y)$ vanishes.}
         the origin, where $g=0$. Every $c\neq0$ is a regular value, and
         $g^{-1}(c)$ is a hyperbola. The level set $g^{-1}(0)$ is the
         union of the two diagonals (\cref{submanifolds:fig:levels});
-        it is not a submanifold, because no neighbourhood of the origin
-        in it is homeomorphic to an interval (removing the origin leaves
-        four pieces, removing a point from an interval leaves two).
+        it is not a submanifold. A submanifold of dimension $0$ is
+        discrete and one of dimension $2$ is open in $\R^2$; the cross
+        is neither. If it had dimension $1$, some neighbourhood $W$ of
+        the origin in it would be homeomorphic to an interval
+        (description (d)). Then $W$ minus the origin meets each of the
+        four open half-diagonals, which are open and closed in it, so
+        it has at least four connected components, whereas an interval
+        minus a point has two.
 \end{enumerate}
 \end{example}
 
@@ -412,11 +419,9 @@ the same dimension, and one contains the other.
 
 \emph{Step 4: the other two formulas.} The graph parametrisation
 $\psi(x)=(x,h(x))$ has image of $D\psi$ equal to
-$\{(u,Dh(p')u)\}$. And for the straightening, a curve $c$ lies in $M$
-near $p$ if and only if $\Phi\circ c$ lies in $\R^k\times\{0\}$; so
-$T_pM=D\Phi(p)^{-1}(T_{\Phi(p)}(\R^k\times\{0\}))
-=D\Phi(p)^{-1}(\R^k\times\{0\})$, the tangent space of a linear
-subspace being itself (Step~2 with $g$ the last coordinates).
+$\{(u,Dh(p')u)\}$. For the straightening, take $g=(\Phi_{k+1},\dots,
+\Phi_n)$ as in (a)$\Rightarrow$(b): $\Ker Dg(p)=\{v:D\Phi(p)v\in
+\R^k\times\{0\}\}=D\Phi(p)^{-1}(\R^k\times\{0\})$.
 \end{proof}
 
 \begin{figure}[ht]
@@ -508,7 +513,9 @@ $\de f_p:T_pM\to T_{f(p)}N$ defined by
 \[
   \de f_p(c'(0))=(f\circ c)'(0)
 \]
-for every smooth curve $c$ in $M$ with $c(0)=p$.
+for every smooth curve $c$ in $M$ with $c(0)=p$. By
+\cref{submanifolds:prop:differential} below, this does not depend on
+the curve with velocity $c'(0)$, and lies in $T_{f(p)}N$.
 \end{definition}
 
 \begin{proposition}[The differential is well defined and linear]
@@ -525,7 +532,11 @@ For a curve $c$ in $M$ through $p$, $f\circ c=F\circ c$ near $0$, so
 $(f\circ c)'(0)=DF(p)c'(0)$ by the ordinary chain rule. The right-hand
 side depends only on $c'(0)$ and linearly; the left-hand side does not
 involve $F$. Since $f\circ c$ is a curve in $N$ through $f(p)$, its
-velocity is in $T_{f(p)}N$. The chain rule follows from the definition:
+velocity is in $T_{f(p)}N$. The composite $f_2\circ f_1$ is smooth: if
+$F_1$ on $V$ and $F_2$ on $V'$ are local extensions of $f_1$ near $p$ and
+of $f_2$ near $f_1(p)$, then $F_2\circ F_1$ on $V\cap F_1^{-1}(V')$ is a
+local extension of $f_2\circ f_1$. The chain rule follows from the
+definition:
 $\de(f_2\circ f_1)_p(c'(0))=(f_2\circ f_1\circ c)'(0)
 =\de(f_2)_{f_1(p)}((f_1\circ c)'(0))$.
 \end{proof}
@@ -554,8 +565,10 @@ plane} $\RP^2$ is the set of lines through the origin of $\R^3$. Near
 each line it looks like $\R^2$ (a line close to the vertical axis is
 determined by the point where it meets the plane $z=1$), so it should
 be a two-dimensional manifold. But its points are lines, not points of
-some $\R^n$. One can embed it in $\R^4$ (in fact $\R^n$ for $n\ge4$, but
-not in $\R^3$), but the embedding is an artificial construction that
+some $\R^n$. One can embed it in $\R^4$, but not in $\R^3$ (we quote
+these facts: Tu, \S7; Lafontaine, Chapter~2, exercises, where the
+reason is that every compact hypersurface of $\R^n$ is orientable while
+$\RP^2$ is not), and the embedding is an artificial construction that
 plays no role in the geometry. The same holds for the Grassmannian of
 $k$-dimensional subspaces of $\R^n$, or for the space of positions of
 a rigid body modulo a symmetry: sets of equivalence classes, naturally.

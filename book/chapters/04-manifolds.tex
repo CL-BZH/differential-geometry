@@ -216,8 +216,8 @@ maximal. If $\mathcal B\supset\mathcal A$ is a maximal atlas, its
 charts are compatible with $\mathcal A$, so
 $\mathcal B\subset\bar{\mathcal A}$; and $\bar{\mathcal A}\subset
 \mathcal B$ because each chart of $\bar{\mathcal A}$ is compatible with
-all of $\mathcal B$ (Step~2 applied to the atlas $\mathcal B$) and
-$\mathcal B$ is maximal.
+all of $\mathcal B$ (Step~2: both charts lie in $\bar{\mathcal A}$, since
+$\mathcal B\subset\bar{\mathcal A}$) and $\mathcal B$ is maximal.
 \end{proof}
 
 \begin{definition}[Smooth manifold]
@@ -239,8 +239,10 @@ smooth structure.
 \leavevmode
 \begin{enumerate}
   \item $\R^n$, with the atlas $\{(\R^n,\id)\}$. More generally a
-        finite-dimensional real vector space $E$, with the charts given
-        by the linear isomorphisms $E\to\R^n$ (coordinates in a basis);
+        finite-dimensional real vector space $E$, with the topology for
+        which one, hence every, linear isomorphism $E\to\R^n$ is a
+        homeomorphism, and the charts given by these isomorphisms
+        (coordinates in a basis);
         two such charts differ by an invertible linear map, which is
         smooth.
   \item An open subset $O$ of a manifold $M$, with the charts
@@ -278,7 +280,13 @@ $\sigma_S(p)=(p^1,\dots,p^n)/(1+p^{n+1})$ projects from $S$.
         Indeed, the point $(2u,\norm u^2-1)/(\norm u^2+1)$ has norm $1$
         (because $4\norm u^2+(\norm u^2-1)^2=(\norm u^2+1)^2$), and
         applying $\sigma_N$ to it gives $2u/(\norm u^2+1)$ divided by
-        $1-(\norm u^2-1)/(\norm u^2+1)=2/(\norm u^2+1)$, that is $u$.
+        $1-(\norm u^2-1)/(\norm u^2+1)=2/(\norm u^2+1)$, that is $u$;
+        its last coordinate is $<1$, so it is not $N$. Conversely, for
+        $p\ne N$ and $u=\sigma_N(p)$, $\norm u^2=(1-(p^{n+1})^2)/
+        (1-p^{n+1})^2=(1+p^{n+1})/(1-p^{n+1})$, so $\norm u^2+1=2/
+        (1-p^{n+1})$, $2u/(\norm u^2+1)=(p^1,\dots,p^n)$ and
+        $(\norm u^2-1)/(\norm u^2+1)=p^{n+1}$: the formula inverts
+        $\sigma_N$ on both sides.
   \item \emph{The transition map.} On $\sigma_N(S^n\setminus\{N,S\})=
         \R^n\setminus\{0\}$,
         \[
@@ -291,16 +299,24 @@ So $\{(S^n\setminus\{N\},\sigma_N),(S^n\setminus\{S\},\sigma_S)\}$ is a
 smooth atlas with two charts. It defines the same smooth structure as
 the submanifold structure of \cref{manifolds:ex:first}(iii), because
 $\sigma_N^{-1}$ and $\sigma_S^{-1}$ are parametrisations in the sense
-of \cref{submanifolds:thm:four}(d) (smooth immersions, homeomorphisms
-onto open subsets), hence compatible with all the others by
-\cref{submanifolds:prop:transition}. One chart cannot suffice: $S^n$ is
-compact and $\R^n$ is not, so they are not homeomorphic.
+of \cref{submanifolds:thm:four}(d), hence compatible with all the
+others by \cref{submanifolds:prop:transition}. Indeed $\sigma_N^{-1}$ is
+smooth, and $\sigma_N$ is the restriction to $S^n\setminus\{N\}$ of the
+smooth map $x\mapsto(x^1,\dots,x^n)/(1-x^{n+1})$ on the open set
+$\{x^{n+1}\neq1\}$, hence continuous: $\sigma_N^{-1}$ is a homeomorphism
+onto the open set $S^n\setminus\{N\}$. Differentiating $\sigma_N\circ
+\sigma_N^{-1}=\id$ with this extension gives $D\sigma_N\,
+D(\sigma_N^{-1})(u)=I$, so $D(\sigma_N^{-1})(u)$ is injective. One chart
+cannot suffice: it would be a homeomorphism from $S^n$ onto an open
+subset of $\R^n$, which would be compact, hence closed and bounded, and
+open; a non-empty subset of the connected space $\R^n$ that is open and
+closed is $\R^n$, which is not bounded.
 \end{example}
 
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[>=Stealth,scale=1.5]
-  \draw[->,gray] (-2.6,0) -- (2.8,0) node[right] {$\R^n$};
+  \draw[->,gray] (-2.6,0) -- (4.4,0) node[right] {$\R^n$};
   \draw[very thick,blue!70!black] (0,0) circle (1);
   \coordinate (N) at (0,1);
   \fill (N) circle (1.2pt) node[above] {$N$};
@@ -309,7 +325,7 @@ compact and $\R^n$ is not, so they are not homeomorphic.
   \coordinate (p) at ({cos(-30)},{sin(-30)});
   \coordinate (q) at ({cos(-30)/(1-sin(-30))},0);
   \draw[red!70!black,thick] (N) -- ($(N)!1.35!(p)$);
-  \fill (p) circle (1.2pt) node[below left] {$p$};
+  \fill (p) circle (1.2pt) node[left] {$p$};
   \fill[red!70!black] (q) circle (1.2pt);
   \node[red!70!black,above right] at (q) {$\sigma_N(p)$};
   % p' at angle 60 degrees, outside the unit disc after projection
@@ -437,35 +453,53 @@ For $i=0,\dots,n$, let $U_i=\{[x]:x^i\neq0\}$ and
 where the hat means that this entry is omitted. It does not depend on
 the representative $x$ of the line. Geometrically, $\varphi_i$ records
 where the line meets the affine hyperplane $x^i=1$.
+
+These $n+1$ charts do not satisfy condition (iv) of
+\cref{manifolds:thm:chart-lemma}: the lines $[1:0:\dots:0]$ and
+$[0:1:0:\dots:0]$ lie in no common $U_i$, and the sets $U_i$ are never
+disjoint. So we use the charts defined in the same way from an
+arbitrary basis $e=(e_0,\dots,e_n)$ of $\R^{n+1}$, with dual basis
+$(e^0,\dots,e^n)$:
+\[
+  U_e=\{[x]:e^0(x)\neq0\},\qquad
+  \varphi_e([x])=\Bigl(\frac{e^1(x)}{e^0(x)},\dots,\frac{e^n(x)}{e^0(x)}
+  \Bigr) .
+\]
+The chart $\varphi_i$ is $\varphi_e$ for the basis $(e_i,e_0,\dots,
+\widehat{e_i},\dots,e_n)$ obtained from the standard basis. We check the
+conditions of \cref{manifolds:thm:chart-lemma} for this larger family.
+Write $x(u)=e_0+\sum_{i\ge1}u^ie_i$ for $u\in\R^n$.
 \begin{enumerate}
-  \item $\varphi_i$ is a bijection from $U_i$ onto $\R^n$: its inverse
-        sends $u$ to the line through the point with $x^i=1$ and the
-        other coordinates given by $u$.
-  \item For $i<j$, say $i=0$, $j=1$ (the other cases differ only by
-        notation): $\varphi_0(U_0\cap U_1)=\{u:u^1\neq0\}$, open, and
+  \item $\varphi_e$ is a bijection from $U_e$ onto $\R^n$, with inverse
+        $u\mapsto[x(u)]$: a line on which $e^0\neq0$ meets the affine
+        hyperplane $\{e^0=1\}$ in exactly one point, and this point is
+        $x(u)$ with $u=\varphi_e([x])$.
+  \item For another basis $f$, $\varphi_e(U_e\cap U_f)=\{u:f^0(x(u))
+        \neq0\}$, the complement of the zero set of an affine function,
+        which is open; on it
         \[
-          \varphi_1\circ\varphi_0^{-1}(u^1,\dots,u^n)
-          =\Bigl(\frac1{u^1},\frac{u^2}{u^1},\dots,\frac{u^n}{u^1}\Bigr),
+          \varphi_f\circ\varphi_e^{-1}(u)=\Bigl(\frac{f^1(x(u))}
+          {f^0(x(u))},\dots,\frac{f^n(x(u))}{f^0(x(u))}\Bigr),
         \]
-        smooth on $\{u^1\neq0\}$.
-  \item The $n+1$ sets $U_i$ cover $\RP^n$, since a non-zero $x$ has a
-        non-zero coordinate.
-  \item Condition (iv) of the theorem needs more charts. The lines
-        $[1:0:\dots:0]$ and $[0:1:0:\dots:0]$ lie in no common $U_i$,
-        and the sets $U_i$ are never disjoint. The remedy is to use the
-        charts defined in the same way from an arbitrary basis of
-        $\R^{n+1}$ instead of the standard one
-        (\cref{manifolds:exr:projective}). Two distinct lines $[x]$,
-        $[y]$ lie in a common chart domain of this larger family:
-        choose a linear form $\ell$ with $\ell(x)\neq0$ and
-        $\ell(y)\neq0$ (possible, since the forms vanishing on $x$ and
-        the forms vanishing on $y$ are two hyperplanes of the dual
-        space, and two hyperplanes do not cover a vector space), and a
-        basis whose first dual vector is $\ell$.
+        a quotient of affine functions with non-vanishing denominator:
+        smooth. For instance $\varphi_1\circ\varphi_0^{-1}(u)=(1/u^1,
+        u^2/u^1,\dots,u^n/u^1)$ on $\{u^1\neq0\}$.
+  \item The $n+1$ sets $U_i$ already cover $\RP^n$, since a non-zero $x$
+        has a non-zero coordinate.
+  \item Two distinct lines $[x]$, $[y]$ lie in a common $U_e$: choose a
+        linear form $\ell$ with $\ell(x)\neq0$ and $\ell(y)\neq0$, and a
+        basis whose first dual vector is $\ell$. Such an $\ell$ exists
+        because the forms vanishing on $x$ and those vanishing on $y$
+        are two proper subspaces of the dual space, and a vector space
+        is not the union of two proper subspaces $H_1,H_2$: if $a\notin
+        H_1$ and $b\notin H_2$, then $a\notin H_2$ (take $a$), or
+        $b\notin H_1$ (take $b$), or $a\in H_2$, $b\in H_1$, and then
+        $a+b$ is in neither.
 \end{enumerate}
 By \cref{manifolds:thm:chart-lemma} applied to the larger family,
-$\RP^n$ is a manifold of dimension $n$, and the charts $\varphi_i$
-belong to its smooth structure. In \cref{ch:quotients} we shall see that this
+$\RP^n$ is a manifold of dimension $n$, and the charts $\varphi_i$,
+which are members of the family, belong to its smooth structure. In
+\cref{ch:quotients} we shall see that this
 topology is the
 quotient topology of $(\R^{n+1}\setminus\{0\})/\R^*$, and that $\RP^n$
 is compact.
@@ -541,8 +575,15 @@ changes of charts.
 \begin{enumerate}
   \item A chart $\varphi:U\to\varphi(U)$ is a diffeomorphism (its
         representative in the charts $\varphi$ and $\id$ is the
-        identity). So the charts are exactly the diffeomorphisms from
-        open subsets of $M$ onto open subsets of $\R^n$.
+        identity). Conversely, if $\theta:W\to\theta(W)$ is a
+        diffeomorphism from an open set of $M$ onto an open set of
+        $\R^n$ and $(U,\varphi)$ is a chart, then $\theta\circ
+        \varphi^{-1}$ and $\varphi\circ\theta^{-1}$ are local
+        representatives of $\theta$ and $\theta^{-1}$, hence smooth
+        (\cref{manifolds:prop:smooth-map}): $(W,\theta)$ is compatible
+        with every chart, so it belongs to the maximal atlas. The
+        charts are exactly the diffeomorphisms from open subsets of $M$
+        onto open subsets of $\R^n$.
   \item If $M\subset\R^N$ is a submanifold, the restriction of a smooth
         function on an open set of $\R^N$ is smooth on $M$; conversely
         a smooth function on $M$ has smooth local extensions
@@ -654,13 +695,15 @@ so the sum in (iii) is a finite sum near each point, and smooth.
       {figures/manifolds-partition.dat};
   \end{axis}
 \end{tikzpicture}
-\caption{A partition of unity on $[0,6]$ subordinate to the cover by
-$\left]-1,2\right[$, $\left]1,4\right[$, $\left]3,6\right[$,
-$\left]5,7\right[$. Top: smooth bumps $f_i$, positive exactly on the
-$i$-th interval (built from \cref{manifolds:lem:flat}). Bottom: the
-normalised functions $\psi_i=f_i/\sum_jf_j$; they are smooth, each
-vanishes outside its interval, and their sum (dashed) is $1$
-everywhere. This is Step~4 of the proof of
+\caption{A partition of unity on the interval $\left]0,6\right[$ (drawn
+on $[0,6]$), subordinate to the cover by $\left]-2,3\right[$,
+$\left]0,5\right[$, $\left]2,7\right[$, $\left]4,8\right[$. Top:
+smooth bumps $f_i$, positive exactly on $\left]-1,2\right[$,
+$\left]1,4\right[$, $\left]3,6\right[$, $\left]5,7\right[$
+respectively (built from \cref{manifolds:lem:flat}), so that the
+support of $f_i$, a closed interval, lies in the $i$-th open set of the
+cover. Bottom: the normalised functions $\psi_i=f_i/\sum_jf_j$; they are
+smooth, and their sum (dashed) is $1$ everywhere. This is Step~4 of the proof of
 \cref{manifolds:thm:partition} (computed by
 \texttt{tools/manifolds\_data.py}).}
 \label{manifolds:fig:partition}
@@ -686,7 +729,11 @@ is compact: $K=\varphi^{-1}(\bar B(x,r))$ is compact (continuous image
 of a compact set), hence closed in the Hausdorff space $M$
 (\topo{Proposition~20.5}); so $\bar B\subset K$ is compact, as a closed
 subset of a compact set (\topo{Proposition~20.4}). Every open set $W$
-of $M$ is a union of regular balls contained in $W$.
+of $M$ is a union of regular balls $\varphi^{-1}(B(x,r))$ with
+$\varphi^{-1}(\bar B(x,R))\subset W$: for $p\in W$ and a chart
+$(U,\varphi)$ around $p$, $\varphi(U\cap W)$ is an open set containing
+$\varphi(p)$, so it contains a closed ball $\bar B(\varphi(p),R)$; take
+$x=\varphi(p)$ and $r=R/2$.
 
 \emph{Step 2: an exhaustion by compact sets.} Since $M$ is second
 countable, every open cover of $M$ has a countable subcover
@@ -703,8 +750,9 @@ $(U_\alpha)$ be the open cover. For each $j\ge1$, the set
 $K_j\setminus\operatorname{int}K_{j-1}$ is compact (closed in $K_j$),
 and contained in the open set $O_j=\operatorname{int}K_{j+1}\setminus
 K_{j-2}$. Each of its points $p$ lies in some $U_{\alpha(p)}$ and in a
-regular ball $B_p=\varphi^{-1}(B(x,r))\subset U_{\alpha(p)}\cap O_j$
-(Step~1); by \cref{manifolds:lem:bump} (translated to the centre $x$)
+regular ball $B_p=\varphi^{-1}(B(x,r))$ with $\varphi^{-1}(\bar B(x,R))
+\subset U_{\alpha(p)}\cap O_j$ (Step~1 with $W=U_{\alpha(p)}\cap O_j$); by
+\cref{manifolds:lem:bump} (translated to the centre $x$)
 there is a smooth $f_p$ on $M$, equal to $H\circ\varphi$ on the chart
 domain and to $0$ elsewhere, which is $>0$ on a neighbourhood of $p$
 and has support in $\varphi^{-1}(\bar B(x,R))\subset U_{\alpha(p)}\cap
@@ -727,9 +775,12 @@ $\sum_kg_k=1$, and $\supp g_k=\supp f_k\subset U_{\alpha(k)}$.
 
 \emph{Step 5: one function per open set.} For each $\alpha$ let
 $\psi_\alpha=\sum_{k:\alpha(k)=\alpha}g_k$ (zero if no $k$ is assigned
-to $\alpha$). By local finiteness it is smooth, its support is the union
-of the supports of its terms (a locally finite union of closed sets is
-closed), contained in $U_\alpha$, the supports are locally finite, and
+to $\alpha$). By local finiteness it is smooth. Its support is contained
+in the union $S$ of the supports of its terms, which is closed: a point
+outside $S$ has a neighbourhood $N$ meeting only finitely many of these
+supports, and $N$ minus these finitely many closed sets is a
+neighbourhood of the point missing $S$. So $\supp\psi_\alpha\subset S
+\subset U_\alpha$, the supports are locally finite, and
 $\sum_\alpha\psi_\alpha=\sum_kg_k=1$.
 \end{proof}
 
@@ -765,7 +816,7 @@ We end with a fact we shall not prove, which closes the circle with
 
 \begin{theorem}[Whitney's embedding theorem]
 \label{manifolds:thm:whitney}
-Every manifold of dimension $n$ is diffeomorphic to a closed
+Every manifold of dimension $n\ge1$ is diffeomorphic to a closed
 submanifold of $\R^{2n}$.
 \end{theorem}
 
@@ -833,18 +884,10 @@ structure, but that $\id:\R_\psi\to\R$ is not.
 
 \begin{exercise}[Charts of projective space]
 \label{manifolds:exr:projective}
-Let $(e_0,\dots,e_n)$ be a basis of $\R^{n+1}$, with dual basis
-$(e^0,\dots,e^n)$. Let $U_e=\{[x]:e^0(x)\neq0\}$ and
-$\varphi_e([x])=(e^1(x)/e^0(x),\dots,e^n(x)/e^0(x))$. For the standard
-basis this is the chart $\varphi_0$ of \cref{manifolds:ex:projective}.
-\begin{enumerate}
-  \item Show that these charts, for all bases, satisfy (i)--(iv) of
-        \cref{manifolds:thm:chart-lemma} (countably many are enough for
-        (iii)).
-  \item Show that they are compatible with the charts $\varphi_i$ of
-        \cref{manifolds:ex:projective}, so that they define the same
-        smooth structure.
-\end{enumerate}
+Compute the transition maps $\varphi_j\circ\varphi_i^{-1}$ between the
+standard charts of \cref{manifolds:ex:projective}, for all $i\neq j$,
+and check directly that they are smooth on the open sets
+$\varphi_i(U_i\cap U_j)$.
 \end{exercise}
 
 \begin{exercise}[The real projective line]
