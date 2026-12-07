@@ -1,8 +1,594 @@
-% Chapter: Quotient Manifolds
+% Chapter 5: Quotient Manifolds
 \chapter{Quotient Manifolds}
 \label{ch:quotients}
-\chaptersubtitle{Projective spaces, Grassmannians and fixed-rank matrices}
+\chaptersubtitle{Projective spaces, tori and Grassmannians}
 
-\begin{chapterplan}
-See \texttt{PLAN.md}.
-\end{chapterplan}
+\begin{chapterintro}
+Many spaces of interest are sets of equivalence classes: lines through
+the origin (vectors up to scaling), positions of a periodic object
+(points of the plane up to integer translations), subspaces of $\R^n$
+(bases up to a change of basis). Each of them is obtained by
+identifying the points of a familiar manifold that are ``the same''
+for the problem at hand. This chapter shows when the set of classes is
+again a manifold, and studies three families of examples: projective
+spaces, quotients by discrete groups (tori, the Klein bottle), and the
+Grassmannians, the manifolds of subspaces.
+
+The main difficulty is topological. A quotient of a nice space can be
+very ugly: it may fail to be Hausdorff, and then it is not a manifold
+at all. We give a criterion for the Hausdorff property, and then build
+the smooth structure with the charts of \cref{ch:manifolds}.
+
+You will learn:
+\begin{itemize}
+  \item quotient topologies, and when a quotient is Hausdorff and second
+        countable;
+  \item real projective space as a quotient of the sphere;
+  \item quotients by free, properly discontinuous actions of discrete
+        groups: tori, the Klein bottle;
+  \item the Grassmannian $\Gr(k,n)$ of $k$-dimensional subspaces, its
+        charts and its compactness.
+\end{itemize}
+\prerequisites{\cref{ch:manifolds}; quotient spaces
+(\topo{Chapter~18}).}
+\end{chapterintro}
+
+% =====================================================================
+\section{Quotient spaces}
+\label{quotients:sec:topology}
+% =====================================================================
+
+Let $X$ be a topological space and $\sim$ an equivalence relation on
+it. The set of classes $X/{\sim}$ carries the \emph{quotient topology}:
+a set $V$ of classes is open if and only if the union of these classes,
+$\pi^{-1}(V)$, is open in $X$, where $\pi:X\to X/{\sim}$ sends a point
+to its class (\topo{Definition~18.1}). It is the finest topology making
+$\pi$ continuous, and a map $g:X/{\sim}\to Z$ is continuous if and only
+if $g\circ\pi$ is (\topo{Theorem~18.3}).
+
+\begin{example}[A quotient that is not Hausdorff]
+\label{quotients:ex:non-hausdorff}
+On $\R$, let $x\sim y$ if $x-y\in\Q$. Every class is dense (it is
+$x+\Q$), so a non-empty open set of $\R/{\sim}$ pulls back to a
+non-empty open set of $\R$ that is a union of classes, hence dense and
+containing points of every class: it is all of $\R$. The only open sets
+of the quotient are $\emptyset$ and the whole space. The quotient is
+very far from Hausdorff, although each class is the orbit of a very
+nice group of translations.
+\end{example}
+
+The useful criterion involves the \emph{graph} of the relation,
+$R=\{(x,y)\in X\times X:x\sim y\}$, and the following property of
+$\pi$, which holds in all our examples.
+
+\begin{definition}[Open relation]
+\label{quotients:def:open}
+The relation $\sim$ is \emph{open} if $\pi:X\to X/{\sim}$ is an open
+map: for every open $O\subset X$, the \emph{saturation}
+$\pi^{-1}(\pi(O))$, the union of the classes meeting $O$, is open.
+\end{definition}
+
+For instance, if the classes are the orbits of a group $G$ acting on $X$
+by homeomorphisms, the saturation of $O$ is $\bigcup_{g\in G}gO$, a
+union of open sets: the relation is open.
+
+\begin{proposition}[Hausdorff and second countable quotients]
+\label{quotients:prop:hausdorff}
+Let $\sim$ be an open equivalence relation on $X$.
+\begin{enumerate}
+  \item $X/{\sim}$ is Hausdorff if and only if $R$ is closed in
+        $X\times X$.
+  \item If $X$ is second countable, so is $X/{\sim}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) \emph{Step 1: reformulate.} Two classes $\pi(x)\neq\pi(y)$ have
+disjoint neighbourhoods if and only if there are open $O\ni x$ and
+$O'\ni y$ with $\pi(O)\cap\pi(O')=\emptyset$. Indeed, if such $O,O'$
+exist, $\pi(O)$ and $\pi(O')$ are open (the relation is open) and
+disjoint. Conversely, if $V\ni\pi(x)$ and $V'\ni\pi(y)$ are disjoint
+open sets, take $O=\pi^{-1}(V)$ and $O'=\pi^{-1}(V')$.
+
+\emph{Step 2: translate.} $\pi(O)\cap\pi(O')=\emptyset$ means that no
+point of $O$ is equivalent to a point of $O'$, that is,
+$(O\times O')\cap R=\emptyset$. So the quotient is Hausdorff if and only
+if every $(x,y)\notin R$ has a neighbourhood $O\times O'$ disjoint from
+$R$: if and only if the complement of $R$ is open.
+
+(ii) If $(B_k)$ is a countable base of $X$, the open sets $\pi(B_k)$
+form a base of $X/{\sim}$: an open $V\ni\pi(x)$ gives the open
+$\pi^{-1}(V)\ni x$, which contains some $B_k\ni x$, and then
+$\pi(x)\in\pi(B_k)\subset V$.
+\end{proof}
+
+% =====================================================================
+\section{Projective space as a quotient}
+\label{quotients:sec:projective}
+% =====================================================================
+
+In \cref{manifolds:ex:projective} we built $\RP^n$ from charts. Its
+points are lines, that is classes of non-zero vectors under
+$x\sim\lambda x$, $\lambda\neq0$; each line meets the unit sphere in
+exactly two antipodal points. So we can also see $\RP^n$ as a quotient,
+of $\R^{n+1}\setminus\{0\}$ or of $S^n$.
+
+\begin{proposition}[Projective space as a quotient]
+\label{quotients:prop:projective}
+Give $\RP^n$ the topology of \cref{manifolds:ex:projective}. Then:
+\begin{enumerate}
+  \item the projection $\pi:\R^{n+1}\setminus\{0\}\to\RP^n$ is
+        continuous, open and surjective, so this topology is the
+        quotient topology;
+  \item its restriction $\pi:S^n\to\RP^n$ is a quotient map, which
+        identifies exactly the antipodal points $x$ and $-x$;
+  \item $\RP^n$ is compact.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) \emph{Continuity:} in the chart $\varphi_i$, $\pi$ reads
+$x\mapsto(x^j/x^i)_{j\neq i}$ on the open set $\{x^i\neq0\}$, a
+continuous (even smooth) map. \emph{Openness:} let $O$ be open in
+$\R^{n+1}\setminus\{0\}$ and $x\in O$ with $x^i\neq0$. The map
+$s(u)=x^i\,(u^1,\dots,1,\dots,u^n)$ (the entry $1$ at position $i$)
+from $\R^n$ to $\R^{n+1}$ is continuous, satisfies
+$\pi(s(u))=\varphi_i^{-1}(u)$, and $s(\varphi_i(\pi(x)))=x$. So
+$s^{-1}(O)$ is an open neighbourhood of $\varphi_i(\pi(x))$, and
+$\varphi_i^{-1}(s^{-1}(O))\subset\pi(O)$ is an open neighbourhood of
+$\pi(x)$. Hence $\pi(O)$ is open. A continuous open surjection is a
+quotient map (\topo{Proposition~18.4}).
+
+(ii) The map $r(x)=x/\norm x$ is a continuous retraction of
+$\R^{n+1}\setminus\{0\}$ onto $S^n$ with $\pi\circ r=\pi$. If
+$V\subset\RP^n$ has $\pi^{-1}(V)\cap S^n$ open in $S^n$, then
+$\pi^{-1}(V)=r^{-1}(\pi^{-1}(V)\cap S^n)$ is open, so $V$ is open by
+(i). Two unit vectors span the same line if and only if they are equal
+or opposite.
+
+(iii) $\RP^n=\pi(S^n)$ is a continuous image of a compact set.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.25]
+  \fill[blue!8] (0,0) circle (1.3);
+  \draw[thick,red!70!black,postaction={decorate},
+    decoration={markings,mark=at position 0.25 with {\arrow{>}}}]
+    (1.3,0) arc (0:180:1.3);
+  \draw[thick,red!70!black,postaction={decorate},
+    decoration={markings,mark=at position 0.25 with {\arrow{>}}}]
+    (-1.3,0) arc (180:360:1.3);
+  \fill (40:1.3) circle (1.3pt) node[above right] {$x$};
+  \fill (220:1.3) circle (1.3pt) node[below left] {$-x$};
+  \draw[dashed,gray] (40:1.3) -- (220:1.3);
+  \node at (0,-1.75) {\small a disc with antipodal boundary points
+    identified};
+\end{tikzpicture}
+\caption{A model of $\RP^2$ (\cref{quotients:prop:projective}). Every
+line through $0$ in $\R^3$ meets the closed upper hemisphere; lines in
+the horizontal plane meet it twice, at antipodal points of the equator.
+Flattening the hemisphere to a disc, $\RP^2$ is the disc in which each
+boundary point $x$ is identified with $-x$ (the arrows show how the two
+halves of the boundary are glued). No such gluing can be realised in
+$\R^3$ without self-intersection.}
+\label{quotients:fig:rp2}
+\end{figure}
+
+% =====================================================================
+\section{Quotients by discrete groups}
+\label{quotients:sec:discrete}
+% =====================================================================
+
+The antipodal map generates a group with two elements acting on $S^n$,
+and $\RP^n$ is the space of orbits. The integer translations act on
+$\R^n$, and the orbit space is a torus. These are examples of a
+general construction.
+
+\begin{definition}[Action, orbit space]
+\label{quotients:def:action}
+An \emph{action} of a group $\Gamma$ on a manifold $M$ by
+diffeomorphisms is a map $\Gamma\times M\to M$, $(g,p)\mapsto g\cdot p$,
+such that each $p\mapsto g\cdot p$ is a diffeomorphism,
+$e\cdot p=p$ and $g\cdot(h\cdot p)=(gh)\cdot p$. The \emph{orbit} of $p$
+is $\Gamma\cdot p$, and $M/\Gamma$ is the set of orbits, with the
+quotient topology.
+\end{definition}
+
+\begin{definition}[Covering action]
+\label{quotients:def:covering-action}
+An action of $\Gamma$ on $M$ is a \emph{covering action} if
+\begin{enumerate}
+  \item every $p\in M$ has an open neighbourhood $U$ with
+        $(g\cdot U)\cap U=\emptyset$ for every $g\neq e$;
+  \item for $p,q\in M$ in different orbits, there are open $U\ni p$ and
+        $V\ni q$ with $(g\cdot U)\cap V=\emptyset$ for every $g\in\Gamma$.
+\end{enumerate}
+\end{definition}
+
+Condition (i) says that the action is free and that the translates of a
+small neighbourhood are disjoint, so that $U$ maps bijectively onto its
+image in the quotient. Condition (ii) is the Hausdorff property of the
+quotient (Step~1 of the proof of \cref{quotients:prop:hausdorff}).
+
+\begin{theorem}[Quotients by covering actions]
+\label{quotients:thm:discrete}
+Let $\Gamma$ be a countable group acting on a manifold $M$ by a covering
+action. Then $M/\Gamma$ has a unique smooth structure such that
+$\pi:M\to M/\Gamma$ is a \emph{local diffeomorphism}: every $p$ has an
+open neighbourhood $U$ such that $\pi(U)$ is open and
+$\pi|_U:U\to\pi(U)$ is a diffeomorphism.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: topology.} The relation is open (orbits of a group, as
+noted after \cref{quotients:def:open}), so $M/\Gamma$ is Hausdorff by
+condition (ii) and Step~1 of the proof of
+\cref{quotients:prop:hausdorff}, and second countable by
+\cref{quotients:prop:hausdorff}(ii).
+
+\emph{Step 2: $\pi$ is a homeomorphism on small sets.} Let $U$ be as
+in condition (i), and shrink it to the domain of a chart. Then
+$\pi|_U$ is injective: if $\pi(x)=\pi(y)$ with $x,y\in U$, then $y=g\cdot
+x\in(g\cdot U)\cap U$, so $g=e$ and $y=x$. It is continuous and open
+(the relation is open), so it is a homeomorphism from $U$ onto the open
+set $\pi(U)$.
+
+\emph{Step 3: charts.} For such a $U$ with chart $\varphi$, let
+$\hat\varphi=\varphi\circ(\pi|_U)^{-1}:\pi(U)\to\varphi(U)$, a
+homeomorphism onto an open set of $\R^n$. Let $\hat\psi=\psi\circ
+(\pi|_V)^{-1}$ be another one, and $[x]\in\pi(U)\cap\pi(V)$, with
+$x\in U$ and $y=g\cdot x\in V$ representing it. Near $\varphi(x)$, the
+transition map is
+\[
+  \hat\psi\circ\hat\varphi^{-1}=\psi\circ(\pi|_V)^{-1}\circ\pi
+  \circ\varphi^{-1}=\psi\circ L_g\circ\varphi^{-1} ,
+\]
+where $L_g(z)=g\cdot z$. Indeed, for $z\in U$ near $x$, $g\cdot z$ is
+near $y$, so in $V$, and it is the point of $V$ in the orbit of $z$.
+This is a smooth map, because $L_g$ is a diffeomorphism. So the
+charts $\hat\varphi$ form a smooth atlas.
+
+\emph{Step 4: local diffeomorphism and uniqueness.} In the charts
+$\varphi$ and $\hat\varphi$, $\pi|_U$ is represented by the identity,
+so it is a diffeomorphism onto $\pi(U)$. Any smooth structure for which
+$\pi$ is a local diffeomorphism contains the charts $\hat\varphi$
+(composites of the diffeomorphisms $(\pi|_U)^{-1}$ and $\varphi$), so
+it is the one we built.
+\end{proof}
+
+\begin{example}[Tori]
+\label{quotients:ex:torus}
+$\Z^n$ acts on $\R^n$ by translations, $k\cdot x=x+k$. Condition (i)
+holds with $U$ any open ball of radius $\frac12$, since translates by
+non-zero integer vectors move it by at least $1$. For (ii), if
+$q\notin p+\Z^n$, the distance $\delta$ from $q$ to the closed set
+$p+\Z^n$ is positive, and balls of radius $\delta/3$ around $p$ and $q$
+work. So $T^n=\R^n/\Z^n$ is a manifold of dimension $n$. It is compact,
+as the image of $[0,1]^n$, and it is diffeomorphic to $S^1\times\dots
+\times S^1$ via $[x]\mapsto(e^{2\pi ix^1},\dots,e^{2\pi ix^n})$
+(\cref{quotients:exr:torus}). Smooth functions on $T^n$ are the same as
+$\Z^n$-periodic smooth functions on $\R^n$
+(\cref{quotients:fig:torus}).
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.9]
+  \begin{scope}
+    \foreach \i in {-1,0,1,2}
+      \foreach \j in {-1,0,1}
+        \fill[gray] (\i,\j) circle (1.3pt);
+    \fill[blue!12] (0,0) rectangle (1,1);
+    \draw[thick,blue!70!black] (0,0) rectangle (1,1);
+    \foreach \i/\j in {0/0,1/0,-1/0,0/1,1/1,-1/1,0/-1,1/-1,-1/-1,2/0,
+        2/1,2/-1}
+      \fill[red!70!black] ({\i+0.3},{\j+0.45}) circle (1.6pt);
+    \node[below] at (0.5,-1.3) {\small$\R^2$ and an orbit of $\Z^2$};
+  \end{scope}
+  \begin{scope}[xshift=5cm]
+    \fill[blue!12] (0,-0.5) rectangle (2,1.5);
+    \draw[very thick,red!70!black,->] (0,-0.5) -- (1.1,-0.5);
+    \draw[very thick,red!70!black] (1,-0.5) -- (2,-0.5);
+    \draw[very thick,red!70!black,->] (0,1.5) -- (1.1,1.5);
+    \draw[very thick,red!70!black] (1,1.5) -- (2,1.5);
+    \draw[very thick,green!50!black,->>] (0,-0.5) -- (0,0.6);
+    \draw[very thick,green!50!black] (0,0.5) -- (0,1.5);
+    \draw[very thick,green!50!black,->>] (2,-0.5) -- (2,0.6);
+    \draw[very thick,green!50!black] (2,0.5) -- (2,1.5);
+    \node[below] at (1,-0.8) {\small$T^2$: glue opposite sides};
+  \end{scope}
+\end{tikzpicture}
+\caption{The torus $T^2=\R^2/\Z^2$ (\cref{quotients:ex:torus}). Left:
+the orbit of one point (red) under the integer translations; the unit
+square (blue) contains exactly one point of each orbit, except on its
+boundary. Right: the torus is the square with opposite sides glued in
+the same direction (arrows of the same type are identified).}
+\label{quotients:fig:torus}
+\end{figure}
+
+\begin{example}[The Klein bottle]
+\label{quotients:ex:klein}
+Let $\Gamma$ be the group of transformations of $\R^2$ generated by
+$a(x,y)=(x+1,y)$ and $b(x,y)=(-x,y+1)$, a translation and a \emph{glide
+reflection}. Its elements are the maps $(x,y)\mapsto((-1)^lx+k,y+l)$,
+$k,l\in\Z$ (\cref{quotients:exr:klein}). A non-identity element moves
+every point by at least $1$ (horizontally if $l=0$, vertically
+otherwise), and the argument of \cref{quotients:ex:torus} gives a
+covering action. The quotient $K=\R^2/\Gamma$ is the \emph{Klein
+bottle}: the unit square with the horizontal sides glued in the same
+direction and the vertical sides glued with a flip. It is a compact
+surface that cannot be oriented (\cref{ch:integration}).
+\end{example}
+
+\begin{example}[Projective space again]
+\label{quotients:ex:antipodal}
+The group $\{\pm1\}$ acts on $S^n$ by $x\mapsto\pm x$. Condition (i)
+holds with $U$ the open ball of radius $1$ around $x$ in $S^n$; for
+(ii), if $q\neq\pm p$, small balls around $p$ and $q$ avoid each other
+and each other's antipodes. By \cref{quotients:thm:discrete},
+$S^n/\{\pm1\}$ is a manifold; by \cref{quotients:prop:projective}(ii)
+it is $\RP^n$ as a topological space, and the two smooth structures
+agree, because $\pi:S^n\to\RP^n$ is a local diffeomorphism for the
+structure of \cref{manifolds:ex:projective} (read it in the charts
+$\varphi_i$ and the stereographic charts).
+\end{example}
+
+% =====================================================================
+\section{Grassmannians}
+\label{quotients:sec:grassmannian}
+% =====================================================================
+
+\begin{definition}[Grassmannian]
+\label{quotients:def:grassmannian}
+For $1\le k\le n$, the \emph{Grassmannian} $\Gr(k,n)$ is the set of
+$k$-dimensional linear subspaces of $\R^n$.
+\end{definition}
+
+$\Gr(1,n)=\RP^{n-1}$. In data analysis a point of $\Gr(k,n)$ is what
+principal component analysis returns: the subspace spanned by the
+first $k$ principal directions, independently of the basis chosen in it.
+
+\paragraph{Charts: subspaces as graphs.} How do we put coordinates on a
+set of subspaces? Fix a decomposition $\R^n=W\oplus W'$ with $\dim
+W=k$. A $k$-dimensional subspace $V$ that is close to $W$ is the graph
+of a linear map from $W$ to $W'$: it consists of the vectors $w+Aw$,
+$w\in W$ (\cref{quotients:fig:graph-chart}). The map $A$ is the
+coordinate.
+
+\begin{lemma}[Graphs]
+\label{quotients:lem:graph}
+Let $\R^n=W\oplus W'$ with $\dim W=k$, and let $P$ be the projection
+onto $W$ along $W'$. For $V\in\Gr(k,n)$, the following are equivalent:
+(a) $V\cap W'=\{0\}$; (b) $P|_V:V\to W$ is bijective; (c) $V=\{w+Aw:w\in
+W\}$ for a linear map $A:W\to W'$. The map $A$ is then unique:
+$A=(I-P)\circ(P|_V)^{-1}$.
+\end{lemma}
+
+\begin{proof}
+(a)$\Rightarrow$(b): $\Ker P|_V=V\cap W'=\{0\}$, and $\dim V=\dim W$.
+(b)$\Rightarrow$(c): every $v\in V$ is $v=Pv+(I-P)v=w+Aw$ with
+$w=Pv$ and $A=(I-P)(P|_V)^{-1}$, and $w$ ranges over $W$. (c)$\Rightarrow$%
+(a): if $w+Aw\in W'$ then its $W$-component $w$ is $0$, so the vector is
+$0$. Uniqueness: from (c), $P(w+Aw)=w$, so $(P|_V)^{-1}(w)=w+Aw$ and
+$A=(I-P)(P|_V)^{-1}$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.4]
+  \draw[->,gray] (-2.2,0) -- (2.4,0) node[right] {$W$};
+  \draw[->,gray] (0,-1.4) -- (0,1.6) node[above] {$W'$};
+  \draw[very thick,blue!70!black] (-2,-0.9) -- (2,0.9)
+    node[right] {$V$};
+  \fill (1.5,0) circle (1.2pt) node[below] {$w$};
+  \draw[->,thick,red!70!black] (1.5,0) -- (1.5,0.675)
+    node[midway,right] {$Aw$};
+  \fill (1.5,0.675) circle (1.2pt);
+  \draw[thick,green!50!black,dashed] (-0.35,-1.4) -- (0.4,1.6)
+    node[right] {$V_2$};
+\end{tikzpicture}
+\caption{A chart of the Grassmannian, here $\Gr(1,2)$
+(\cref{quotients:lem:graph}). A line $V$ with $V\cap W'=\{0\}$ is the
+graph of a linear map $A:W\to W'$; the coordinate of $V$ is $A$ (here
+its slope, $0.45$). As $V$ turns towards $W'$ the slope tends to
+infinity; a line close to $W'$, such as $V_2$, is better described in
+the chart built from the decomposition $W'\oplus W$.}
+\label{quotients:fig:graph-chart}
+\end{figure}
+
+\begin{theorem}[The Grassmannian is a compact manifold]
+\label{quotients:thm:grassmannian}
+For every decomposition $\R^n=W\oplus W'$ with $\dim W=k$, let
+$U_{W,W'}=\{V\in\Gr(k,n):V\cap W'=\{0\}\}$ and
+$\varphi_{W,W'}(V)=A\in\Lin(W,W')$, the map of
+\cref{quotients:lem:graph}, with $\Lin(W,W')\cong\R^{k(n-k)}$ through
+bases. These charts satisfy the hypotheses of
+\cref{manifolds:thm:chart-lemma}. So $\Gr(k,n)$ is a manifold of
+dimension $k(n-k)$. It is compact.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: each chart is a bijection onto $\Lin(W,W')$}, by
+\cref{quotients:lem:graph}: every $A$ defines the subspace
+$\{w+Aw\}$, of dimension $k$ (it is the image of the injective map
+$w\mapsto w+Aw$), which meets $W'$ only in $0$.
+
+\emph{Step 2: overlaps and transitions.} Let $(W_2,W_2')$ be another
+decomposition, with projection $P_2$ onto $W_2$ along $W_2'$. For
+$A\in\Lin(W,W')$, write $J_A:W\to\R^n$, $J_Aw=w+Aw$, whose image is
+$V=\varphi_{W,W'}^{-1}(A)$. By \cref{quotients:lem:graph},
+$V\in U_{W_2,W_2'}$ if and only if $P_2|_V$ is bijective, that is, if
+and only if the map $P_2J_A:W\to W_2$ is invertible. So
+\[
+  \varphi_{W,W'}(U_{W,W'}\cap U_{W_2,W_2'})
+  =\{A:\det(P_2J_A)\neq0\} ,
+\]
+with the determinant computed in bases; it is open, because $A\mapsto
+\det(P_2J_A)$ is a polynomial in the entries of $A$. On this set, by
+the formula of \cref{quotients:lem:graph} applied to $W_2$,
+\[
+  \varphi_{W_2,W_2'}\circ\varphi_{W,W'}^{-1}(A)
+  =(I-P_2)J_A(P_2J_A)^{-1} ,
+\]
+since $(P_2|_V)^{-1}=J_A(P_2J_A)^{-1}$. The entries are rational
+functions of those of $A$ with non-vanishing denominator (Cramer's
+rule): the transition map is smooth.
+
+\emph{Step 3: countably many charts cover.} For a set $I$ of $k$
+indices, let $W_I=\spn(e_i:i\in I)$ and $W_I'=\spn(e_j:j\notin I)$. A
+subspace $V$ is the column space of an $n\times k$ matrix $Y$ of rank
+$k$; some $k$ rows of $Y$ are independent, say those of index in $I$.
+Then $V\cap W_I'=\{0\}$: if $Yc\in W_I'$, its rows of index in $I$
+vanish, so $Y_Ic=0$ and $c=0$. So the $\binom nk$ charts
+$U_{W_I,W_I'}$ cover $\Gr(k,n)$.
+
+\emph{Step 4: two subspaces have a common chart.} Let $V_1,V_2\in
+\Gr(k,n)$. We build $W'$ of dimension $n-k$ with $W'\cap V_1=W'\cap
+V_2=\{0\}$, one vector at a time. If $W'_j$ of dimension $j<n-k$ meets
+$V_1$ and $V_2$ only in $0$, then $V_1+W'_j$ and $V_2+W'_j$ have
+dimension $k+j<n$; a real vector space is not the union of two proper
+subspaces, so there is $v$ in neither. Then $W'_{j+1}=W'_j+\R v$ still
+meets $V_1$ only in $0$: if $v_1=w+tv$ with $v_1\in V_1$, $w\in W'_j$
+and $t\neq0$, then $v=(v_1-w)/t\in V_1+W'_j$, a contradiction; so $t=0$
+and $v_1=w\in V_1\cap W'_j=\{0\}$. Likewise for $V_2$. With $W'$ of
+dimension $n-k$ built this way and $W$ any complement of it, both $V_1$
+and $V_2$ lie in $U_{W,W'}$. This gives condition (iv) of
+\cref{manifolds:thm:chart-lemma}, and the theorem gives the manifold
+structure, of dimension $\dim\Lin(W,W')=k(n-k)$.
+
+\emph{Step 5: compactness.} The map $\pi$ sending a matrix
+$Y\in\St(n,k)$ (\cref{submanifolds:ex:stiefel}) to its column space is
+surjective (every subspace has an orthonormal basis), and continuous:
+in the chart $U_{W_I,W_I'}$ it reads $Y\mapsto Y_{I^c}Y_I^{-1}$ (the
+graph map $A$ in coordinates, where $Y_I$ and $Y_{I^c}$ are the rows of
+index in $I$ and not in $I$), on the open set where $\det Y_I\neq0$.
+$\St(n,k)$ is closed and bounded in $\R^{n\times k}$, hence compact,
+and $\Gr(k,n)=\pi(\St(n,k))$ is compact.
+\end{proof}
+
+\begin{intuition}
+A $k$-dimensional subspace needs $k(n-k)$ numbers: a basis has $nk$
+entries, but $k^2$ of them are wasted on the choice of basis inside the
+subspace (an invertible $k\times k$ change of basis), and $nk-k^2=
+k(n-k)$. The charts make this precise by choosing a canonical basis:
+the vectors $w+Aw$ with $w$ running through a basis of $W$.
+\end{intuition}
+
+As for $\RP^n$, the topology of $\Gr(k,n)$ is the quotient topology of
+the set of full-rank $n\times k$ matrices by the action of $\GL(k)$
+($Y\sim YG$), or of $\St(n,k)$ by the action of $\Orth(k)$
+(\cref{quotients:exr:quotient-grassmannian}). The group is now a Lie
+group and not a discrete group, and \cref{quotients:thm:discrete}
+does not apply; the general theorem on quotients by Lie group actions,
+which also covers the manifold of matrices of fixed rank, is proved in
+\cref{ch:homogeneous}.
+
+\begin{example}[Lines and planes in space]
+\label{quotients:ex:gr23}
+$\Gr(2,3)$, the planes through $0$ in $\R^3$, has dimension $2$. The map
+sending a plane to its normal line is a bijection
+$\Gr(2,3)\to\Gr(1,3)=\RP^2$, and a diffeomorphism
+(\cref{quotients:exr:complement}). More generally $V\mapsto V^\perp$ is a
+diffeomorphism $\Gr(k,n)\to\Gr(n-k,n)$, consistent with
+$k(n-k)=(n-k)k$.
+\end{example}
+
+\begin{mlthread}[Subspaces as data]
+Many algorithms output a subspace rather than a basis: principal
+component analysis, canonical correlation analysis, the column space of
+a low-rank approximation, a subspace of features learned for a
+classification task. Comparing such outputs (two runs of PCA on
+different samples, two layers of a network) is comparing points of a
+Grassmannian, and the right notion of distance between them uses the
+\emph{principal angles} between the subspaces, which are intrinsic to
+$\Gr(k,n)$; we meet them as Riemannian distances in
+\cref{ch:homogeneous}. Optimisation over subspaces (subspace tracking,
+low-rank matrix completion) is optimisation on a Grassmannian, the main
+example of \cref{ch:optimisation}.
+\end{mlthread}
+
+\begin{sources}
+\textbf{Tu.} \S7: open equivalence relations (7.5), real projective
+space (7.6--7.7), and the Grassmannian $G(k,n)$ as a quotient in
+Problem~7.8. \textbf{Gross--Meinrenken.}
+Sections~2.3 and~2.7 (projective spaces, Grassmannians, building new
+manifolds). \textbf{Lafontaine.} Sections~2.5 (projective spaces)
+and~2.7 (covering spaces, quotients by discrete groups).
+\textbf{Gorodski.} Appendix~A (covering manifolds, deck
+transformations). \textbf{Absil--Mahony--Sepulchre.} Sections~3.4
+(quotient manifolds, the Grassmann manifold as a quotient of the
+noncompact Stiefel manifold). \textbf{Boumal.} Chapter~9 (quotient
+manifolds), for the optimisation viewpoint.
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A quotient of a space by an open equivalence relation is
+        Hausdorff if and only if the graph of the relation is closed,
+        and second countable if the space is.
+  \item $\RP^n$ is the quotient of $\R^{n+1}\setminus\{0\}$ by scaling
+        and of $S^n$ by the antipodal map; it is compact.
+  \item The quotient of a manifold by a covering action of a discrete
+        group is a manifold, and the projection is a local
+        diffeomorphism: tori $\R^n/\Z^n$, the Klein bottle, $\RP^n$.
+  \item The Grassmannian $\Gr(k,n)$ is a compact manifold of dimension
+        $k(n-k)$, with charts describing subspaces as graphs of linear
+        maps $W\to W'$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+
+\begin{exercise}[The torus as a product of circles]
+\label{quotients:exr:torus}
+Show that the formula
+\[
+  F([x])=(\cos2\pi x^1,\sin2\pi x^1,\dots,\cos2\pi x^n,\sin2\pi x^n)
+\]
+defines a diffeomorphism from $\R^n/\Z^n$ onto
+$S^1\times\dots\times S^1\subset\R^{2n}$.
+\end{exercise}
+
+\begin{exercise}[The group of the Klein bottle]
+\label{quotients:exr:klein}
+With $a$ and $b$ as in \cref{quotients:ex:klein}, show that
+$bab^{-1}=a^{-1}$, and that the group generated by $a$ and $b$ is the set
+of maps $(x,y)\mapsto((-1)^lx+k,y+l)$, $k,l\in\Z$. Is it commutative?
+Show that the subgroup generated by $a$ and $b^2$ gives a torus that
+covers the Klein bottle twice.
+\end{exercise}
+
+\begin{exercise}[A line in the torus]
+\label{quotients:exr:irrational}
+Let $\alpha$ be irrational and let $\R$ act on $T^2$ by
+$t\cdot[x,y]=[x+t,y+\alpha t]$. Show that every orbit is dense in $T^2$,
+and deduce that the orbit space $T^2/\R$ is not Hausdorff.
+\hint{The orbit of $[0,0]$ meets the circle $x=0$ in the points
+$[0,\alpha m]$, $m\in\Z$.}
+\end{exercise}
+
+\begin{exercise}[Orthogonal complements]
+\label{quotients:exr:complement}
+Show that $V\mapsto V^\perp$ is a diffeomorphism from $\Gr(k,n)$ onto
+$\Gr(n-k,n)$.
+\hint{If $V$ is the graph of $A:W\to W^\perp$, then $V^\perp$ is the
+graph of $-A\tp:W^\perp\to W$.}
+\end{exercise}
+
+\begin{exercise}[The Grassmannian as a quotient]
+\label{quotients:exr:quotient-grassmannian}
+Let $\R^{n\times k}_*$ be the open set of $n\times k$ matrices of rank
+$k$ and $\pi(Y)$ the column space of $Y$. Show that $\pi$ is smooth,
+open and surjective, so that the topology of $\Gr(k,n)$ is the quotient
+topology of $\R^{n\times k}_*$ by the relation $Y\sim YG$,
+$G\in\GL(k)$. Show that $\pi$ restricted to $\St(n,k)$ is also a
+quotient map, for the relation $Y\sim YQ$, $Q\in\Orth(k)$.
+\end{exercise}
+
+\begin{exercise}[A non-Hausdorff quotient of the plane]
+\label{quotients:exr:plane}
+Let $\R$ act on $M=\R^2\setminus\{0\}$ by $t\cdot(x,y)=(e^tx,e^{-t}y)$.
+Describe the orbits, and show that the orbit space is not Hausdorff:
+the orbits of $(1,0)$ and $(0,1)$ cannot be separated.
+\end{exercise}

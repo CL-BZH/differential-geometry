@@ -68,17 +68,17 @@ Nothing is copied: statements, proofs, examples and exercises are our own.
 
 | # | File | Content | State |
 |---|---|---|---|
-| 1 | 01-curves | regular curves, arc length, curvature and torsion, Frenet frame, fundamental theorem of curves | to write |
-| 2 | 02-surfaces | parametrised surfaces, first and second fundamental forms, Gauss map, principal and Gaussian curvature, Theorema Egregium | to write |
-| 3 | 03-submanifolds | submanifolds of R^n: graphs, level sets, images of immersions; tangent spaces; the regular value theorem | to write |
-| 4 | 04-manifolds | charts, atlases, smooth structures, smooth maps, examples; partitions of unity | to write |
-| 5 | 05-quotients | quotient manifolds: projective spaces, Grassmannians, the fixed-rank matrices as a quotient | to write |
+| 1 | 01-curves | regular curves, arc length, curvature and torsion, Frenet frame, fundamental theorem of curves | written |
+| 2 | 02-surfaces | parametrised surfaces, first and second fundamental forms, Gauss map, principal and Gaussian curvature, Theorema Egregium | written |
+| 3 | 03-submanifolds | submanifolds of R^n: graphs, level sets, images of immersions; tangent spaces; the regular value theorem | written |
+| 4 | 04-manifolds | charts, atlases, smooth structures, smooth maps, examples; partitions of unity | written |
+| 5 | 05-quotients | quotient spaces (Hausdorff criterion), RP^n as a quotient, covering actions of discrete groups (tori, Klein bottle), Grassmannians by graph charts | written |
 | 6 | 06-tangent-spaces | tangent vectors (curves and derivations), the differential, tangent and cotangent bundles, immersions and submersions | to write |
 | 7 | 07-vector-fields | vector fields, integral curves, flows, the Lie bracket and Lie derivative | to write |
 | 8 | 08-differential-forms | covector fields, tensor fields, differential forms, exterior derivative, pull-back | to write |
 | 9 | 09-integration | orientation, integration of forms, Stokes' theorem, de Rham cohomology (first look) | to write |
 | 10 | 10-lie-groups | Lie groups, Lie algebra, exponential map, SO(3), SE(3), adjoint representation, BCH to second order | to write |
-| 11 | 11-homogeneous-spaces | group actions, homogeneous spaces G/H, spheres, Stiefel and Grassmann manifolds as homogeneous spaces | to write |
+| 11 | 11-homogeneous-spaces | group actions, quotient manifold theorem for free proper Lie group actions, homogeneous spaces G/H, spheres, Stiefel and Grassmann manifolds, fixed-rank matrices as a quotient, principal angles | to write |
 | 12 | 12-riemannian-metrics | metrics, lengths, the Levi-Civita connection, induced metric, Riemannian submersions | to write |
 | 13 | 13-geodesics | geodesics, exponential map, normal coordinates, distance, Hopf–Rinow (statement and the easy parts) | to write |
 | 14 | 14-curvature | Riemann tensor, sectional, Ricci and scalar curvature, Gauss equation, Gauss–Bonnet for surfaces | to write |
@@ -94,5 +94,12 @@ Laplace–Beltrami on meshes and graphs), state estimation for robots.
 
 ## State
 
-- Repository skeleton created from the series template.
-- Waiting for the source books before writing Chapter 1.
+- Sources received (December 2026): Pressley, Tapp, Araújo, Kobayashi,
+  Needham (curves and surfaces); Tu, Gross--Meinrenken, Lafontaine,
+  Gorodski, Spivak vol. 1 (scanned), Sasane ch. 1 (manifolds);
+  Guillemin--Haine, Fortney, Edwards (forms); Lee, *Introduction to
+  Riemannian Manifolds* (2nd ed.); Boumal; Absil--Mahony--Sepulchre;
+  Amari; Barfoot; Solà--Deray--Atchuthan (arXiv 1812.01537v9).
+- Chapters 1-5 written, with solutions. Figure data: tools/curves_data.py,
+  surfaces_data.py, manifolds_data.py.
+- Forward references to resolve: tangent:thm:whitney-compact (Ch. 6).
