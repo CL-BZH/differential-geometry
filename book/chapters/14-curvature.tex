@@ -1,8 +1,593 @@
-% Chapter: Curvature
+% Chapter 14: Curvature
 \chapter{Curvature}
 \label{ch:curvature}
-\chaptersubtitle{The Riemann tensor, sectional curvature and Gauss--Bonnet}
+\chaptersubtitle{The Riemann tensor, sectional curvature and
+Gauss--Bonnet}
 
-\begin{chapterplan}
-See \texttt{PLAN.md}.
-\end{chapterplan}
+\begin{chapterintro}
+In $\R^n$, second covariant derivatives commute and parallel transport
+does not depend on the path. On a curved manifold neither is true, and
+the failure is measured by a single tensor, the \emph{Riemann curvature
+tensor} $R$. It contains everything that distinguishes a Riemannian
+manifold from flat space at second order. Its simplest summary is the
+\emph{sectional curvature} $K(\Pi)$ of each tangent plane $\Pi$: the
+Gaussian curvature of the surface swept out by the geodesics tangent to
+$\Pi$. For surfaces there is only one plane at each point, and $K$ is
+Gauss's curvature; the Gauss equation shows that the abstract
+definition agrees with the one of \cref{ch:surfaces}, giving a third
+proof of the Theorema Egregium.
+
+The chapter ends with the Gauss--Bonnet theorem: for a compact surface,
+the total curvature $\int K\dd A$ equals $2\pi$ times the Euler
+characteristic, a topological invariant. Curvature, a local quantity,
+adds up to topology.
+
+You will learn:
+\begin{itemize}
+  \item the curvature tensor, its symmetries, and flat manifolds;
+  \item sectional, Ricci and scalar curvature; spaces of constant
+        curvature;
+  \item the second fundamental form of a submanifold and the Gauss
+        equation;
+  \item geodesic curvature and the Gauss--Bonnet formula and theorem;
+  \item what curvature does to geodesics: convergence and divergence.
+\end{itemize}
+\prerequisites{\cref{ch:surfaces,ch:forms,ch:integration,ch:riemannian,ch:geodesics}.}
+\end{chapterintro}
+
+% =====================================================================
+\section{The curvature tensor}
+\label{curvature:sec:tensor}
+% =====================================================================
+
+\begin{definition}[Curvature tensor]
+\label{curvature:def:curvature}
+The \emph{curvature} of a connection $\nabla$ is
+\[
+  R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z .
+\]
+For a Riemannian manifold with its Levi-Civita connection, the
+\emph{Riemann tensor} is $\mathrm{Rm}(X,Y,Z,W)=\inner{R(X,Y)Z}W$. In
+coordinates, $R(\partial_i,\partial_j)\partial_k=R_{ijk}{}^l
+\partial_l$ with
+\begin{equation}
+\label{curvature:eq:coordinates}
+  R_{ijk}{}^l=\partial_i\Gamma^l_{jk}-\partial_j\Gamma^l_{ik}
+  +\Gamma^m_{jk}\Gamma^l_{im}-\Gamma^m_{ik}\Gamma^l_{jm} .
+\end{equation}
+\end{definition}
+
+The first two terms are the commutator of the second covariant
+derivatives in the directions $X,Y$; the third corrects for $X$ and $Y$
+not commuting. In $\R^n$ with the Euclidean connection, $R=0$: second
+derivatives commute.
+
+\begin{proposition}[$R$ is a tensor]
+\label{curvature:prop:tensor}
+$R(X,Y)Z$ is $\Cinf M$-linear in each of $X$, $Y$, $Z$. So
+$(R(X,Y)Z)_p$ depends only on $X_p,Y_p,Z_p$.
+\end{proposition}
+
+\begin{proof}
+\emph{In $X$} (and, by antisymmetry, in $Y$): $\nabla_{fX}\nabla_YZ=
+f\nabla_X\nabla_YZ$, $\nabla_Y\nabla_{fX}Z=f\nabla_Y\nabla_XZ+(Yf)
+\nabla_XZ$, and $[fX,Y]=f[X,Y]-(Yf)X$, so
+$\nabla_{[fX,Y]}Z=f\nabla_{[X,Y]}Z-(Yf)\nabla_XZ$. The terms with $Yf$
+cancel.
+
+\emph{In $Z$:} $\nabla_X\nabla_Y(fZ)=\nabla_X((Yf)Z+f\nabla_YZ)
+=(XYf)Z+(Yf)\nabla_XZ+(Xf)\nabla_YZ+f\nabla_X\nabla_YZ$. Subtracting
+the same with $X$ and $Y$ exchanged leaves $([X,Y]f)Z+f(\nabla_X
+\nabla_YZ-\nabla_Y\nabla_XZ)$, and $\nabla_{[X,Y]}(fZ)=([X,Y]f)Z
++f\nabla_{[X,Y]}Z$ removes the first term.
+
+\emph{Coordinates.} With $X=\partial_i$, $Y=\partial_j$, $Z=\partial_k$
+the bracket vanishes, and $\nabla_{\partial_i}(\Gamma^m_{jk}\partial_m)
+=\partial_i\Gamma^m_{jk}\partial_m+\Gamma^m_{jk}\Gamma^l_{im}
+\partial_l$; subtract the same with $i,j$ exchanged.
+\end{proof}
+
+\begin{intuition}
+Why should $R$ measure curvature? Parallel transport a vector $v$
+around a small parallelogram spanned by $sX$ and $tY$ at $p$. To second
+order it comes back as $v-st\,R(X,Y)v$: the curvature is the
+infinitesimal holonomy (Lee, \emph{Introduction to Riemannian
+Manifolds}, Chapter~7). We saw a global version on the sphere in
+\cref{riemannian:ex:holonomy}: around a circle of latitude, the vector
+turned by an angle equal (modulo $2\pi$) to the enclosed area, that is
+to the integral of the curvature.
+\end{intuition}
+
+\begin{theorem}[Flat manifolds]
+\label{curvature:thm:flat}
+A Riemannian manifold is \emph{flat}, that is, locally isometric to
+$\R^n$, if and only if $R=0$.
+\end{theorem}
+
+The direct implication is clear ($R$ is preserved by isometries and
+vanishes on $\R^n$); the converse constructs Euclidean coordinates from
+a parallel orthonormal frame, which exists when parallel transport is
+locally path-independent (Lee, \emph{Introduction to Riemannian
+Manifolds}, Theorem~7.10). The flat torus is flat; the round sphere is
+not.
+
+\begin{proposition}[Symmetries of the curvature]
+\label{curvature:prop:symmetries}
+For the Levi-Civita connection and all vector fields:
+\begin{enumerate}
+  \item $\mathrm{Rm}(X,Y,Z,W)=-\mathrm{Rm}(Y,X,Z,W)$;
+  \item $\mathrm{Rm}(X,Y,Z,W)=-\mathrm{Rm}(X,Y,W,Z)$;
+  \item the \emph{first Bianchi identity}
+        $R(X,Y)Z+R(Y,Z)X+R(Z,X)Y=0$;
+  \item $\mathrm{Rm}(X,Y,Z,W)=\mathrm{Rm}(Z,W,X,Y)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) is clear. (ii) It suffices that $\inner{R(X,Y)Z}Z=0$ (polarise).
+By compatibility, $XY\frac12\norm Z^2=X\inner{\nabla_YZ}Z=\inner{\nabla_X
+\nabla_YZ}Z+\inner{\nabla_YZ}{\nabla_XZ}$. Subtracting the same with
+$X,Y$ exchanged, and $[X,Y]\frac12\norm Z^2=\inner{\nabla_{[X,Y]}Z}Z$,
+gives $0=\inner{R(X,Y)Z}Z$, since $(XY-YX-[X,Y])\frac12\norm Z^2=0$
+and the products $\inner{\nabla_YZ}{\nabla_XZ}$ cancel.
+
+(iii) Use symmetry, $\nabla_YZ-\nabla_ZY=[Y,Z]$, to group the six
+second-derivative terms of the sum in pairs:
+$\nabla_X(\nabla_YZ-\nabla_ZY)+\dots=\nabla_X[Y,Z]+\nabla_Y[Z,X]
++\nabla_Z[X,Y]$. The remaining terms are
+$-\nabla_{[X,Y]}Z-\nabla_{[Y,Z]}X-\nabla_{[Z,X]}Y$. Using symmetry
+again, the total is $[X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]=0$ (Jacobi).
+
+(iv) Write (iii) for $\mathrm{Rm}$ with last argument $W$, and the
+three similar identities obtained by cycling $(X,Y,Z,W)$. Adding the
+four and using (i) and (ii) to rewrite each term, all terms cancel
+except $2\mathrm{Rm}(X,Y,Z,W)-2\mathrm{Rm}(Z,W,X,Y)$ (Lee,
+\emph{Introduction to Riemannian Manifolds}, Proposition~7.12, writes
+out the bookkeeping).
+\end{proof}
+
+% =====================================================================
+\section{Sectional, Ricci and scalar curvature}
+\label{curvature:sec:sectional}
+% =====================================================================
+
+\begin{definition}[Sectional curvature]
+\label{curvature:def:sectional}
+For a $2$-plane $\Pi\subset T_pM$ spanned by $u,v$, the \emph{sectional
+curvature} is
+\[
+  K(\Pi)=K(u,v)=\frac{\mathrm{Rm}(u,v,v,u)}{\norm u^2\norm v^2
+  -\inner uv^2} .
+\]
+\end{definition}
+
+It depends only on the plane: by the symmetries, the numerator and the
+denominator (the squared area of the parallelogram) both change by the
+square of the determinant when $(u,v)$ is replaced by another basis of
+$\Pi$. Conversely, the sectional curvatures of all planes determine
+$\mathrm{Rm}$ (a consequence of the symmetries; Lee, Proposition~8.31).
+The sign convention is chosen so that the round sphere has $K=+1$
+(\cref{curvature:ex:constant}).
+
+\begin{example}[Constant curvature]
+\label{curvature:ex:constant}
+If $R(X,Y)Z=c\bigl(\inner YZX-\inner XZY\bigr)$, then $K(u,v)=c$ for
+every plane: $\mathrm{Rm}(u,v,v,u)=c(\norm v^2\norm u^2-\inner uv^2)$.
+This holds with $c=1$ for the unit sphere (\cref{curvature:ex:sphere}),
+$c=0$ for $\R^n$, and $c=-1$ for hyperbolic space, the three
+\emph{model spaces}.
+\end{example}
+
+\begin{definition}[Ricci and scalar curvature]
+\label{curvature:def:ricci}
+The \emph{Ricci curvature} is the symmetric $2$-tensor
+$\Ric(Y,Z)=\tr(X\mapsto R(X,Y)Z)$, and the \emph{scalar curvature} is
+its trace with respect to the metric, $\scal=g^{ij}\Ric_{ij}$.
+\end{definition}
+
+If $(e_i)$ is an orthonormal basis with $e_1=v$ a unit vector,
+$\Ric(v,v)=\sum_{i\ge2}K(e_i,v)$: the Ricci curvature in the direction
+$v$ is the sum of the sectional curvatures of the planes containing
+$v$, and $\scal$ is twice the sum of the sectional curvatures of the
+coordinate planes. For the unit sphere $S^n$, $\Ric=(n-1)g$ and
+$\scal=n(n-1)$. Ricci curvature controls volumes: the volume of a small
+geodesic ball is $\omega_nr^n\bigl(1-\frac{\scal}{6(n+2)}r^2+O(r^3)
+\bigr)$, smaller than in $\R^n$ when $\scal>0$ (Lee, Chapter~7). It is
+the curvature in Einstein's equations of general relativity.
+
+% =====================================================================
+\section{Submanifolds and the Gauss equation}
+\label{curvature:sec:gauss}
+% =====================================================================
+
+Let $M\subset\R^N$ be a submanifold with the induced metric. The
+Euclidean derivative of a tangent field splits into a tangential part,
+the Levi-Civita connection (\cref{riemannian:thm:tangential}), and a
+normal part.
+
+\begin{definition}[Second fundamental form]
+\label{curvature:def:second}
+The \emph{second fundamental form} of $M$ is
+$\mathrm{II}(X,Y)=(\bar\nabla_X\tilde Y)^\perp$, the normal component of
+the Euclidean derivative. So $\bar\nabla_X\tilde Y=\nabla_XY
++\mathrm{II}(X,Y)$ (the \emph{Gauss formula}).
+\end{definition}
+
+$\mathrm{II}$ is symmetric ($\bar\nabla_X\tilde Y-\bar\nabla_Y\tilde X
+=[X,Y]$ is tangent) and $\Cinf M$-bilinear, with values in the normal
+space. For a surface in $\R^3$ with unit normal $\Nsurf$,
+$\mathrm{II}(X,Y)=\mathrm{II}_{\mathrm{ch.\,2}}(X,Y)\,\Nsurf$, where
+$\mathrm{II}_{\mathrm{ch.\,2}}$ is the second fundamental form of
+\cref{surfaces:def:second}: both are $\sigma_{uu}\dotp\Nsurf$ on
+$(\sigma_u,\sigma_u)$, and so on.
+
+\begin{theorem}[Gauss equation]
+\label{curvature:thm:gauss}
+For a submanifold of Euclidean space and tangent vectors $X,Y,Z,W$,
+\[
+  \mathrm{Rm}(X,Y,Z,W)=\inner{\mathrm{II}(Y,Z)}{\mathrm{II}(X,W)}
+  -\inner{\mathrm{II}(X,Z)}{\mathrm{II}(Y,W)} .
+\]
+In particular $K(u,v)=\inner{\mathrm{II}(u,u)}{\mathrm{II}(v,v)}
+-\norm{\mathrm{II}(u,v)}^2$ for orthonormal $u,v$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the ambient curvature vanishes.} In $\R^N$,
+$\bar\nabla_X\bar\nabla_YZ-\bar\nabla_Y\bar\nabla_XZ-\bar\nabla_{[X,Y]}
+Z=0$ for extensions of tangent fields.
+
+\emph{Step 2: expand with the Gauss formula.} $\bar\nabla_YZ=\nabla_YZ
++\mathrm{II}(Y,Z)$, so
+\[
+  \bar\nabla_X\bar\nabla_YZ=\nabla_X\nabla_YZ+\mathrm{II}(X,\nabla_YZ)
+  +\bar\nabla_X\bigl(\mathrm{II}(Y,Z)\bigr).
+\]
+
+\emph{Step 3: the tangential part of the derivative of a normal field.}
+For a normal field $N$ and a tangent $W$, $\inner NW=0$, so
+$\inner{\bar\nabla_XN}W=-\inner N{\bar\nabla_XW}=-\inner N
+{\mathrm{II}(X,W)}$.
+
+\emph{Step 4: take the inner product of Step~1 with $W$.} The terms
+$\mathrm{II}(\cdot,\cdot)$ that are not differentiated are normal and
+disappear; by Step~3,
+\[
+  0=\inner{R(X,Y)Z}W-\inner{\mathrm{II}(Y,Z)}{\mathrm{II}(X,W)}
+  +\inner{\mathrm{II}(X,Z)}{\mathrm{II}(Y,W)} .
+\]
+\end{proof}
+
+\begin{corollary}[Theorema Egregium, third proof]
+\label{curvature:cor:egregium}
+For a surface in $\R^3$, the sectional curvature of its tangent plane
+is the Gaussian curvature $K=\kappa_1\kappa_2$ of \cref{ch:surfaces}.
+\end{corollary}
+
+\begin{proof}
+With an orthonormal basis $e_1,e_2$ of $T_pS$ and $h_{ij}=
+\mathrm{II}_{\mathrm{ch.\,2}}(e_i,e_j)$, the Gauss equation gives
+$K(e_1,e_2)=h_{11}h_{22}-h_{12}^2=\det W_p$.
+\end{proof}
+
+The left side is intrinsic (built from the metric through the
+Levi-Civita connection), the right side extrinsic: this is Gauss's
+theorem in its modern form.
+
+\begin{example}[The sphere]
+\label{curvature:ex:sphere}
+For the unit sphere $S^n\subset\R^{n+1}$, the normal at $x$ is $x$, and
+for tangent $X,Y$, $\mathrm{II}(X,Y)=-\inner XYx$ (differentiate
+$\inner{\tilde Y}x=0$ along $X$: $\inner{\bar\nabla_X\tilde Y}x=
+-\inner YX$). The Gauss equation gives
+$\mathrm{Rm}(X,Y,Z,W)=\inner YZ\inner XW-\inner XZ\inner YW$, that is
+$R(X,Y)Z=\inner YZX-\inner XZY$: constant curvature $1$.
+\end{example}
+
+\paragraph{Abstract surfaces.} For a surface with any Riemannian metric
+(not necessarily in $\R^3$), its \emph{Gaussian curvature} is defined as
+the sectional curvature of its tangent planes. The structure equations
+of \cref{forms:thm:structure} remain true: if $e_1,e_2$ is a local
+orthonormal frame with dual coframe $\vartheta^1,\vartheta^2$, define
+the connection form by $\nabla_Xe_1=\omega(X)e_2$ (then
+$\nabla_Xe_2=-\omega(X)e_1$ by compatibility). Torsion-freeness gives
+$\de\vartheta^1=\omega\wedge\vartheta^2$ and
+$\de\vartheta^2=-\omega\wedge\vartheta^1$, and a computation with the
+definition of $R$ gives $R(e_1,e_2)e_1=\de\omega(e_1,e_2)\,e_2$
+(\cref{curvature:exr:structure}), so
+\[
+  \de\omega=-K\,\vartheta^1\wedge\vartheta^2 .
+\]
+This is how the curvature $-1$ of the hyperbolic plane was computed in
+\cref{riemannian:exr:hyperbolic}.
+
+% =====================================================================
+\section{Curvature and geodesics}
+\label{curvature:sec:jacobi}
+% =====================================================================
+
+Positive curvature makes geodesics from a point converge, negative
+curvature makes them diverge. Precisely: if $\gamma_s(t)=\Exp_p(t\,v(s))$
+is a family of unit-speed geodesics with $v(s)$ turning at unit angular
+speed, the variation field $J=\partial_s\gamma_s|_{s=0}$ satisfies the
+\emph{Jacobi equation} $D_t^2J+R(J,\gamma')\gamma'=0$, and on a space
+of constant curvature $c$, the length of $J$ is $\norm{J(t)}=s_c(t)$
+with
+\[
+  s_c(t)=\frac{\sin(\sqrt c\,t)}{\sqrt c}\ (c>0),\qquad s_0(t)=t,\qquad
+  s_c(t)=\frac{\sinh(\sqrt{-c}\,t)}{\sqrt{-c}}\ (c<0)
+\]
+(Lee, \emph{Introduction to Riemannian Manifolds}, Chapter~10). On the
+unit sphere, two geodesics leaving the north pole at a small angle
+$\delta$ are at distance about $\delta\sin t$ after a time $t$, and meet
+again at the south pole ($t=\pi$); on the hyperbolic plane they diverge
+exponentially (\cref{curvature:fig:jacobi}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[width=9cm,height=6cm,axis lines=left,xmin=0,xmax=3.3,
+      ymin=0,ymax=4,xtick={0,1.5708,3.1416},
+      xticklabels={$0$,$\frac\pi2$,$\pi$},xlabel={$t$},
+      ylabel={$\norm{J(t)}$},legend pos=north west,
+      legend style={font=\small,draw=none}]
+    \addplot[very thick,red!70!black,domain=0:pi,samples=60]
+      {sin(deg(x))};
+    \addlegendentry{$K=1$: $\sin t$}
+    \addplot[very thick,green!50!black,domain=0:3.3] {x};
+    \addlegendentry{$K=0$: $t$}
+    \addplot[very thick,blue!70!black,domain=0:2.1,samples=60]
+      {sinh(x)};
+    \addlegendentry{$K=-1$: $\sinh t$}
+  \end{axis}
+\end{tikzpicture}
+\caption{The separation $\norm{J(t)}$ between neighbouring geodesics
+leaving a point, per unit of initial angle, on the model spaces of
+curvature $1$, $0$ and $-1$ (\cref{curvature:sec:jacobi}). On the
+sphere the geodesics refocus at distance $\pi$; on the hyperbolic plane
+they separate exponentially. This is the geometric content of the sign
+of the curvature.}
+\label{curvature:fig:jacobi}
+\end{figure}
+
+% =====================================================================
+\section{The Gauss--Bonnet theorem}
+\label{curvature:sec:gauss-bonnet}
+% =====================================================================
+
+Let $(M,g)$ be an oriented surface. For a unit-speed curve $\gamma$ in
+$M$, let $\Nc=J\gamma'$ be the unit normal obtained by rotating
+$\gamma'$ by $+\pi/2$ in the oriented tangent plane. The \emph{geodesic
+curvature} is $k_g=\inner{D_t\gamma'}\Nc$: the signed curvature of the
+curve as seen by an inhabitant of the surface. Geodesics have $k_g=0$.
+
+\begin{lemma}[Geodesic curvature and the turning angle]
+\label{curvature:lem:kg}
+Let $e_1,e_2$ be a positive orthonormal frame on an open set containing
+$\gamma$, with connection form $\omega$, and let $\theta$ be a
+continuous angle with $\gamma'=\cos\theta\,e_1+\sin\theta\,e_2$. Then
+$k_g=\theta'+\omega(\gamma')$.
+\end{lemma}
+
+\begin{proof}
+Differentiate, using $D_te_1=\omega(\gamma')e_2$ and
+$D_te_2=-\omega(\gamma')e_1$:
+\[
+  D_t\gamma'=\theta'(-\sin\theta\,e_1+\cos\theta\,e_2)
+  +\omega(\gamma')(\cos\theta\,e_2-\sin\theta\,e_1)
+  =(\theta'+\omega(\gamma'))\,\Nc ,
+\]
+since $\Nc=-\sin\theta\,e_1+\cos\theta\,e_2$.
+\end{proof}
+
+A \emph{curved polygon} is a piecewise smooth simple closed curve; at
+each corner the tangent jumps by an \emph{exterior angle}
+$\eps_i\in\left]-\pi,\pi\right[$.
+
+\begin{theorem}[Gauss--Bonnet formula]
+\label{curvature:thm:gauss-bonnet-local}
+Let $\Omega$ be a region of an oriented surface, contained in the
+domain of a positive orthonormal frame, whose boundary is a curved
+polygon $\gamma$, positively oriented (as the boundary of $\Omega$),
+with exterior angles $\eps_1,\dots,\eps_k$. Then
+\[
+  \int_\Omega K\dd A+\int_\gamma k_g\dd s+\sum_{i=1}^k\eps_i=2\pi .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: total turning.} Following the tangent angle $\theta$ of
+\cref{curvature:lem:kg} continuously along the smooth pieces and adding
+the jumps $\eps_i$ at the corners, the total change is $2\pi$: this is
+the rotation index theorem for curved polygons, Hopf's theorem
+(\cref{curves:thm:hopf}) transported to a surface (Lee, \emph{Introduction
+to Riemannian Manifolds}, Theorem~9.1 and Lemma~9.2, which we quote). So
+$\int_\gamma\theta'\dd s+\sum_i\eps_i=2\pi$.
+
+\emph{Step 2: the connection form.} By \cref{curvature:lem:kg},
+$\int_\gamma\theta'\dd s=\int_\gamma k_g\dd s-\int_\gamma\omega$.
+
+\emph{Step 3: Stokes.} $\int_\gamma\omega=\int_\Omega\de\omega
+=-\int_\Omega K\,\vartheta^1\wedge\vartheta^2=-\int_\Omega K\dd A$, the
+area form being $\vartheta^1\wedge\vartheta^2$. Combining the three
+steps gives the formula.
+\end{proof}
+
+\begin{example}[Geodesic triangles]
+\label{curvature:ex:triangles}
+For a geodesic triangle ($k_g=0$) with interior angles
+$\alpha_i=\pi-\eps_i$, the formula reads
+\[
+  \alpha_1+\alpha_2+\alpha_3=\pi+\int_\Omega K\dd A .
+\]
+On the unit sphere the angle sum exceeds $\pi$ by the area: the triangle
+with vertices on the three positive axes has three right angles and
+area $\frac{4\pi}8=\frac\pi2$ (\cref{curvature:fig:triangle}). On the
+hyperbolic plane the angle sum is $\pi$ minus the area, so every
+triangle has area less than $\pi$. In the plane, $\pi$: Euclid's
+theorem.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.6]
+  \draw[gray] (0,0) circle (1.3);
+  \draw[gray,dashed] (1.3,0) arc (0:180:1.3 and 0.4);
+  \draw[gray] (-1.3,0) arc (180:360:1.3 and 0.4);
+  % octant triangle: north pole, (1.3,0) front-right?, front point
+  \coordinate (N) at (0,1.3);
+  \coordinate (A) at ({1.3*cos(-20)},{0.4*sin(-20)});
+  \coordinate (B) at ({1.3*cos(-110)},{0.4*sin(-110)});
+  \fill[red!15] (N) to[out=-10,in=95] (A) arc[start angle=-20,
+    end angle=-110,x radius=1.3,y radius=0.4] to[out=85,in=-175] (N);
+  \draw[very thick,red!70!black] (N) to[out=-10,in=95] (A);
+  \draw[very thick,red!70!black] (A) arc[start angle=-20,end angle=-110,
+    x radius=1.3,y radius=0.4];
+  \draw[very thick,red!70!black] (B) to[out=85,in=-175] (N);
+  \foreach \p in {N,A,B} \fill (\p) circle (1pt);
+  \node[above] at (N) {\small$\frac\pi2$};
+  \node[right] at (A) {\small$\frac\pi2$};
+  \node[below left] at (B) {\small$\frac\pi2$};
+\end{tikzpicture}
+\caption{A geodesic triangle on the unit sphere with three right angles
+(\cref{curvature:ex:triangles}): one eighth of the sphere, bounded by
+three great circle arcs. Its angle sum $\frac{3\pi}2$ exceeds $\pi$ by
+its area $\frac\pi2$, the integral of the curvature $K=1$.}
+\label{curvature:fig:triangle}
+\end{figure}
+
+\begin{theorem}[Gauss--Bonnet theorem]
+\label{curvature:thm:gauss-bonnet}
+Let $M$ be a compact oriented surface without boundary, with a
+Riemannian metric. Then
+\[
+  \int_MK\dd A=2\pi\chi(M) ,
+\]
+where $\chi(M)=V-E+F$ for any triangulation of $M$ by curved triangles
+with $V$ vertices, $E$ edges and $F$ faces.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: triangulate.} Every compact surface has a triangulation by
+curved triangles each contained in the domain of a positive orthonormal
+frame (a theorem of Rad\'o, which we quote; Lee, Chapter~9).
+
+\emph{Step 2: apply the formula to each triangle and add.} Each edge is
+shared by two triangles, traversed in opposite directions, so the
+integrals of $k_g$ cancel. Writing $\alpha$ for interior angles,
+\[
+  \int_MK\dd A=\sum_{\text{faces}}\Bigl(2\pi-\sum_{i=1}^3(\pi-
+  \alpha_i)\Bigr)=2\pi F-3\pi F+\sum_{\text{all}}\alpha .
+\]
+
+\emph{Step 3: count.} The interior angles around each vertex add up to
+$2\pi$, so $\sum\alpha=2\pi V$. Each face has three edges and each edge
+two faces, so $3F=2E$. Hence $\int_MK\dd A=2\pi V-\pi F=2\pi V-2\pi E
++2\pi F$.
+\end{proof}
+
+The proof shows at the same time that $V-E+F$ does not depend on the
+triangulation (the left side does not), and that $\int K\dd A$ does not
+depend on the metric. For the sphere ($\chi=2$, e.g.\ the octahedron:
+$6-12+8$), $\int K\dd A=4\pi$ for every metric, round or not. For the
+torus ($\chi=0$), $\int K\dd A=0$: the positive curvature of the outer
+half is exactly compensated by the negative curvature of the inner half
+(\cref{surfaces:fig:torus}). A surface with $K>0$ everywhere must be a
+sphere; a compact surface of genus $h$ (a sphere with $h$ handles) has
+$\chi=2-2h$, so for $h\ge2$ its total curvature is negative.
+
+\begin{mlthread}[Discrete curvature]
+For a polyhedral surface, the curvature is concentrated at the
+vertices: the angle defect $2\pi-\sum\alpha$ at a vertex plays the role
+of $\int K\dd A$ over a neighbourhood (\cref{ch:surfaces}). Step~3 of
+the proof shows that the defects always add up to $2\pi\chi$
+(Descartes' theorem: $4\pi$ for a convex polyhedron; for the
+icosahedron, twelve vertices with defect $2\pi-5\cdot\frac\pi3
+=\frac\pi3$ each). Mesh processing software uses angle defects as
+Gaussian curvature estimates, and checks them against this identity.
+\end{mlthread}
+
+\begin{sources}
+\textbf{Lee}, \emph{Introduction to Riemannian Manifolds}. Chapter~7
+(the curvature tensor, flat manifolds, symmetries, Ricci and scalar
+curvature), Chapter~8 (the second fundamental form, the Gauss equation,
+sectional curvatures), Chapter~9 (the Gauss--Bonnet formula and
+theorem), Chapter~10 (Jacobi fields). \textbf{Needham.} Act~III,
+Chapters~16--19 and Act~IV, Chapters~26--29 (four proofs of the global
+Gauss--Bonnet theorem, curvature as a force between geodesics,
+Riemann's curvature). \textbf{Tapp.} Chapter~6. \textbf{Pressley.}
+Chapter~13. \textbf{Kobayashi.} Chapter~4 (Gauss--Bonnet via forms).
+\textbf{Lafontaine.} Chapter~8 (Euler characteristic, Poincaré--Hopf,
+Gauss--Bonnet).
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z$ is
+        a tensor, the infinitesimal holonomy; it vanishes exactly for
+        flat manifolds.
+  \item $\mathrm{Rm}$ is antisymmetric in each pair, symmetric under
+        exchange of pairs, and satisfies the Bianchi identity. Sectional
+        curvature $K(u,v)$ determines it; Ricci and scalar curvature
+        are its traces.
+  \item Gauss equation: for a submanifold of $\R^N$,
+        $\mathrm{Rm}(X,Y,Z,W)=\inner{\mathrm{II}(Y,Z)}{\mathrm{II}(X,W)}
+        -\inner{\mathrm{II}(X,Z)}{\mathrm{II}(Y,W)}$; for surfaces, the
+        sectional curvature is Gauss's $K$.
+  \item Positive curvature refocuses geodesics, negative curvature
+        spreads them.
+  \item Gauss--Bonnet: $\int_\Omega K+\int k_g+\sum\eps_i=2\pi$ locally,
+        and $\int_MK\dd A=2\pi\chi(M)$ for compact oriented surfaces.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+
+\begin{exercise}[The structure equations]
+\label{curvature:exr:structure}
+For an orthonormal frame $e_1,e_2$ on a Riemannian surface, with
+$\nabla_Xe_1=\omega(X)e_2$, show that $\nabla_Xe_2=-\omega(X)e_1$, that
+$\de\vartheta^1=\omega\wedge\vartheta^2$, and that
+$R(e_1,e_2)e_1=\de\omega(e_1,e_2)\,e_2$. Deduce
+$\de\omega=-K\vartheta^1\wedge\vartheta^2$.
+\hint{For the second, use \cref{forms:prop:invariant} and
+$[e_1,e_2]=\nabla_{e_1}e_2-\nabla_{e_2}e_1$.}
+\end{exercise}
+
+\begin{exercise}[Curvature of the sphere]
+\label{curvature:exr:sphere}
+Using \cref{curvature:ex:sphere}, compute the Ricci and the scalar
+curvature of $S^n$, and the sectional curvatures of the sphere of
+radius $r$.
+\end{exercise}
+
+\begin{exercise}[A product of spheres]
+\label{curvature:exr:product}
+On $S^2\times S^2$ with the product metric, show that the sectional
+curvature of the plane spanned by $(u_1,0)$ and $(0,u_2)$ is $0$, and
+that all sectional curvatures lie in $[0,1]$.
+\hint{The curvature tensor of a product is the sum of those of the
+factors.}
+\end{exercise}
+
+\begin{exercise}[Total curvature of the torus]
+\label{curvature:exr:torus}
+For the torus of \cref{surfaces:ex:torus}, compute
+$\int K\dd A$ directly from $K=\cos v/(r(R+r\cos v))$ and
+$\dd A=r(R+r\cos v)\dd u\dd v$, and check the Gauss--Bonnet theorem.
+\end{exercise}
+
+\begin{exercise}[A spherical cap]
+\label{curvature:exr:cap}
+On the unit sphere, compute the geodesic curvature of the circle of
+latitude $\theta_0$ (traversed so that the northern cap is on its
+left), and check the Gauss--Bonnet formula for the cap. Compare with
+the holonomy of \cref{riemannian:ex:holonomy}.
+\end{exercise}
+
+\begin{exercise}[Hyperbolic triangles]
+\label{curvature:exr:hyperbolic}
+Show that a geodesic triangle in the hyperbolic plane has area
+$\pi-(\alpha_1+\alpha_2+\alpha_3)$. What is the largest possible area,
+and which degenerate triangles approach it?
+\end{exercise}
