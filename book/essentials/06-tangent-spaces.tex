@@ -16,7 +16,9 @@ stated, and a curve through $p$ is a smooth $\gamma:\left]-\eps,\eps
 \esssection{Tangent vectors}
 
 \begin{essdef}[3]{Tangent space}{tangent:def:tangent}
-Two curves through $p\in M$ are tangent at $p$ if $(\varphi\circ
+Let $M$ be a smooth manifold and $p\in M$; a curve through $p$ is a
+smooth $\gamma:\left]-\eps,\eps\right[\to M$ with $\gamma(0)=p$.
+Two curves through $p$ are tangent at $p$ if $(\varphi\circ
 \gamma_1)'(0)=(\varphi\circ\gamma_2)'(0)$ in one chart $\varphi$ around
 $p$, hence in every chart, since $(\psi\circ\gamma)'(0)=D(\psi\circ
 \varphi^{-1})(\varphi(p))(\varphi\circ\gamma)'(0)$
@@ -28,17 +30,20 @@ dimension $\dim M$, independently of the chart
 \end{essdef}
 
 \begin{essdef}[3]{Coordinate vectors}{tangent:def:coordinate}
-Let $p\in M$ and $(U,\varphi)$ a chart with coordinates $x^1,\dots,x^n$. The
+Let $M$ be a smooth manifold of dimension $n$, $p\in M$ and
+$(U,\varphi)$ a chart around $p$ with coordinates $x^1,\dots,x^n$. The
 coordinate vector $\partial_i|_p=\partial/\partial x^i|_p$ is the
 velocity of the coordinate curve $t\mapsto\varphi^{-1}(\varphi(p)+te_i)$.
 They form a basis of $T_pM$, and $v=\sum_iv^i\partial_i|_p$ with
-$(v^1,\dots,v^n)=(\varphi\circ\gamma)'(0)$ for $v=[\gamma]$. A tangent
-vector acts on functions by $v(f)=(f\circ\gamma)'(0)=\sum_iv^i\partial_i
-(f\circ\varphi^{-1})(\varphi(p))$.
+$(v^1,\dots,v^n)=(\varphi\circ\gamma)'(0)$ for $v=[\gamma]$, the class
+of a smooth curve $\gamma$ with $\gamma(0)=p$. A tangent
+vector acts on functions $f\in\Cinf M$ by $v(f)=(f\circ\gamma)'(0)=
+\sum_iv^i\partial_i(f\circ\varphi^{-1})(\varphi(p))$.
 \end{essdef}
 
 \begin{essthm}[3]{Change of coordinates}{tangent:eq:change}
-Let $\varphi=(x^i)$ and $\psi=(y^j)$ be charts around $p\in M$, and
+Let $\varphi=(x^i)$ and $\psi=(y^j)$ be charts around a point $p$ of a
+smooth manifold $M$, and
 $\partial y^j/\partial x^i$ the partial derivatives of $\psi\circ\varphi^
 {-1}$ at $\varphi(p)$. If $v=\sum_iv^i\partial/\partial x^i|_p=\sum_jw^j
 \partial/\partial y^j|_p$, then $w^j=\sum_i\frac{\partial y^j}{\partial
@@ -49,23 +54,32 @@ $\de y^j_p=\sum_i\frac{\partial y^j}{\partial x^i}\de x^i_p$ (book, after
 \end{essthm}
 
 \begin{essex}[2]{Submanifolds}{tangent:ex:submanifold}
-For a submanifold $M\subset\R^N$, $[\gamma]\mapsto\gamma'(0)$ identifies
+For a submanifold $M\subset\R^N$ and $p\in M$, $[\gamma]\mapsto
+\gamma'(0)$ (on the smooth curves $\gamma$ in $M$ with $\gamma(0)=p$)
+identifies the tangent space
 $T_pM$ with the subspace of velocities of Chapter~\bk{ch:submanifolds}.
 \end{essex}
 
 \begin{essdef}[2]{Derivation}{tangent:def:derivation}
-A derivation at $p\in M$ is a linear map $D:\Cinf M\to\R$ with $D(fg)=
+A derivation at a point $p$ of a smooth manifold $M$ is a linear map
+$D:\Cinf M\to\R$ with $D(fg)=
 f(p)D(g)+g(p)D(f)$ for all $f,g\in\Cinf M$.
 \end{essdef}
 
 \begin{essthm}[2]{Tangent vectors are derivations}{tangent:thm:derivations}
+Let $M$ be a smooth manifold and $p\in M$; a tangent vector
+$v=\gamma'(0)\in T_pM$ acts on $f\in\Cinf M$ by $v(f)=(f\circ\gamma)'
+(0)$.
 The map $v\mapsto(f\mapsto v(f))$ is a linear isomorphism from $T_pM$
-onto the derivations at $p$. In a chart, every derivation is $D=\sum_i
+onto the derivations at $p$. In a chart around $p$, every derivation is
+$D=\sum_i
 D(x^i)\,\partial_i|_p$, where $x^i$ is any smooth function on $M$ equal
 to the $i$-th coordinate near $p$.
 \end{essthm}
 
 \begin{essproof}[2]{Derivations are local and see only first order}{tangent:thm:derivations}
+Let $D$ be a derivation at a point $p$ of a smooth manifold $M$, and
+$\hat f=f\circ\varphi^{-1}$ in a chart $\varphi=(x^i)$ centred at $p$.
 \emph{Step 1.} $D$ kills constants ($D(1)=2D(1)$), and is local: if $h=
 0$ near $p$, take a bump $\psi$ with $\psi(p)=1$ and $\psi h=0$, so
 $0=D(\psi h)=D(h)$. \emph{Step 2.} By Hadamard's lemma, near $p$, $f=f(p)
@@ -78,34 +92,42 @@ $D(f)=\sum_iD(x^i)\partial_i\hat f(0)=v(f)$ for $v=\sum_iD(x^i)
 \esssection{The differential}
 
 \begin{essdef}[3]{Differential}{tangent:def:differential}
-Let $F:M\to N$ be smooth and $p\in M$. The differential $\de F_p:T_pM\to
-T_{F(p)}N$ is $\de F_p(\gamma'(0))=(F\circ\gamma)'(0)$; on derivations,
-$\de F_p(v)(g)=v(g\circ F)$ for $g\in\Cinf N$. For a curve $\gamma:J\to M$
+Let $F:M\to N$ be a smooth map between smooth manifolds and $p\in M$.
+The differential $\de F_p:T_pM\to
+T_{F(p)}N$ is $\de F_p(\gamma'(0))=(F\circ\gamma)'(0)$ for every smooth
+curve $\gamma$ in $M$ with $\gamma(0)=p$; on derivations,
+$\de F_p(v)(g)=v(g\circ F)$ for $g\in\Cinf N$. For a smooth curve
+$\gamma:J\to M$ on an interval,
 the velocity at any time is $\gamma'(t)=\de\gamma_t(1)$, and $(F\circ
 \gamma)'(t)=\de F(\gamma'(t))$.
 \end{essdef}
 
 \begin{essthm}[3]{The differential in coordinates; chain rule}{tangent:prop:differential}
-Let $F:M\to N$ be smooth. Then $\de F_p$ is well defined and linear. In
+Let $F:M\to N$ be a smooth map between smooth manifolds and $p\in M$.
+Then the differential $\de F_p$ is well defined and linear. In
 charts $\varphi=(x^i)$ around $p$ and $\psi=(y^j)$ around $F(p)$, its matrix in
 the
 coordinate bases is the Jacobian of $\hat F=\psi\circ F\circ\varphi^{-1}$:
 $\de F_p(\partial/\partial x^i|_p)=\sum_j\partial_i\hat F^j(\varphi(p))\,
-\partial/\partial y^j|_{F(p)}$. For smooth $G:N\to P$, $\de(G\circ F)_p=
+\partial/\partial y^j|_{F(p)}$. For a smooth $G:N\to P$ into a third
+smooth manifold, $\de(G\circ F)_p=
 \de G_{F(p)}\circ\de F_p$.
 \end{essthm}
 
 \begin{essthm}[3]{Inverse function theorem on manifolds}{tangent:thm:inverse}
-If $F:M\to N$ is smooth and $\de F_p$ is invertible, there are open sets
+If $F:M\to N$ is a smooth map between smooth manifolds, $p\in M$ and
+$\de F_p$ is invertible, there are open sets
 $U\ni p$ and $V\ni F(p)$ such that $F|_U:U\to V$ is a diffeomorphism. A
 smooth map with every $\de F_p$ invertible is a local diffeomorphism; it
 need not be injective ($\R^n\to T^n$, $S^n\to\RP^n$).
 \end{essthm}
 
 \begin{essdef}[3]{Cotangent space, differential of a function}{tangent:def:cotangent}
+Let $M$ be a smooth manifold and $p\in M$.
 The cotangent space $T_p^*M$ is the dual of $T_pM$; its elements are
 covectors. For $f\in\Cinf M$, $\de f_p\in T_p^*M$ is $\de f_p(v)=v(f)$.
-In a chart $(U,\varphi)$, $(\de x^i|_p)$ is the dual basis of $(\partial
+In a chart $(U,\varphi)$ around $p$ with coordinates $x^i$,
+$(\de x^i|_p)$ is the dual basis of $(\partial
 _i|_p)$ and $\de f_p=\sum_i\partial_i(f\circ\varphi^{-1})(\varphi(p))\,
 \de x^i|_p$ (\bk{tangent:eq:df}).
 \end{essdef}
@@ -113,18 +135,21 @@ _i|_p)$ and $\de f_p=\sum_i\partial_i(f\circ\varphi^{-1})(\varphi(p))\,
 \esssection{The tangent bundle}
 
 \begin{essthm}[3]{The tangent bundle is a manifold}{tangent:thm:bundle}
-Let $TM=\bigsqcup_pT_pM$, with elements $(p,v)$ and projection
+Let $M$ be a smooth manifold of dimension $n$ and
+$TM=\bigsqcup_{p\in M}T_pM$, with elements $(p,v)$ and projection
 $\pi(p,v)=p$ (\bk{tangent:def:bundle}). For each chart $(U,\varphi)$ of
 $M$, $\tilde\varphi(p,\sum_iv^i\partial_i|_p)=(\varphi(p),v^1,\dots,v^n)$
 satisfies the chart lemma, so $TM$ is a manifold of dimension $2\dim M$,
 and $\pi$ is smooth. It is a vector bundle: the charts give local
 trivialisations $\pi^{-1}(U)\to U\times\R^n$, linear on each fibre. A
-section is a smooth $s$ with $\pi\circ s=\id$; the cotangent bundle $T^*M
+section is a smooth $s:M\to TM$ with $\pi\circ s=\id$; the cotangent
+bundle $T^*M
 =\bigsqcup_pT_p^*M$ is a vector bundle of the same kind.
 \end{essthm}
 
 \begin{essex}[1]{Tangent bundles of the circle and of $\R^n$}{tangent:ex:bundles}
-$T\R^n=\R^n\times\R^n$. For $S^1$, $T_pS^1=p^\perp$, and $(p,v)\mapsto
+The tangent bundle of $\R^n$ is $T\R^n=\R^n\times\R^n$. For
+$S^1\subset\R^2$, $T_pS^1=p^\perp$, and $(p,v)\mapsto
 (p,\inner v{Jp})$, with $J$ the rotation by $\pi/2$, is a diffeomorphism
 $TS^1\to S^1\times\R$.
 \end{essex}
@@ -132,21 +157,24 @@ $TS^1\to S^1\times\R$.
 \esssection{Immersions, submersions, embeddings}
 
 \begin{essdef}[3]{Immersion, submersion, embedding}{tangent:def:immersion}
-A smooth $F:M\to N$ is an immersion if every $\de F_p$ is injective, a
+A smooth map $F:M\to N$ between smooth manifolds is an immersion if
+every differential $\de F_p$, $p\in M$, is injective, a
 submersion if every $\de F_p$ is surjective, and an embedding if it is
 an immersion and a homeomorphism onto its image with the subspace
 topology.
 \end{essdef}
 
 \begin{essthm}[3]{Local forms}{tangent:thm:local-forms}
-Let $F:M\to N$ be smooth, $\dim M=m$, $\dim N=n$, $p\in M$. If $\de F_p$
+Let $F:M\to N$ be a smooth map between smooth manifolds, $\dim M=m$,
+$\dim N=n$, $p\in M$, and $\hat F$ its local representative. If
+$\de F_p$
 is injective, there are charts around $p$ and $F(p)$ in which $\hat F(x^1,
 \dots,x^m)=(x^1,\dots,x^m,0,\dots,0)$. If $\de F_p$ is surjective, there
 are charts in which $\hat F(x^1,\dots,x^m)=(x^1,\dots,x^n)$.
 \end{essthm}
 
 \begin{essdef}[3]{Embedded submanifold}{tangent:def:embedded}
-A subset $S$ of a manifold $N$ of dimension $n$ is an embedded
+A subset $S$ of a smooth manifold $N$ of dimension $n$ is an embedded
 submanifold of dimension $k$ if every point of $S$ lies in a chart
 $(V,\psi)$ of $N$ with $\psi(S\cap V)=\psi(V)\cap(\R^k\times\{0\})$ (a
 slice chart). Then the first $k$ coordinates of slice charts form an
@@ -155,6 +183,7 @@ atlas of $S$, the inclusion is an embedding, and $T_pS\subset T_pN$
 \end{essdef}
 
 \begin{essthm}[3]{Images of embeddings and regular level sets}{tangent:thm:embedded}
+Let $M$ and $N$ be smooth manifolds.
 The image of an embedding $F:M\to N$ is an embedded submanifold, and $F$
 is a diffeomorphism onto it. If $F:M\to N$ is smooth and $q\in N$ is a
 regular value (every $\de F_p$ with $F(p)=q$ is surjective), then
@@ -163,18 +192,21 @@ with $T_p(F^{-1}(q))=\Ker\de F_p$.
 \end{essthm}
 
 \begin{essthm}[1]{Compact manifolds embed in Euclidean space}{tangent:thm:whitney-compact}
-Every compact manifold has an embedding into some $\R^N$.
+Every compact smooth manifold has an embedding into some $\R^N$.
 \end{essthm}
 
 \begin{essmethod}[3]{compute a differential}
+Let $F:M\to N$ be a smooth map between smooth manifolds, $p\in M$ and
+$v\in T_pM$; the differential is $\de F_p(v)$.
 \begin{steps}
   \item With curves: pick $\gamma$ with $\gamma(0)=p$, $\gamma'(0)=v$
         (in an open set of a vector space, $p+tv$), and differentiate
         $F\circ\gamma$ at $0$.
   \item In charts: the matrix of $\de F_p$ in the coordinate bases is the
         Jacobian of the local representative.
-  \item To show $F^{-1}(q)$ is a submanifold, check that $\de F_p$ is
-        onto at each $p\in F^{-1}(q)$; then $T_p=\Ker\de F_p$.
+  \item To show $F^{-1}(q)$, $q\in N$, is an embedded submanifold,
+        check that $\de F_p$ is onto at each $p\in F^{-1}(q)$; then
+        $T_p(F^{-1}(q))=\Ker\de F_p$.
 \end{steps}
 \end{essmethod}
 
@@ -196,25 +228,32 @@ Every compact manifold has an embedding into some $\R^N$.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{tangent:exr:polar}: $\partial_r=\cos\theta\,\partial_x+\sin
+  \item \exr{tangent:exr:polar}: in polar coordinates $(r,\theta)$ on
+        $\R^2\setminus\{(x,0):x\le0\}$, $\partial_r=\cos\theta\,
+        \partial_x+\sin
         \theta\,\partial_y$, $\partial_\theta=-y\,\partial_x+x\,\partial_y$;
         $\de x=\cos\theta\,\de r-r\sin\theta\,\de\theta$, $\de y=\sin\theta
         \,\de r+r\cos\theta\,\de\theta$ (\stars{3}).
-  \item \exr{tangent:exr:det}: $\de\det_X(H)=\det X\,\tr(X^{-1}H)$; $\det$
+  \item \exr{tangent:exr:det}: for $X\in\GL(n)$ and
+        $H\in\R^{n\times n}$, $\de\det_X(H)=\det X\,\tr(X^{-1}H)$; $\det$
         is a submersion on $\GL(n)$, so $\SL(n)$ is embedded (\stars{3}).
-  \item \exr{tangent:exr:second-order}: $f\mapsto\sum a_{ij}\partial_i
-        \partial_jf(0)$ is a derivation if and only if $a_{ij}+a_{ji}=0$
+  \item \exr{tangent:exr:second-order}: on $\Cinf{\R^n}$, $f\mapsto\sum
+        a_{ij}\partial_i
+        \partial_jf(0)$ is a derivation at $0$ if and only if
+        $a_{ij}+a_{ji}=0$
         for all $i,j$, and then it is $0$ (\stars{1}).
   \item \exr{tangent:exr:projection}: $\R^{n+1}\setminus\{0\}\to\RP^n$ is
         a submersion with kernel $\R x$ (\stars{2}).
   \item \exr{tangent:exr:veronese}: $[x]\mapsto xx\tp/\norm x^2$ embeds
         $\RP^n$ in the symmetric matrices, onto the rank-one projections
         (\stars{1}).
-  \item \exr{tangent:exr:graph}: graphs of smooth maps are embedded
-        (\stars{1}).
+  \item \exr{tangent:exr:graph}: the graph of a smooth map $F:M\to N$
+        between smooth manifolds is an embedded submanifold of
+        $M\times N$ (\stars{1}).
   \item \exr{tangent:exr:open}: submersions are open; one from a compact
         to a connected manifold is onto (\stars{2}).
-  \item \exr{tangent:exr:tangent-curve}: $t\mapsto(\gamma(t),\gamma'(t))$
+  \item \exr{tangent:exr:tangent-curve}: for a smooth curve $\gamma$ in
+        a smooth manifold $M$, $t\mapsto(\gamma(t),\gamma'(t))$
         is a smooth curve in $TM$, with coordinates $(x^i(t),\dot x^i(t))$
         in a chart (\stars{1}).
 \end{tight}

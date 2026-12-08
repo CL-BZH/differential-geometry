@@ -17,27 +17,31 @@ boundary where stated.
 \begin{essdef}[3]{Orientation, volume form}{integration:def:orientation}
 An orientation of a real vector space is a class of ordered bases, two
 bases being in the same class when the matrix between them has positive
-determinant. An orientation of $M$ is a choice of orientation of each
-$T_pM$ such that
+determinant. An orientation of a smooth manifold $M$ of dimension
+$n\ge1$ is a choice of orientation of each $T_pM$ such that
 every point lies in a chart $(U,\varphi)$ with $(\partial_1|_q,\dots,
 \partial_n|_q)$ positive for all $q\in U$ (a positive chart); $M$ is
 orientable if it has one. $M$ is orientable if and only if it has a
 volume form, an $n$-form that vanishes nowhere; two volume forms give
-the same orientation if and only if $\mu'=f\mu$ with $f>0$
+the same orientation if and only if they are $\mu$ and $\mu'=f\mu$ with
+$f>0$
 (\bk{integration:prop:volume-form}); equivalently, if it has an atlas
 whose transition maps all have positive Jacobian determinant (book, after
 \bk{integration:def:orientation}).
 \end{essdef}
 
 \begin{essex}[2]{Orientable manifolds}{integration:ex:orientable}
-$\R^n$; open subsets and products of oriented manifolds; a regular level
-set $g^{-1}(c)\subset\R^{n+1}$, with volume form $\iota_{\nabla g}(\de
+The following smooth manifolds are orientable: $\R^n$; open subsets and
+products of oriented manifolds; a level
+set $g^{-1}(c)\subset\R^{n+1}$ of a regular value $c$ of a smooth
+function $g$, with volume form the restriction of $\iota_{\nabla g}(\de
 x^1\wedge\dots\wedge\de x^{n+1})$, in particular spheres; Lie groups.
 \end{essex}
 
 \begin{essex}[3]{The M\"obius band is not orientable}{integration:ex:mobius}
 The quotient of $\R\times\left]-1,1\right[$ by $k\cdot(x,y)=(x+k,(-1)^k
-y)$ is the M\"obius band. A volume form would pull back to $f\,\de x\wedge
+y)$, $k\in\Z$, is the M\"obius band. A volume form would pull back to
+$f\,\de x\wedge
 \de y$, $f$ continuous and never zero, invariant under $g(x,y)=(x+1,-y)$;
 but $g^*(f\,\de x\wedge\de y)=-(f\circ g)\,\de x\wedge\de y$, so $f\circ g
 =-f$ and $f$ takes both signs on the connected strip: it vanishes
@@ -59,7 +63,8 @@ chart (book, after \bk{integration:lem:boundary}).
 \end{essdef}
 
 \begin{essdef}[3]{Outward vectors, boundary orientation}{integration:def:boundary-orientation}
-Let $M$ be a manifold with boundary and $p\in\partial M$. A vector $v\in
+Let $M$ be a smooth manifold with boundary, of dimension $n$, and
+$p\in\partial M$. A vector $v\in
 T_pM$ is outward if its $n$-th component in a boundary chart is
 negative. If $M$ is oriented, the boundary orientation declares a basis
 $(v_1,\dots,v_{n-1})$ of $T_p\partial M$ positive when $(N,v_1,\dots,
@@ -73,29 +78,35 @@ $\eps(p)=+1$ when outward vectors at $p$ are positive, $-1$ otherwise.
 \esssection{Integration}
 
 \begin{essdef}[3]{Integral of an $n$-form}{integration:def:integral}
-Let $M$ be oriented and $\omega$ an $n$-form with compact support. If
-$\omega$ is supported in a positive chart domain and $(\varphi^{-1})^*
+Let $M$ be an oriented smooth manifold of dimension $n\ge1$, with or
+without boundary, and $\omega$ an $n$-form on $M$ with compact support.
+If $\omega$ is supported in the domain $U$ of a positive chart
+$(U,\varphi)$ and $(\varphi^{-1})^*
 \omega=f\,\de x^1\wedge\dots\wedge\de x^n$, then $\int_M\omega=\int_{
 \varphi(U)}f\dd x$, independent of the positive chart
 (\bk{integration:lem:chart}). In general $\int_M\omega=\sum_\alpha\int_M
-\psi_\alpha\omega$ for a partition of unity subordinate to a cover by
-positive charts.
+\psi_\alpha\omega$ for a partition of unity $(\psi_\alpha)$ subordinate
+to a cover by positive charts.
 \end{essdef}
 
 \begin{essthm}[3]{The integral is well defined}{integration:prop:integral}
-Let $M$ be oriented and $\omega$ an $n$-form with compact support. In
-$\int_M\omega=\sum_\alpha\int_M\psi_\alpha\omega$, for a partition of unity
+Let $M$ be an oriented smooth manifold of dimension $n\ge1$, with or
+without boundary, and $\omega$ an $n$-form on $M$ with compact support.
+In $\int_M\omega=\sum_\alpha\int_M\psi_\alpha\omega$, for a partition of
+unity $(\psi_\alpha)$
 subordinate to positive charts, only finitely many terms are non-zero,
 and the result does not depend on the charts or the partition. The integral is
 linear, changes sign if the orientation is
 reversed, and $\int_NF^*\omega=\int_M\omega$ for an
-orientation-preserving diffeomorphism $F:N\to M$. If a positive chart
+orientation-preserving diffeomorphism $F:N\to M$ from an oriented
+manifold $N$. If the domain of a positive chart
 misses only a set of measure zero in every chart, it alone computes the
 integral (\bk{integration:prop:one-chart}).
 \end{essthm}
 
 \begin{essex}[2]{Integrals on the sphere}{integration:ex:sphere}
-Orient $S^2$ as the boundary of the ball. In latitude--longitude, the
+Orient $S^2$ as the boundary of the closed unit ball of $\R^3$. In
+latitude $\theta$ and longitude $\varphi$, the
 coordinates in the order $(\varphi,\theta)$ give a positive chart
 missing a meridian, and $\mu=x\,\de y\wedge\de z+y\,\de z\wedge\de x+z\,
 \de x\wedge\de y$ pulls back to $\cos\theta\,\de\varphi\wedge\de\theta$,
@@ -103,14 +114,20 @@ so $\int_{S^2}\mu=4\pi$.
 \end{essex}
 
 \begin{essthm}[3]{Stokes' theorem}{integration:thm:stokes}
-Let $M$ be an oriented manifold of dimension $n$ with boundary, $\partial
+Let $M$ be an oriented smooth manifold of dimension $n\ge1$ with
+boundary, $\partial
 M$ with the boundary orientation, $\iota:\partial M\to M$ the inclusion,
-and $\omega$ an $(n-1)$-form with compact support. Then $\int_M\de\omega
+and $\omega$ an $(n-1)$-form on $M$ with compact support. Then
+$\int_M\de\omega
 =\int_{\partial M}\iota^*\omega$; if $\partial M=\emptyset$ the right side
 is $0$.
 \end{essthm}
 
 \begin{essproof}[3]{Partition of unity, then the fundamental theorem of calculus}{integration:thm:stokes}
+Let $M$ be an oriented smooth manifold of dimension $n$ with boundary
+and $\omega$ an $(n-1)$-form on $M$ with compact support; the claim is
+$\int_M\de\omega=\int_{\partial M}\omega$, with the boundary orientation
+(outward normal first) on $\partial M$.
 \emph{Step 1.} Both sides are linear: by a partition of unity, assume
 $\omega$ has compact support in one positive chart, hence in $\R^n$ or
 $\mathbb H^n$, and write $\omega=\sum_i\omega_i\,\de x^1\wedge\dots
@@ -125,65 +142,88 @@ the boundary orientation is $(-1)^n$ times the standard one.
 \end{essproof}
 
 \begin{essex}[3]{The classical theorems}{integration:ex:classical}
-On $[a,b]$: $\int_a^bf'=f(b)-f(a)$. On a compact domain of $\R^2$, with
-$\omega=P\,\de x+Q\,\de y$: Green's theorem $\iint(Q_x-P_y)=\oint P\,\de
-x+Q\,\de y$. In $\R^3$, through the dictionary of vector calculus: the
+Stokes' theorem $\int_M\de\omega=\int_{\partial M}\omega$ contains: on
+$M=[a,b]$, for a smooth function $f$, $\int_a^bf'=f(b)-f(a)$; on a
+compact domain $M\subset\R^2$ with smooth boundary, with
+$\omega=P\,\de x+Q\,\de y$, Green's theorem $\iint_M(Q_x-P_y)\dd x\dd y=
+\oint_{\partial M}P\,\de
+x+Q\,\de y$; in $\R^3$, through the dictionary of vector calculus
+(\bk{forms:ex:vector-calculus}), the
 divergence theorem and the Kelvin--Stokes theorem.
 \end{essex}
 
 \begin{essthm}[2]{Integrals of exact forms; homotopy invariance}{integration:cor:exact}
-Let $M$ be compact and oriented without boundary. Then $\int_M\de\eta=0$
-for every $(n-1)$-form $\eta$; a closed curve $\gamma:S^1\to N$ has
-$\int_{S^1}\gamma^*\de f=0$. If $\omega$ is a closed $n$-form on a
-manifold $N$ and $H:[0,1]\times M\to N$ is smooth, then $\int_MH_0^*\omega
-=\int_MH_1^*\omega$ (\bk{integration:lem:homotopy}).
+Let $M$ be a compact oriented smooth manifold of dimension $n\ge1$
+without boundary, and $N$ a smooth manifold. Then $\int_M\de\eta=0$
+for every $(n-1)$-form $\eta$ on $M$; a smooth closed curve
+$\gamma:S^1\to N$ has
+$\int_{S^1}\gamma^*\de f=0$ for every $f\in\Cinf N$. If $\omega$ is a
+closed $n$-form on
+$N$ and $H:[0,1]\times M\to N$ is smooth, then $\int_MH_0^*\omega
+=\int_MH_1^*\omega$, where $H_t=H(t,\cdot)$
+(\bk{integration:lem:homotopy}).
 \end{essthm}
 
 \begin{essthm}[2]{No smooth retraction; Brouwer}{integration:thm:brouwer}
 There is no smooth map $r$ from the closed unit ball $\bar B\subset\R^n$
-onto its boundary sphere with $r(x)=x$ on $S^{n-1}$. Consequently every
+to its boundary sphere $S^{n-1}$ with $r(x)=x$ on $S^{n-1}$.
+Consequently every
 smooth map $f:\bar B\to\bar B$ has a fixed point.
 \end{essthm}
 
 \begin{essthm}[2]{Hairy ball theorem}{integration:thm:hairy-ball}
-Let $n$ be even. Every vector field on $S^n$ vanishes somewhere. In
+Let $n\ge2$ be even. Every (smooth) vector field on the sphere $S^n$
+vanishes somewhere. In
 particular there is no diffeomorphism $TS^2\to S^2\times\R^2$ mapping
 each $T_pS^2$ linearly onto $\{p\}\times\R^2$.
 \end{essthm}
 
 \begin{essproof}[2]{A nowhere-zero field would deform the identity into the antipodal map}{integration:thm:hairy-ball}
+Suppose a vector field $X$ on $S^n\subset\R^{n+1}$, $n$ even, vanishes
+nowhere.
 \emph{Step 1.} Normalise: $\norm{X_p}=1$, $X_p\perp p$. \emph{Step 2.}
 $H(t,p)=\cos(\pi t)p+\sin(\pi t)X_p$ is a smooth map $[0,1]\times S^n\to
 S^n$ from $\id$ to the antipodal map $A$. \emph{Step 3.} For the volume
 form $\mu_p(v_1,\dots,v_n)=\det(p,v_1,\dots,v_n)$, $A^*\mu=(-1)^{n+1}
-\mu=-\mu$ for $n$ even. \emph{Step 4.} Homotopy invariance gives $\int\mu
+\mu=-\mu$ for $n$ even. \emph{Step 4.} Homotopy invariance of the
+integral of the closed form $\mu$ over the compact oriented $S^n$
+(\bk{integration:lem:homotopy}) gives $\int\mu
 =-\int\mu$, but $\int_{S^n}\mu>0$.
 \end{essproof}
 
 \esssection{De Rham cohomology}
 
 \begin{essdef}[2]{De Rham cohomology}{integration:def:de-rham}
+Let $M$ be a smooth manifold and $\Forms kM$ its space of $k$-forms.
 The $k$-th de Rham cohomology group of $M$ is the vector space $H^k(M)=
-\{\omega\in\Forms kM:\de\omega=0\}/\{\de\eta:\eta\in\Forms{k-1}M\}$.
+\{\omega\in\Forms kM:\de\omega=0\}/\{\de\eta:\eta\in\Forms{k-1}M\}$ of
+closed $k$-forms modulo exact ones.
 \end{essdef}
 
 \begin{essthm}[2]{First computations}{integration:prop:cohomology}
+Let $M$ be a smooth manifold of dimension $n\ge1$ and $H^k(M)$ its de
+Rham cohomology groups (closed $k$-forms modulo exact ones).
 $H^0(M)$ is the space of locally constant functions, of dimension the
-number of connected components; $H^k(\R^n)=0$ for
+number of connected components of $M$; $H^k(\R^n)=0$ for
 $k\ge1$, and $H^k(M)=0$ for $k>\dim M$; $H^1(S^1)\cong\R$ through
 $[\alpha]\mapsto\int_{S^1}\alpha$; for $M$ compact, connected, oriented
-without boundary, $[\omega]\mapsto\int_M\omega$ maps $H^n(M)$ onto $\R$;
-a smooth map $F$ induces $F^*$ on cohomology, the same for smoothly
+without boundary, $[\omega]\mapsto\int_M\omega$ is well defined and
+maps $H^n(M)$ onto $\R$;
+a smooth map $F:M\to N$ into a smooth manifold induces linear maps
+$F^*:H^k(N)\to H^k(M)$, the same for smoothly
 homotopic maps (quoted).
 \end{essthm}
 
 \begin{essmethod}[3]{integrate a form and apply Stokes}
+Let $M$ be an oriented smooth manifold of dimension $n$, with or
+without boundary, and integrate an $n$-form with compact support on $M$.
 \begin{steps}
   \item Choose a positive parametrisation that misses only a set of
         measure zero; check positivity with ``outward normal first''.
   \item Pull the form back to the parameter domain and integrate the
         coefficient.
-  \item To compute $\int_M\de\omega$ or a flux, use Stokes: integrate
+  \item To compute $\int_M\de\omega$ or a flux, for an $(n-1)$-form
+        $\omega$ with compact support, use Stokes: integrate
         $\omega$ over $\partial M$ instead, with the boundary orientation.
 \end{steps}
 \end{essmethod}
@@ -195,8 +235,11 @@ homotopic maps (quoted).
   \item Orientation conventions decide signs: in latitude--longitude
         $(\theta,\varphi)$ is a negative chart for the outward
         orientation of $S^2$; $(\varphi,\theta)$ is positive.
-  \item A closed form with non-zero integral over a closed manifold is
-        not exact: $\mu/\norm x^3$ has integral $4\pi$ over every sphere
+  \item A closed form with non-zero integral over a compact oriented
+        submanifold without boundary is
+        not exact: with $\mu=x\,\de y\wedge\de z+y\,\de z\wedge\de x+z\,
+        \de x\wedge\de y$, $\mu/\norm x^3$ has integral $4\pi$ over
+        every sphere
         centred at $0$, so it is closed but not exact on $\R^3\setminus
         \{0\}$ (\exr{integration:exr:solid-angle}).
   \item The hairy ball theorem is false in odd dimensions: the rotation
@@ -207,21 +250,29 @@ homotopic maps (quoted).
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{integration:exr:hypersurface}: $\iota_{\nabla g}\Omega$
-        restricted to a regular level set is a volume form (\stars{2}).
-  \item \exr{integration:exr:sphere}: $\int_{S^2}z^2\mu=\frac{4\pi}3$,
+  \item \exr{integration:exr:hypersurface}: for $\Omega=\de x^1\wedge
+        \dots\wedge\de x^{n+1}$ and $c$ a regular value of a smooth $g$
+        on $\R^{n+1}$, $\iota_{\nabla g}\Omega$
+        restricted to $g^{-1}(c)$ is a volume form (\stars{2}).
+  \item \exr{integration:exr:sphere}: with the outward orientation and
+        the area form $\mu$ of $S^2$, $\int_{S^2}z^2\mu=\frac{4\pi}3$,
         the same for $x^2$ by symmetry, and the sum is $4\pi$ (\stars{2}).
-  \item \exr{integration:exr:area}: the area enclosed by a curve is
-        $\frac12\oint x\,\de y-y\,\de x$; the ellipse has area $\pi ab$
+  \item \exr{integration:exr:area}: a compact domain $D\subset\R^2$
+        with smooth boundary has area
+        $\frac12\oint_{\partial D}x\,\de y-y\,\de x$; the ellipse
+        $x^2/a^2+y^2/b^2\le1$ has area $\pi ab$
         (\stars{3}).
-  \item \exr{integration:exr:antipodal}: the antipodal map of $S^n$ has
-        $A^*\mu=(-1)^{n+1}\mu$ (\stars{2}).
+  \item \exr{integration:exr:antipodal}: the antipodal map $A$ of $S^n$
+        has $A^*\mu=(-1)^{n+1}\mu$ for the volume form $\mu_p(v_1,\dots,
+        v_n)=\det(p,v_1,\dots,v_n)$ (\stars{2}).
   \item \exr{integration:exr:brouwer}: the retraction built from a
-        fixed-point-free map is smooth (\stars{1}).
-  \item \exr{integration:exr:solid-angle}: the solid angle form is
+        smooth fixed-point-free map of the closed ball is smooth
+        (\stars{1}).
+  \item \exr{integration:exr:solid-angle}: the solid angle form
+        $\mu/\norm x^3$ is
         closed, not exact on $\R^3\setminus\{0\}$, exact on $\R^3$ minus a
         half-line (\stars{2}).
   \item \exr{integration:exr:torus}: $\de x$ and $\de y$ give
-        independent classes in $H^1(T^2)$ (\stars{1}).
+        independent classes in $H^1(T^2)$, $T^2=\R^2/\Z^2$ (\stars{1}).
 \end{tight}
 \end{essexercises}

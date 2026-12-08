@@ -20,6 +20,10 @@ $\tau^\wedge=\sk\tau$.
 \esssection{Calculus on groups}
 
 \begin{essdef}[3]{Plus, minus and Jacobians}{estimation:def:jacobian}
+Let $G$ be a matrix Lie group of dimension $m$ with a basis
+$E_1,\dots,E_m$ of its Lie algebra $\lie g$; for $\tau\in\R^m$ let
+$\tau^\wedge=\sum_i\tau_iE_i$, $\Exp(\tau)=\exp(\tau^\wedge)$, and
+$\Log=\Exp^{-1}$ near $I$.
 For $X,Y\in G$ and $\tau\in\R^m$, $X\oplus\tau=X\Exp(\tau)$ and $Y\ominus X
 =\Log(X^{-1}Y)$ for $Y$ near $X$ (\bk{estimation:def:plus}); $(X\oplus
 \tau)\ominus X=\tau$, and $(X,\tau)\mapsto X\oplus\tau$ is a retraction. For a
@@ -33,20 +37,37 @@ holds with $Y=f(X)$ (\bk{estimation:lem:jacobian}).
 \end{essdef}
 
 \begin{essthm}[3]{Elementary Jacobians}{estimation:prop:elementary}
-On a Lie group $G$: $\frac{DX^{-1}}{DX}=-\Ad_X$; $\frac{D(XY)}{DX}=
+Let $G$ be a matrix Lie group of dimension $m$, with $\tau^\wedge$,
+$\Exp$, $\oplus$ and the Jacobians $\frac{Df}{DX}$ as in
+\bk{estimation:def:jacobian}, and $\Ad_X$ the matrix on $\R^m$ with
+$(\Ad_X\tau)^\wedge=X\tau^\wedge X^{-1}$. For $X,Y\in G$:
+$\frac{DX^{-1}}{DX}=-\Ad_X$; $\frac{D(XY)}{DX}=
 \Ad_{Y^{-1}}$ and $\frac{D(XY)}{DY}=I$. For $f(R,p)=Rp$ on $\SO(3)\times
-\R^3$: $\frac{Df}{DR}=-R\sk p$ and $\frac{Df}{Dp}=R$.
+\R^3$, with $\tau^\wedge=\sk\tau$ the matrix of $v\mapsto\tau\cross v$:
+$\frac{Df}{DR}=-R\sk p$ and $\frac{Df}{Dp}=R$.
 \end{essthm}
 
 \begin{essdef}[3]{Right and left Jacobians of $\Exp$}{estimation:def:jr}
-$J_r(\tau)$ and $J_l(\tau)$ are the matrices with $\Exp(\tau+\delta)=
+Let $G$ be a matrix Lie group of dimension $m$ with a basis $(E_i)$ of
+$\lie g$, and $\Exp(\tau)=\exp(\sum_i\tau_iE_i)$ for $\tau\in\R^m$. The
+right Jacobian
+$J_r(\tau)$ and the left Jacobian $J_l(\tau)$ are the $m\times m$
+matrices with $\Exp(\tau+\delta)=
 \Exp(\tau)\Exp(J_r(\tau)\delta+o(\delta))=\Exp(J_l(\tau)\delta+o(\delta))
-\Exp(\tau)$.
+\Exp(\tau)$ for $\delta\in\R^m$.
 \end{essdef}
 
 \begin{essthm}[2]{The Jacobian of the exponential}{estimation:thm:jr}
+Let $G$ be a matrix Lie group of dimension $m$ with a basis $(E_i)$ of
+$\lie g$, $\tau^\wedge=\sum_i\tau_iE_i$ and $\Exp(\tau)=\exp(
+\tau^\wedge)$ for $\tau\in\R^m$, $J_r$, $J_l$ the right and left
+Jacobians of $\Exp$ (\bk{estimation:def:jr}), $\ad_\tau$ the matrix of
+$\eta\mapsto[\tau^\wedge,\eta^\wedge]$ and $\Ad_X$ that of
+$\tau^\wedge\mapsto X\tau^\wedge X^{-1}$. Then
 $J_r(\tau)=\sum_{k\ge0}\frac{(-\ad_\tau)^k}{(k+1)!}$ and $J_l(\tau)=\sum
-_{k\ge0}\frac{\ad_\tau^k}{(k+1)!}=J_r(-\tau)$. For $\SO(3)$, with $\theta=
+_{k\ge0}\frac{\ad_\tau^k}{(k+1)!}=J_r(-\tau)$. For $\SO(3)$, with
+$\omega^\wedge=\sk\omega$ the matrix of $v\mapsto\omega\cross v$ and
+$\theta=
 \abs\omega>0$, $J_r(\omega)=I-\frac{1-\cos\theta}{\theta^2}\sk\omega+
 \frac{\theta-\sin\theta}{\theta^3}\sk\omega^2$, and $J_l(\omega)=J_r(-
 \omega)$ is the matrix $V$ of \bk{lie-groups:prop:se3-exp}. Also $J_l(
@@ -58,22 +79,37 @@ _{k\ge0}\frac{\ad_\tau^k}{(k+1)!}=J_r(-\tau)$. For $\SO(3)$, with $\theta=
 \esssection{Uncertainty}
 
 \begin{essdef}[3]{Concentrated Gaussian}{estimation:def:gaussian}
-A random element $X$ of $G$ is Gaussian with mean $\bar X$ and covariance
-$\Sigma$ (right convention), $X\sim\mathcal N(\bar X,\Sigma)$, if $X=\bar X
-\oplus\eps$ with $\eps\sim\mathcal N(0,\Sigma)$ in $\R^m$.
+Let $G$ be a matrix Lie group of dimension $m$, with $X\oplus\tau=
+X\Exp(\tau)$ for $X\in G$, $\tau\in\R^m$ (\bk{estimation:def:plus}).
+A random element $X$ of $G$ is Gaussian with mean $\bar X\in G$ and
+covariance $\Sigma$ (right convention), $X\sim\mathcal N(\bar X,
+\Sigma)$, if
+$X=\bar X\oplus\eps$ with $\eps\sim\mathcal N(0,\Sigma)$ in $\R^m$.
 \end{essdef}
 
 \begin{essthm}[3]{Change of frame and propagation}{estimation:prop:propagation}
-Let $X\sim\mathcal N(\bar X,\Sigma)$. In the left convention $X=\Exp(
+Let $G$ be a matrix Lie group of dimension $m$, with $\Exp$, $\oplus$
+and Jacobians $\frac{Df}{DX}$ as in \bk{estimation:def:jacobian}, and
+$\Ad_X$ the matrix on $\R^m$ of $\tau^\wedge\mapsto X\tau^\wedge
+X^{-1}$.
+Let $X\sim\mathcal N(\bar X,\Sigma)$ be Gaussian on $G$, that is
+$X=\bar X\Exp(\eps)$ with $\eps\sim\mathcal N(0,\Sigma)$ in $\R^m$. In
+the left convention $X=\Exp(
 \eps_L)\bar X$ with $\eps_L=\Ad_{\bar X}\eps$, of covariance $\Ad_{\bar X}
-\Sigma\Ad_{\bar X}\tp$. For smooth $f:G\to H$, to first order $f(X)\sim
+\Sigma\Ad_{\bar X}\tp$. For a smooth $f:G\to H$ into a matrix Lie
+group, to first order in $\eps$, $f(X)\sim
 \mathcal N(f(\bar X),A\Sigma A\tp)$ with $A=\frac{Df}{DX}(\bar X)$. For
-independent $X_i\sim\mathcal N(\bar X_i,\Sigma_i)$, to first order $X_1X_2
+independent $X_i\sim\mathcal N(\bar X_i,\Sigma_i)$ on $G$, $i=1,2$, to
+first order $X_1X_2
 \sim\mathcal N(\bar X_1\bar X_2,\Ad_{\bar X_2^{-1}}\Sigma_1\Ad_{\bar X_2^
 {-1}}\tp+\Sigma_2)$.
 \end{essthm}
 
 \begin{essproof}[2]{Move the perturbations to the right with $\Ad$}{estimation:prop:propagation}
+Let $X_i=\bar X_i\Exp(\eps_i)$, $i=1,2$, be independent Gaussians on a
+matrix Lie group $G$ of dimension $m$, with $\eps_i\sim\mathcal N(0,
+\Sigma_i)$ in $\R^m$, and $\Ad_X$ the matrix on $\R^m$ of
+$\tau^\wedge\mapsto X\tau^\wedge X^{-1}$. Then
 $\bar X_1\Exp(\eps_1)\bar X_2\Exp(\eps_2)=\bar X_1\bar X_2\Exp(\Ad_{\bar
 X_2^{-1}}\eps_1)\Exp(\eps_2)$ exactly, and by Baker--Campbell--Hausdorff
 $\Exp(a)\Exp(b)=\Exp(a+b+O(\abs{(a,b)}^2))$: the perturbation is $\Ad_{
@@ -82,7 +118,11 @@ Gaussians.
 \end{essproof}
 
 \begin{essex}[3]{Dead reckoning and the banana}{estimation:sec:uncertainty}
-A robot applying $\Exp(u+w_k)$ with $w_k\sim\mathcal N(0,Q)$ has $X_{k+1}
+On a matrix Lie group $G$ of dimension $m$ ($\SE(2)$ for a robot in the
+plane), with $\Exp$, $\Ad$ and the right Jacobian $J_r$ of $\Exp$ as in
+\bk{estimation:def:jr}, a robot with pose $X_k\in G$ of covariance
+$\Sigma_k$, applying at each step the motion $\Exp(u+w_k)$, $u\in\R^m$,
+with noise $w_k\sim\mathcal N(0,Q)$, has $X_{k+1}
 =X_k\Exp(u)\Exp(J_r(u)w_k+o(w_k))$, so $\Sigma_{k+1}=\Ad_{\Exp(u)^{-1}}
 \Sigma_k\Ad_{\Exp(u)^{-1}}\tp+J_r(u)QJ_r(u)\tp$: heading noise becomes
 sideways uncertainty. A heading error $\alpha$ before a straight drive of
@@ -94,7 +134,11 @@ in the tangent space can (\exr{estimation:exr:banana}).
 \esssection{Estimation}
 
 \begin{essdef}[2]{Gauss--Newton on a Lie group}{estimation:def:gauss-newton}
-To minimise $\sum_e\norm{W_er_e(X)}^2$, linearise $r_e(X\oplus\delta)
+Let $X=(X_1,\dots,X_n)$ range over a product of matrix Lie groups, with
+$\oplus$ and Jacobians as in \bk{estimation:def:jacobian}, $r_e$ smooth
+residuals with values in vector spaces and $W_e$ weight matrices.
+To minimise $\frac12\sum_e\norm{W_er_e(X)}^2$, at the current estimate
+$X$ linearise $r_e(X\oplus\delta)
 \approx r_e(X)+J_e\delta$ with $J_e=\frac{Dr_e}{DX}$, solve $(\sum_eJ_e\tp
 W_e\tp W_eJ_e)\delta=-\sum_eJ_e\tp W_e\tp W_er_e(X)$, and set $X\leftarrow
 X\oplus\delta$. Near the optimum, the inverse of the matrix of the normal
@@ -103,28 +147,39 @@ Laplace approximation); convergence is quoted.
 \end{essdef}
 
 \begin{essthm}[2]{Jacobians of the relative-pose residual}{estimation:prop:relative}
-In a pose graph with poses $X_i$ and measured relative poses $Z_{ij}$,
+In a pose graph with poses $X_1,\dots,X_n$ in $G=\SE(2)$ or $\SE(3)$
+and measured relative poses $Z_{ij}\in G$, with $\Log$, the Jacobians
+$\frac{D}{DX}$ (\bk{estimation:def:jacobian}), the right Jacobian $J_r$
+of $\Exp$ (\bk{estimation:def:jr}) and $\Ad$ on $G$,
 the residual $r=r_{ij}=\Log(Z_{ij}^{-1}X_i^{-1}X_j)$ has $\frac{Dr}{DX_j}=
 J_r(r)^{-1}$ and $\frac{Dr}{DX_i}=-J_r(r)^{-1}\Ad_{X_j^{-1}X_i}$; one pose
 is held fixed, the problem being invariant under a common left motion.
 \end{essthm}
 
 \begin{essthm}[1]{Filtering on groups}{estimation:sec:filtering}
+Let $G$ be a matrix Lie group, with $\oplus$, $\ominus$ and Jacobians
+as in \bk{estimation:def:jacobian}, and $X\in G$ a state observed
+through a measurement $y$ predicted by a smooth map $h$.
 The error-state Kalman filter keeps the mean $\bar X\in G$ and the
 covariance of $\eps=X\ominus\bar X$; it predicts with the propagation
-rules, linearises the measurement with $\frac{Dh}{DX}$, corrects by
+rules (\bk{estimation:prop:propagation}), linearises the measurement
+with $\frac{Dh}{DX}$, computes the Kalman gain $K$, corrects by
 $\delta=K(y\ominus h(\bar X))$ and sets $\bar X\leftarrow\bar X\oplus
 \delta$. For group-affine systems, the invariant extended Kalman filter
 is locally stable on any trajectory (quoted).
 \end{essthm}
 
 \begin{essmethod}[3]{derive a Jacobian on a group}
+Let $f:G\to H$ be a smooth map between matrix Lie groups, with $\Exp$,
+$\oplus$ and the Jacobian $\frac{Df}{DX}$ as in
+\bk{estimation:def:jacobian}, and $X\in G$.
 \begin{steps}
-  \item Perturb on the right: replace $X$ by $X\Exp(\tau)$.
+  \item Perturb on the right: replace $X$ by $X\Exp(\tau)$,
+        $\tau\in\R^m$.
   \item Move every $\Exp$ to the right end with $\Exp(\tau)Y=Y\Exp(
-        \Ad_{Y^{-1}}\tau)$, and merge with $\Exp(a)\Exp(b)\approx\Exp(a+b)$ or
-        the
-        Jacobians $J_r$, $J_l$.
+        \Ad_{Y^{-1}}\tau)$, and merge with $\Exp(a)\Exp(b)\approx
+        \Exp(a+b)$ for small $a,b$, or the
+        Jacobians $J_r$, $J_l$ of $\Exp$ (\bk{estimation:def:jr}).
   \item Read the coefficient of $\tau$ in $f(X)\oplus(\cdots)$; combine
         pieces with the chain rule.
 \end{steps}
@@ -132,32 +187,49 @@ is locally stable on any trajectory (quoted).
 
 \begin{esspitfall}
 \begin{tight}
-  \item Right and left conventions give different Jacobians and
-        covariances, related by $\Ad$: a left Jacobian is $\Ad_{f(X)}A
+  \item On a matrix Lie group, right and left conventions give
+        different Jacobians and
+        covariances, related by $\Ad$: for a smooth map $f$ between
+        groups with (right) Jacobian $A$ at $X$, the left Jacobian is
+        $\Ad_{f(X)}A
         \Ad_X^{-1}$ (\exr{estimation:exr:left-right}).
-  \item $J_r$ is not always invertible: on $\SO(3)$, $\det J_r(\omega)=2(1
+  \item The right Jacobian $J_r$ of $\Exp$ is not always invertible: on
+        $\SO(3)$, with $\theta=\abs\omega$, $\det J_r(\omega)=2(1
         -\cos\theta)/\theta^2$ vanishes at $\theta\in2\pi\Z\setminus\{0\}$
         (\exr{estimation:exr:det}).
-  \item Euler angles have singularities and discontinuities; updating by
-        $R\oplus\delta$ avoids them.
+  \item Euler angles have singularities and discontinuities; updating a
+        rotation $R\in\SO(3)$ by $R\oplus\delta=R\Exp(\delta)$ avoids
+        them.
 \end{tight}
 \end{esspitfall}
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{estimation:exr:left-right}: left Jacobians are $\Ad_{f(X)}A
+  \item \exr{estimation:exr:left-right}: for a smooth map $f$ between
+        matrix Lie groups with right Jacobian $A$ at $X$, the left
+        Jacobian, defined by $f(\Exp(\tau)X)=\Exp(A_L\tau+o(\tau))f(X)$,
+        is $A_L=\Ad_{f(X)}A
         \Ad_X^{-1}$; for inversion $-\Ad_{X^{-1}}$; for composition $I$
         with respect to $X$ and $\Ad_X$ with respect to $Y$ (\stars{2}).
-  \item \exr{estimation:exr:det}: $J_r(\omega)\omega=\omega$ and $\det
-        J_r(\omega)=2(1-\cos\theta)/\theta^2$ on $\SO(3)$ (\stars{1}).
-  \item \exr{estimation:exr:banana}: with a heading error $\alpha$, the
+  \item \exr{estimation:exr:det}: the right Jacobian of $\Exp$ on
+        $\SO(3)$ has $J_r(\omega)\omega=\omega$ and $\det
+        J_r(\omega)=2(1-\cos\theta)/\theta^2$, $\theta=\abs\omega$
+        (\stars{1}).
+  \item \exr{estimation:exr:banana}: for a robot in $\SE(2)$ starting
+        at the identity with a heading error
+        $\alpha\sim\mathcal N(0,s^2)$, then driving straight for a
+        length $L$, the
         final pose is exactly $\Exp(L,0,0)\oplus\eps$ with $\eps=(0,L\alpha,
         \alpha)$, a rank-one Gaussian on $\SE(2)$, while the positions lie
         on a circle (\stars{2}).
-  \item \exr{estimation:exr:averaging}: one simplified Gauss--Newton step
-        for rotation averaging is the Fr\'echet mean iteration
+  \item \exr{estimation:exr:averaging}: for rotations $R_1,\dots,R_N$
+        and residuals $\Log(R_i^{-1}R)$, one Gauss--Newton step with
+        the Jacobians $J_r^{-1}$ replaced by $I$ is the Fr\'echet mean
+        iteration $R\leftarrow R\Exp(\frac1N\sum_i\Log(R^{-1}R_i))$
         (\stars{2}).
-  \item \exr{estimation:exr:compound}: with heading noise only, the
-        sideways variance grows like $q\ell^2k^3/3$ (\stars{1}).
+  \item \exr{estimation:exr:compound}: in $\SE(2)$ with steps
+        $u=(\ell,0,0)$ and heading noise only, $Q=\diag(0,0,q)$, the
+        sideways variance after $k$ steps grows like $q\ell^2k^3/3$
+        (\stars{1}).
 \end{tight}
 \end{essexercises}

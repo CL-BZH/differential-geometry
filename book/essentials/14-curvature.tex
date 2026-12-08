@@ -16,66 +16,90 @@ $\nabla$, and $X,Y,Z,W$ are vector fields on $M$.
 \esssection{The curvature tensor}
 
 \begin{essdef}[3]{Curvature tensor}{curvature:def:curvature}
+Let $(M,g)$ be a Riemannian manifold with its Levi-Civita connection
+$\nabla$, and $X,Y,Z,W$ vector fields on $M$.
 The curvature of $\nabla$ is $R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_X
 Z-\nabla_{[X,Y]}Z$, and the Riemann tensor $\mathrm{Rm}(X,Y,Z,W)=\inner
 {R(X,Y)Z}W$. $R$ is $\Cinf M$-linear in each argument, so a tensor; in
 coordinates $R(\partial_i,\partial_j)\partial_k=R_{ijk}{}^l\partial_l$
 with $R_{ijk}{}^l=\partial_i\Gamma^l_{jk}-\partial_j\Gamma^l_{ik}+
-\Gamma^m_{jk}\Gamma^l_{im}-\Gamma^m_{ik}\Gamma^l_{jm}$
-(\bk{curvature:prop:tensor}).
+\Gamma^m_{jk}\Gamma^l_{im}-\Gamma^m_{ik}\Gamma^l_{jm}$, with
+$\Gamma^k_{ij}$ the Christoffel symbols and summation over repeated
+indices (\bk{curvature:prop:tensor}).
 \end{essdef}
 
 \begin{essthm}[2]{Flat manifolds}{curvature:thm:flat}
-A Riemannian manifold is flat, that is locally isometric to $\R^n$, if
-and only if $R=0$ (the converse quoted). The flat torus is flat; the
+A Riemannian manifold of dimension $n$ is flat, that is locally
+isometric to $\R^n$, if
+and only if the curvature tensor $R$ of its Levi-Civita connection
+vanishes (the converse quoted). The flat torus is flat; the
 round sphere is not.
 \end{essthm}
 
 \begin{essthm}[3]{Symmetries of the curvature}{curvature:prop:symmetries}
+Let $(M,g)$ be a Riemannian manifold, $R$ the curvature tensor of its
+Levi-Civita connection and $\mathrm{Rm}(X,Y,Z,W)=\inner{R(X,Y)Z}W$. For
+all vector fields $X,Y,Z,W$ on $M$,
 $\mathrm{Rm}(X,Y,Z,W)=-\mathrm{Rm}(Y,X,Z,W)=-\mathrm{Rm}(X,Y,W,Z)=\mathrm
 {Rm}(Z,W,X,Y)$, and the first Bianchi identity $R(X,Y)Z+R(Y,Z)X+R(Z,X)Y
 =0$ holds.
 \end{essthm}
 
 \begin{essdef}[3]{Sectional, Ricci and scalar curvature}{curvature:def:sectional}
+Let $(M,g)$ be a Riemannian manifold, $R$ the curvature tensor of its
+Levi-Civita connection and $\mathrm{Rm}(X,Y,Z,W)=\inner{R(X,Y)Z}W$.
 For a $2$-plane $\Pi\subset T_pM$ spanned by $u,v$, the sectional
 curvature is $K(\Pi)=\mathrm{Rm}(u,v,v,u)/(\norm u^2\norm v^2-\inner u
 v^2)$, which depends only on $\Pi$ (book, after
 \bk{curvature:def:sectional}). The Ricci curvature is $\Ric(Y,Z)=\tr(X
-\mapsto R(X,Y)Z)$ and the scalar curvature $\scal=g^{ij}\Ric_{ij}$
-(\bk{curvature:def:ricci}). For an orthonormal basis with $e_1=v$,
+\mapsto R(X,Y)Z)$ and the scalar curvature its trace with respect to
+the metric, $\scal=g^{ij}\Ric_{ij}$ (summed, $(g^{ij})$ the inverse of
+the matrix of $g$ in a chart)
+(\bk{curvature:def:ricci}). For an orthonormal basis $(e_i)$ of $T_pM$
+with $e_1=v$,
 $\Ric(v,v)=\sum_{i\ge2}K(e_i,v)$. The sectional curvatures determine
 $\mathrm{Rm}$ (quoted).
 \end{essdef}
 
 \begin{essex}[3]{Constant curvature}{curvature:ex:constant}
-If $R(X,Y)Z=c(\inner YZX-\inner XZY)$, then every sectional curvature is
-$c$. The model spaces: the unit sphere ($c=1$), $\R^n$ ($c=0$), hyperbolic
-space ($c=-1$).
+If the curvature tensor of a Riemannian manifold is
+$R(X,Y)Z=c(\inner YZX-\inner XZY)$ for a constant $c$ and all vector
+fields $X,Y,Z$, then every sectional curvature is
+$c$. This holds for the model spaces: the unit sphere ($c=1$), $\R^n$
+($c=0$), hyperbolic space ($c=-1$).
 \end{essex}
 
 \esssection{Submanifolds}
 
 \begin{essdef}[2]{Second fundamental form}{curvature:def:second}
 Let $M\subset\R^N$ be a submanifold with the induced metric, $\bar\nabla$
-the Euclidean connection and $\tilde Y$ an extension of $Y$. The second
+the Euclidean connection, $\nabla$ the Levi-Civita connection of $M$,
+$X,Y$ vector fields on $M$ and $\tilde Y$ an extension of $Y$ to an
+open set of $\R^N$. The second
 fundamental form is $\mathrm{II}(X,Y)=(\bar\nabla_X\tilde Y)^\perp$, the
 normal component, so that $\bar\nabla_X\tilde Y=\nabla_XY+\mathrm{II}(X,
 Y)$ (Gauss formula).
 \end{essdef}
 
 \begin{essthm}[3]{Gauss equation}{curvature:thm:gauss}
-For a submanifold $M\subset\R^N$ and tangent vectors $X,Y,Z,W$,
+Let $M\subset\R^N$ be a submanifold with the induced metric, with
+Riemann tensor $\mathrm{Rm}$, sectional curvature $K$ and second
+fundamental form $\mathrm{II}$ (the normal component of the Euclidean
+derivative). For tangent vectors $X,Y,Z,W$ at a point of $M$,
 $\mathrm{Rm}(X,Y,Z,W)=\inner{\mathrm{II}(Y,Z)}{\mathrm{II}(X,W)}-\inner{
 \mathrm{II}(X,Z)}{\mathrm{II}(Y,W)}$. For orthonormal $u,v$, $K(u,v)=
 \inner{\mathrm{II}(u,u)}{\mathrm{II}(v,v)}-\norm{\mathrm{II}(u,v)}^2$; for
-a surface in $\R^3$ this is the Gaussian curvature $\kappa_1\kappa_2$
+a surface in $\R^3$ this is the Gaussian curvature $\kappa_1\kappa_2$,
+the product of the principal curvatures
 (\bk{curvature:cor:egregium}).
 \end{essthm}
 
 \begin{essex}[3]{The sphere}{curvature:ex:sphere}
-On the unit sphere $S^n\subset\R^{n+1}$, $\mathrm{II}(X,Y)=-\inner XYx$
-(differentiate $\inner{\tilde Y}x=0$), so $R(X,Y)Z=\inner YZX-\inner XZY$:
+On the unit sphere $S^n\subset\R^{n+1}$ with the induced metric, the
+second fundamental form at $x$ is $\mathrm{II}(X,Y)=-\inner XYx$ for
+tangent $X,Y$
+(differentiate $\inner{\tilde Y}x=0$), so by the Gauss equation the
+curvature tensor is $R(X,Y)Z=\inner YZX-\inner XZY$:
 constant curvature $1$. Then $\Ric=(n-1)g$ and $\scal=n(n-1)$; the
 sphere of radius $r$ has curvature $1/r^2$ (\exr{curvature:exr:sphere}).
 \end{essex}
@@ -83,11 +107,14 @@ sphere of radius $r$ has curvature $1/r^2$ (\exr{curvature:exr:sphere}).
 \esssection{Surfaces}
 
 \begin{essthm}[3]{Structure equations of a Riemannian surface}{curvature:prop:structure}
-The Gaussian curvature $K$ of a Riemannian surface, not necessarily in
+The Gaussian curvature $K$ of a Riemannian surface (a Riemannian
+manifold of dimension $2$), not necessarily in
 $\R^3$, is the sectional curvature of its tangent planes. Let $e_1,e_2$
-be an orthonormal frame on an open set $U$ of a Riemannian surface, with
+be an orthonormal frame on an open set $U$ of a Riemannian surface with
+Levi-Civita connection $\nabla$, with dual
 coframe $\vartheta^1,\vartheta^2$, and connection form
-$\omega(X)=\inner{\nabla_Xe_1}{e_2}$. Then $\nabla_Xe_1=\omega(X)e_2$,
+$\omega(X)=\inner{\nabla_Xe_1}{e_2}$. Then $\omega$ is a smooth $1$-form
+on $U$; $\nabla_Xe_1=\omega(X)e_2$,
 $\nabla_Xe_2=-\omega(X)e_1$; $\de\vartheta^1=\omega\wedge\vartheta^2$,
 $\de\vartheta^2=-\omega\wedge\vartheta^1$, and $\omega$ is the only
 $1$-form with these properties; and $\de\omega=-K\,\vartheta^1\wedge
@@ -95,13 +122,16 @@ $1$-form with these properties; and $\de\omega=-K\,\vartheta^1\wedge
 \end{essthm}
 
 \begin{essthm}[3]{Geodesic curvature and the turning angle}{curvature:lem:kg}
-Let $M$ be an oriented Riemannian surface, $J$ the rotation by $+\pi/2$
-in each tangent plane, and $\gamma$ a unit-speed curve. Its geodesic
+Let $M$ be an oriented Riemannian surface with Levi-Civita connection
+$\nabla$, $J$ the rotation by $+\pi/2$
+in each tangent plane, $\gamma$ a unit-speed curve in $M$ and $D_t$ the
+covariant derivative along $\gamma$. Its geodesic
 curvature is $k_g=\inner{D_t\gamma'}{J\gamma'}$; geodesics have $k_g=0$.
-If $e_1,e_2$ is a positive orthonormal frame near $\gamma$ with
+If $e_1,e_2$ is a positive orthonormal frame on an open set containing
+$\gamma$, with
 connection form $\omega(X)=\inner{\nabla_Xe_1}{e_2}$, then $\gamma'=\cos
-\theta\,e_1+\sin\theta\,e_2$ for a smooth $\theta$, and $k_g=\theta'+
-\omega(\gamma')$.
+\theta\,e_1+\sin\theta\,e_2$ for a smooth $\theta$, unique up to a
+constant in $2\pi\Z$, and $k_g=\theta'+\omega(\gamma')$.
 \end{essthm}
 
 \begin{essthm}[3]{Gauss--Bonnet formula}{curvature:thm:gauss-bonnet-local}
@@ -109,24 +139,37 @@ A curved polygon is a piecewise smooth simple closed curve, regular on
 each piece, whose one-sided tangents at each corner are not opposite;
 its exterior angle $\eps_i\in\left]-\pi,\pi\right[$ at a corner is the
 oriented angle from the arriving to the leaving tangent. Let $(U,
-\varphi)$ be a positive chart of an oriented Riemannian surface and
-$\Omega\subset U$ compact, with $\varphi(\Omega)$ the closed region enclosed by
-a curved polygon of the plane. Let $\gamma$ be the boundary of $\Omega$,
-positively oriented, with exterior angles $\eps_1,\dots,\eps_k$. Then
+\varphi)$ be a positive chart of an oriented Riemannian surface $M$,
+with Gaussian curvature $K$ and area element $\dd A$, and
+$\Omega\subset U$ compact, with $\varphi(\Omega)$ the closure of the
+bounded region enclosed by
+a curved polygon of the plane contained in $\varphi(U)$. Let $\gamma$
+be the boundary of $\Omega$,
+positively oriented, with geodesic curvature $k_g$, arc length $s$ and
+exterior angles $\eps_1,\dots,\eps_k$. Then
 $\int_\Omega K\dd A+\int_\gamma k_g\dd s+\sum_i\eps_i=2\pi$.
 \end{essthm}
 
 \begin{essproof}[2]{Total turning, connection form, Stokes}{curvature:thm:gauss-bonnet-local}
+Let $\Omega$ be a compact region in a positive chart of an oriented
+Riemannian surface, bounded by a positively oriented curved polygon
+$\gamma$ with exterior angles $\eps_i$ and geodesic curvature $k_g$;
+let $e_1,e_2$ be a positive orthonormal frame on the chart, with
+connection form $\omega(X)=\inner{\nabla_Xe_1}{e_2}$, and $\theta$ the
+angle from $e_1$ to $\gamma'$.
 \emph{Step 1.} The tangent angle turns by $2\pi$ in total, counting the
 corners (Hopf's theorem on a surface, quoted): $\int_\gamma\theta'+\sum_i
 \eps_i=2\pi$. \emph{Step 2.} $\theta'=k_g-\omega(\gamma')$.
 \emph{Step 3.} By Stokes' theorem (for regions with corners) and the
-structure equation, $\int_\gamma\omega=\int_\Omega\de\omega=-\int_\Omega
-K\dd A$.
+structure equation $\de\omega=-K\,\vartheta^1\wedge\vartheta^2$,
+$\int_\gamma\omega=\int_\Omega\de\omega=-\int_\Omega K\dd A$.
 \end{essproof}
 
 \begin{essex}[3]{Geodesic triangles}{curvature:ex:triangles}
-For a geodesic triangle with interior angles $\alpha_i$, $\alpha_1+\alpha
+For a geodesic triangle $\Omega$ in a chart of an oriented Riemannian
+surface with Gaussian curvature $K$ (a region as in the Gauss--Bonnet
+formula \bk{curvature:thm:gauss-bonnet-local}, with three geodesic
+sides), with interior angles $\alpha_i$, $\alpha_1+\alpha
 _2+\alpha_3=\pi+\int_\Omega K\dd A$. On the unit sphere the excess is the
 area (the octant triangle has three right angles and area $\frac\pi2$); in
 the hyperbolic plane the deficit is the area, always less than $\pi$; in
@@ -134,8 +177,11 @@ the plane the sum is $\pi$.
 \end{essex}
 
 \begin{essthm}[1]{Curvature and geodesics (quoted)}{curvature:sec:jacobi}
+Let $(M,g)$ be a Riemannian manifold with curvature tensor $R$, and
+$p\in M$.
 If $\gamma_s(t)=\Exp_p(t\,v(s))$ are unit-speed geodesics with $v(s)$
-turning at unit angular speed, $J=\partial_s\gamma_s|_{s=0}$ satisfies the
+turning at unit angular speed in a plane of $T_pM$,
+$J=\partial_s\gamma_s|_{s=0}$ satisfies the
 Jacobi equation $D_t^2J+R(J,\gamma')\gamma'=0$; on a space of constant
 curvature $c$, $\norm{J(t)}=s_c(t)$, with $s_c(t)=\sin(\sqrt ct)/\sqrt c$
 ($c>0$), $t$ ($c=0$), $\sinh(\sqrt{-c}\,t)/\sqrt{-c}$ ($c<0$): positive
@@ -145,29 +191,41 @@ diverge.
 
 \begin{essthm}[3]{Gauss--Bonnet theorem}{curvature:thm:gauss-bonnet}
 Let $M$ be a compact oriented surface without boundary with a Riemannian
-metric. Then $\int_MK\dd A=2\pi\chi(M)$, where $\chi(M)=V-E+F$ for any
-triangulation of $M$ by curved triangles. The sphere has $\chi=2$, the
+metric, Gaussian curvature $K$ and area element $\dd A$. Then
+$\int_MK\dd A=2\pi\chi(M)$, where $\chi(M)=V-E+F$ for any
+triangulation of $M$ by curved triangles, with $V$ vertices, $E$ edges
+and $F$ faces. The sphere has $\chi=2$, the
 torus $\chi=0$, a surface with $h$ handles $\chi=2-2h$.
 \end{essthm}
 
 \begin{essmethod}[3]{compute the curvature of a surface}
+The surface is a Riemannian manifold of dimension $2$, with metric
+$g_{ij}$ in a chart $(x^1,x^2)$ and Gaussian curvature $K$; the result
+used is \bk{curvature:prop:structure}.
 \begin{steps}
   \item Choose an orthonormal coframe, for a diagonal metric $\vartheta^1=
         \sqrt{g_{11}}\,\de x^1$, $\vartheta^2=\sqrt{g_{22}}\,\de x^2$.
-  \item Compute $\de\vartheta^1$, $\de\vartheta^2$ and solve for $\omega$
+  \item Compute $\de\vartheta^1$, $\de\vartheta^2$ and solve for the
+        connection form $\omega$
         with $\de\vartheta^1=\omega\wedge\vartheta^2$, $\de\vartheta^2=
         -\omega\wedge\vartheta^1$.
   \item Read $K$ from $\de\omega=-K\,\vartheta^1\wedge\vartheta^2$.
-  \item For a submanifold of $\R^N$, use instead the Gauss equation.
+  \item For a submanifold of $\R^N$ with the induced metric, use instead
+        the Gauss equation (\bk{curvature:thm:gauss}).
 \end{steps}
 \end{essmethod}
 
 \begin{esspitfall}
 \begin{tight}
-  \item Mind the order of the arguments: the sign convention makes the
-        round sphere have $K=+1$, with $\mathrm{Rm}(u,v,v,u)$, not
+  \item Mind the order of the arguments of the Riemann tensor
+        $\mathrm{Rm}(X,Y,Z,W)=\inner{R(X,Y)Z}W$: the sign convention
+        makes the
+        round sphere have sectional curvature $K=+1$, with
+        $\mathrm{Rm}(u,v,v,u)$, not
         $\mathrm{Rm}(u,v,u,v)$, in the numerator.
-  \item Total curvature does not depend on the metric: every metric on
+  \item The total Gaussian curvature of a compact oriented surface
+        without boundary does not depend on the metric: every
+        Riemannian metric on
         $S^2$ has $\int K\dd A=4\pi$, and on the torus the positive outer
         half exactly compensates the negative inner half.
   \item A product of positively curved spaces has planes of curvature
@@ -178,17 +236,23 @@ torus $\chi=0$, a surface with $h$ handles $\chi=2-2h$.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{curvature:exr:sphere}: $S^n$ has $\Ric=(n-1)g$ and $\scal=n
+  \item \exr{curvature:exr:sphere}: the unit sphere $S^n$ has Ricci
+        curvature $\Ric=(n-1)g$ and scalar curvature $\scal=n
         (n-1)$; the sphere of radius $r$ has curvature $1/r^2$
         (\stars{3}).
   \item \exr{curvature:exr:product}: the sectional curvatures of $S^2
-        \times S^2$ lie in $[0,1]$, and some are $0$ (\stars{2}).
-  \item \exr{curvature:exr:torus}: $\int K\dd A=0$ on the torus, directly
+        \times S^2$ with the product metric lie in $[0,1]$, and some
+        are $0$ (\stars{2}).
+  \item \exr{curvature:exr:torus}: $\int K\dd A=0$ on the torus of
+        revolution in $\R^3$, directly from $K=\cos v/(r(R+r\cos v))$
         (\stars{2}).
-  \item \exr{curvature:exr:cap}: the circle of latitude $\theta_0$ has
+  \item \exr{curvature:exr:cap}: on the unit sphere, the circle of
+        latitude $\theta_0$, with the northern cap on its left, has
+        geodesic curvature
         $k_g=\tan\theta_0$, and Gauss--Bonnet holds for the cap
         (\stars{2}).
-  \item \exr{curvature:exr:hyperbolic}: a hyperbolic triangle has area $\pi
+  \item \exr{curvature:exr:hyperbolic}: a geodesic triangle of the
+        hyperbolic plane with interior angles $\alpha_i$ has area $\pi
         -\sum\alpha_i<\pi$, approached by triangles with vertices at
         infinity (\stars{2}).
 \end{tight}

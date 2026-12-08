@@ -12,7 +12,8 @@ Throughout, $M$ and $N$ are smooth manifolds.
 \esssection{Vector fields and flows}
 
 \begin{essdef}[3]{Vector field}{vector-fields:def:field}
-A vector field on $M$ is a smooth map $X:M\to TM$ with $X_p\in T_pM$ for
+A vector field on a smooth manifold $M$ is a smooth map $X:M\to TM$
+with $X_p\in T_pM$ for
 every $p$; $\VF M$ is the set of vector fields. In a chart, $X=\sum_iX^i
 \partial_i$ with smooth $X^i$. A field acts on functions by $(Xf)(p)=X_p
 f$, and every derivation $D$ of $\Cinf M$ ($D(fg)=f\,Dg+g\,Df$) is
@@ -20,15 +21,18 @@ $f\mapsto Xf$ for a unique $X$ (\bk{vector-fields:prop:derivations}).
 \end{essdef}
 
 \begin{essex}[2]{Vector fields}{vector-fields:ex:fields}
-The coordinate fields $\partial_i$; the rotation field $-y\partial_x+x
-\partial_y$ on $\R^2$; $X_p=e_3\cross p$ on $S^2$, vanishing at the
-poles; the gradient $\sum_i\partial_if\,\partial_i$ on $\R^n$; the
-pendulum field $y\,\partial_x-\sin x\,\partial_y$, which is $x''=-\sin x$
-as a first-order system.
+The coordinate fields $\partial_i$ on a chart domain of a smooth
+manifold; the rotation field $-y\partial_x+x
+\partial_y$ on $\R^2$; $X_p=e_3\cross p$ on $S^2\subset\R^3$, vanishing
+at the poles; the gradient $\sum_i\partial_if\,\partial_i$ of a smooth
+function $f$ on $\R^n$; the
+pendulum field $y\,\partial_x-\sin x\,\partial_y$ on $\R^2$, which is
+$x''=-\sin x$ as a first-order system.
 \end{essex}
 
 \begin{essthm}[3]{Integral curves}{vector-fields:thm:integral}
-Let $X\in\VF M$ and $p\in M$. An integral curve of $X$ is a smooth
+Let $X$ be a vector field on a smooth manifold $M$ and $p\in M$. An
+integral curve of $X$ is a smooth
 $\gamma:J\to M$ on an open interval with $\gamma'(t)=X_{\gamma(t)}$
 (\bk{vector-fields:def:integral}). There is one through $p$; two through
 $p$ agree on their common interval; and there is a unique maximal one,
@@ -36,15 +40,17 @@ $\gamma_p:J_p\to M$, whose interval contains those of all the others.
 \end{essthm}
 
 \begin{essdef}[3]{Flow, complete field}{vector-fields:def:flow}
-Let $X\in\VF M$, and $\gamma_p:J_p\to M$ its maximal integral curve
-through $p$. Its flow domain is $\mathcal D=\{(t,p):t\in J_p\}$ and
+Let $X$ be a vector field on a smooth manifold $M$, and
+$\gamma_p:J_p\to M$ its maximal integral curve
+through $p\in M$. Its flow domain is $\mathcal D=\{(t,p):t\in J_p\}$ and
 its flow $\theta(t,p)=\theta_t(p)=\gamma_p(t)$. $X$ is complete if
 $\mathcal D=\R\times M$; its flow is then a one-parameter group of
 diffeomorphisms, $\theta_s\circ\theta_t=\theta_{s+t}$ for all $s,t$.
 \end{essdef}
 
 \begin{essthm}[3]{The flow}{vector-fields:thm:flow}
-Let $X\in\VF M$ with maximal integral curves $\gamma_p:J_p\to M$, flow
+Let $X$ be a vector field on a smooth manifold $M$, with maximal
+integral curves $\gamma_p:J_p\to M$, flow
 domain $\mathcal D=\{(t,p):t\in J_p\}$ and flow $\theta_t(p)=\gamma_p(t)$.
 Then $\mathcal D$ is open and
 $\theta$ is smooth; $\theta_0=\id$ and $\theta_s\circ\theta_t=\theta_{s+
@@ -57,16 +63,19 @@ $M_{-t}$, with inverse $\theta_{-t}$.
 The linear field $Ax$ on $\R^n$ is complete, with flow $e^{tA}x$. On $\R$,
 $x^2\partial_x$ has integral curves $p/(1-pt)$, which reach infinity in
 finite time. On $\R\setminus\{0\}$, $\partial_x$ is not complete: the
-curve from $-1$ stops at time $1$.
+integral curve from $-1$ stops at time $1$.
 \end{essex}
 
 \begin{essthm}[3]{Compact supports give complete fields}{vector-fields:thm:complete}
-A vector field with compact support is complete; in particular every
-vector field on a compact manifold is complete.
+A vector field on a smooth manifold $M$ with compact support (the
+closure of the set where it does not vanish) is complete; in
+particular every vector field on a compact manifold is complete.
 \end{essthm}
 
 \begin{essthm}[2]{Related fields have related flows}{vector-fields:prop:related}
-Let $F:M\to N$ be smooth, $X\in\VF M$, $Y\in\VF N$. They are $F$-related
+Let $F:M\to N$ be a smooth map between smooth manifolds, and $X$, $Y$
+vector fields on $M$, $N$, with flows $\theta^X$, $\theta^Y$. They are
+$F$-related
 if $\de F_p(X_p)=Y_{F(p)}$ for every $p$; for a diffeomorphism $F$, the
 push-forward is $(F_*X)_q=\de F(X_{F^{-1}(q)})$ (\bk{vector-fields:def:push}).
 $X$ and $Y$ are $F$-related if and only if $F$ maps integral curves of $X$
@@ -78,28 +87,35 @@ left-hand side is defined.
 \esssection{The Lie bracket}
 
 \begin{essthm}[3]{Lie bracket}{vector-fields:prop:bracket}
-For $X,Y\in\VF M$, $[X,Y]f=X(Yf)-Y(Xf)$ defines a derivation, hence a
-vector field, the Lie bracket. In a chart,
+For vector fields $X,Y$ on a smooth manifold $M$, $[X,Y]f=X(Yf)-Y(Xf)$,
+$f\in\Cinf M$, defines a derivation of $\Cinf M$, hence a
+vector field, the Lie bracket. In a chart, with $X=\sum_iX^i\partial_i$
+and $Y=\sum_jY^j\partial_j$,
 $[X,Y]=\sum_j\sum_i\bigl(X^i\partial_iY^j-Y^i\partial_iX^j\bigr)
 \partial_j$; on $\R^n$, $[X,Y]=DY\cdot X-DX\cdot Y$.
 \end{essthm}
 
 \begin{essthm}[3]{Properties of the bracket}{vector-fields:prop:bracket-properties}
-Let $X,Y,Z\in\VF M$ and $f,g\in\Cinf M$. The bracket is $\R$-bilinear and
+Let $X,Y,Z$ be vector fields on a smooth manifold $M$ and
+$f,g\in\Cinf M$. The Lie bracket is $\R$-bilinear and
 antisymmetric; it satisfies the Jacobi identity $[X,[Y,Z]]+[Y,[Z,X]]+
-[Z,[X,Y]]=0$ and $[fX,gY]=fg[X,Y]+f(Xg)Y-g(Yf)X$. If $X_i$ is
-$F$-related to $Y_i$, $i=1,2$, then $[X_1,X_2]$ is $F$-related to $[Y_1,
+[Z,[X,Y]]=0$ and $[fX,gY]=fg[X,Y]+f(Xg)Y-g(Yf)X$. If $F:M\to N$ is a
+smooth map into a smooth manifold and the vector field $X_i$ on $M$ is
+$F$-related to $Y_i$ on $N$ ($\de F_p(X_i|_p)=Y_i|_{F(p)}$ for all
+$p$), $i=1,2$, then $[X_1,X_2]$ is $F$-related to $[Y_1,
 Y_2]$; for a diffeomorphism, $F_*[X,Y]=[F_*X,F_*Y]$.
 \end{essthm}
 
 \begin{essdef}[3]{Lie algebra}{}
 A Lie algebra is a vector space with a bilinear, antisymmetric product
-satisfying the Jacobi identity. $\VF M$ with the bracket is a Lie algebra,
+satisfying the Jacobi identity. For a smooth manifold $M$, the space
+$\VF M$ of vector fields with the Lie bracket is a Lie algebra,
 of infinite dimension (book, after
 \bk{vector-fields:prop:bracket-properties}).
 \end{essdef}
 
 \begin{essex}[2]{Brackets}{vector-fields:ex:brackets}
+Coordinate fields of a chart have Lie bracket
 $[\partial_i,\partial_j]=0$. On $\R^2$, $[\partial_x,x\partial_y]=
 \partial_y$. The rotation fields $R_1=y\partial_z-z\partial_y$, $R_2=z
 \partial_x-x\partial_z$, $R_3=x\partial_y-y\partial_x$ of $\R^3$ satisfy
@@ -107,32 +123,39 @@ $[R_1,R_2]=-R_3$ and cyclically.
 \end{essex}
 
 \begin{essthm}[2]{The bracket as a commutator of flows}{vector-fields:prop:commutator}
-Let $X,Y\in\VF M$ have flows $\theta$, $\eta$, and $p\in M$. For small $t$,
+Let $X,Y$ be vector fields on a smooth manifold $M$, with flows
+$\theta$, $\eta$ and Lie bracket $[X,Y]$, and $p\in M$. For small $t$,
 $c(t)=\eta_{-t}\circ\theta_{-t}\circ\eta_t\circ\theta_t(p)$ satisfies, in
 any chart, $c(t)=p+t^2[X,Y]_p+O(t^3)$; so $c'(0)=0$ and $c''(0)=2[X,Y]
 _p$.
 \end{essthm}
 
 \begin{essex}[2]{Parallel parking}{vector-fields:ex:parking}
-A robot at $(x,y,\vartheta)$ can drive, $X=\cos\vartheta\,\partial_x+
+A robot at position $(x,y)$ with heading $\vartheta$, a point of
+$\R^2\times S^1$, can drive, $X=\cos\vartheta\,\partial_x+
 \sin\vartheta\,\partial_y$, and turn, $Y=\partial_\vartheta$. Then $[X,Y]
 =\sin\vartheta\,\partial_x-\cos\vartheta\,\partial_y$, the sideways
 direction: alternating the two allowed motions moves it sideways.
 \end{essex}
 
 \begin{essdef}[2]{Lie derivative}{vector-fields:def:lie-derivative}
-Let $X,Y\in\VF M$, $\theta$ the flow of $X$. The Lie derivative of $Y$
+Let $X,Y$ be vector fields on a smooth manifold $M$, and $\theta$ the
+flow of $X$. The Lie derivative of $Y$
 along $X$ is $(\Lie_XY)_p=\frac{\de}{\de t}\big|_{t=0}\de(\theta_{-t})_
-{\theta_t(p)}(Y_{\theta_t(p)})$; for a function, $\Lie_Xf=\frac{\de}{\de
+{\theta_t(p)}(Y_{\theta_t(p)})$, $p\in M$; for a function
+$f\in\Cinf M$, $\Lie_Xf=\frac{\de}{\de
 t}\big|_{t=0}f\circ\theta_t=Xf$.
 \end{essdef}
 
 \begin{essthm}[3]{The Lie derivative is the bracket}{vector-fields:thm:lie-bracket}
-For $X,Y\in\VF M$, $\Lie_XY=[X,Y]$.
+For vector fields $X,Y$ on a smooth manifold $M$, the Lie derivative of
+$Y$ along $X$ is their Lie bracket: $\Lie_XY=[X,Y]$.
 \end{essthm}
 
 \begin{essproof}[2]{Differentiate $f(\theta_{-t}(\eta_s(\theta_t(p))))$ in $s$, then in $t$}{vector-fields:thm:lie-bracket}
-With $\eta$ the flow of $Y$, $H(t,s)=f(\theta_{-t}(\eta_s(\theta_t(p))))$
+Let $X,Y$ be vector fields on a smooth manifold $M$, with flows
+$\theta$, $\eta$, and $p\in M$, $f\in\Cinf M$. The function
+$H(t,s)=f(\theta_{-t}(\eta_s(\theta_t(p))))$
 has $(\Lie_XY)_pf=\partial_t\partial_sH(0,0)$. Write $H(t,s)=K(t,s,-t)$
 with $K(a,s,b)=f(\theta_b(\eta_s(\theta_a(p))))$: the $a$-derivative
 gives $X_p(Yf)$ and the $b$-derivative $Y_p(Xf)$, so $(\Lie_XY)_pf=X_p(Y
@@ -140,18 +163,22 @@ f)-Y_p(Xf)$.
 \end{essproof}
 
 \begin{essthm}[2]{Commuting flows}{vector-fields:thm:commuting}
-Let $X,Y\in\VF M$ be complete with flows $\theta$, $\eta$. Then $\theta_t
+Let $X,Y$ be complete vector fields on a smooth manifold $M$, with
+flows $\theta$, $\eta$. Then $\theta_t
 \circ\eta_s=\eta_s\circ\theta_t$ for all $s,t$ if and only if $[X,Y]=0$.
 \end{essthm}
 
 \begin{essmethod}[3]{compute a flow and a bracket}
+Let $X=\sum_iX^i\partial_i$ and $Y=\sum_jY^j\partial_j$ be vector fields
+on a smooth manifold $M$, in a chart, and $p\in M$.
 \begin{steps}
   \item Write $\gamma'=X(\gamma)$ in coordinates and solve the system
         with $\gamma(0)=p$; check on which interval it is defined.
-  \item For a linear field $Ax$, the flow is $e^{tA}x$.
+  \item For a linear field $Ax$ on $\R^n$, $A\in\R^{n\times n}$, the
+        flow is $e^{tA}x$.
   \item Brackets: $[X,Y]^j=\sum_i(X^i\partial_iY^j-Y^i\partial_iX^j)$,
-        or $[X,Y]f=X(Yf)-Y(Xf)$ on test functions; use $[fX,gY]$ to
-        reduce to coordinate fields.
+        or $[X,Y]f=X(Yf)-Y(Xf)$ on test functions; use $[fX,gY]=
+        fg[X,Y]+f(Xg)Y-g(Yf)X$ to reduce to coordinate fields.
 \end{steps}
 \end{essmethod}
 
@@ -161,7 +188,8 @@ Let $X,Y\in\VF M$ be complete with flows $\theta$, $\eta$. Then $\theta_t
         \partial_x$ on $\R$, $(1+x^2)\partial_x$ on $\R$, whose flow is
         $\tan(t+\arctan x)$ (\exr{vector-fields:exr:incomplete}), and
         $\partial_x$ on $\R\setminus\{0\}$.
-  \item The bracket is not $\Cinf M$-bilinear: $[fX,gY]$ has the extra
+  \item The Lie bracket of vector fields on a manifold $M$ is not
+        $\Cinf M$-bilinear: $[fX,gY]$ has the extra
         terms $f(Xg)Y-g(Yf)X$.
   \item Composing two derivations does not give a derivation, only their
         commutator does: $D=\partial_1\partial_2|_0$ on $\R^n$ has $D(x^1x^2
@@ -174,25 +202,33 @@ Let $X,Y\in\VF M$ be complete with flows $\theta$, $\eta$. Then $\theta_t
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{vector-fields:exr:flows}: $X=x\partial_x+y\partial_y$, $Y=x
+  \item \exr{vector-fields:exr:flows}: on $\R^2$,
+        $X=x\partial_x+y\partial_y$, $Y=x
         \partial_x-y\partial_y$, $Z=\partial_x+x\partial_y$ have flows $(e^t
         x,e^ty)$, $(e^tx,e^{-t}y)$, $(x+t,y+xt+t^2/2)$; $[X,Y]=0$, $[X,Z]=
         -\partial_x$, $[Y,Z]=-\partial_x+2x\partial_y$; only the flows of
         $X$ and $Y$ commute (\stars{3}).
-  \item \exr{vector-fields:exr:rotations}: $R_i(v)=e_i\cross v$ is tangent
-        to the spheres, $[R_1,R_2]=-R_3$ and cyclically, and the flows are
+  \item \exr{vector-fields:exr:rotations}: on $\R^3$, $R_i(v)=e_i\cross
+        v$ is tangent to the spheres $\norm x=r$, $[R_1,R_2]=-R_3$ and
+        cyclically, and the flows are
         the rotations about the axes (\stars{2}).
-  \item \exr{vector-fields:exr:incomplete}: $(1+x^2)\partial_x$ is the
+  \item \exr{vector-fields:exr:incomplete}: $(1+x^2)\partial_x$ on $\R$
+        is the
         push-forward of $\partial_t$ on $\left]-\frac\pi2,\frac\pi2
-        \right[$; its flow $\tan(t+\arctan x)$ is defined for $\abs{t+
+        \right[$ by $\tan$; its flow $\tan(t+\arctan x)$ is defined for
+        $\abs{t+
         \arctan x}<\pi/2$ (\stars{2}).
-  \item \exr{vector-fields:exr:liouville}: $\partial_t\det D\theta_t=(\divg
+  \item \exr{vector-fields:exr:liouville}: for a vector field $X$ on
+        $\R^n$ with flow $\theta$ and $\divg X=\sum_i\partial_iX^i$,
+        $\partial_t\det D\theta_t=(\divg
         X)\circ\theta_t\det D\theta_t$, so divergence-free flows preserve
         volume (\stars{2}).
-  \item \exr{vector-fields:exr:straighten}: $n$ commuting complete fields,
+  \item \exr{vector-fields:exr:straighten}: on a manifold of dimension
+        $n$, $n$ pairwise commuting complete fields,
         independent at $p$, are the coordinate fields of a chart around
         $p$ (\stars{1}).
-  \item \exr{vector-fields:exr:product}: $\Lie_X(fY)=(Xf)Y+f\Lie_XY$
-        (\stars{1}).
+  \item \exr{vector-fields:exr:product}: for vector fields $X,Y$ and a
+        smooth function $f$ on a manifold,
+        $\Lie_X(fY)=(Xf)Y+f\Lie_XY$ (\stars{1}).
 \end{tight}
 \end{essexercises}

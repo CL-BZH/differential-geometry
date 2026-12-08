@@ -13,7 +13,8 @@ the differential of a smooth map acts on velocities.}
 \esssection{Four descriptions}
 
 \begin{essdef}[3]{Submanifold}{submanifolds:def:submanifold}
-A subset $M\subset\R^n$ is a submanifold of dimension $k$ if every $p\in
+A subset $M\subset\R^n$ is a submanifold of dimension $k$, $0\le k\le
+n$, if every $p\in
 M$ has an open neighbourhood $V$ in $\R^n$ and a diffeomorphism $\Phi$ from
 $V$ onto an open set of $\R^n$ with $\Phi(M\cap V)=\Phi(V)\cap(\R^k\times
 \{0\})$; $\Phi$ straightens $M$ near $p$, and $n-k$ is the codimension.
@@ -21,7 +22,8 @@ $V$ onto an open set of $\R^n$ with $\Phi(M\cap V)=\Phi(V)\cap(\R^k\times
 
 \begin{essdef}[2]{Immersion, submersion}{submanifolds:def:immersion}
 A smooth map $f$ from an open set of $\R^k$ to $\R^n$ is an immersion at
-$a$ if $Df(a)$ is injective; a smooth map $g$ from an open set of $\R^n$
+a point $a$ of this set if the derivative $Df(a)$ is injective; a
+smooth map $g$ from an open set of $\R^n$
 to $\R^m$ is a submersion at $a$ if $Dg(a)$ is surjective.
 \end{essdef}
 
@@ -44,6 +46,14 @@ equivalent.
 \end{essthm}
 
 \begin{essproof}[3]{A cycle of implications}{submanifolds:thm:four}
+Let $M\subset\R^n$, $p\in M$ and $0\le k\le n$. The four local
+descriptions of $M$ near $p$ are equivalent: (a) a diffeomorphism
+$\Phi$ straightening $M$ onto $\R^k\times\{0\}$, (b) equations $g=0$
+with $g$ a submersion at $p$ into $\R^{n-k}$, (c) a graph of a smooth
+$h$ over $k$ coordinates, (d) a smooth $\psi$ on an open set of
+$\R^k$, an immersion and a homeomorphism onto a neighbourhood of
+$p=\psi(t_0)$ in $M$.
+
 \emph{(a)$\Rightarrow$(b):} take for $g$ the last $n-k$ components of
 $\Phi$. \emph{(b)$\Rightarrow$(c):} permute coordinates so that the last
 $n-k$ columns of $Dg(p)$ are independent, and solve $g(x',x'')=0$ for
@@ -72,8 +82,10 @@ $g^{-1}(c)$ is a submanifold of dimension $n-m$, or is empty.
 \end{essthm}
 
 \begin{essex}[2]{Regular and critical values}{submanifolds:ex:hyperbola}
-The sphere $S^{n-1}=\{\norm x^2=1\}$ is a submanifold of dimension
-$n-1$, since $D(\norm x^2)=2x\tp\ne0$ on it. For $g(x,y)=x^2-y^2$, every
+The sphere $S^{n-1}=\{x\in\R^n:\norm x^2=1\}$ is a submanifold of
+dimension
+$n-1$, since $D(\norm x^2)=2x\tp\ne0$ on it. For $g(x,y)=x^2-y^2$ on
+$\R^2$, every
 $c\ne0$ is a regular value (a hyperbola), but $g^{-1}(0)$, the two
 diagonals, is not a submanifold: removing the origin from a neighbourhood
 of it leaves at least four components, an interval minus a point two.
@@ -81,12 +93,14 @@ of it leaves at least four components, an interval minus a point two.
 
 \begin{essex}[3]{Orthogonal group and Stiefel manifolds}{submanifolds:ex:orthogonal}
 For $g(X)=X\tp X$ from $\R^{n\times n}$ to the symmetric matrices,
-$Dg(X)H=H\tp X+X\tp H$, onto at $X\in\Orth(n)$ (take $H=\frac12XS$ for
+$Dg(X)H=H\tp X+X\tp H$, onto at $X\in\Orth(n)=g^{-1}(I)$ (take
+$H=\frac12XS$ for
 symmetric $S$). So $\Orth(n)$ is a submanifold of dimension $n(n-1)/2$;
 $\SO(n)=\{\det=1\}$ is open in it, hence also a submanifold of dimension
 $n(n-1)/2$ (\bk{submanifolds:ex:det}). In the same way the
 Stiefel manifold $\St(n,k)=\{X\in\R^{n\times k}:X\tp X=I_k\}$ has
-dimension $nk-k(k+1)/2$ (\bk{submanifolds:ex:stiefel}).
+dimension $nk-k(k+1)/2$, for $1\le k\le n$
+(\bk{submanifolds:ex:stiefel}).
 \end{essex}
 
 \begin{essthm}[2]{Matrices of fixed rank}{submanifolds:prop:fixed-rank}
@@ -104,8 +118,10 @@ $T_pM$ is the set of velocities $c'(0)$ of the smooth curves $c:\left]-
 
 \begin{essthm}[3]{The tangent space}{submanifolds:thm:tangent}
 Let $M\subset\R^n$ be a submanifold of dimension $k$ and $p\in M$. Then
-$T_pM$ is a $k$-dimensional linear subspace and, if $\Phi$ straightens
-$M$ near $p$, $M\cap V=\{g=0\}$ with $g$ a submersion at $p$, $\psi$ is a
+the tangent space
+$T_pM$ is a $k$-dimensional linear subspace of $\R^n$ and, if $\Phi$
+straightens $M$ near $p$, $M\cap V=\{g=0\}$ on an open $V\ni p$ with
+$g:V\to\R^{n-k}$ a submersion at $p$, $\psi$ is a
 parametrisation with $\psi(t_0)=p$, and $M$ is the graph of $h$ near $p$,
 \[
 T_pM=D\Phi(p)^{-1}(\R^k\times\{0\})=\Ker Dg(p)=\Img D\psi(t_0)=\{(u,Dh(
@@ -115,9 +131,11 @@ with $\psi(t_0)=p$ and $p=(p',h(p'))$ after the permutation.
 \end{essthm}
 
 \begin{essex}[3]{Tangent spaces of the examples}{submanifolds:ex:tangent}
-$T_pS^{n-1}=p^\perp$. $T_X\Orth(n)=\{H:H\tp X+X\tp H=0\}=\{X\Omega:
-\Omega\tp=-\Omega\}$; at $X=I$, the antisymmetric matrices.
-$T_X\St(n,k)=\{H:X\tp H+H\tp X=0\}$.
+The sphere has $T_pS^{n-1}=p^\perp$ at $p\in S^{n-1}$. The orthogonal
+group has $T_X\Orth(n)=\{H\in\R^{n\times n}:H\tp X+X\tp H=0\}=\{X\Omega:
+\Omega\tp=-\Omega\}$ at $X\in\Orth(n)$; at $X=I$, the antisymmetric
+matrices. The Stiefel manifold $\St(n,k)=\{X\in\R^{n\times k}:X\tp
+X=I_k\}$ has $T_X\St(n,k)=\{H\in\R^{n\times k}:X\tp H+H\tp X=0\}$.
 \end{essex}
 
 \begin{essdef}[3]{Smooth map, diffeomorphism}{submanifolds:def:smooth}
@@ -131,7 +149,8 @@ is a smooth bijection with smooth inverse.
 \end{essdef}
 
 \begin{essdef}[3]{Differential}{submanifolds:def:differential}
-Let $f:M\to N$ be smooth between submanifolds and $p\in M$. The
+Let $f:M\to N$ be a smooth map between submanifolds $M\subset\R^n$ and
+$N\subset\R^m$, and $p\in M$. The
 differential $\de f_p:T_pM\to T_{f(p)}N$ is $\de f_p(c'(0))=(f\circ c)'
 (0)$ for every smooth curve $c$ in $M$ with $c(0)=p$. If $F$ is a local
 extension of $f$, $\de f_p=DF(p)|_{T_pM}$; so $\de f_p$ is well defined
@@ -139,8 +158,10 @@ and linear, and the chain rule holds (\bk{submanifolds:prop:differential}).
 \end{essdef}
 
 \begin{essmethod}[3]{show that a set is a submanifold and find its tangent spaces}
+The set is a subset $M$ of $\R^n$.
 \begin{steps}
-  \item Write the set as $g^{-1}(c)$ with $g$ smooth on an open set.
+  \item Write the set as $g^{-1}(c)$ with $g:V\to\R^m$ smooth on an
+        open set $V\subset\R^n$ and $c\in\R^m$.
   \item Show that $Dg(x)$ is onto at every $x$ of the set: for matrix
         equations, solve $Dg(X)H=S$ for an arbitrary $S$ explicitly.
   \item The dimension is $n-m$, and $T_xM=\Ker Dg(x)$.
@@ -167,16 +188,22 @@ and linear, and the chain rule holds (\bk{submanifolds:prop:differential}).
         for the circle; the change between the parametrisations by angles
         in $\left]0,2\pi\right[$ and $\left]-\pi,\pi\right[$ is $t$ or
         $t-2\pi$ (\stars{2}).
-  \item \exr{submanifolds:exr:cone}: the cone is not a submanifold, the
+  \item \exr{submanifolds:exr:cone}: the cone $z^2=x^2+y^2$ is not a
+        submanifold of $\R^3$, the
         cone minus its vertex is (\stars{2}).
   \item \exr{submanifolds:exr:sl}: $\SL(n)$ is a submanifold of dimension
         $n^2-1$, with $T_I\SL(n)$ the matrices of trace $0$ (\stars{3}).
-  \item \exr{submanifolds:exr:product}: $M\times N$ is a submanifold of
+  \item \exr{submanifolds:exr:product}: for submanifolds $M\subset\R^n$
+        and $N\subset\R^m$ of dimensions $k$ and $l$, $M\times N$ is a
+        submanifold of
         dimension $k+l$ with $T_{(p,q)}(M\times N)=T_pM\times T_qN$; so
         $S^1\times S^1\subset\R^4$ has dimension $2$ (\stars{2}).
   \item \exr{submanifolds:exr:projection}: the orthogonal projection onto
-        $T_X\St(n,k)$ is $Z\mapsto Z-X\,\mathrm{sym}(X\tp Z)$ (\stars{2}).
-  \item \exr{submanifolds:exr:normalise}: for $f(x)=x/\norm x$, $Df(x)=(I-
+        $T_X\St(n,k)$, for $\inner AB=\tr(A\tp B)$, is $Z\mapsto
+        Z-X\,\mathrm{sym}(X\tp Z)$, $\mathrm{sym}(A)=\frac12(A+A\tp)$
+        (\stars{2}).
+  \item \exr{submanifolds:exr:normalise}: for $f(x)=x/\norm x$ on
+        $\R^n\setminus\{0\}$, $Df(x)=(I-
         uu\tp)/\norm x$ with $u=f(x)$ maps $\R^n$ onto $T_{f(x)}S^{n-1}$
         with kernel $\R x$ (\stars{1}).
   \item \exr{submanifolds:exr:hyperboloid}: the hyperboloid $x^2+y^2-z^2=

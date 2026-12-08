@@ -17,25 +17,33 @@ over repeated indices, and in a chart $g_{ij}=\inner{\partial_i}
 \esssection{Riemannian metrics}
 
 \begin{essdef}[3]{Riemannian metric}{riemannian:def:metric}
-A Riemannian metric on $M$ is a symmetric $2$-tensor field $g$ that is an
+A Riemannian metric on a smooth manifold $M$ is a symmetric $2$-tensor
+field $g$ that is an
 inner product on each $T_pM$; $\inner vw=g_p(v,w)$, $\norm v=\sqrt{
-\inner vv}$. In a chart $g=g_{ij}\,\de x^i\de x^j$ with $(g_{ij})$
-symmetric positive definite. Every manifold has one, by a partition of
+\inner vv}$. In a chart $g=g_{ij}\,\de x^i\de x^j$ (summed over $i,j$)
+with $g_{ij}=\inner{\partial_i}{\partial_j}$ and $(g_{ij})$
+symmetric positive definite. Every smooth manifold has one, by a
+partition of
 unity (\bk{riemannian:thm:existence}).
 \end{essdef}
 
 \begin{essex}[3]{Riemannian metrics}{riemannian:ex:metrics}
+The following are Riemannian metrics:
 Euclidean space; the induced metric $v\dotp w$ on a submanifold of
-$\R^N$, the first fundamental form for a surface; the pull-back $F^*h$ by
-an immersion, with matrix $J\tp HJ$; $\de r^2+r^2\de\theta^2$ in polar
+$\R^N$, the first fundamental form for a surface; the pull-back $F^*h$
+of a Riemannian metric $h$ by
+an immersion $F$, with matrix $J\tp HJ$ in charts ($J$ the Jacobian
+matrix of $F$, $H$ the matrix of $h$); the Euclidean metric of $\R^2$,
+$\de r^2+r^2\de\theta^2$ in polar
 coordinates; the round sphere, $4\abs{\de u}^2/(1+\abs u^2)^2$ in
 stereographic coordinates; the hyperbolic plane $(\de x^2+\de y^2)/y^2$
 on $y>0$; left-invariant metrics on a Lie group, from an inner product on
-$\lie g$.
+its Lie algebra $\lie g$.
 \end{essex}
 
 \begin{essdef}[2]{Isometry}{riemannian:def:isometry}
-A diffeomorphism $F:(M,g)\to(N,h)$ is an isometry if $F^*h=g$, that is
+A diffeomorphism $F:(M,g)\to(N,h)$ between Riemannian manifolds is an
+isometry if $F^*h=g$, that is
 $h(\de F(v),\de F(w))=g(v,w)$; a smooth map between manifolds of the same
 dimension with $F^*h=g$ is a local isometry. A local isometry is a local
 diffeomorphism, by the inverse function theorem (book, after
@@ -43,8 +51,9 @@ diffeomorphism, by the inverse function theorem (book, after
 \end{essdef}
 
 \begin{essthm}[2]{The Riemannian distance}{riemannian:thm:distance}
-On a connected Riemannian manifold, the length of a piecewise smooth
-curve is $L(\gamma)=\int\norm{\gamma'}$, and $\dist(p,q)$ is the infimum
+On a connected Riemannian manifold $(M,g)$, the length of a piecewise
+smooth curve $\gamma:[a,b]\to M$ is $L(\gamma)=\int_a^b\norm{\gamma'(t)}
+\dd t$, and $\dist(p,q)$ is the infimum
 of the lengths of such curves from $p$ to $q$. It is a metric whose
 topology is the manifold topology.
 \end{essthm}
@@ -52,7 +61,9 @@ topology is the manifold topology.
 \begin{essdef}[3]{Gradient}{riemannian:def:gradient}
 On a Riemannian manifold $(M,g)$, the metric identifies $T_pM$ with its
 dual: $v^\flat=\inner v\cdot$, $v_i=g_{ij}v^j$, with inverse $\alpha\mapsto
-\alpha^\sharp$, $\alpha^i=g^{ij}\alpha_j$. The gradient of $f\in\Cinf M$ is
+\alpha^\sharp$, $\alpha^i=g^{ij}\alpha_j$ (in a chart, with $g_{ij}=
+\inner{\partial_i}{\partial_j}$, $(g^{ij})$ the inverse matrix, and
+summation over repeated indices). The gradient of $f\in\Cinf M$ is
 the vector field $\grad f=(\de f)^\sharp$, that is
 $\inner{\grad f}v=\de f(v)$ for all $v$; in coordinates $\grad f=g^{ij}
 \partial_jf\,\partial_i$.
@@ -61,64 +72,80 @@ $\inner{\grad f}v=\de f(v)$ for all $v$; in coordinates $\grad f=g^{ij}
 \esssection{Connections}
 
 \begin{essdef}[3]{Connection}{riemannian:def:connection}
-A connection on $M$ is a map $(X,Y)\mapsto\nabla_XY$ on $\VF M$,
+A connection on a smooth manifold $M$ is a map $(X,Y)\mapsto\nabla_XY$
+on the vector fields $\VF M$,
 $\Cinf M$-linear in $X$, $\R$-linear in $Y$, with $\nabla_X(fY)=(Xf)Y+f
-\nabla_XY$. $(\nabla_XY)_p$ depends only on $X_p$ and on $Y$ near $p$,
+\nabla_XY$ for $f\in\Cinf M$. $(\nabla_XY)_p$ depends only on $X_p$ and
+on $Y$ near $p$,
 so connections restrict to open sets (\bk{riemannian:lem:local}). In a
 chart, $\nabla_{\partial_i}\partial_j=\Gamma^k_{ij}\partial_k$ defines the
 Christoffel symbols, and $\nabla_XY=(X(Y^k)+\Gamma^k_{ij}X^iY^j)\partial_k$
-(\bk{riemannian:eq:connection}).
+(\bk{riemannian:eq:connection}), with summation over repeated indices.
 \end{essdef}
 
 \begin{essex}[2]{Connections}{riemannian:ex:connections}
 On $\R^n$, the Euclidean connection $\bar\nabla_XY=X(Y^k)\partial_k$, with
 all $\Gamma^k_{ij}=0$. On a submanifold $M\subset\R^N$, the tangential
 connection $\nabla_XY=P(\bar\nabla_X\tilde Y)$, with $\tilde Y$ any
-extension of $Y$ and $P$ the orthogonal projection onto $T_pM$; for a
+extension of $Y$ to an open set of $\R^N$ and $P$ the orthogonal
+projection onto $T_pM$; for a
 surface its Christoffel symbols are those of Chapter~\bk{ch:surfaces}.
 \end{essex}
 
 \begin{essthm}[3]{Covariant derivative along a curve}{riemannian:prop:along}
-Let $\nabla$ be a connection and $\gamma:I\to M$ a curve. There is a
+Let $\nabla$ be a connection on a smooth manifold $M$ and
+$\gamma:I\to M$ a smooth curve on an interval. There is a
 unique $\R$-linear operator $D_t$ on vector fields along $\gamma$ with
-$D_t(fV)=f'V+fD_tV$ and $D_tV=\nabla_{\gamma'}Y$ when $V$ is the
-restriction of a field $Y$. In coordinates,
+$D_t(fV)=f'V+fD_tV$ for $f\in\Cinf I$ and $D_tV=\nabla_{\gamma'}Y$ when
+$V$ is the restriction of a vector field $Y$ on $M$. In coordinates,
+with $V=V^k\partial_k$, $\gamma(t)=(x^1(t),\dots,x^n(t))$, Christoffel
+symbols $\Gamma^k_{ij}$ and summation over repeated indices,
 \[
 D_tV=\bigl(\dot V^k+\Gamma^k_{ij}(x(t))\,\dot x^iV^j\bigr)\partial_k .
 \]
 \end{essthm}
 
 \begin{essthm}[3]{Parallel transport}{riemannian:thm:parallel}
-Let $\nabla$ be a connection on $M$, $\gamma$ a curve and $D_t$ the
+Let $\nabla$ be a connection on a smooth manifold $M$, $\gamma$ a
+smooth curve in $M$ and $D_t$ the
 covariant derivative along $\gamma$. A vector field $V$ along $\gamma$ is
 parallel if $D_tV=0$
-(\bk{riemannian:def:parallel}). For every curve $\gamma:[a,b]\to M$ and
+(\bk{riemannian:def:parallel}). For every smooth curve
+$\gamma:[a,b]\to M$ and
 $v\in T_{\gamma(a)}M$ there is a unique parallel $V$ along $\gamma$ with
 $V(a)=v$ (a linear ODE), and $P^\gamma_{a\to b}:v\mapsto V(b)$ is a linear
-isomorphism.
+isomorphism $T_{\gamma(a)}M\to T_{\gamma(b)}M$, the parallel transport.
 \end{essthm}
 
 \esssection{The Levi-Civita connection}
 
 \begin{essdef}[3]{Compatible, symmetric}{riemannian:def:compatible}
-A connection on a Riemannian manifold is compatible with the metric if
+A connection $\nabla$ on a Riemannian manifold $(M,g)$ is compatible
+with the metric if
 $X\inner YZ=\inner{\nabla_XY}Z+\inner Y{\nabla_XZ}$, and symmetric
-(torsion-free) if $\nabla_XY-\nabla_YX=[X,Y]$.
+(torsion-free) if $\nabla_XY-\nabla_YX=[X,Y]$, for all vector fields
+$X,Y,Z$ on $M$.
 \end{essdef}
 
 \begin{essthm}[3]{Fundamental theorem of Riemannian geometry}{riemannian:thm:levi-civita}
-A Riemannian manifold has exactly one connection compatible with the
-metric and symmetric, the Levi-Civita connection. It is given by the
-Koszul formula
+A Riemannian manifold $(M,g)$ has exactly one connection $\nabla$
+compatible with the
+metric and symmetric, the Levi-Civita connection. It is given, for
+vector fields $X,Y,Z$ on $M$, by the Koszul formula
 \[
 2\inner{\nabla_XY}Z=X\inner YZ+Y\inner ZX-Z\inner XY+\inner{[X,Y]}Z-
 \inner{[Y,Z]}X+\inner{[Z,X]}Y,
 \]
 and in coordinates by $\Gamma^k_{ij}=\frac12g^{kl}(\partial_ig_{jl}+
-\partial_jg_{il}-\partial_lg_{ij})$, symmetric in $i,j$.
+\partial_jg_{il}-\partial_lg_{ij})$, symmetric in $i,j$, where $g_{ij}=
+\inner{\partial_i}{\partial_j}$, $(g^{kl})$ is the inverse matrix and
+$l$ is summed.
 \end{essthm}
 
 \begin{essproof}[3]{Add two compatibility identities, subtract the third}{riemannian:thm:levi-civita}
+Let $(M,g)$ be a Riemannian manifold, $X,Y,Z$ vector fields on $M$, and
+$\nabla$ a connection that is compatible ($X\inner YZ=\inner{\nabla_XY}
+Z+\inner Y{\nabla_XZ}$) and symmetric ($\nabla_XY-\nabla_YX=[X,Y]$).
 \emph{Step 1 (uniqueness).} Write compatibility for $X\inner YZ$,
 $Y\inner ZX$, $Z\inner XY$, add the first two and subtract the third;
 symmetry replaces the remaining covariant derivatives by brackets, and
@@ -130,67 +157,92 @@ brackets vanish, the formula gives the Christoffel symbols.
 \end{essproof}
 
 \begin{essthm}[3]{Product rule along curves}{riemannian:prop:product-along}
-For the Levi-Civita connection and vector fields $V,W$ along a curve,
+Let $(M,g)$ be a Riemannian manifold with its Levi-Civita connection,
+$\gamma$ a smooth curve in $M$ and $D_t$ the covariant derivative along
+$\gamma$. For vector fields $V,W$ along $\gamma$,
 $\frac{\de}{\de t}\inner VW=\inner{D_tV}W+\inner V{D_tW}$. In particular
-parallel transport is a linear isometry.
+parallel transport along $\gamma$ is a linear isometry between tangent
+spaces.
 \end{essthm}
 
 \begin{essthm}[3]{The tangential connection is Levi-Civita}{riemannian:thm:tangential}
 On a submanifold $M\subset\R^N$ with the induced metric, the Levi-Civita
-connection is $\nabla_XY=P(\bar\nabla_X\tilde Y)$, where $\bar\nabla$ is
+connection is $\nabla_XY=P(\bar\nabla_X\tilde Y)$ for vector fields
+$X,Y$ on $M$, where $\bar\nabla$ is
 the Euclidean connection, $\tilde Y$ any extension of $Y$ to an open set
-of $\R^N$, and $P$ the orthogonal projection onto $T_pM$; along a curve,
+of $\R^N$, and $P$ the orthogonal projection onto $T_pM$; along a curve
+$\gamma$ in $M$, the covariant derivative of a vector field $V$ is
 $D_tV=
 P(V'(t))$, the projection onto $T_{\gamma(t)}M$ of the ordinary
 derivative (\bk{riemannian:cor:along-submanifold}).
 \end{essthm}
 
 \begin{essthm}[2]{Bi-invariant metrics}{riemannian:prop:bi-invariant}
-Let $G$ be a Lie group with the left-invariant metric of an
-$\Ad$-invariant inner product on $\lie g$. Then the metric is
-bi-invariant; $\inner{[\zeta,\xi]}\eta=-\inner\xi{[\zeta,\eta]}$;
-$\nabla_{\xi^L}\eta^L=\frac12[\xi,\eta]^L$; and the curves $g\exp(t\xi)$
+Let $G$ be a Lie group with Lie algebra $\lie g$, and give $G$ the
+left-invariant metric of an inner product on $\lie g$ that is
+$\Ad$-invariant: $\inner{\Ad_g\xi}{\Ad_g\eta}=\inner\xi\eta$ for all
+$g\in G$. Let $\nabla$ be its Levi-Civita connection and $\xi^L$ the
+left-invariant field of $\xi\in\lie g$. Then the metric is also
+right-invariant (bi-invariant);
+$\inner{[\zeta,\xi]}\eta=-\inner\xi{[\zeta,\eta]}$ for
+$\xi,\eta,\zeta\in\lie g$;
+$\nabla_{\xi^L}\eta^L=\frac12[\xi,\eta]^L$; and the curves $t\mapsto
+g\exp(t\xi)$, $g\in G$,
 are geodesics. On $\SO(3)$, $-\frac12\tr(\xi\eta)$ is such an inner
-product, with $\inner{\sk\omega}{\sk\eta}=\omega\dotp\eta$
+product, with $\inner{\sk\omega}{\sk\eta}=\omega\dotp\eta$ for
+$\omega,\eta\in\R^3$ ($\sk\omega v=\omega\cross v$)
 (\exr{riemannian:exr:bi-invariant}).
 \end{essthm}
 
 \begin{essex}[2]{Christoffel symbols of the sphere}{riemannian:ex:sphere-christoffel}
-For $\de\theta^2+\cos^2\theta\,\de\varphi^2$: $\Gamma^\theta_{\varphi
-\varphi}=\sin\theta\cos\theta$, $\Gamma^\varphi_{\theta\varphi}=
+For the metric $\de\theta^2+\cos^2\theta\,\de\varphi^2$ of the unit
+sphere in latitude $\theta$ and longitude $\varphi$, the Christoffel
+symbols of the Levi-Civita connection $\nabla$ are $\Gamma^\theta_{
+\varphi\varphi}=\sin\theta\cos\theta$, $\Gamma^\varphi_{\theta\varphi}=
 \Gamma^\varphi_{\varphi\theta}=-\tan\theta$, all others zero; so $\nabla_
 {\partial_\varphi}\partial_\varphi=\sin\theta\cos\theta\,\partial_\theta$:
 a parallel other than the equator is not straight.
 \end{essex}
 
 \begin{essex}[3]{Holonomy on the sphere}{riemannian:ex:holonomy}
-Transport a vector around the circle of latitude $\theta_0$ on the unit
-sphere. In the frame $e_1=\partial_\theta$, $e_2=\partial_\varphi/\cos
+Transport a vector in parallel, for the Levi-Civita connection, around
+the circle of latitude $\theta_0$ on the unit
+sphere, with latitude $\theta$ and longitude $\varphi$. In the
+orthonormal frame $e_1=\partial_\theta$, $e_2=\partial_\varphi/\cos
 \theta$, $V=ae_1+be_2$ is parallel when $(a,b)$ rotates at angular speed
 $\sin\theta_0$; after one turn it has turned by $2\pi\sin\theta_0=2\pi-
 \text{(area of the cap)}$, and comes back unchanged only on the equator.
 \end{essex}
 
 \begin{essmethod}[3]{compute a Levi-Civita connection}
+Let $(M,g)$ be a Riemannian manifold with a chart $(x^i)$; $g_{ij}=
+\inner{\partial_i}{\partial_j}$, $(g^{ij})$ is the inverse matrix, and
+repeated indices are summed.
 \begin{steps}
   \item Write $g_{ij}$ in the chart and invert it.
   \item $\Gamma^k_{ij}=\frac12g^{kl}(\partial_ig_{jl}+\partial_jg_{il}-
         \partial_lg_{ij})$; for a diagonal metric only a few terms
         survive.
-  \item On a submanifold of $\R^N$, project instead: $D_tV=P(V')$.
-  \item For a covariant derivative along a curve, use $D_tV=(\dot V^k+
+  \item On a submanifold of $\R^N$ with the induced metric, project
+        instead: $D_tV=P(V')$, $P$ the orthogonal projection onto the
+        tangent space.
+  \item For a covariant derivative along a curve $x(t)$ of a field
+        $V=V^k\partial_k$, use $D_tV=(\dot V^k+
         \Gamma^k_{ij}\dot x^iV^j)\partial_k$.
 \end{steps}
 \end{essmethod}
 
 \begin{esspitfall}
 \begin{tight}
-  \item $\nabla_XY$ is not tensorial in $Y$: $\nabla_X(fY)=(Xf)Y+f\nabla_X
+  \item For a connection $\nabla$ on a manifold, $\nabla_XY$ is not
+        tensorial in $Y$: $\nabla_X(fY)=(Xf)Y+f\nabla_X
         Y$, so $(\nabla_XY)_p$ depends on $Y$ near $p$, not only on $Y_p$.
-  \item Parallel transport depends on the path: around a circle of
-        latitude it turns vectors by $2\pi\sin\theta_0$, around the
-        equator not at all.
-  \item Compatibility alone does not fix the connection; compatibility
+  \item Parallel transport depends on the path: on the unit sphere,
+        around the circle of
+        latitude $\theta_0$ it turns vectors by $2\pi\sin\theta_0$,
+        around the equator not at all.
+  \item Compatibility with the metric alone does not fix the connection
+        of a Riemannian manifold; compatibility
         and symmetry together do (\bk{riemannian:thm:levi-civita}).
         Compatibility is equivalent to parallel transport preserving
         inner products (\exr{riemannian:exr:isometry}).
@@ -199,21 +251,27 @@ $\sin\theta_0$; after one turn it has turned by $2\pi\sin\theta_0=2\pi-
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{riemannian:exr:polar}: $\de r^2+r^2\de\theta^2$, its
+  \item \exr{riemannian:exr:polar}: the Euclidean metric of $\R^2$ in
+        polar coordinates is $\de r^2+r^2\de\theta^2$, its
         Christoffel symbols $\Gamma^r_{\theta\theta}=-r$, $\Gamma^\theta_
         {r\theta}=1/r$, and radial lines at unit speed have $D_t\gamma'=0$
         (\stars{3}).
-  \item \exr{riemannian:exr:stereographic}: the round metric in
-        stereographic coordinates is $4\abs{\de u}^2/(1+\abs u^2)^2$
+  \item \exr{riemannian:exr:stereographic}: the round metric of $S^n$
+        in stereographic coordinates is $4\abs{\de u}^2/(1+\abs u^2)^2$
         (\stars{2}).
-  \item \exr{riemannian:exr:hyperbolic}: for $(\de x^2+\de y^2)/y^2$,
+  \item \exr{riemannian:exr:hyperbolic}: for the hyperbolic plane
+        $(\de x^2+\de y^2)/y^2$ on $y>0$, with $z=x+iy$,
         $\Gamma^x_{xy}=-1/y$, $\Gamma^y_{xx}=1/y$, $\Gamma^y_{yy}=-1/y$;
         $z\mapsto az+b$ ($a>0$, $b\in\R$) and $z\mapsto-1/z$ are isometries;
         the curvature is $-1$ (\stars{3}).
-  \item \exr{riemannian:exr:isometry}: compatibility means that parallel
+  \item \exr{riemannian:exr:isometry}: a connection on a Riemannian
+        manifold is compatible with the metric if and only if parallel
         transport preserves inner products (\stars{2}).
-  \item \exr{riemannian:exr:transport}: $\nabla_vY$ is the derivative of
-        $Y$ transported back to $p$ (\stars{1}).
+  \item \exr{riemannian:exr:transport}: for a connection, $v\in T_pM$
+        and a curve $\gamma$ with $\gamma(0)=p$, $\gamma'(0)=v$,
+        $\nabla_vY$ is the derivative at $t=0$ of
+        $Y_{\gamma(t)}$ transported back to $p$ along $\gamma$
+        (\stars{1}).
   \item \exr{riemannian:exr:bi-invariant}: $-\frac12\tr(\xi\eta)$ is an
         $\Ad$-invariant inner product on $\lie{so}(3)$ (\stars{2}).
 \end{tight}

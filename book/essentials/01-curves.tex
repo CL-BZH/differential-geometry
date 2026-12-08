@@ -37,13 +37,15 @@ $\gamma$ is $s\mapsto\gamma\circ\sigma^{-1}(\pm s+c)$ for a constant $c\in\R$.
 \end{essthm}
 
 \begin{essthm}[3]{A vector of constant length is orthogonal to its derivative}{curves:lem:constant-norm}
-If $v:I\to\R^n$ is differentiable and $\norm v$ is constant, then
-$v(t)\dotp v'(t)=0$ for every $t\in I$ (differentiate $v\dotp v$).
+If $v:I\to\R^n$ is differentiable on an interval $I$ and $\norm v$ is
+constant, then $v(t)\dotp v'(t)=0$ for every $t\in I$ (differentiate
+$v\dotp v$).
 \end{essthm}
 
 \begin{essex}[2]{Circle, helix, cusp}{curves:ex:three}
 The circle $(r\cos t,r\sin t)$, $r>0$, has constant speed $r$. The helix
-$(\cos t,\sin t,ct)$ has speed $\sqrt{1+c^2}$ and climbs $2\pi c$ per
+$(\cos t,\sin t,ct)$, $c\in\R$, has speed $\sqrt{1+c^2}$ and climbs
+$2\pi c$ per
 turn; at unit speed it is $(\cos\frac sw,\sin\frac sw,\frac{cs}w)$ with
 $w=\sqrt{1+c^2}$ (\bk{curves:ex:helix-unit}). The cusp $(t^2,t^3)$ is
 smooth but not regular: $\gamma'(0)=0$, and its image $y^2=x^3$ has a
@@ -61,19 +63,24 @@ the choice (\bk{curves:lem:curvature-defined}).
 \end{essdef}
 
 \begin{essex}[2]{Lines and circles}{curves:ex:lines-circles}
-A unit-speed curve has $\kappa=0$ on an interval if and only if it is a
-segment of a line there. The circle of radius $r$ has $\kappa=1/r$.
+A unit-speed curve in $\R^n$ has curvature $\kappa=0$ on an interval if
+and only if it is a segment of a line there. The circle of radius $r>0$
+has $\kappa=1/r$.
 \end{essex}
 
 \begin{essthm}[3]{Curvature in any parameter}{curves:prop:curvature-formula}
-Let $\gamma:I\to\R^3$ be a regular curve. Then $\kappa=\norm{\gamma'
-\cross\gamma''}/\norm{\gamma'}^3$. For a plane curve $\gamma=(x,y)$ this
-reads $\kappa=\abs{x'y''-x''y'}/(x'^2+y'^2)^{3/2}$.
+Let $\gamma:I\to\R^3$ be a regular curve. Its curvature is $\kappa=
+\norm{\gamma'\cross\gamma''}/\norm{\gamma'}^3$. For a regular plane curve
+$\gamma=(x,y)$ this reads $\kappa=\abs{x'y''-x''y'}/(x'^2+y'^2)^{3/2}$.
 \end{essthm}
 
 \begin{essproof}[3]{The cross product kills the change of speed}{curves:prop:curvature-formula}
-\emph{Step 1.} With $v=\norm{\gamma'}$ and the unit-speed
-reparametrisation, $\gamma'=v\T$ and $\gamma''=v'\T+v^2\T'$.
+Let $\gamma:I\to\R^3$ be a regular curve of curvature $\kappa$, $v=
+\norm{\gamma'}$ its speed, and $\T$ the unit tangent of its unit-speed
+reparametrisation, with $\T'$ its derivative in arc length.
+
+\emph{Step 1.} By the chain rule, $\gamma'=v\T$ and
+$\gamma''=v'\T+v^2\T'$.
 
 \emph{Step 2.} Since $\T\cross\T=0$, $\gamma'\cross\gamma''=v^3\,\T\cross
 \T'$.
@@ -83,12 +90,15 @@ reparametrisation, $\gamma'=v\T$ and $\gamma''=v'\T+v^2\T'$.
 \end{essproof}
 
 \begin{essex}[1]{The parabola}{curves:ex:parabola}
-For $\gamma(t)=(t,t^2/2)$, $\kappa(t)=1/(1+t^2)^{3/2}$: largest, equal to
-$1$, at the vertex, and tending to $0$ far from it.
+The parabola $\gamma(t)=(t,t^2/2)$, $t\in\R$, has curvature $\kappa(t)=
+1/(1+t^2)^{3/2}$: largest, equal to $1$, at the vertex, and tending to
+$0$ far from it.
 \end{essex}
 
 \begin{essdef}[2]{Principal normal, osculating circle}{curves:def:osculating}
-Let $\gamma$ be a unit-speed curve with $\kappa(s)>0$. The principal
+Let $\gamma:I\to\R^n$ be a unit-speed curve with unit tangent
+$\T=\gamma'$ and curvature $\kappa$, and $s\in I$ with $\kappa(s)>0$.
+The principal
 normal is $\Nc=\T'/\kappa$; the radius of curvature is $1/\kappa$, the
 centre of curvature $\gamma(s)+\Nc(s)/\kappa(s)$, and the osculating
 circle is the circle with this centre and radius in the plane through
@@ -98,15 +108,17 @@ $\gamma(s)$ spanned by $\T(s)$ and $\Nc(s)$.
 \esssection{Plane curves}
 
 \begin{essdef}[3]{Signed curvature}{curves:def:signed}
-Let $\gamma:I\to\R^2$ be a unit-speed curve, $J$ the rotation by $+\pi/2$.
+Let $\gamma:I\to\R^2$ be a unit-speed curve with unit tangent
+$\T=\gamma'$ and curvature $\kappa$, and $J$ the rotation by $+\pi/2$.
 The signed normal is $\Nc_s=J\T$, and the signed curvature $\kappa_s$ is
 defined by $\T'=\kappa_s\Nc_s$; so $\kappa=\abs{\kappa_s}$, and
 $\kappa_s>0$ when the curve turns left.
 \end{essdef}
 
 \begin{essthm}[3]{Signed curvature in any parameter}{}
-For a regular plane curve $\gamma=(x,y)$ in any parameter, $\kappa_s$ is
-that of its orientation-preserving unit-speed reparametrisation, and
+For a regular plane curve $\gamma=(x,y)$ in any parameter, the signed
+curvature $\kappa_s$ is that of its orientation-preserving unit-speed
+reparametrisation, and
 \[
 \kappa_s=\frac{x'y''-x''y'}{(x'^2+y'^2)^{3/2}} .
 \]
@@ -115,13 +127,19 @@ after \bk{curves:def:signed}).
 \end{essthm}
 
 \begin{essthm}[3]{Turning angle}{curves:prop:turning}
-Let $\gamma:I\to\R^2$ be a unit-speed curve, $s_0\in I$, and $\theta_0$
+Let $\gamma:I\to\R^2$ be a unit-speed curve with unit tangent
+$\T=\gamma'$ and signed curvature $\kappa_s$, $s_0\in I$, and $\theta_0$
 with $\T(s_0)=(\cos\theta_0,\sin\theta_0)$. There is a unique continuous
 $\theta:I\to\R$ with $\theta(s_0)=\theta_0$ and $\T=(\cos\theta,\sin
-\theta)$. It is smooth and $\theta'=\kappa_s$.
+\theta)$. It is smooth and $\theta'=\kappa_s$; it is called the turning
+angle of $\gamma$.
 \end{essthm}
 
 \begin{essproof}[2]{Define the angle by its derivative}{curves:prop:turning}
+Let $\gamma:I\to\R^2$ be a unit-speed curve with unit tangent $\T$ and
+signed curvature $\kappa_s$ ($\T'=\kappa_sJ\T$, $J$ the rotation by
+$+\pi/2$), and $s_0\in I$, $\theta_0\in\R$ with $\T(s_0)=(\cos\theta_0,
+\sin\theta_0)$.
 \emph{Step 1.} With $\T=(a,b)$, set $\theta=\theta_0+\int_{s_0}^s(ab'-
 ba')$. \emph{Step 2.} From $aa'+bb'=0$ and $ab'-ba'=\theta'$, $a'=-\theta'
 b$ and $b'=\theta'a$. \emph{Step 3.} Then $g=a\cos\theta+b\sin\theta$ has
@@ -133,7 +151,8 @@ values in $2\pi\Z$, hence constant, and zero at $s_0$.
 \end{essproof}
 
 \begin{essthm}[2]{Fundamental theorem for plane curves}{curves:thm:plane-fundamental}
-Let $k:I\to\R$ be smooth. There is a unit-speed curve $\gamma:I\to\R^2$
+Let $k:I\to\R$ be smooth on an interval $I$. There is a unit-speed
+curve $\gamma:I\to\R^2$
 with signed curvature $k$; any other one is $R\gamma+c$ with $R$ a
 rotation and $c\in\R^2$. Explicitly, for a fixed $s_0\in I$, $\theta(s)=
 \int_{s_0}^sk$ and
@@ -141,7 +160,9 @@ $\gamma(s)=\int_{s_0}^s(\cos\theta,\sin\theta)$.
 \end{essthm}
 
 \begin{essex}[2]{The Euler spiral}{curves:ex:clothoid}
-For $k(s)=s$ on $\R$, $\theta=s^2/2$ and $\gamma(s)=(\int_0^s\cos(u^2/2)
+The unit-speed plane curve with signed curvature $k(s)=s$ on $\R$,
+starting at $0$ with turning angle $0$, has turning angle $\theta=s^2/2$
+and is $\gamma(s)=(\int_0^s\cos(u^2/2)
 \dd u,\int_0^s\sin(u^2/2)\dd u)$ (Fresnel integrals): the clothoid, whose
 curvature grows linearly with arc length, used to join a straight road
 to a circular bend.
@@ -151,13 +172,16 @@ to a circular bend.
 A regular curve $\gamma:\R\to\R^2$ is closed if $\gamma(t+L)=\gamma(t)$
 for all $t$ and some $L>0$; the smallest such $L$ is its period
 (\bk{curves:lem:period}). It is simple if moreover it is injective on
-$[0,L[$. For unit speed and turning angle $\theta$, its rotation index
-is $I_\gamma=(\theta(L)-\theta(0))/2\pi$.
+$[0,L[$. If $\gamma$ has unit speed and $\theta:\R\to\R$ is a turning
+angle of $\gamma$ (a continuous function with $\gamma'=(\cos\theta,\sin
+\theta)$), its rotation index is $I_\gamma=(\theta(L)-\theta(0))/2\pi$.
 \end{essdef}
 
 \begin{essthm}[2]{Total curvature; Hopf's rotation theorem}{curves:prop:total-curvature}
-Let $\gamma$ be a unit-speed closed plane curve of period $L$. Then
-$I_\gamma$ is an integer, independent of the choice of turning angle, and
+Let $\gamma:\R\to\R^2$ be a unit-speed closed plane curve of period $L$,
+with signed curvature $\kappa_s$ and turning angle $\theta$. Its
+rotation index $I_\gamma=(\theta(L)-\theta(0))/2\pi$
+is an integer, independent of the choice of turning angle, and
 $\int_0^L\kappa_s\dd s=2\pi I_\gamma$. If $\gamma$ is simple, $I_\gamma=
 \pm1$ (Hopf's Umlaufsatz, quoted, \bk{curves:thm:hopf}).
 \end{essthm}
@@ -165,7 +189,8 @@ $\int_0^L\kappa_s\dd s=2\pi I_\gamma$. If $\gamma$ is simple, $I_\gamma=
 \esssection{Space curves}
 
 \begin{essdef}[3]{Frenet frame and torsion}{curves:def:frenet}
-Let $\gamma:I\to\R^3$ be a unit-speed curve with $\kappa>0$ everywhere.
+Let $\gamma:I\to\R^3$ be a unit-speed curve with curvature $\kappa>0$
+everywhere.
 Its Frenet frame is $\T=\gamma'$, $\Nc=\T'/\kappa$, $\B=\T\cross\Nc$; the
 osculating plane is spanned by $\T$ and $\Nc$. Since $\B'$ is a multiple
 of $\Nc$ (\bk{curves:lem:binormal}), the torsion $\tau$ is defined by
@@ -173,7 +198,8 @@ $\B'=-\tau\Nc$ (\bk{curves:def:torsion}).
 \end{essdef}
 
 \begin{essthm}[3]{Frenet--Serret equations}{curves:thm:frenet-serret}
-Let $\gamma$ be a unit-speed curve in $\R^3$ with $\kappa>0$. Then
+Let $\gamma:I\to\R^3$ be a unit-speed curve with curvature $\kappa>0$,
+Frenet frame $(\T,\Nc,\B)$ and torsion $\tau$. Then
 \[
 \T'=\kappa\Nc,\qquad\Nc'=-\kappa\T+\tau\B,\qquad\B'=-\tau\Nc .
 \]
@@ -183,6 +209,9 @@ antisymmetric $A=\begin{psmallmatrix}0&-\kappa&0\\\kappa&0&-\tau\\0&\tau&0
 \end{essthm}
 
 \begin{essproof}[3]{Expand $\Nc'$ in the orthonormal frame}{curves:thm:frenet-serret}
+Let $\gamma:I\to\R^3$ be a unit-speed curve with curvature $\kappa>0$,
+Frenet frame $\T=\gamma'$, $\Nc=\T'/\kappa$, $\B=\T\cross\Nc$, and
+torsion $\tau$ defined by $\B'=-\tau\Nc$.
 The first and third equations are the definitions of $\Nc$ and $\tau$.
 Write $\Nc'=(\Nc'\dotp\T)\T+(\Nc'\dotp\Nc)\Nc+(\Nc'\dotp\B)\B$:
 $\Nc'\dotp\Nc=0$ since $\norm\Nc=1$; differentiating $\Nc\dotp\T=0$
@@ -191,26 +220,30 @@ gives $\Nc'\dotp\B=-\Nc\dotp\B'=\tau$.
 \end{essproof}
 
 \begin{essthm}[3]{Curvature and torsion in any parameter}{curves:prop:torsion-formula}
-Let $\gamma:I\to\R^3$ be regular with $\gamma'\cross\gamma''\ne0$. Then
-$\kappa>0$ and $\tau=\dfrac{(\gamma'\cross\gamma'')\dotp\gamma'''}{\norm
+Let $\gamma:I\to\R^3$ be a regular curve with $\gamma'\cross\gamma''\ne
+0$. Then its curvature is $\kappa>0$ and its torsion is
+$\tau=\dfrac{(\gamma'\cross\gamma'')\dotp\gamma'''}{\norm
 {\gamma'\cross\gamma''}^2}$.
 \end{essthm}
 
 \begin{essex}[2]{The helix}{curves:ex:helix-frenet}
-For $\gamma(t)=(\cos t,\sin t,ct)$: $\kappa=\frac1{1+c^2}$ and $\tau=
-\frac c{1+c^2}$, both constant; $\Nc=(-\cos t,-\sin t,0)$ points
+The helix $\gamma(t)=(\cos t,\sin t,ct)$, $c\in\R$, has curvature
+$\kappa=\frac1{1+c^2}$ and torsion $\tau=\frac c{1+c^2}$, both constant;
+its principal normal $\Nc=(-\cos t,-\sin t,0)$ points
 horizontally to the axis. More generally $(r\cos t,r\sin t,ct)$, $r>0$,
 has $\kappa=\frac r{r^2+c^2}$ and $\tau=\frac c{r^2+c^2}$
 (\exr{curves:exr:helix-r}).
 \end{essex}
 
 \begin{essthm}[2]{Plane curves have zero torsion}{curves:prop:planar}
-Let $\gamma:I\to\R^3$ be a unit-speed curve with $\kappa>0$. Then $\tau=0$
-on $I$ if and only if $\gamma(I)$ lies in a plane.
+Let $\gamma:I\to\R^3$ be a unit-speed curve with curvature $\kappa>0$
+and torsion $\tau$. Then $\tau=0$ on $I$ if and only if $\gamma(I)$ lies
+in a plane.
 \end{essthm}
 
 \begin{essthm}[3]{Fundamental theorem of space curves}{curves:thm:fundamental}
-Let $k,t:I\to\R$ be smooth with $k>0$. There is a unit-speed curve
+Let $k,t:I\to\R$ be smooth on an interval $I$, with $k>0$. There is a
+unit-speed curve
 $\gamma:I\to\R^3$ with curvature $k$ and torsion $t$. If $\tilde\gamma$
 is another one, then $\tilde\gamma=R\gamma+c$ for a rotation $R$ and
 $c\in\R^3$ (a rigid motion, which preserves unit speed, curvature and
@@ -218,25 +251,33 @@ torsion, \bk{curves:lem:rigid}).
 \end{essthm}
 
 \begin{essproof}[3]{Solve $F'=FA$ for the frame, then integrate $\T$}{curves:thm:fundamental}
+Let $k,t:I\to\R$ be smooth on an interval $I$, with $k>0$, and
+$s_0\in I$; a unit-speed curve $\gamma:I\to\R^3$ with curvature $k$ and
+torsion $t$ is built, and shown unique up to a rigid motion.
 \emph{Step 1.} With $A=\begin{psmallmatrix}0&-k&0\\k&0&-t\\0&t&0
 \end{psmallmatrix}$, the linear equation $F'=FA$, $F(s_0)=I$, has a unique
 smooth solution on $I$. \emph{Step 2.} $G=F\tp F$ solves $G'=A\tp G+GA$,
 as does $I$ since $A\tp=-A$; so $G=I$, and $\det F=1$ by continuity.
 \emph{Step 3.} With $T,N,B$ the columns of $F$, $\gamma(s)=\int_{s_0}^s
 T$ has unit speed, and $F'=FA$ read column by column gives curvature
-$k$ and torsion $t$. \emph{Step 4.} For uniqueness, move $\gamma$ by the
-rigid motion matching the frames at $s_0$; then $f=\hat\T\dotp\tilde\T+
-\hat\Nc\dotp\tilde\Nc+\hat\B\dotp\tilde\B$ has $f'=0$ and $f(s_0)=3$, so
-the frames agree, and so do the curves.
+$k$ and torsion $t$. \emph{Step 4.} For uniqueness, let $\tilde\gamma$
+be another such curve and move $\gamma$ by the rigid motion matching
+the Frenet frames at $s_0$, into $\hat\gamma$; then $f=\hat\T\dotp
+\tilde\T+\hat\Nc\dotp\tilde\Nc+\hat\B\dotp\tilde\B$ has $f'=0$ and
+$f(s_0)=3$, so the frames agree, and so do the curves.
 \end{essproof}
 
 \begin{essex}[1]{Constant curvature and torsion}{curves:ex:constant}
-If $\kappa>0$ and $\tau$ are constant, the curve is a helix
+A unit-speed curve in $\R^3$ whose curvature $\kappa>0$ and torsion
+$\tau$ are constant is, up to a rigid motion, an arc of the helix
 $(r\cos t,r\sin t,ct)$ with $r=\kappa/(\kappa^2+\tau^2)$ and $c=\tau/
-(\kappa^2+\tau^2)$, up to a rigid motion.
+(\kappa^2+\tau^2)$ (a circle if $\tau=0$).
 \end{essex}
 
 \begin{essmethod}[3]{compute the geometry of a space curve}
+Let $\gamma:I\to\R^3$ be a parametrised curve, in any parameter;
+$\kappa$ is its curvature, $\tau$ its torsion and $(\T,\Nc,\B)$ its
+Frenet frame.
 \begin{steps}
   \item Compute $\gamma'$, $\gamma''$, $\gamma'''$ and $\gamma'\cross
         \gamma''$; check regularity and $\gamma'\cross\gamma''\ne0$.
@@ -269,7 +310,8 @@ $(r\cos t,r\sin t,ct)$ with $r=\kappa/(\kappa^2+\tau^2)$ and $c=\tau/
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{curves:exr:segment}: $L_a^b(\gamma)\ge\norm{\gamma(b)-
+  \item \exr{curves:exr:segment}: for a curve $\gamma:I\to\R^n$ and
+        $[a,b]\subset I$, $L_a^b(\gamma)\ge\norm{\gamma(b)-
         \gamma(a)}$, with equality for a regular curve only for the
         segment traced without turning back (\stars{2}).
   \item \exr{curves:exr:cycloid}: the cycloid is regular off $2\pi\Z$;
@@ -279,8 +321,9 @@ $(r\cos t,r\sin t,ct)$ with $r=\kappa/(\kappa^2+\tau^2)$ and $c=\tau/
         >0$, has $\kappa=ab/(a^2\sin^2t+b^2\cos^2t)^{3/2}$, largest $a/b^2$
         at $(\pm a,0)$, smallest $b/a^2$ at $(0,\pm b)$ (\stars{2}).
   \item \exr{curves:exr:graph}: a graph $(x,f(x))$ has $\kappa_s=f''/(1+
-        f'^2)^{3/2}$; a level curve of $F$ has $\kappa=\abs{\T\tp\nabla^2F
-        \,\T}/\norm{\nabla F}$ (\stars{2}).
+        f'^2)^{3/2}$; a unit-speed curve with unit tangent $\T$ in a
+        level set of a smooth $F:\R^2\to\R$, where $\nabla F\ne0$, has
+        $\kappa=\abs{\T\tp\nabla^2F\,\T}/\norm{\nabla F}$ (\stars{2}).
   \item \exr{curves:exr:from-curvature}: the unit-speed curve with
         $\kappa_s=1/(1+s^2)$, $\gamma(0)=0$, $\gamma'(0)=(1,0)$ is the
         catenary $y=\cosh x-1$; its tangent turns by $\pi$ in total
@@ -289,12 +332,15 @@ $(r\cos t,r\sin t,ct)$ with $r=\kappa/(\kappa^2+\tau^2)$ and $c=\tau/
         $(r\cos t,r\sin t,ct)$ (\stars{2}).
   \item \exr{curves:exr:cross}: rotations preserve the cross product;
         reflections change its sign (\stars{1}).
-  \item \exr{curves:exr:sphere}: a curve on the sphere of radius $r$ has
+  \item \exr{curves:exr:sphere}: a unit-speed curve on the sphere of
+        radius $r$ centred at $0$ has
         $\kappa\ge1/r$, with equality on an interval only for arcs of
         great circles (\stars{2}).
-  \item \exr{curves:exr:clothoid}: a curve with $\kappa_s=as+b$, $a>0$, is
+  \item \exr{curves:exr:clothoid}: a unit-speed plane curve with
+        $\kappa_s(s)=as+b$, $a>0$, is
         a scaled and moved Euler spiral (\stars{1}).
-  \item \exr{curves:exr:darboux}: with $\omega=\tau\T+\kappa\B$, each
+  \item \exr{curves:exr:darboux}: for a unit-speed curve in $\R^3$ with
+        $\kappa>0$ and $\omega=\tau\T+\kappa\B$, each
         vector of the Frenet frame satisfies $X'=\omega\cross X$: $\omega$
         is the angular velocity of the frame (\stars{1}).
 \end{tight}

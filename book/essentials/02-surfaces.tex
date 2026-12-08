@@ -15,8 +15,10 @@ derivatives: $\sigma_u=\partial\sigma/\partial u$.
 \esssection{Surfaces and tangent planes}
 
 \begin{essdef}[3]{Regular parametrisation, surface}{surfaces:def:surface}
-A regular parametrisation is a smooth $\sigma:U\to\R^3$ with $\sigma_u
-\cross\sigma_v\ne0$ at every point (\bk{surfaces:def:patch}). A subset
+A regular parametrisation is a smooth $\sigma:U\to\R^3$ on an open
+$U\subset\R^2$ with $\sigma_u\cross\sigma_v\ne0$ at every point, where
+$\sigma_u,\sigma_v$ are the partial derivatives
+(\bk{surfaces:def:patch}). A subset
 $S\subset\R^3$ is a surface if every $p\in S$ has a neighbourhood $W=S\cap
 O$, $O$ open in $\R^3$, and a regular parametrisation $\sigma:U\to\R^3$
 that is a homeomorphism from $U$ onto $W$. Changes of parameters $\sigma
@@ -25,7 +27,8 @@ smooth inverses (\bk{surfaces:prop:transition}).
 \end{essdef}
 
 \begin{essex}[2]{Graphs and the sphere}{surfaces:ex:graphs}
-The graph of a smooth $f:U\to\R$ is a surface, covered by $\sigma(u,v)=
+The graph of a smooth $f:U\to\R$ on an open $U\subset\R^2$ is a surface
+in $\R^3$, covered by $\sigma(u,v)=
 (u,v,f(u,v))$, whose inverse is the projection. The unit sphere is
 covered by the six hemispheres, each a graph. The latitude--longitude
 parametrisation $(\cos\theta\cos\varphi,\cos\theta\sin\varphi,\sin
@@ -34,7 +37,8 @@ covers the sphere minus a half great circle.
 \end{essex}
 
 \begin{essdef}[3]{Tangent plane, unit normal}{surfaces:def:tangent}
-Let $S$ be a surface, $p\in S$ and $\sigma$ a parametrisation with
+Let $S\subset\R^3$ be a surface, $p\in S$ and $\sigma:U\to S$ a regular
+parametrisation of $S$ with
 $\sigma(u_0,v_0)=p$. The tangent plane is $T_pS=\spn(\sigma_u,\sigma_v)$
 at $(u_0,v_0)$, and $\Nsurf=\sigma_u\cross\sigma_v/\norm{\sigma_u\cross
 \sigma_v}$ is the unit normal of $\sigma$ at $p$. $T_pS$ is the set of
@@ -46,16 +50,21 @@ normals (\bk{surfaces:prop:tangent}).
 \esssection{The first fundamental form}
 
 \begin{essdef}[3]{First fundamental form}{surfaces:def:first}
-The first fundamental form of a surface $S$ at $p$ is the restriction
-$\mathrm I_p(w_1,w_2)=w_1\dotp w_2$ of the dot product to $T_pS$. In a
-parametrisation, $E=\sigma_u\dotp\sigma_u$, $F=\sigma_u\dotp\sigma_v$,
+The first fundamental form of a surface $S\subset\R^3$ at $p\in S$ is
+the restriction
+$\mathrm I_p(w_1,w_2)=w_1\dotp w_2$ of the dot product to the tangent
+plane $T_pS$. In a regular parametrisation $\sigma(u,v)$ of $S$, its
+coefficients are $E=\sigma_u\dotp\sigma_u$, $F=\sigma_u\dotp\sigma_v$,
 $G=\sigma_v\dotp\sigma_v$, and $\mathrm I(a\sigma_u+b\sigma_v,a\sigma_u+
 b\sigma_v)=Ea^2+2Fab+Gb^2$, written $E\,\de u^2+2F\,\de u\,\de v+G\,\de
 v^2$.
 \end{essdef}
 
 \begin{essthm}[3]{Lengths, angles and areas}{surfaces:prop:first}
-Let $\sigma:U\to S$ be a parametrisation of a surface $S$. Then $EG-F^2=
+Let $\sigma:U\to S$ be a regular parametrisation of a surface
+$S\subset\R^3$, with first fundamental form $\mathrm I$ of coefficients
+$E=\sigma_u\dotp\sigma_u$, $F=\sigma_u\dotp\sigma_v$,
+$G=\sigma_v\dotp\sigma_v$. Then $EG-F^2=
 \norm{\sigma_u\cross\sigma_v}^2>0$. A curve
 $\gamma(t)=\sigma(u(t),v(t))$, $a\le t\le b$, has length $\int_a^b\sqrt
 {Eu'^2+2Fu'v'+Gv'^2}\dd t$. Two such curves meet at the angle $\alpha$
@@ -68,64 +77,79 @@ of the parametrisation (\bk{surfaces:def:area}).
 \begin{essex}[3]{The sphere}{surfaces:ex:sphere-first}
 For the unit sphere with $\sigma(\theta,\varphi)=(\cos\theta\cos\varphi,
 \cos\theta\sin\varphi,\sin\theta)$ on $\left]-\frac\pi2,\frac\pi2\right[
-\times\left]-\pi,\pi\right[$, $E=1$, $F=0$, $G=\cos^2\theta$: a parallel at
+\times\left]-\pi,\pi\right[$, the first fundamental form has
+$E=1$, $F=0$, $G=\cos^2\theta$: a parallel at
 latitude $\theta$ has length $2\pi\cos\theta$, and the area of the
 sphere is $\int_{-\pi}^\pi\int_{-\pi/2}^{\pi/2}\cos\theta\dd\theta\dd
 \varphi=4\pi$.
 \end{essex}
 
 \begin{essdef}[2]{Local isometry}{surfaces:def:isometry}
-Two parametrisations $\sigma:U\to S$ and $\tilde\sigma:U\to\tilde S$ on
-the same open set have the same first fundamental form if $E=\tilde E$,
+Let $\sigma:U\to S$ and $\tilde\sigma:U\to\tilde S$ be parametrisations
+of two surfaces in $\R^3$ on the same open set $U\subset\R^2$ (regular,
+and homeomorphisms onto open subsets), with first fundamental forms of
+coefficients $E,F,G$ and $\tilde E,\tilde F,\tilde G$. They
+have the same first fundamental form if $E=\tilde E$,
 $F=\tilde F$, $G=\tilde G$ on $U$; then $\tilde\sigma\circ\sigma^{-1}$
-is a local isometry from $\sigma(U)$ onto $\tilde\sigma(U)$.
+is called a local isometry from $\sigma(U)$ onto $\tilde\sigma(U)$,
+and these are locally isometric.
 \end{essdef}
 
 \begin{essex}[2]{Rolling up a sheet of paper}{surfaces:ex:cylinder}
 The plane $(u,v,0)$ and the cylinder $(\cos u,\sin u,v)$, on $\left]0,2
-\pi\right[\times\R$, both have $E=G=1$, $F=0$: they are locally
-isometric.
+\pi\right[\times\R$, both have the first fundamental form $E=G=1$,
+$F=0$: they are locally isometric.
 \end{essex}
 
 \esssection{The second fundamental form and curvatures}
 
 \begin{essdef}[3]{Gauss map, shape operator}{surfaces:def:shape}
-An orientation of a surface $S$ is a continuous unit normal $\Nsurf:S\to
+An orientation of a surface $S\subset\R^3$ is a continuous unit normal
+$\Nsurf:S\to
 S^2$, $\Nsurf(p)\perp T_pS$; $\Nsurf$ is then the Gauss map
 (\bk{surfaces:def:gauss-map}). The shape operator (Weingarten map) of
 the oriented surface at $p$ is the linear map $W_p:T_pS\to T_pS$ with
 $W_p(\gamma'(0))=-(\Nsurf\circ\gamma)'(0)$ for every smooth curve $\gamma$
 in $S$ with $\gamma(0)=p$; it is well defined and linear
-(\bk{surfaces:lem:shape}). In a parametrisation, $W(\sigma_u)=-\Nsurf_u$
+(\bk{surfaces:lem:shape}). In a regular parametrisation $\sigma(u,v)$
+of $S$, $W(\sigma_u)=-\Nsurf_u$
 and $W(\sigma_v)=-\Nsurf_v$, where $\Nsurf_u=\partial(\Nsurf\circ\sigma)/
 \partial u$.
 \end{essdef}
 
 \begin{essthm}[2]{The shape operator is self-adjoint}{surfaces:prop:self-adjoint}
-Let $S$ be an oriented surface and $p\in S$. Then $W_p(w_1)\dotp w_2=w_1
-\dotp W_p(w_2)$ for $w_1,w_2\in T_pS$; in a parametrisation $W(\sigma_u)
+Let $S\subset\R^3$ be an oriented surface with Gauss map $\Nsurf$ and
+shape operator $W$, and $p\in S$. Then $W_p(w_1)\dotp w_2=w_1
+\dotp W_p(w_2)$ for $w_1,w_2\in T_pS$; in a regular parametrisation
+$\sigma(u,v)$ of $S$, $W(\sigma_u)
 \dotp\sigma_u=\sigma_{uu}\dotp\Nsurf$, $W(\sigma_u)\dotp\sigma_v=\sigma
 _{uv}\dotp\Nsurf$, $W(\sigma_v)\dotp\sigma_v=\sigma_{vv}\dotp\Nsurf$
 (differentiate $\Nsurf\dotp\sigma_u=0$ and $\Nsurf\dotp\sigma_v=0$).
 \end{essthm}
 
 \begin{essdef}[3]{Second fundamental form}{surfaces:def:second}
-The second fundamental form of an oriented surface at $p$ is the
-symmetric bilinear form $\mathrm{II}_p(w_1,w_2)=W_p(w_1)\dotp w_2$ on
-$T_pS$. In a parametrisation its coefficients are $L=\sigma_{uu}\dotp
+Let $S\subset\R^3$ be an oriented surface with Gauss map $\Nsurf$ and
+shape operator $W$. The second fundamental form of $S$ at $p\in S$ is
+the symmetric bilinear form $\mathrm{II}_p(w_1,w_2)=W_p(w_1)\dotp w_2$
+on $T_pS$. In a regular parametrisation $\sigma(u,v)$ of $S$ its
+coefficients are $L=\sigma_{uu}\dotp
 \Nsurf$, $M=\sigma_{uv}\dotp\Nsurf$, $N=\sigma_{vv}\dotp\Nsurf$.
 \end{essdef}
 
 \begin{essthm}[2]{Normal curvature and Meusnier}{surfaces:prop:normal-curvature}
-Let $\gamma$ be a unit-speed curve on an oriented surface $S$. Then
+Let $\gamma$ be a unit-speed curve on an oriented surface $S\subset
+\R^3$ with Gauss map $\Nsurf$ and second fundamental form
+$\mathrm{II}$. Then
 $\gamma''\dotp\Nsurf=\mathrm{II}(\gamma',\gamma')$: this normal curvature
-$\kappa_n$ depends only on the unit tangent $w=\gamma'$. If $\kappa>0$
+$\kappa_n$ depends only on the unit tangent $w=\gamma'$. If the
+curvature $\kappa$ of $\gamma$ is positive
 and $\phi$ is the angle between the principal normal $\Nc$ of $\gamma$
 and $\Nsurf$, then $\kappa_n=\kappa\cos\phi$.
 \end{essthm}
 
 \begin{essdef}[3]{Principal, Gaussian and mean curvatures}{surfaces:def:principal}
-Let $S$ be an oriented surface and $p\in S$. The eigenvalues $\kappa_1\ge
+Let $S\subset\R^3$ be an oriented surface with shape operator $W$, and
+$p\in S$. The eigenvalues $\kappa_1\ge
 \kappa_2$ of the self-adjoint $W_p$ are the principal curvatures, and
 orthonormal eigenvectors $e_1,e_2$ are principal directions. The
 Gaussian and mean curvatures are $K=\det W_p=\kappa_1\kappa_2$ and $H=
@@ -134,10 +158,13 @@ Gaussian and mean curvatures are $K=\det W_p=\kappa_1\kappa_2$ and $H=
 \end{essdef}
 
 \begin{essthm}[3]{Curvatures in a parametrisation}{surfaces:eq:K-H}
-In a parametrisation of an oriented surface, the matrix of $W$ in the
+Let $\sigma(u,v)$ be a regular parametrisation of an oriented surface
+in $\R^3$, with unit normal $\Nsurf$, and $E,F,G$ and $L,M,N$ the
+coefficients of the first and second fundamental forms. The matrix of
+the shape operator $W$ in the
 basis $(\sigma_u,\sigma_v)$ is $\mathcal W=\begin{psmallmatrix}E&F\\F&G
 \end{psmallmatrix}^{-1}\begin{psmallmatrix}L&M\\M&N\end{psmallmatrix}$,
-so
+so the Gaussian and mean curvatures are
 \[
 K=\frac{LN-M^2}{EG-F^2},\qquad H=\frac{EN-2FM+GL}{2(EG-F^2)}
 \]
@@ -145,7 +172,9 @@ K=\frac{LN-M^2}{EG-F^2},\qquad H=\frac{EN-2FM+GL}{2(EG-F^2)}
 \end{essthm}
 
 \begin{essthm}[2]{Euler's formula}{surfaces:thm:euler}
-Let $S$ be an oriented surface, $p\in S$, $\kappa_n(w)=\mathrm{II}_p(w,w)$,
+Let $S\subset\R^3$ be an oriented surface with second fundamental form
+$\mathrm{II}$, $p\in S$, $\kappa_n(w)=\mathrm{II}_p(w,w)$ the normal
+curvature in the direction of a unit $w\in T_pS$,
 and $e_1,e_2$ principal directions at $p$ with principal curvatures
 $\kappa_1\ge\kappa_2$. For the unit tangent $w=\cos\alpha\,e_1+\sin
 \alpha\,e_2$, $\kappa_n(w)=\kappa_1\cos^2\alpha+\kappa_2\sin^2\alpha$; so
@@ -154,8 +183,10 @@ at $p$.
 \end{essthm}
 
 \begin{essthm}[2]{The sign of $K$}{surfaces:prop:sign-K}
-Let $S$ be a surface with a parametrisation $\sigma$ and unit normal
-$\Nsurf$, and $p=\sigma(u_0,v_0)$. The height of $\sigma(u_0+a,v_0+b)$
+Let $S\subset\R^3$ be a surface with a regular parametrisation $\sigma$
+and unit normal $\Nsurf$, $L,M,N$ the coefficients of its second
+fundamental form $\mathrm{II}$ at $p=\sigma(u_0,v_0)$, and $K$ its
+Gaussian curvature. The height of $\sigma(u_0+a,v_0+b)$
 above the tangent plane is $\frac12(La^2+2Mab+Nb^2)+O(\norm{(a,b)}^3)$
 (\bk{surfaces:eq:height}): to second order the surface is the graph of
 $\frac12\mathrm{II}$. If $K(p)>0$, a neighbourhood of $p$ in
@@ -165,22 +196,29 @@ sides. Points with $K>0$ are elliptic, points with $K<0$ hyperbolic.
 \end{essthm}
 
 \begin{essex}[2]{Planes, spheres, cylinders}{surfaces:ex:sphere}
-A plane has $W=0$. The sphere of radius $r$ with the outward normal has
-$W=-\frac1r\id$, so $K=1/r^2$ and every point is an umbilic. The
+A plane has shape operator $W=0$. The sphere of radius $r>0$ with the
+outward normal has $W=-\frac1r\id$, so its Gaussian curvature is
+$K=1/r^2$ and every point is an umbilic. The
 cylinder $(\cos u,\sin u,v)$ with the outward normal has $W(\sigma_u)=
--\sigma_u$, $W(\sigma_v)=0$: $\kappa_1=0$, $\kappa_2=-1$, $K=0$.
+-\sigma_u$, $W(\sigma_v)=0$: its principal curvatures are $\kappa_1=0$,
+$\kappa_2=-1$, and $K=0$.
 \end{essex}
 
 \begin{essex}[2]{The saddle}{surfaces:ex:saddle}
-For $(u,v,uv)$ at the origin, $E=G=1$, $F=0$, $L=N=0$, $M=1$: $\kappa_{1,
-2}=\pm1$, $K=-1$, $H=0$, with principal directions along the diagonals,
+For the graph $\sigma(u,v)=(u,v,uv)$ at the origin, with the upward
+normal, the coefficients of the first and second fundamental forms are
+$E=G=1$, $F=0$, $L=N=0$, $M=1$: the principal curvatures are
+$\kappa_{1,2}=\pm1$, the Gaussian curvature $K=-1$ and the mean
+curvature $H=0$, with principal directions along the diagonals,
 where the surface is $z=\pm u^2$.
 \end{essex}
 
 \begin{essex}[3]{The torus}{surfaces:ex:torus}
-For $\sigma(u,v)=((R+r\cos v)\cos u,(R+r\cos v)\sin u,r\sin v)$, $R>r>0$,
-with $a=R+r\cos v$: $E=a^2$, $F=0$, $G=r^2$, $L=-a\cos v$, $M=0$, $N=-r$
-for the outward normal, so $K=\cos v/(r(R+r\cos v))$. The outer half is
+For the torus $\sigma(u,v)=((R+r\cos v)\cos u,(R+r\cos v)\sin u,r\sin
+v)$, $R>r>0$, with $a=R+r\cos v$, the first and second fundamental
+forms have $E=a^2$, $F=0$, $G=r^2$, $L=-a\cos v$, $M=0$, $N=-r$
+for the outward normal, so the Gaussian curvature is
+$K=\cos v/(r(R+r\cos v))$. The outer half is
 elliptic ($K>0$), the inner half hyperbolic ($K<0$), and $K=0$ on the top
 and bottom circles.
 \end{essex}
@@ -188,8 +226,11 @@ and bottom circles.
 \esssection{The Theorema Egregium}
 
 \begin{essdef}[2]{Christoffel symbols}{surfaces:def:christoffel}
-Let $\sigma:U\to\R^3$ be a regular parametrisation with unit normal
-$\Nsurf$. The Christoffel symbols $\Gamma^k_{ij}$ ($1$ for $u$, $2$ for
+Let $\sigma:U\to\R^3$ be a regular parametrisation on an open
+$U\subset\R^2$, with unit normal
+$\Nsurf$, and $E,F,G$ and $L,M,N$ the coefficients of its first and
+second fundamental forms.
+The Christoffel symbols $\Gamma^k_{ij}$ ($1$ for $u$, $2$ for
 $v$, $\Gamma^k_{21}=\Gamma^k_{12}$) are the functions on $U$ with
 $\sigma_{uu}=\Gamma^1_{11}\sigma_u+\Gamma^2_{11}\sigma_v+L\Nsurf$,
 $\sigma_{uv}=\Gamma^1_{12}\sigma_u+\Gamma^2_{12}\sigma_v+M\Nsurf$,
@@ -208,21 +249,29 @@ F&G\end{psmallmatrix}$,
 \end{essdef}
 
 \begin{essthm}[2]{Gauss's equation}{surfaces:thm:gauss-equation}
-For every regular parametrisation of a surface,
+For every regular parametrisation $\sigma(u,v)$ of a surface in $\R^3$,
+with $E=\sigma_u\dotp\sigma_u$, Gaussian curvature $K$ and Christoffel
+symbols $\Gamma^k_{ij}$ (subscripts $u,v$ are partial derivatives),
 $EK=(\Gamma^2_{11})_v-(\Gamma^2_{12})_u+\Gamma^1_{11}\Gamma^2_{12}+
 \Gamma^2_{11}\Gamma^2_{22}-\Gamma^1_{12}\Gamma^2_{11}-(\Gamma^2_{12})^2$.
 \end{essthm}
 
 \begin{essthm}[3]{Theorema Egregium}{surfaces:thm:egregium}
-The Gaussian curvature of a surface is determined by the first
-fundamental form and its first and second derivatives. If two
-parametrisations $\sigma$, $\tilde\sigma$ on the same open set $U$ have
-the same first fundamental form, then $K\circ\sigma=\tilde K\circ\tilde
+The Gaussian curvature of a surface in $\R^3$ is determined by the
+first fundamental form and its first and second derivatives. If two
+regular parametrisations $\sigma$, $\tilde\sigma$ on the same open set
+$U\subset\R^2$ have the same first fundamental form ($E=\tilde E$,
+$F=\tilde F$, $G=\tilde G$), then their Gaussian curvatures satisfy
+$K\circ\sigma=\tilde K\circ\tilde
 \sigma$: local isometries preserve $K$. Hence no piece of a sphere is
 locally isometric to a piece of the plane (\bk{surfaces:cor:maps}).
 \end{essthm}
 
 \begin{essproof}[2]{Compare the $\sigma_v$-components of $\sigma_{uuv}=\sigma_{uvu}$}{surfaces:thm:egregium}
+Let $\sigma(u,v)$ be a regular parametrisation of a surface in $\R^3$,
+with unit normal $\Nsurf$, coefficients $E,F,G$ and $L,M,N$ of the
+first and second fundamental forms, Christoffel symbols
+$\Gamma^k_{ij}$ and Gaussian curvature $K$.
 \emph{Step 1.} Write $\Nsurf_u$, $\Nsurf_v$ in the basis $(\sigma_u,
 \sigma_v)$ with $\mathcal W=\begin{psmallmatrix}E&F\\F&G\end{psmallmatrix}
 ^{-1}\begin{psmallmatrix}L&M\\M&N\end{psmallmatrix}$. \emph{Step 2.}
@@ -236,15 +285,21 @@ G$ and their derivatives.
 \end{essproof}
 
 \begin{essmethod}[3]{compute the curvatures of a parametrised surface}
+Let $\sigma:U\to\R^3$ be a regular parametrisation on an open
+$U\subset\R^2$; $E,F,G$ and $L,M,N$ are the coefficients of its first
+and second fundamental forms, $K$ and $H$ its Gaussian and mean
+curvatures.
 \begin{steps}
   \item Compute $\sigma_u$, $\sigma_v$, then $E,F,G$ and $\Nsurf=
         \sigma_u\cross\sigma_v/\norm{\sigma_u\cross\sigma_v}$.
   \item Compute $\sigma_{uu}$, $\sigma_{uv}$, $\sigma_{vv}$ and $L,M,N$ by
         dotting with $\Nsurf$.
   \item $K=(LN-M^2)/(EG-F^2)$, $H=(EN-2FM+GL)/(2(EG-F^2))$; the principal
-        curvatures are the eigenvalues of $\mathcal W$.
-  \item For a surface of revolution $(f\cos u,f\sin u,g)$, $f>0$, with
-        $(f,g)$ at
+        curvatures are the eigenvalues of $\mathcal W=
+        \begin{psmallmatrix}E&F\\F&G\end{psmallmatrix}^{-1}
+        \begin{psmallmatrix}L&M\\M&N\end{psmallmatrix}$.
+  \item For a surface of revolution $(f(v)\cos u,f(v)\sin u,g(v))$,
+        $f>0$, with $(f,g)$ at
         unit speed, use $E=f^2$, $F=0$, $G=1$ and $K=-f''/f$
         (\exr{surfaces:exr:revolution}).
 \end{steps}
@@ -256,9 +311,12 @@ G$ and their derivatives.
         onto its image: $\sigma(t,v)=(\sin2t,\sin t,v)$ on $\left]-\pi,\pi
         \right[\times\R$ is one, but points near the origin come from $t$
         near $0$ and from $t$ near $\pm\pi$ (\exr{surfaces:exr:figure-eight}).
-  \item The signs of $\mathrm{II}$, $H$ and the principal curvatures
-        depend on the orientation (the sphere has $W=\mp\frac1r\id$ for
-        the outward or inward normal); $K$ does not.
+  \item The signs of the second fundamental form $\mathrm{II}$, the
+        mean curvature $H$ and the principal curvatures
+        depend on the orientation (the sphere of radius $r$ has shape
+        operator $W=\mp\frac1r\id$ for
+        the outward or inward normal); the Gaussian curvature $K$ does
+        not.
   \item $K=0$ decides nothing about the shape: a plane, a cylinder, and
         the monkey saddle $z=u^3-3uv^2$ at the origin all have $K=0$.
   \item The second fundamental form is not intrinsic: the catenoid and
@@ -273,26 +331,33 @@ G$ and their derivatives.
   \item \exr{surfaces:exr:figure-eight}: an injective regular
         parametrisation that is not a homeomorphism onto its image
         (\stars{2}).
-  \item \exr{surfaces:exr:revolution}: for a surface of revolution, $E=
+  \item \exr{surfaces:exr:revolution}: for the surface of revolution
+        $(f(v)\cos u,f(v)\sin u,g(v))$, with $(f,g)$ a unit-speed plane
+        curve and $f>0$, $E=
         f^2$, $F=0$, $G=1$, $L=-fg'$, $M=0$, $N=f''g'-f'g''$ and $K=-f''/f$
         (\stars{3}).
-  \item \exr{surfaces:exr:graph}: the graph of $f$ has $K=(f_{uu}f_{vv}-
+  \item \exr{surfaces:exr:graph}: the graph of a smooth $f(u,v)$ has
+        Gaussian curvature $K=(f_{uu}f_{vv}-
         f_{uv}^2)/(1+f_u^2+f_v^2)^2$, the determinant of the Hessian at a
         critical point (\stars{2}).
   \item \exr{surfaces:exr:catenoid}: catenoid and helicoid have the same
         first fundamental form $E=G=\cosh^2v$, $F=0$ and $K=-1/\cosh^4v$,
         both have $H=0$, but $\mathrm{II}=-\de u^2+\de v^2$ against $2\,
         \de u\,\de v$ (\stars{2}).
-  \item \exr{surfaces:exr:umbilic}: a connected surface all of whose
-        points are umbilics lies in a plane or a sphere (\stars{2}).
-  \item \exr{surfaces:exr:cap}: the cap above latitude $\theta_0$ has area
+  \item \exr{surfaces:exr:umbilic}: the image of a regular
+        parametrisation on a connected open set, all of whose
+        points are umbilics, lies in a plane or a sphere (\stars{2}).
+  \item \exr{surfaces:exr:cap}: the cap of the unit sphere above
+        latitude $\theta_0$ has area
         $2\pi(1-\sin\theta_0)$, that of the matching band of the
         circumscribed cylinder (Archimedes, \stars{1}).
-  \item \exr{surfaces:exr:cylinder-curves}: a curve on the unit cylinder
-        with the outward normal, at angle $\alpha$ with the circles has
-        $\kappa_n=-\cos^2\alpha$
+  \item \exr{surfaces:exr:cylinder-curves}: a unit-speed curve on the
+        cylinder of radius $1$
+        with the outward normal, at angle $\alpha$ with the horizontal
+        circles, has normal curvature $\kappa_n=-\cos^2\alpha$
         (\stars{1}).
-  \item \exr{surfaces:exr:quadric}: at a critical point of $f$ with $f(0)
+  \item \exr{surfaces:exr:quadric}: at a critical point $0$ of a smooth
+        $f(u,v)$ with $f(0)
         =0$, with the upward normal, the principal curvatures and
         directions of its graph are the
         eigenvalues and eigenvectors of the Hessian (\stars{2}).
