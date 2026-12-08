@@ -410,7 +410,7 @@ $T$.
 
 \begin{proposition}[Exponential families are $e$-flat]
 \label{information:prop:e-flat}
-In an exponential family $\rho(y;\theta)=h(y)\exp(\theta\tp T(y)-
+In a regular exponential family $\rho(y;\theta)=h(y)\exp(\theta\tp T(y)-
 A(\theta))$ (\cref{information:def:exponential}), the Christoffel symbols of
 $\nabla^{(1)}$ vanish in the natural parameters. So $\nabla^{(1)}$ is
 flat, its geodesics are the straight lines $\theta(t)=\theta_0+tu$, and
@@ -543,7 +543,7 @@ $\partial\theta^i/\partial\eta_j$ is the inverse of the Jacobian
 $(g_{jk})$ of Step~3.
 \end{proof}
 
-For an exponential family, $\psi=A$, the dual coordinates are the
+For a regular exponential family, $\psi=A$, the dual coordinates are the
 \emph{expectation parameters} $\eta=\de A(\theta)=\mathbb E_\theta[T]$
 (\cref{information:prop:exponential}), and $\nabla^*=\nabla^{(-1)}$. The dual
 potential
@@ -847,8 +847,8 @@ narrows again. Computed by \texttt{tools/information\_data.py}.}
 
 \begin{proposition}[Natural gradient and expectation parameters]
 \label{information:prop:natural}
-On an exponential family, for a smooth function $L$, the components of
-the natural gradient in the natural parameters are the partial
+On a regular exponential family, for a smooth function $L$, the components
+of the natural gradient in the natural parameters are the partial
 derivatives of $L$ with respect to the expectation parameters:
 $F(\theta)^{-1}\nabla_\theta L=\nabla_\eta L$.
 \end{proposition}
