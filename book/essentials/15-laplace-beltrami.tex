@@ -1,79 +1,67 @@
 % Essentials of Chapter 15: The Laplace--Beltrami Operator
 \esschapter{ch:laplacian}{The Laplace--Beltrami Operator}{On an oriented
 Riemannian manifold the metric gives a volume form $\sqrt{\det g}\,\de x$,
-hence a divergence and the divergence theorem. The Laplace--Beltrami
-operator $\Delta f=\divg\grad f$ is symmetric and negative by Green's
-identities, so harmonic functions on a compact connected manifold
-without boundary are constant. Its
-eigenfunctions are the Fourier modes of the manifold: Fourier series on
-the circle and torus, spherical harmonics on the sphere. Graph and
+hence a divergence and the divergence theorem. The Laplace--Beltrami operator
+$\Delta f=\divg\grad f$ is symmetric and negative by Green's identities, so
+harmonic functions on a compact connected manifold without boundary are
+constant. Its eigenfunctions are the Fourier modes of the manifold: Fourier
+series on the circle and torus, spherical harmonics on the sphere. Graph and
 cotangent Laplacians are its discrete versions.}
-
-Throughout, $M$ is an oriented Riemannian manifold of dimension $n$, and
-in positive coordinates $\sqrt g=\sqrt{\det(g_{ij})}$.
 
 \esssection{Volume, divergence, Laplacian}
 
 \begin{essthm}[3]{Riemannian volume form}{laplacian:prop:volume}
-Let $(M,g)$ be an oriented Riemannian manifold of dimension $n$.
-There is a unique $n$-form $\dd V$ on $M$ with $\dd V(e_1,\dots,e_n)=1$
-for every positive orthonormal basis of every tangent space; in
-positive coordinates $\dd V=
-\sqrt g\,\de x^1\wedge\dots\wedge\de x^n$, with $\sqrt g=\sqrt{\det(
+Let $(M,g)$ be an oriented Riemannian manifold of dimension $n$. There is a
+unique $n$-form $\dd V$ on $M$ with $\dd V(e_1,\dots,e_n)=1$ for every
+positive orthonormal basis of every tangent space; in positive coordinates
+$\dd V= \sqrt g\,\de x^1\wedge\dots\wedge\de x^n$, with $\sqrt g=\sqrt{\det(
 g_{ij})}$ and $g_{ij}=\inner{\partial_i}{\partial_j}$.
 \end{essthm}
 
 \begin{essthm}[3]{Divergence}{laplacian:prop:divergence}
-Let $(M,g)$ be an oriented Riemannian manifold with volume form
-$\dd V$.
-The divergence of a vector field $X$ on $M$ is the function with
-$\Lie_X\dd V=
-(\divg X)\dd V$ (\bk{laplacian:def:divergence}). In positive
-coordinates, with $\sqrt g=\sqrt{\det(g_{ij})}$ and summation over $i$,
-$\divg X
-=\frac1{\sqrt g}\partial_i(\sqrt g\,X^i)$, and $\divg(fX)=f\divg X+\inner
-{\grad f}X$ for $f\in\Cinf M$.
+Let $(M,g)$ be an oriented Riemannian manifold with volume form $\dd V$. The
+divergence of a vector field $X$ on $M$ is the function with $\Lie_X\dd V=
+(\divg X)\dd V$ (\bk{laplacian:def:divergence}). In positive coordinates, with
+$\sqrt g=\sqrt{\det(g_{ij})}$ and summation over $i$, $\divg X =\frac1{\sqrt
+g}\partial_i(\sqrt g\,X^i)$, and $\divg(fX)=f\divg X+\inner {\grad f}X$ for
+$f\in\Cinf M$.
 \end{essthm}
 
 \begin{essthm}[3]{Divergence theorem}{laplacian:thm:divergence}
-Let $M$ be a compact oriented Riemannian manifold with boundary, with
-volume form $\dd V$, $X$ a vector field on $M$,
-$\dd A$ the volume form of $\partial M$
-with the induced metric and the boundary orientation, and $N$ the outward
-unit normal along $\partial M$. Then
-$\int_M\divg X\dd V=\int_{\partial M}\inner XN\dd A$; in
-particular $\int_M\divg X\dd V=0$ if $\partial M=\emptyset$.
+Let $M$ be a compact oriented Riemannian manifold with boundary, with volume
+form $\dd V$, $X$ a vector field on $M$, $\dd A$ the volume form of $\partial
+M$ with the induced metric and the boundary orientation, and $N$ the outward
+unit normal along $\partial M$. Then $\int_M\divg X\dd V=\int_{\partial
+M}\inner XN\dd A$; in particular $\int_M\divg X\dd V=0$ if $\partial
+M=\emptyset$.
 \end{essthm}
 
 \begin{essdef}[3]{Laplace--Beltrami operator}{laplacian:def:laplacian}
-Let $(M,g)$ be an oriented Riemannian manifold. The Laplace--Beltrami
-operator of $f\in\Cinf M$ is
-$\Delta f=\divg(\grad f)$; in positive coordinates, with $\sqrt g=\sqrt{
-\det(g_{ij})}$, $(g^{ij})$ the inverse matrix of $(g_{ij})$ and
-summation over $i,j$, $\Delta f=\frac1{\sqrt g}
-\partial_i(\sqrt g\,g^{ij}\partial_jf)$, which is $\sum_i\partial_i^2f$ for
-the Euclidean metric.
+Let $(M,g)$ be an oriented Riemannian manifold. The Laplace--Beltrami operator
+of $f\in\Cinf M$ is $\Delta f=\divg(\grad f)$; in positive coordinates, with
+$\sqrt g=\sqrt{ \det(g_{ij})}$, $(g^{ij})$ the inverse matrix of $(g_{ij})$
+and summation over $i,j$, $\Delta f=\frac1{\sqrt g} \partial_i(\sqrt
+g\,g^{ij}\partial_jf)$, which is $\sum_i\partial_i^2f$ for the Euclidean
+metric.
 \end{essdef}
 
 \begin{essex}[3]{Polar coordinates and the sphere}{laplacian:ex:polar}
 For the Euclidean metric of the plane in polar coordinates, $\de
-r^2+r^2\de\theta^2$, the Laplace--Beltrami operator is
-$\Delta f=\frac1r\partial_r(r\partial_rf)+
-\frac1{r^2}\partial_\theta^2f$. For $\de\theta^2+\cos^2\theta\,\de
-\varphi^2$ on the unit sphere (latitude $\theta$, longitude $\varphi$):
-$\Delta f=\frac1{\cos\theta}\partial_\theta
-(\cos\theta\,\partial_\theta f)+\frac1{\cos^2\theta}\partial_\varphi^2f$,
-and the height $z=\sin\theta$ has $\Delta z=-2z$.
+r^2+r^2\de\theta^2$, the Laplace--Beltrami operator is $\Delta
+f=\frac1r\partial_r(r\partial_rf)+ \frac1{r^2}\partial_\theta^2f$. For
+$\de\theta^2+\cos^2\theta\,\de \varphi^2$ on the unit sphere (latitude
+$\theta$, longitude $\varphi$): $\Delta f=\frac1{\cos\theta}\partial_\theta
+(\cos\theta\,\partial_\theta f)+\frac1{\cos^2\theta}\partial_\varphi^2f$, and
+the height $z=\sin\theta$ has $\Delta z=-2z$.
 \end{essex}
 
 \begin{essthm}[3]{Green's identities}{laplacian:prop:green}
-On a compact oriented Riemannian manifold $M$ without boundary, with
-volume form $\dd V$ and Laplace--Beltrami operator $\Delta=\divg\grad$,
-for smooth functions
-$f,h$, $\int_Mf\,\Delta h\dd V=-\int_M\inner{\grad f}{\grad h}\dd V=\int_M
-h\,\Delta f\dd V$. So $\Delta$ is symmetric, $\int f\Delta f=-\int\norm{
-\grad f}^2\le0$, and a harmonic function ($\Delta f=0$) on a connected
-compact manifold is constant.
+On a compact oriented Riemannian manifold $M$ without boundary, with volume
+form $\dd V$ and Laplace--Beltrami operator $\Delta=\divg\grad$, for smooth
+functions $f,h$, $\int_Mf\,\Delta h\dd V=-\int_M\inner{\grad f}{\grad h}\dd
+V=\int_M h\,\Delta f\dd V$. So $\Delta$ is symmetric, $\int f\Delta
+f=-\int\norm{ \grad f}^2\le0$, and a harmonic function ($\Delta f=0$) on a
+connected compact manifold is constant.
 \end{essthm}
 
 \begin{essproof}[3]{Divergence theorem applied to $f\grad h$}{laplacian:prop:green}
@@ -96,41 +84,36 @@ of $L^2(M)$; $\lambda=0$ only for constants.
 
 \begin{essex}[2]{Spectra}{laplacian:ex:spectra}
 The eigenfunctions and eigenvalues $\lambda$ of $-\Delta$, $\Delta$ the
-Laplace--Beltrami operator, are: on the circle of
-length $2\pi$, $\cos k\theta$, $\sin k\theta$, $\lambda=k^2$ (Fourier
-series); on the flat torus $\R^n/2\pi\Z^n$, $e^{ik\dotp x}$,
-$k\in\Z^n$, $\lambda=
-\norm k^2$; on the unit sphere $S^2$, the spherical harmonics,
-restrictions of
-homogeneous harmonic polynomials of degree $l$, with $\lambda=l(l+1)$ and
-multiplicity $2l+1$.
+Laplace--Beltrami operator, are: on the circle of length $2\pi$, $\cos
+k\theta$, $\sin k\theta$, $\lambda=k^2$ (Fourier series); on the flat torus
+$\R^n/2\pi\Z^n$, $e^{ik\dotp x}$, $k\in\Z^n$, $\lambda= \norm k^2$; on the
+unit sphere $S^2$, the spherical harmonics, restrictions of homogeneous
+harmonic polynomials of degree $l$, with $\lambda=l(l+1)$ and multiplicity
+$2l+1$.
 \end{essex}
 
 \begin{essthm}[2]{Graph Laplacian}{laplacian:sec:discrete}
-For a finite graph with symmetric weights $w_{ij}\ge0$, $w_{ij}>0$
-exactly when the vertices
-$i$ and $j$ are joined by an edge, and degrees $d_i=\sum_j
-w_{ij}$, the graph Laplacian is $L=D-W$ with $W=(w_{ij})$ and
-$D=\diag(d_i)$. Then, for a function $f=(f_i)$ on the vertices,
-$f\tp Lf=\frac12\sum_{i,j}w_{ij}
-(f_i-f_j)^2\ge0$, and the kernel of $L$ is the functions constant on each
-connected component: $L$ is the discrete analogue of $-\Delta$, for
-the Laplace--Beltrami operator $\Delta$.
+For a finite graph with symmetric weights $w_{ij}\ge0$, $w_{ij}>0$ exactly
+when the vertices $i$ and $j$ are joined by an edge, and degrees $d_i=\sum_j
+w_{ij}$, the graph Laplacian is $L=D-W$ with $W=(w_{ij})$ and $D=\diag(d_i)$.
+Then, for a function $f=(f_i)$ on the vertices, $f\tp
+Lf=\frac12\sum_{i,j}w_{ij} (f_i-f_j)^2\ge0$, and the kernel of $L$ is the
+functions constant on each connected component: $L$ is the discrete analogue
+of $-\Delta$, for the Laplace--Beltrami operator $\Delta$.
 \end{essthm}
 
 \begin{essthm}[2]{Cotangent formula}{laplacian:prop:cotangent}
 Let $T$ be a plane triangle with vertices $p_1,p_2,p_3$ and angles $\alpha
 _1,\alpha_2,\alpha_3$, and $f$ affine on $T$ with $f(p_i)=f_i$. Then $\int
 _T\norm{\grad f}^2\dd A=\frac12\sum_k\cot\alpha_k(f_i-f_j)^2$, where $\{i,
-j\}$ is the edge opposite $p_k$. Summed over a triangle mesh, for $f$
-affine on each triangle, the Dirichlet energy
-is $f\tp Lf$ for the cotangent Laplacian $L$, of the form of a graph
-Laplacian
-with weights $\frac12(\cot\alpha_{ij}+\cot\beta_{ij})$ from the two angles
-opposite the edge $ij$. These weights are negative when $\alpha_{ij}+
-\beta_{ij}>\pi$, so not all results for non-negative weights carry over;
-$f\tp Lf\ge0$ still holds. Eigenproblems on a mesh are $Lf=\lambda Mf$
-with the diagonal mass matrix $M$ of vertex areas.
+j\}$ is the edge opposite $p_k$. Summed over a triangle mesh, for $f$ affine
+on each triangle, the Dirichlet energy is $f\tp Lf$ for the cotangent
+Laplacian $L$, of the form of a graph Laplacian with weights
+$\frac12(\cot\alpha_{ij}+\cot\beta_{ij})$ from the two angles opposite the
+edge $ij$. These weights are negative when $\alpha_{ij}+ \beta_{ij}>\pi$, so
+not all results for non-negative weights carry over; $f\tp Lf\ge0$ still
+holds. Eigenproblems on a mesh are $Lf=\lambda Mf$ with the diagonal mass
+matrix $M$ of vertex areas.
 \end{essthm}
 
 \begin{essmethod}[3]{compute a Laplacian in coordinates}
@@ -141,13 +124,11 @@ $\Delta=\divg\grad$ its Laplace--Beltrami operator.
   \item Write $g_{ij}$, its inverse $(g^{ij})$ and $\sqrt g=\sqrt{\det(
         g_{ij})}$.
   \item $\Delta f=\frac1{\sqrt g}\partial_i(\sqrt g\,g^{ij}\partial_jf)$,
-        summed over $i,j$;
-        for a diagonal metric, $\frac1{\sqrt g}\sum_i\partial_i(\sqrt g\,
-        \partial_if/g_{ii})$.
+        summed over $i,j$; for a diagonal metric, $\frac1{\sqrt
+        g}\sum_i\partial_i(\sqrt g\, \partial_if/g_{ii})$.
   \item On the unit sphere $S^n\subset\R^{n+1}$, use $\Delta_{S^n}f=
-        \Delta_{\R^{n+1}}F-\partial_r^2F-n
-        \partial_rF$ on $S^n$ for a smooth extension $F$ of $f$ to
-        $\R^{n+1}$, $\partial_r$ the radial derivative
+        \Delta_{\R^{n+1}}F-\partial_r^2F-n \partial_rF$ on $S^n$ for a smooth
+        extension $F$ of $f$ to $\R^{n+1}$, $\partial_r$ the radial derivative
         (\exr{laplacian:exr:sphere}).
 \end{steps}
 \end{essmethod}
@@ -169,20 +150,17 @@ $\Delta=\divg\grad$ its Laplace--Beltrami operator.
 \begin{tight}
   \item \exr{laplacian:exr:volume}: the volume of the unit sphere $S^3$ is
         $2\pi^2$ (\stars{2}).
-  \item \exr{laplacian:exr:sphere}: homogeneous harmonic polynomials of
-        degree $l$ on $\R^{n+1}$ restrict to eigenfunctions of $-\Delta$
-        on the unit sphere $S^n$ with eigenvalue
-        $l(l+n-1)$ (\stars{2}).
+  \item \exr{laplacian:exr:sphere}: homogeneous harmonic polynomials of degree
+        $l$ on $\R^{n+1}$ restrict to eigenfunctions of $-\Delta$ on the unit
+        sphere $S^n$ with eigenvalue $l(l+n-1)$ (\stars{2}).
   \item \exr{laplacian:exr:graph}: the graph Laplacian of the cycle
         graph with $N$ vertices and unit weights has eigenvalues $4\sin^
         2\frac{\pi k}N$, which, rescaled, tend to the $k^2$ of the circle
         (\stars{2}).
-  \item \exr{laplacian:exr:killing}: on an oriented Riemannian
-        manifold, Killing fields (vector fields whose flow consists of
-        isometries) have divergence $0$
-        (\stars{1}).
-  \item \exr{laplacian:exr:conformal}: on a Riemannian manifold of
-        dimension $2$, $\tilde\Delta=
-        e^{-2u}\Delta$ for $\tilde g=e^{2u}g$ (\stars{1}).
+  \item \exr{laplacian:exr:killing}: on an oriented Riemannian manifold,
+        Killing fields (vector fields whose flow consists of isometries) have
+        divergence $0$ (\stars{1}).
+  \item \exr{laplacian:exr:conformal}: on a Riemannian manifold of dimension
+        $2$, $\tilde\Delta= e^{-2u}\Delta$ for $\tilde g=e^{2u}g$ (\stars{1}).
 \end{tight}
 \end{essexercises}

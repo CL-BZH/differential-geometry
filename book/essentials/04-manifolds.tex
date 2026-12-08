@@ -87,23 +87,20 @@ $n$.
 \esssection{Smooth maps}
 
 \begin{essdef}[3]{Smooth map, diffeomorphism}{manifolds:def:smooth-map}
-Let $M$, $N$ be manifolds. A map $F:M\to N$ is smooth if every $p\in M$
-has charts $(U,\varphi)$ around $p$ and $(V,\psi)$ around $F(p)$ with
-$F(U)\subset V$ and the local representative $\hat F=\psi\circ F\circ
-\varphi^{-1}$ smooth. A smooth $F$ is continuous, and its local
-representatives in every such pair of charts are smooth
-(\bk{manifolds:prop:smooth-map}); composites of smooth maps are smooth.
-$\Cinf M$ is the set of smooth
-functions $M\to\R$; a diffeomorphism is a smooth bijection with smooth
-inverse.
+Let $M$, $N$ be manifolds. A map $F:M\to N$ is smooth if every $p\in M$ has
+charts $(U,\varphi)$ around $p$ and $(V,\psi)$ around $F(p)$ with $F(U)\subset
+V$ and the local representative $\hat F=\psi\circ F\circ \varphi^{-1}$ smooth.
+A smooth $F$ is continuous, and its local representatives in every such pair
+of charts are smooth (\bk{manifolds:prop:smooth-map}); composites of smooth
+maps are smooth. $\Cinf M$ is the set of smooth functions $M\to\R$; a
+diffeomorphism is a smooth bijection with smooth inverse.
 \end{essdef}
 
 \begin{essex}[1]{Smooth maps}{manifolds:ex:maps}
-Let $M$ be a smooth manifold of dimension $n$.
-A chart $\varphi:U\to\varphi(U)$ of $M$ is a diffeomorphism, and
-conversely a
-diffeomorphism from an open set of $M$ onto an open set of $\R^n$ is a
-chart of the maximal atlas.
+Let $M$ be a smooth manifold of dimension $n$. A chart
+$\varphi:U\to\varphi(U)$ of $M$ is a diffeomorphism, and conversely a
+diffeomorphism from an open set of $M$ onto an open set of $\R^n$ is a chart
+of the maximal atlas.
 \end{essex}
 
 \esssection{Partitions of unity}
@@ -115,14 +112,12 @@ on $\R$ (\bk{manifolds:lem:flat}). For $0<r<R$ there is a smooth $H:\R^n
 \end{essthm}
 
 \begin{essdef}[3]{Partition of unity}{manifolds:def:partition}
-Let $M$ be a smooth manifold.
-The support $\supp f$ of $f:M\to\R$ is the closure of $\{f\ne0\}$. A
-family of subsets of $M$ is locally finite if every point has a
-neighbourhood
-meeting only finitely many of them. A smooth partition of unity
-subordinate to an open cover $(U_\alpha)$ of $M$ is a family of smooth
-$\psi_\alpha:M\to[0,1]$ with $\supp\psi_\alpha\subset U_\alpha$, the
-supports locally finite, and $\sum_\alpha\psi_\alpha=1$.
+Let $M$ be a smooth manifold. The support $\supp f$ of $f:M\to\R$ is the
+closure of $\{f\ne0\}$. A family of subsets of $M$ is locally finite if every
+point has a neighbourhood meeting only finitely many of them. A smooth
+partition of unity subordinate to an open cover $(U_\alpha)$ of $M$ is a
+family of smooth $\psi_\alpha:M\to[0,1]$ with $\supp\psi_\alpha\subset
+U_\alpha$, the supports locally finite, and $\sum_\alpha\psi_\alpha=1$.
 \end{essdef}
 
 \begin{essthm}[3]{Existence of partitions of unity}{manifolds:thm:partition}
@@ -133,31 +128,30 @@ supports and $\sum_\alpha\psi_\alpha=1$.
 \end{essthm}
 
 \begin{essproof}[2]{Countably many bumps on a compact exhaustion, then normalise}{manifolds:thm:partition}
-Let $(U_\alpha)$ be an open cover of a smooth manifold $M$; a smooth
-partition of unity subordinate to it is built.
-\emph{Step 1.} Regular coordinate balls have compact closures and form a
-base. \emph{Step 2.} By second countability, $M$ is the union of compact
-sets $K_1\subset\operatorname{int}K_2\subset K_2\subset\cdots$.
-\emph{Step 3.} Cover each compact ring $K_j\setminus\operatorname{int}
-K_{j-1}$ by finitely many bumps supported in some $U_\alpha$ and in
-$\operatorname{int}K_{j+1}\setminus K_{j-2}$: a countable, locally finite
-family. \emph{Step 4.} Divide by the sum, which is smooth and positive.
-\emph{Step 5.} Group the functions by the open set assigned to them.
+Let $(U_\alpha)$ be an open cover of a smooth manifold $M$; a smooth partition
+of unity subordinate to it is built. \emph{Step 1.} Regular coordinate balls
+have compact closures and form a base. \emph{Step 2.} By second countability,
+$M$ is the union of compact sets $K_1\subset\operatorname{int}K_2\subset
+K_2\subset\cdots$. \emph{Step 3.} Cover each compact ring
+$K_j\setminus\operatorname{int} K_{j-1}$ by finitely many bumps supported in
+some $U_\alpha$ and in $\operatorname{int}K_{j+1}\setminus K_{j-2}$: a
+countable, locally finite family. \emph{Step 4.} Divide by the sum, which is
+smooth and positive. \emph{Step 5.} Group the functions by the open set
+assigned to them.
 \end{essproof}
 
 \begin{essthm}[3]{Smooth Urysohn functions and extensions}{manifolds:cor:urysohn}
-Let $M$ be a smooth manifold, $A\subset M$ closed and $U\supset A$
-open. There is
-a smooth $\psi:M\to[0,1]$ with $\psi=1$ on $A$ and $\supp\psi\subset U$.
-If $f:U\to\R$ is smooth, then $\psi f$, extended by $0$ outside $U$, is
-smooth on $M$ and equals $f$ on $A$.
+Let $M$ be a smooth manifold, $A\subset M$ closed and $U\supset A$ open. There
+is a smooth $\psi:M\to[0,1]$ with $\psi=1$ on $A$ and $\supp\psi\subset U$. If
+$f:U\to\R$ is smooth, then $\psi f$, extended by $0$ outside $U$, is smooth on
+$M$ and equals $f$ on $A$.
 \end{essthm}
 
 \begin{essthm}[2]{Paths; Whitney's embedding theorem}{manifolds:lem:path}
-Any two points of a connected smooth manifold $M$ are joined by a
-smooth curve $c:[0,1]\to M$.
-Every smooth manifold of dimension $n\ge1$ is diffeomorphic to a closed
-submanifold of $\R^{2n}$ (Whitney, quoted, \bk{manifolds:thm:whitney}).
+Any two points of a connected smooth manifold $M$ are joined by a smooth curve
+$c:[0,1]\to M$. Every smooth manifold of dimension $n\ge1$ is diffeomorphic to
+a closed submanifold of $\R^{2n}$ (Whitney, quoted,
+\bk{manifolds:thm:whitney}).
 \end{essthm}
 
 \begin{essmethod}[3]{show that a set is a smooth manifold}
@@ -165,12 +159,11 @@ The set is $M$; the chart lemma is \bk{manifolds:thm:chart-lemma}.
 \begin{steps}
   \item If it sits in $\R^N$, try the regular value theorem
         (Chapter~\bk{ch:submanifolds}).
-  \item Otherwise give injective maps $\varphi_\alpha:U_\alpha\to\R^n$
-        on subsets $U_\alpha\subset M$,
-        with open images, and compute the transition maps
-        $\varphi_\beta\circ\varphi_\alpha^{-1}$ on $\varphi_\alpha(
-        U_\alpha\cap U_\beta)$: these sets must be open and the maps
-        smooth.
+  \item Otherwise give injective maps $\varphi_\alpha:U_\alpha\to\R^n$ on
+        subsets $U_\alpha\subset M$, with open images, and compute the
+        transition maps $\varphi_\beta\circ\varphi_\alpha^{-1}$ on
+        $\varphi_\alpha( U_\alpha\cap U_\beta)$: these sets must be open and
+        the maps smooth.
   \item Check that countably many $U_\alpha$ cover $M$, and the
         separation condition of the chart lemma (two distinct points
         lie in a common $U_\alpha$ or in disjoint $U_\alpha$,
@@ -187,35 +180,31 @@ The set is $M$; the chart lemma is \bk{manifolds:thm:chart-lemma}.
         carry several smooth structures: with $\R_\psi$ the line with
         the smooth structure of the single chart $\psi(x)=x^3$,
         $\id:\R_\psi\to\R$ is a homeomorphism but not a diffeomorphism.
-  \item The standard charts $U_i=\{[x]:x^i\ne0\}$ of $\RP^n$ alone do
-        not satisfy the
-        separation condition of the chart lemma: $[1:0:\dots:0]$ and
-        $[0:1:0:\dots:0]$ lie in no common $U_i$, and the $U_i$ are never
+  \item The standard charts $U_i=\{[x]:x^i\ne0\}$ of $\RP^n$ alone do not
+        satisfy the separation condition of the chart lemma: $[1:0:\dots:0]$
+        and $[0:1:0:\dots:0]$ lie in no common $U_i$, and the $U_i$ are never
         disjoint.
   \item A smooth partition of unity may have infinitely many non-zero
         functions: on $\R$, $\psi_k=f_k/\sum_jf_j$ with $f_k$ smooth and
         positive exactly on $\left]k-1,k+1\right[$, $k\in\Z$; but on a compact
-        manifold a locally
-        finite family of non-empty supports is finite
+        manifold a locally finite family of non-empty supports is finite
         (\exr{manifolds:exr:locally-finite}).
 \end{tight}
 \end{esspitfall}
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{manifolds:exr:cube}: with $\R_\psi$ the line with the
-        smooth structure of the single chart $\psi(x)=x^3$, $\psi$ is a
-        diffeomorphism from
-        $\R_\psi$ onto $\R$, but $\id$ is not (\stars{2}).
+  \item \exr{manifolds:exr:cube}: with $\R_\psi$ the line with the smooth
+        structure of the single chart $\psi(x)=x^3$, $\psi$ is a
+        diffeomorphism from $\R_\psi$ onto $\R$, but $\id$ is not (\stars{2}).
   \item \exr{manifolds:exr:projective}: the transition maps between the
         standard charts of $\RP^n$ are smooth: for $i<j$ their entries are
         $1/u^j$ and $u^k/u^j$ on $\{u^j\ne0\}$ (\stars{2}).
   \item \exr{manifolds:exr:rp1}: $\RP^1$ is diffeomorphic to $S^1$
         through $[\cos\theta:\sin\theta]\mapsto(\cos2\theta,\sin2\theta)$
         (\stars{2}).
-  \item \exr{manifolds:exr:graph}: the graph of a smooth map between
-        smooth manifolds is a manifold
-        diffeomorphic to its domain (\stars{1}).
+  \item \exr{manifolds:exr:graph}: the graph of a smooth map between smooth
+        manifolds is a manifold diffeomorphic to its domain (\stars{1}).
   \item \exr{manifolds:exr:locally-finite}: a locally finite family of
         non-empty supports on a compact manifold is finite (\stars{1}).
   \item \exr{manifolds:exr:zero-set}: every closed set of $\R^n$ is the

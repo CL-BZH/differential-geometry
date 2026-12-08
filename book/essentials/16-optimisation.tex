@@ -10,75 +10,64 @@ logarithm, which gives the Fr\'echet mean. On quotients such as the
 Grassmannian one works with horizontal lifts; matrices of fixed rank
 carry their own tangent projection.}
 
-Throughout, $M$ is a Riemannian manifold and $f\in\Cinf M$.
-
 \esssection{Retractions and gradient descent}
 
 \begin{essdef}[3]{Retraction}{optimisation:def:retraction}
-A retraction on a smooth manifold $M$ is a smooth map
-$(x,v)\mapsto R_x(v)$ from an open set
-$\mathcal O\subset TM$ containing every $(x,0)$ to $M$, such that the
-curve $t\mapsto R_x(tv)$ passes through $x$ at $t=0$ with velocity $v$.
-The exponential map of a Riemannian manifold is one. On a submanifold
-$M\subset\R^N$, a smooth
-$\varrho:\mathcal N\to M$ on an open $\mathcal N\supset M$ with $\varrho(x)
-=x$ on $M$ gives $R_x(v)=\varrho(x+v)$ (\bk{optimisation:prop:projection}).
+A retraction on a smooth manifold $M$ is a smooth map $(x,v)\mapsto R_x(v)$
+from an open set $\mathcal O\subset TM$ containing every $(x,0)$ to $M$, such
+that the curve $t\mapsto R_x(tv)$ passes through $x$ at $t=0$ with velocity
+$v$. The exponential map of a Riemannian manifold is one. On a submanifold
+$M\subset\R^N$, a smooth $\varrho:\mathcal N\to M$ on an open $\mathcal
+N\supset M$ with $\varrho(x) =x$ on $M$ gives $R_x(v)=\varrho(x+v)$
+(\bk{optimisation:prop:projection}).
 \end{essdef}
 
 \begin{essex}[3]{Projection retractions}{optimisation:ex:projection}
-These are retractions. On the unit sphere, $R_x(v)=(x+v)/\norm{x+v}$
-for $v\in T_xS^{n-1}$. On the Stiefel manifold $\St(n,k)$, for a
-tangent vector $V$ at $Y$, the $Q$ factor of
-the QR decomposition of $Y+V$, or its polar factor, where
-$\varrho(Y)=Y(Y\tp Y)^{-1/2}$.
+These are retractions. On the unit sphere, $R_x(v)=(x+v)/\norm{x+v}$ for $v\in
+T_xS^{n-1}$. On the Stiefel manifold $\St(n,k)$, for a tangent vector $V$ at
+$Y$, the $Q$ factor of the QR decomposition of $Y+V$, or its polar factor,
+where $\varrho(Y)=Y(Y\tp Y)^{-1/2}$.
 \end{essex}
 
 \begin{essthm}[3]{Convergence of Riemannian gradient descent}{optimisation:thm:rgd}
-Let $M$ be a Riemannian manifold, $f\in\Cinf M$ and $R$ a retraction on
-$M$. Gradient descent iterates $x_{k+1}=R_{x_k}(-\eta_k
-\grad f(x_k))$ with steps $\eta_k>0$. Let $f$
-be bounded below with infimum $f_*$, and $L>0$ such that for every
-$x\in M$
-and $s=-\frac1L\grad f(x)$, $(x,s)$ is in the domain of $R$ and $f(R_x(s))
-\le f(x)+\de f_x(s)+\frac L2\norm s^2$. With $\eta_k=1/L$, $f(x_{k+1})\le
-f(x_k)-\frac1{2L}\norm{\grad f(x_k)}^2$ and $\min_{k<K}\norm{\grad f(x_k)}
-^2\le2L(f(x_0)-f_*)/K$.
+Let $M$ be a Riemannian manifold, $f\in\Cinf M$ and $R$ a retraction on $M$.
+Gradient descent iterates $x_{k+1}=R_{x_k}(-\eta_k \grad f(x_k))$ with steps
+$\eta_k>0$. Let $f$ be bounded below with infimum $f_*$, and $L>0$ such that
+for every $x\in M$ and $s=-\frac1L\grad f(x)$, $(x,s)$ is in the domain of $R$
+and $f(R_x(s)) \le f(x)+\de f_x(s)+\frac L2\norm s^2$. With $\eta_k=1/L$,
+$f(x_{k+1})\le f(x_k)-\frac1{2L}\norm{\grad f(x_k)}^2$ and
+$\min_{k<K}\norm{\grad f(x_k)} ^2\le2L(f(x_0)-f_*)/K$.
 \end{essthm}
 
 \begin{essproof}[3]{One step decreases $f$; then sum}{optimisation:thm:rgd}
-Let $f$ be a smooth function, bounded below by $f_*$, on a Riemannian
-manifold with a retraction $R$, with $f(R_x(s))\le f(x)+\de f_x(s)+
-\frac L2\norm s^2$ for $s=-\frac1L\grad f(x)$, and $x_{k+1}=R_{x_k}(-
-\frac1L\grad f(x_k))$.
-\emph{Step 1.} With $s=-\frac1L\grad f(x_k)$, $\de f(s)=-\frac1L\norm{
-\grad f}^2$ and $\frac L2\norm s^2=\frac1{2L}\norm{\grad f}^2$, so the
-inequality gives the decrease. \emph{Step 2.} Summing over $k<K$,
-$\frac1{2L}\sum\norm{\grad f(x_k)}^2\le f(x_0)-f(x_K)\le f(x_0)-f_*$, and
-the smallest term is at most the mean.
+Let $f$ be a smooth function, bounded below by $f_*$, on a Riemannian manifold
+with a retraction $R$, with $f(R_x(s))\le f(x)+\de f_x(s)+ \frac L2\norm s^2$
+for $s=-\frac1L\grad f(x)$, and $x_{k+1}=R_{x_k}(- \frac1L\grad f(x_k))$.
+\emph{Step 1.} With $s=-\frac1L\grad f(x_k)$, $\de f(s)=-\frac1L\norm{ \grad
+f}^2$ and $\frac L2\norm s^2=\frac1{2L}\norm{\grad f}^2$, so the inequality
+gives the decrease. \emph{Step 2.} Summing over $k<K$,
+$\frac1{2L}\sum\norm{\grad f(x_k)}^2\le f(x_0)-f(x_K)\le f(x_0)-f_*$, and the
+smallest term is at most the mean.
 \end{essproof}
 
 \begin{essthm}[3]{Gradient on a Riemannian submanifold}{optimisation:prop:gradient}
-Let $M\subset\R^N$ be a submanifold with the induced metric, $f\in\Cinf
-M$, $P_x$ the orthogonal
-projection onto $T_xM$, and $\bar f$ a smooth function on a
-neighbourhood of $M$ in $\R^N$ with $\bar f|_M=f$
-and Euclidean gradient $\bar G$. Then the Riemannian gradient is
-$\grad f(x)=P_x\bar G(x)$ for $x\in M$.
+Let $M\subset\R^N$ be a submanifold with the induced metric, $f\in\Cinf M$,
+$P_x$ the orthogonal projection onto $T_xM$, and $\bar f$ a smooth function on
+a neighbourhood of $M$ in $\R^N$ with $\bar f|_M=f$ and Euclidean gradient
+$\bar G$. Then the Riemannian gradient is $\grad f(x)=P_x\bar G(x)$ for $x\in
+M$.
 \end{essthm}
 
 \begin{essex}[3]{The Rayleigh quotient}{optimisation:ex:rayleigh}
 On the unit sphere $S^{n-1}\subset\R^n$ with the induced metric, the
-orthogonal projection onto $T_xS^{n-1}$ is $P_x=I-xx\tp$; for
-$f(x)=x\tp Ax$ with $A\in\R^{n\times n}$ symmetric, the Riemannian
-gradient is $\grad
-f(x)=2(Ax-\rho(x)x)$ with $\rho(x)=x\tp Ax$. The critical points are the
-unit eigenvectors, and $f$ is the eigenvalue there. The Riemannian
-Hessian is $\Hess
-f(x)[v]=2(P_x(Av)-\rho(x)v)$; at a unit eigenvector $u_i$ of the
-eigenvalue $\lambda_i$ its eigenvalues are
-$2(\lambda_j-\lambda_i)$, $j\ne i$: with a simple smallest eigenvalue,
-every other critical point is a saddle or a maximum, and gradient
-descent cannot be trapped in a spurious local minimum.
+orthogonal projection onto $T_xS^{n-1}$ is $P_x=I-xx\tp$; for $f(x)=x\tp Ax$
+with $A\in\R^{n\times n}$ symmetric, the Riemannian gradient is $\grad
+f(x)=2(Ax-\rho(x)x)$ with $\rho(x)=x\tp Ax$. The critical points are the unit
+eigenvectors, and $f$ is the eigenvalue there. The Riemannian Hessian is
+$\Hess f(x)[v]=2(P_x(Av)-\rho(x)v)$; at a unit eigenvector $u_i$ of the
+eigenvalue $\lambda_i$ its eigenvalues are $2(\lambda_j-\lambda_i)$, $j\ne i$:
+with a simple smallest eigenvalue, every other critical point is a saddle or a
+maximum, and gradient descent cannot be trapped in a spurious local minimum.
 \end{essex}
 
 \esssection{Hessian and Newton's method}
@@ -90,66 +79,57 @@ is $\Hess f(x)[v]=\nabla_v\grad f$, a linear map of $T_xM$.
 \end{essdef}
 
 \begin{essthm}[3]{Properties of the Hessian}{optimisation:prop:hessian}
-Let $(M,g)$ be a Riemannian manifold with Levi-Civita connection
-$\nabla$, $f\in\Cinf M$, $x\in M$, and $\Hess f(x)[v]=\nabla_v\grad f$
-for $v\in T_xM$. Then
-$\Hess f(x)$ is self-adjoint. For every smooth curve $c$ in $M$ with
-$c(0)=x$, $c'(0)=v$,
-$(f\circ c)''(0)=\inner{\Hess f(x)[v]}v+\inner{\grad f(x)}{D_tc'(0)}$,
-$D_t$ the covariant derivative along $c$; along
-a geodesic the last term vanishes. In coordinates, with Christoffel
-symbols $\Gamma^k_{ij}$ and summation over $k$, $\inner{\Hess f[
-\partial_i]}{\partial_j}=\partial_i\partial_jf-\Gamma^k_{ij}\partial_kf$.
-At a critical point of $f$ it depends on no connection. A local
-minimiser $x$ of $f$ has
-$\Hess f(x)\succeq0$; a critical point with $\Hess f(x)\succ0$ is a strict
-local minimiser.
+Let $(M,g)$ be a Riemannian manifold with Levi-Civita connection $\nabla$,
+$f\in\Cinf M$, $x\in M$, and $\Hess f(x)[v]=\nabla_v\grad f$ for $v\in T_xM$.
+Then $\Hess f(x)$ is self-adjoint. For every smooth curve $c$ in $M$ with
+$c(0)=x$, $c'(0)=v$, $(f\circ c)''(0)=\inner{\Hess f(x)[v]}v+\inner{\grad
+f(x)}{D_tc'(0)}$, $D_t$ the covariant derivative along $c$; along a geodesic
+the last term vanishes. In coordinates, with Christoffel symbols
+$\Gamma^k_{ij}$ and summation over $k$, $\inner{\Hess f[
+\partial_i]}{\partial_j}=\partial_i\partial_jf-\Gamma^k_{ij}\partial_kf$. At a
+critical point of $f$ it depends on no connection. A local minimiser $x$ of
+$f$ has $\Hess f(x)\succeq0$; a critical point with $\Hess f(x)\succ0$ is a
+strict local minimiser.
 \end{essthm}
 
 \begin{essthm}[2]{Hessian on a Riemannian submanifold}{optimisation:prop:hessian-sub}
-Let $M\subset\R^N$ be a submanifold with the induced metric, $f\in\Cinf
-M$, $P_x$ the orthogonal
-projection onto $T_xM$, $\bar f$ a smooth extension of $f$ to a
-neighbourhood of $M$ in $\R^N$, with Euclidean
-gradient $\bar G$ and Hessian $\bar H$, and $G(y)=P_y\bar G(y)$ on $M$.
-Then the Riemannian Hessian is $\Hess f(x)[v]=P_x(\de G_x(v))$ for
-$x\in M$, $v\in T_xM$. On the unit sphere, $\Hess f(x)[v]
-=P_x(\bar H(x)v)-(x\dotp\bar G(x))v$.
+Let $M\subset\R^N$ be a submanifold with the induced metric, $f\in\Cinf M$,
+$P_x$ the orthogonal projection onto $T_xM$, $\bar f$ a smooth extension of
+$f$ to a neighbourhood of $M$ in $\R^N$, with Euclidean gradient $\bar G$ and
+Hessian $\bar H$, and $G(y)=P_y\bar G(y)$ on $M$. Then the Riemannian Hessian
+is $\Hess f(x)[v]=P_x(\de G_x(v))$ for $x\in M$, $v\in T_xM$. On the unit
+sphere, $\Hess f(x)[v] =P_x(\bar H(x)v)-(x\dotp\bar G(x))v$.
 \end{essthm}
 
 \begin{essthm}[2]{Riemannian Newton's method}{optimisation:thm:newton}
-Let $M$ be a Riemannian manifold, $f\in\Cinf M$ with Riemannian
-gradient $\grad f$ and Hessian $\Hess f$, and $R$ a retraction on $M$.
-Newton's method solves $\Hess f(x_k)[s_k]=-\grad f(x_k)$ for
-$s_k\in T_{x_k}M$
-and sets $x_{k+1}=R_{x_k}(s_k)$ (\bk{optimisation:def:newton}). If $x^*$ is
-a critical point of $f$ with $\Hess f(x^*)$ invertible and $R$ is any
-retraction, there is a neighbourhood $U$ of $x^*$ such that for
-$x_0\in U$ the iterates are defined for all $k$, converge
-to $x^*$, and $\abs{x_{k+1}-x^*}\le C\abs{x_k-x^*}^2$ for a constant
-$C$, in any chart around $x^*$.
+Let $M$ be a Riemannian manifold, $f\in\Cinf M$ with Riemannian gradient
+$\grad f$ and Hessian $\Hess f$, and $R$ a retraction on $M$. Newton's method
+solves $\Hess f(x_k)[s_k]=-\grad f(x_k)$ for $s_k\in T_{x_k}M$ and sets
+$x_{k+1}=R_{x_k}(s_k)$ (\bk{optimisation:def:newton}). If $x^*$ is a critical
+point of $f$ with $\Hess f(x^*)$ invertible and $R$ is any retraction, there
+is a neighbourhood $U$ of $x^*$ such that for $x_0\in U$ the iterates are
+defined for all $k$, converge to $x^*$, and $\abs{x_{k+1}-x^*}\le
+C\abs{x_k-x^*}^2$ for a constant $C$, in any chart around $x^*$.
 \end{essthm}
 
 \begin{essdef}[1]{Second-order retraction}{optimisation:def:second-order}
-A retraction $R$ on a Riemannian manifold $M$ is second order if every
-curve $c(t)=R_x(tv)$, $x\in M$, $v\in T_xM$, has zero initial covariant
-acceleration, $D_tc'(0)
-=0$. On the unit sphere, $(x+v)/\norm{x+v}$ is second order: for
-$x\dotp v=0$,
-$c''(0)=-\norm v^2x$ is normal (\bk{optimisation:ex:second-order}).
+A retraction $R$ on a Riemannian manifold $M$ is second order if every curve
+$c(t)=R_x(tv)$, $x\in M$, $v\in T_xM$, has zero initial covariant
+acceleration, $D_tc'(0) =0$. On the unit sphere, $(x+v)/\norm{x+v}$ is second
+order: for $x\dotp v=0$, $c''(0)=-\norm v^2x$ is normal
+(\bk{optimisation:ex:second-order}).
 \end{essdef}
 
 \esssection{Distances and means}
 
 \begin{essthm}[3]{Gradient of the squared distance}{optimisation:prop:distance}
-Let $M$ be a Riemannian manifold, $p\in M$, $B_\eps(p)$ a normal ball
-(the diffeomorphic image by $\Exp_p$ of the ball of radius $\eps$ of
-$T_pM$) and $f(x)=\frac12\dist(x,p)^2$. Then $f$
-is smooth on $B_\eps(p)$ and $\grad f(x)=-w$, where $w\in T_xM$ is the
-initial
-velocity of the radial geodesic from $x$ back to $p$: $\Exp_x(w)=p$,
-$\norm w=\dist(x,p)$. If moreover $p$ lies in a normal ball around $x$ of
-radius larger than $\dist(x,p)$, then $w=\Log_x(p)$.
+Let $M$ be a Riemannian manifold, $p\in M$, $B_\eps(p)$ a normal ball (the
+diffeomorphic image by $\Exp_p$ of the ball of radius $\eps$ of $T_pM$) and
+$f(x)=\frac12\dist(x,p)^2$. Then $f$ is smooth on $B_\eps(p)$ and $\grad
+f(x)=-w$, where $w\in T_xM$ is the initial velocity of the radial geodesic
+from $x$ back to $p$: $\Exp_x(w)=p$, $\norm w=\dist(x,p)$. If moreover $p$
+lies in a normal ball around $x$ of radius larger than $\dist(x,p)$, then
+$w=\Log_x(p)$.
 \end{essthm}
 
 \begin{essdef}[2]{Fr\'echet mean}{optimisation:def:frechet}
@@ -160,81 +140,67 @@ A Fr\'echet mean of $x_1,\dots,x_N\in M$ is a minimiser of $F(x)=\frac1
 
 \begin{essthm}[2]{Gradient of the Fr\'echet function}{}
 Let $M$ be a connected Riemannian manifold, $x_1,\dots,x_N\in M$ and
-$F(x)=\frac1{2N}\sum_i\dist(x,x_i)^2$, whose minimisers are the
-Fr\'echet means (\bk{optimisation:def:frechet}). If $x$ lies in a
-normal ball around
+$F(x)=\frac1{2N}\sum_i\dist(x,x_i)^2$, whose minimisers are the Fr\'echet
+means (\bk{optimisation:def:frechet}). If $x$ lies in a normal ball around
 each $x_i$, and $x_i$ in a normal ball around $x$ of radius larger than
 $\dist(x,x_i)$, then $\grad F(x)=-\frac1N\sum_i\Log_x(x_i)$
 (\bk{optimisation:prop:distance}); gradient descent with the exponential
-retraction is $x\leftarrow\Exp_x(\frac\eta N\sum_i\Log_x(x_i))$. A
-function on $M$ is geodesically convex on an open $S\subset M$ if it is
-convex along every
-geodesic segment in $S$, that is, for smooth $f$, $\Hess f\succeq0$ on
-$S$. On the unit sphere, data in an open ball of radius $\pi/4$ have a
-unique Fr\'echet mean, in the ball (quoted).
+retraction is $x\leftarrow\Exp_x(\frac\eta N\sum_i\Log_x(x_i))$. A function on
+$M$ is geodesically convex on an open $S\subset M$ if it is convex along every
+geodesic segment in $S$, that is, for smooth $f$, $\Hess f\succeq0$ on $S$. On
+the unit sphere, data in an open ball of radius $\pi/4$ have a unique
+Fr\'echet mean, in the ball (quoted).
 \end{essthm}
 
 \esssection{Quotients and fixed rank}
 
 \begin{essdef}[2]{Riemannian submersion, horizontal lift}{optimisation:def:submersion}
-Let $\pi:\bar M\to M$ be a surjective submersion of Riemannian
-manifolds. At $\bar x\in\bar M$, the vertical space is
-$\mathcal V_{\bar x}=\Ker
-\de\pi_{\bar x}$ and the horizontal space $\mathcal H_{\bar x}$ its
-orthogonal complement; $\pi$ is a Riemannian submersion if $\de\pi_{\bar
-x}:\mathcal H_{\bar x}\to T_{\pi(\bar x)}M$ is an isometry for every
-$\bar x$. The horizontal
-lift of $v\in T_xM$ at $\bar x\in\pi^{-1}(x)$ is the unique
-$\bar v\in\mathcal H_{\bar x}$ with
-$\de\pi(\bar v)=v$. If a Lie group $G$ acts freely, properly and by
-isometries
-on $\bar M$, $\bar M/G$ has a unique metric making $\pi$ a Riemannian
-submersion (\bk{optimisation:prop:quotient-metric}).
+Let $\pi:\bar M\to M$ be a surjective submersion of Riemannian manifolds. At
+$\bar x\in\bar M$, the vertical space is $\mathcal V_{\bar x}=\Ker
+\de\pi_{\bar x}$ and the horizontal space $\mathcal H_{\bar x}$ its orthogonal
+complement; $\pi$ is a Riemannian submersion if $\de\pi_{\bar x}:\mathcal
+H_{\bar x}\to T_{\pi(\bar x)}M$ is an isometry for every $\bar x$. The
+horizontal lift of $v\in T_xM$ at $\bar x\in\pi^{-1}(x)$ is the unique $\bar
+v\in\mathcal H_{\bar x}$ with $\de\pi(\bar v)=v$. If a Lie group $G$ acts
+freely, properly and by isometries on $\bar M$, $\bar M/G$ has a unique metric
+making $\pi$ a Riemannian submersion (\bk{optimisation:prop:quotient-metric}).
 \end{essdef}
 
 \begin{essthm}[2]{Gradients through a Riemannian submersion}{optimisation:prop:lift}
-Let $\pi:\bar M\to M$ be a Riemannian submersion (a surjective
-submersion of Riemannian manifolds whose differential is an isometry
-from the horizontal space $\mathcal H_{\bar x}=(\Ker\de\pi_{\bar
-x})^\perp$ onto $T_{\pi(\bar x)}M$), $f\in\Cinf M$ and
-$\bar f=f\circ\pi$.
-Then $\grad\bar f(\bar x)$ is horizontal and is the horizontal lift of
-$\grad f(\pi(\bar x))$. For $\St(n,k)\to\Gr(k,n)$, $Y\mapsto\spn(Y)$,
-with the Frobenius
-metric on $\St(n,k)$, the vertical and horizontal spaces are
-$\mathcal V_Y=\{Y
-\Omega:\Omega\tp=-\Omega\in\R^{k\times k}\}$,
-$\mathcal H_Y=\{H\in\R^{n\times k}:Y\tp H=0\}$
-(\bk{optimisation:prop:grassmann-spaces}).
+Let $\pi:\bar M\to M$ be a Riemannian submersion (a surjective submersion of
+Riemannian manifolds whose differential is an isometry from the horizontal
+space $\mathcal H_{\bar x}=(\Ker\de\pi_{\bar x})^\perp$ onto $T_{\pi(\bar
+x)}M$), $f\in\Cinf M$ and $\bar f=f\circ\pi$. Then $\grad\bar f(\bar x)$ is
+horizontal and is the horizontal lift of $\grad f(\pi(\bar x))$. For
+$\St(n,k)\to\Gr(k,n)$, $Y\mapsto\spn(Y)$, with the Frobenius metric on
+$\St(n,k)$, the vertical and horizontal spaces are $\mathcal V_Y=\{Y
+\Omega:\Omega\tp=-\Omega\in\R^{k\times k}\}$, $\mathcal H_Y=\{H\in\R^{n\times
+k}:Y\tp H=0\}$ (\bk{optimisation:prop:grassmann-spaces}).
 \end{essthm}
 
 \begin{essex}[2]{The dominant subspace}{optimisation:ex:brockett}
 Let $A\in\R^{n\times n}$ be symmetric with eigenvalues
-$\lambda_1\ge\dots\ge\lambda_n$,
-$[Y]$ the span of $Y\in\St(n,k)$, and $f([Y])=-\tr(Y\tp AY)$ on $\Gr(k,
-n)$, with the metric making $\St(n,k)\to\Gr(k,n)$ a Riemannian
-submersion. The gradient lifts to $-2(I-YY\tp)AY$, and gradient descent
-reads
+$\lambda_1\ge\dots\ge\lambda_n$, $[Y]$ the span of $Y\in\St(n,k)$, and
+$f([Y])=-\tr(Y\tp AY)$ on $\Gr(k, n)$, with the metric making
+$\St(n,k)\to\Gr(k,n)$ a Riemannian submersion. The gradient lifts to
+$-2(I-YY\tp)AY$, and gradient descent reads
 $Y\leftarrow\operatorname{orth}(Y+2\eta(I-YY\tp)AY)$, where $\operatorname
 {orth}$ returns an orthonormal basis of the column space: the retraction
-$R_{[Y]}(v)=[Y+H]$, $H$ the horizontal lift. If $\lambda_k>\lambda_{k+1}$,
-the global minimiser is the span of the eigenvectors of $\lambda_1,\dots,
+$R_{[Y]}(v)=[Y+H]$, $H$ the horizontal lift. If $\lambda_k>\lambda_{k+1}$, the
+global minimiser is the span of the eigenvectors of $\lambda_1,\dots,
 \lambda_k$; if the eigenvalues are distinct, no other critical point is a
 local minimiser (\exr{optimisation:exr:brockett}).
 \end{essex}
 
 \begin{essthm}[2]{Fixed-rank matrices: tangent space and projection}{optimisation:prop:fixed-rank}
-Let $\mathcal M_r\subset\R^{m\times n}$ be the submanifold of matrices
-of rank $r$, $1\le r\le\min(m,n)$, with
-the Frobenius metric, and $X=U\Sigma V\tp\in\mathcal M_r$ a thin SVD
-($U\in\St(m,r)$,
-$V\in\St(n,r)$). Then
-$T_X\mathcal M_r=\{UMV\tp+U_pV\tp+UV_p\tp:M\in\R^{r
-\times r},U_p\in\R^{m\times r},V_p\in\R^{n\times r},U\tp U_p=0,V\tp
-V_p=0\}$, and the orthogonal projection of $Z\in\R^{m\times n}$ onto it
-is $P_X(Z)=P_UZ+ZP_V-P_UZP_V$, with $P_U=UU\tp$, $P_V=VV\tp$. The
-truncated SVD, the best rank-$r$ approximation of $X+\xi$,
-$\xi\in T_X\mathcal M_r$, is a
+Let $\mathcal M_r\subset\R^{m\times n}$ be the submanifold of matrices of rank
+$r$, $1\le r\le\min(m,n)$, with the Frobenius metric, and $X=U\Sigma
+V\tp\in\mathcal M_r$ a thin SVD ($U\in\St(m,r)$, $V\in\St(n,r)$). Then
+$T_X\mathcal M_r=\{UMV\tp+U_pV\tp+UV_p\tp:M\in\R^{r \times
+r},U_p\in\R^{m\times r},V_p\in\R^{n\times r},U\tp U_p=0,V\tp V_p=0\}$, and the
+orthogonal projection of $Z\in\R^{m\times n}$ onto it is
+$P_X(Z)=P_UZ+ZP_V-P_UZP_V$, with $P_U=UU\tp$, $P_V=VV\tp$. The truncated SVD,
+the best rank-$r$ approximation of $X+\xi$, $\xi\in T_X\mathcal M_r$, is a
 retraction. For matrix completion, $f(X)=\frac12\norm{P_\Omega(X-A)}_F^2$,
 where $P_\Omega$ keeps the entries of a set $\Omega$ of positions of the
 target $A$ and zeroes the others, has $\grad f(X)=P_X(S)$ with $S=P_\Omega
@@ -283,30 +249,26 @@ and $f\in\Cinf M$ the function to minimise.
         the unknowns $(s,\mu)\in\R^n\times\R$, has a
         unique solution when $\Hess f(x)$ is invertible, and $s$ is the
         Newton step (\stars{1}).
-  \item \exr{optimisation:exr:cayley}: on $\SO(n)$ with the metric
-        induced by the Frobenius inner product, $R_Q(Q\Omega)=
-        Q\exp(\Omega)$ and the Cayley
-        transform $Q(I-\frac12\Omega)^{-1}(I+\frac12\Omega)$ are
+  \item \exr{optimisation:exr:cayley}: on $\SO(n)$ with the metric induced by
+        the Frobenius inner product, $R_Q(Q\Omega)= Q\exp(\Omega)$ and the
+        Cayley transform $Q(I-\frac12\Omega)^{-1}(I+\frac12\Omega)$ are
         second-order retractions (\stars{2}).
   \item \exr{optimisation:exr:frechet}: in $\R^n$ the Fr\'echet mean is
         the average; on the circle, the midpoint of the short arc for two
         points at distance $\alpha<\pi$, and the two points at $\pm\pi/2$
         for antipodal points; on $S^2$, the whole equator for the two poles
         (\stars{2}).
-  \item \exr{optimisation:exr:brockett}: for $A$ symmetric, critical
-        points of $[Y]\mapsto-\tr(Y\tp
-        AY)$ on $\Gr(k,n)$ are the invariant subspaces of $A$; for
-        distinct
-        eigenvalues, only the dominant one is a local minimiser
-        (\stars{2}).
+  \item \exr{optimisation:exr:brockett}: for $A$ symmetric, critical points of
+        $[Y]\mapsto-\tr(Y\tp AY)$ on $\Gr(k,n)$ are the invariant subspaces of
+        $A$; for distinct eigenvalues, only the dominant one is a local
+        minimiser (\stars{2}).
   \item \exr{optimisation:exr:fixed-rank}: on the rank-$r$ matrices at
         $X=U\Sigma V\tp$, $P_X(Z)=P_UZ+ZP_V-P_UZP_V$ is an orthogonal
         projection, and for the Euclidean gradient $S$,
         $\grad f=P_X(S)=UMV\tp+U_pV\tp+UV_p\tp$ with $M=U\tp SV$,
         $U_p=SV-UM$, $V_p=S\tp U-VM\tp$ (\stars{1}).
-  \item \exr{optimisation:exr:convexity}: on $(0,\infty)$ with the
-        metric $\de x^2/
-        x^2$, geodesics are $x_0e^{ct}$; $x$ and $1/x$ are geodesically
+  \item \exr{optimisation:exr:convexity}: on $(0,\infty)$ with the metric $\de
+        x^2/ x^2$, geodesics are $x_0e^{ct}$; $x$ and $1/x$ are geodesically
         convex, $\log x$ geodesically linear (\stars{1}).
 \end{tight}
 \end{essexercises}

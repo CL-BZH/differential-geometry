@@ -9,134 +9,117 @@ gradient, curl and divergence. Cartan's formula $\Lie_X=\de\,\iota_X+
 forms are exact on star-shaped sets, though not on $\R^2\setminus\{0\}$.
 Moving frames give the curvature of a surface from $\de$.}
 
-Throughout, $M$, $N$, $P$ are smooth manifolds, $\Forms kM$ is the space
-of $k$-forms, and $\de x^I=\de x^{i_1}\wedge\dots\wedge\de x^{i_k}$ for
-$i_1<\dots<i_k$.
-
 \esssection{Forms and pull-backs}
 
 \begin{essdef}[3]{Differential form}{forms:def:form}
-A covariant $k$-tensor field on a smooth manifold $M$ assigns to each
-$p\in M$ a $k$-linear form
-$T_p$ on $T_pM$ whose components $T(\partial_{i_1},\dots,
+A covariant $k$-tensor field on a smooth manifold $M$ assigns to each $p\in M$
+a $k$-linear form $T_p$ on $T_pM$ whose components $T(\partial_{i_1},\dots,
 \partial_{i_k})$ are smooth in every chart (\bk{forms:def:tensor}). A
-differential $k$-form is an alternating one, and $\Forms kM$ is the
-space of $k$-forms; $\Forms0M=\Cinf M$, and
-$1$-forms are covector fields (\bk{forms:def:one-form}). For a real
-vector space $V$ of dimension $n$, alternating $k$-forms on $V$ are
-identified with $\Ext^kV^*$ by $\alpha^1\wedge\dots\wedge\alpha^k\mapsto
-\det[\alpha^i(v_j)]$ (\bk{forms:lem:alternating}).
+differential $k$-form is an alternating one, and $\Forms kM$ is the space of
+$k$-forms; $\Forms0M=\Cinf M$, and $1$-forms are covector fields
+(\bk{forms:def:one-form}). For a real vector space $V$ of dimension $n$,
+alternating $k$-forms on $V$ are identified with $\Ext^kV^*$ by
+$\alpha^1\wedge\dots\wedge\alpha^k\mapsto \det[\alpha^i(v_j)]$
+(\bk{forms:lem:alternating}).
 \end{essdef}
 
 \begin{essthm}[3]{Wedge product, forms in a chart}{}
-On a smooth manifold $M$ of dimension $n$,
-the wedge product of forms is bilinear, associative and graded
-commutative: $\eta\wedge\omega=(-1)^{kl}\omega\wedge\eta$ for $\omega$ of
-degree $k$ and $\eta$ of degree $l$. In a chart $(x^i)$, every $k$-form
-is $\omega=\sum_I\omega_I\,\de x^I$, the sum over $I=(i_1<\dots<i_k)$
-with $\de x^I=\de x^{i_1}\wedge\dots\wedge\de x^{i_k}$,
-with smooth $\omega_I=\omega(\partial_{i_1},
-\dots,\partial_{i_k})$; there are no non-zero $k$-forms for $k>n$, and an
-$n$-form is $f\,\de x^1\wedge\dots\wedge\de x^n$ (book, after
-\bk{forms:def:form}).
+On a smooth manifold $M$ of dimension $n$, the wedge product of forms is
+bilinear, associative and graded commutative:
+$\eta\wedge\omega=(-1)^{kl}\omega\wedge\eta$ for $\omega$ of degree $k$ and
+$\eta$ of degree $l$. In a chart $(x^i)$, every $k$-form is
+$\omega=\sum_I\omega_I\,\de x^I$, the sum over $I=(i_1<\dots<i_k)$ with $\de
+x^I=\de x^{i_1}\wedge\dots\wedge\de x^{i_k}$, with smooth
+$\omega_I=\omega(\partial_{i_1}, \dots,\partial_{i_k})$; there are no non-zero
+$k$-forms for $k>n$, and an $n$-form is $f\,\de x^1\wedge\dots\wedge\de x^n$
+(book, after \bk{forms:def:form}).
 \end{essthm}
 
 \begin{essdef}[3]{Pull-back}{forms:def:pullback}
 Let $F:M\to N$ be a smooth map between smooth manifolds and $\omega$ a
 $k$-form on $N$. The pull-back $F^*\omega$ is
-$(F^*\omega)_p(v_1,\dots,v_k)=\omega_{F(p)}(\de F_p(v_1),\dots,\de F_p
-(v_k))$ for $p\in M$ and $v_i\in T_pM$, and $F^*f=f\circ F$ for a
-function $f$ on $N$.
+$(F^*\omega)_p(v_1,\dots,v_k)=\omega_{F(p)}(\de F_p(v_1),\dots,\de F_p (v_k))$
+for $p\in M$ and $v_i\in T_pM$, and $F^*f=f\circ F$ for a function $f$ on $N$.
 \end{essdef}
 
 \begin{essthm}[3]{Pulling back alternating forms}{forms:lem:linear}
-Let $L:V\to W$ be linear between finite-dimensional real vector spaces.
-For alternating forms $\omega,\eta$ and covectors $\alpha^i$ on $W$,
-with $L^*\omega=\omega(L\,\cdot,\dots,L\,\cdot)$,
+Let $L:V\to W$ be linear between finite-dimensional real vector spaces. For
+alternating forms $\omega,\eta$ and covectors $\alpha^i$ on $W$, with
+$L^*\omega=\omega(L\,\cdot,\dots,L\,\cdot)$,
 $L^*(\omega\wedge\eta)=L^*\omega\wedge L^*\eta$, and $L^*(\alpha^1
-\wedge\dots\wedge\alpha^k)=(\alpha^1\circ L)\wedge\dots\wedge(\alpha^k
-\circ L)$. If $W=V$ has dimension $n$ and $\omega\in\Ext^nV^*$, then $L^*
+\wedge\dots\wedge\alpha^k)=(\alpha^1\circ L)\wedge\dots\wedge(\alpha^k \circ
+L)$. If $W=V$ has dimension $n$ and $\omega\in\Ext^nV^*$, then $L^*
 \omega=(\det L)\,\omega$.
 \end{essthm}
 
 \begin{essthm}[3]{Rules for the pull-back}{forms:prop:pullback}
 Let $F:M\to N$ and $G:N\to P$ be smooth maps between smooth manifolds,
-$\omega,\eta$ forms and $f$ a smooth function on $N$. Then the
-pull-back $F^*$ is linear, $F^*(
-\omega\wedge\eta)=F^*\omega\wedge F^*\eta$, $(G\circ F)^*=F^*\circ G^*$,
-$F^*\de f=\de(f\circ F)$, and $F^*\omega$ is a (smooth) $k$-form on $M$
-if $\omega$ is a $k$-form. In coordinates $(x^i)$ on $M$ and $(y^j)$ on
-$N$,
-with $y=\hat F(x)$, $F^*\de y^j=\sum_i\partial_i\hat F^j\,\de x^i$:
-substitute and expand.
+$\omega,\eta$ forms and $f$ a smooth function on $N$. Then the pull-back $F^*$
+is linear, $F^*( \omega\wedge\eta)=F^*\omega\wedge F^*\eta$, $(G\circ
+F)^*=F^*\circ G^*$, $F^*\de f=\de(f\circ F)$, and $F^*\omega$ is a (smooth)
+$k$-form on $M$ if $\omega$ is a $k$-form. In coordinates $(x^i)$ on $M$ and
+$(y^j)$ on $N$, with $y=\hat F(x)$, $F^*\de y^j=\sum_i\partial_i\hat F^j\,\de
+x^i$: substitute and expand.
 \end{essthm}
 
 \begin{essex}[3]{Polar coordinates}{forms:ex:polar}
 For $P(r,\theta)=(r\cos\theta,r\sin\theta)$ from $\R^2$ to $\R^2$, the
-pull-backs are $P^*\de x=\cos\theta\,\de r-
-r\sin\theta\,\de\theta$, $P^*\de y=\sin\theta\,\de r+r\cos\theta\,\de
-\theta$, and $P^*(\de x\wedge\de y)=r\,\de r\wedge\de\theta$: the factor
-is the Jacobian determinant.
+pull-backs are $P^*\de x=\cos\theta\,\de r- r\sin\theta\,\de\theta$, $P^*\de
+y=\sin\theta\,\de r+r\cos\theta\,\de \theta$, and $P^*(\de x\wedge\de
+y)=r\,\de r\wedge\de\theta$: the factor is the Jacobian determinant.
 \end{essex}
 
 \esssection{The exterior derivative}
 
 \begin{essthm}[3]{Exterior derivative}{forms:thm:d}
-There is a unique family of linear maps $\de:\Forms kM\to\Forms{k+1}M$,
-from $k$-forms to $(k+1)$-forms,
-for all smooth manifolds $M$ and $k\ge0$, such that $\de f$ is the
-differential
-on functions; $\de(\omega\wedge\eta)=\de\omega\wedge\eta+(-1)^k\omega
-\wedge\de\eta$ for $\omega$ of degree $k$; $\de\circ\de=0$; and $\de$ is
-local: $(\de\omega)|_W=\de(\omega|_W)$ for $W\subset M$ open. In a
-chart $(x^i)$, with $\de x^I=\de x^{i_1}\wedge\dots\wedge\de x^{i_k}$,
-$\de(\sum_I\omega_I\,\de x^I)=\sum_I\de\omega_I\wedge
-\de x^I$. It commutes with pull-backs: $F^*\de\omega=\de F^*\omega$ for
-every smooth map $F$ between manifolds.
+There is a unique family of linear maps $\de:\Forms kM\to\Forms{k+1}M$, from
+$k$-forms to $(k+1)$-forms, for all smooth manifolds $M$ and $k\ge0$, such
+that $\de f$ is the differential on functions;
+$\de(\omega\wedge\eta)=\de\omega\wedge\eta+(-1)^k\omega \wedge\de\eta$ for
+$\omega$ of degree $k$; $\de\circ\de=0$; and $\de$ is local:
+$(\de\omega)|_W=\de(\omega|_W)$ for $W\subset M$ open. In a chart $(x^i)$,
+with $\de x^I=\de x^{i_1}\wedge\dots\wedge\de x^{i_k}$,
+$\de(\sum_I\omega_I\,\de x^I)=\sum_I\de\omega_I\wedge \de x^I$. It commutes
+with pull-backs: $F^*\de\omega=\de F^*\omega$ for every smooth map $F$ between
+manifolds.
 \end{essthm}
 
 \begin{essex}[3]{Vector calculus}{forms:ex:vector-calculus}
-In $\R^3$, identify a smooth vector field $(P,Q,R)$ with the $1$-form
-$P\,\de x+Q\,\de y+R\,
-\de z$ and with the $2$-form $P\,\de y\wedge\de z+Q\,\de z\wedge\de x+
-R\,\de x\wedge\de y$, and a smooth function $f$ with
-$f\,\de x\wedge\de y\wedge\de z$. Then the exterior derivative
-$\de$ is the gradient on functions, the curl on $1$-forms and the
-divergence on $2$-forms; $\de\de=0$ contains $\operatorname{curl}\grad=0$
-and $\divg\operatorname{curl}=0$.
+In $\R^3$, identify a smooth vector field $(P,Q,R)$ with the $1$-form $P\,\de
+x+Q\,\de y+R\, \de z$ and with the $2$-form $P\,\de y\wedge\de z+Q\,\de
+z\wedge\de x+ R\,\de x\wedge\de y$, and a smooth function $f$ with $f\,\de
+x\wedge\de y\wedge\de z$. Then the exterior derivative $\de$ is the gradient
+on functions, the curl on $1$-forms and the divergence on $2$-forms;
+$\de\de=0$ contains $\operatorname{curl}\grad=0$ and
+$\divg\operatorname{curl}=0$.
 \end{essex}
 
 \begin{essthm}[3]{Tensoriality}{forms:lem:tensorial}
-Let $M$ be a smooth manifold and
-let $A$ take $k$ vector fields and $l$ $1$-forms on $M$ and return a
-smooth function, or a vector field, $\Cinf M$-linear in each argument.
-Then its value at $p\in M$ depends only on the values of the arguments
-at $p$.
+Let $M$ be a smooth manifold and let $A$ take $k$ vector fields and $l$
+$1$-forms on $M$ and return a smooth function, or a vector field, $\Cinf
+M$-linear in each argument. Then its value at $p\in M$ depends only on the
+values of the arguments at $p$.
 \end{essthm}
 
 \begin{essthm}[3]{Invariant formula for $\de$ of a $1$-form}{forms:prop:invariant}
-For a $1$-form $\alpha$ and vector fields $X,Y$ on a smooth manifold
-$M$, $\de\alpha(X,Y)=X(\alpha(Y))-
-Y(\alpha(X))-\alpha([X,Y])$.
+For a $1$-form $\alpha$ and vector fields $X,Y$ on a smooth manifold $M$,
+$\de\alpha(X,Y)=X(\alpha(Y))- Y(\alpha(X))-\alpha([X,Y])$.
 \end{essthm}
 
 \begin{essproof}[3]{Both sides are tensorial, so check on coordinate fields}{forms:prop:invariant}
-For a $1$-form $\alpha$ and vector fields $X,Y$ on a smooth manifold
-$M$, the claim is $\de\alpha(X,Y)=X(\alpha(Y))-Y(\alpha(X))-\alpha([X,
-Y])$.
-\emph{Step 1.} Replacing $X$ by $fX$, $f\in\Cinf M$, and using
-$[fX,Y]=f[X,Y]-(Yf)X$, the
-right side is $\Cinf M$-linear in $X$, and in $Y$ by antisymmetry.
-\emph{Step 2.} By tensoriality it suffices to take $X=\partial_i$, $Y=
-\partial_j$, which commute, and $\alpha=\sum_k\alpha_k\de x^k$: both
-sides equal $\partial_i\alpha_j-\partial_j\alpha_i$.
+For a $1$-form $\alpha$ and vector fields $X,Y$ on a smooth manifold $M$, the
+claim is $\de\alpha(X,Y)=X(\alpha(Y))-Y(\alpha(X))-\alpha([X, Y])$. \emph{Step
+1.} Replacing $X$ by $fX$, $f\in\Cinf M$, and using $[fX,Y]=f[X,Y]-(Yf)X$, the
+right side is $\Cinf M$-linear in $X$, and in $Y$ by antisymmetry. \emph{Step
+2.} By tensoriality it suffices to take $X=\partial_i$, $Y= \partial_j$, which
+commute, and $\alpha=\sum_k\alpha_k\de x^k$: both sides equal
+$\partial_i\alpha_j-\partial_j\alpha_i$.
 \end{essproof}
 
 \begin{essdef}[3]{Closed and exact forms}{forms:def:closed}
-A differential form $\omega$ on a smooth manifold is closed if
-$\de\omega=0$, exact if $\omega=\de\eta$ for
-some form $\eta$, a potential. Exact forms are closed, and closed forms
-are locally exact (by Poincar\'e's lemma).
+A differential form $\omega$ on a smooth manifold is closed if $\de\omega=0$,
+exact if $\omega=\de\eta$ for some form $\eta$, a potential. Exact forms are
+closed, and closed forms are locally exact (by Poincar\'e's lemma).
 \end{essdef}
 
 \begin{essex}[3]{The angle form}{forms:ex:angle}
@@ -150,14 +133,12 @@ around a closed loop.
 \esssection{Interior product, Lie derivative, Poincar\'e's lemma}
 
 \begin{essthm}[3]{The interior product is an antiderivation}{forms:lem:interior}
-For a vector field $X$ and a $k$-form $\omega$ on a smooth manifold
-$M$, the interior product
-$(\iota_X\omega)(X_2,\dots,X_k)=\omega(X,X_2,\dots,X_k)$
+For a vector field $X$ and a $k$-form $\omega$ on a smooth manifold $M$, the
+interior product $(\iota_X\omega)(X_2,\dots,X_k)=\omega(X,X_2,\dots,X_k)$
 lowers the degree by one, with $\iota_Xf=0$ on functions; $\iota_v(
 \alpha^1\wedge\dots\wedge\alpha^k)=\sum_j(-1)^{j-1}\alpha^j(v)\,\alpha^1
-\wedge\dots\widehat{\alpha^j}\dots\wedge\alpha^k$ for a tangent vector
-$v$ and covectors $\alpha^j$ at a point (the hat marks an omitted
-factor), and
+\wedge\dots\widehat{\alpha^j}\dots\wedge\alpha^k$ for a tangent vector $v$ and
+covectors $\alpha^j$ at a point (the hat marks an omitted factor), and
 $\iota_X(\omega\wedge\eta)=\iota_X\omega\wedge\eta+(-1)^k\omega\wedge
 \iota_X\eta$ for $\omega$ of degree $k$.
 \end{essthm}
@@ -178,8 +159,8 @@ $M$, the Lie derivative is $\Lie_X\omega=\de(\iota_X
 \begin{essex}[2]{Divergence}{forms:ex:divergence}
 On $\R^n$ with $\mu=\de x^1\wedge\dots\wedge\de x^n$ and a vector field
 $X=\sum_iX^i\partial_i$, $\Lie_X\mu=\de(
-\iota_X\mu)=(\sum_i\partial_iX^i)\mu=(\divg X)\mu$: the divergence is the
-rate at which the flow changes volumes.
+\iota_X\mu)=(\sum_i\partial_iX^i)\mu=(\divg X)\mu$: the divergence is the rate
+at which the flow changes volumes.
 \end{essex}
 
 \begin{essthm}[3]{Poincar\'e's lemma}{forms:thm:poincare}
@@ -210,38 +191,35 @@ $\omega=\rho_1^*\omega-\rho_0^*\omega=\de\int_0^1\frac1t\rho_t^*(\iota_E
 
 \begin{essdef}[2]{Coframe and connection forms}{forms:def:coframe}
 Let $S\subset\R^3$ be a surface, $U\subset S$ open, $e_1,e_2$ smooth
-orthonormal tangent fields on $U$ and $e_3=e_1\cross e_2$. The coframe is
-the pair of $1$-forms $\vartheta^1,\vartheta^2$ with $\vartheta^i(e_j)=
-\delta^i_j$; the connection forms are $\omega_i^j=\de e_i\dotp e_j$, so
-that $\de e_i=\sum_j\omega_i^je_j$; $\omega_i^j=-\omega_j^i$. When $e_1,
-e_2$ come by Gram--Schmidt from $\sigma_u,\sigma_v$ for a
-parametrisation $\sigma$ with first fundamental form of coefficients
-$E,F,G$, $\sigma^*\vartheta^1=
-\sqrt E\,\de u+\frac F{\sqrt E}\de v$ and $\sigma^*\vartheta^2=\sqrt{(EG-
+orthonormal tangent fields on $U$ and $e_3=e_1\cross e_2$. The coframe is the
+pair of $1$-forms $\vartheta^1,\vartheta^2$ with $\vartheta^i(e_j)=
+\delta^i_j$; the connection forms are $\omega_i^j=\de e_i\dotp e_j$, so that
+$\de e_i=\sum_j\omega_i^je_j$; $\omega_i^j=-\omega_j^i$. When $e_1, e_2$ come
+by Gram--Schmidt from $\sigma_u,\sigma_v$ for a parametrisation $\sigma$ with
+first fundamental form of coefficients $E,F,G$, $\sigma^*\vartheta^1= \sqrt
+E\,\de u+\frac F{\sqrt E}\de v$ and $\sigma^*\vartheta^2=\sqrt{(EG-
 F^2)/E}\,\de v$ involve only $E,F,G$ (\bk{forms:eq:coframe}).
 \end{essdef}
 
 \begin{essthm}[2]{Structure equations of a surface}{forms:thm:structure}
 Let $S\subset\R^3$ be a surface, $U\subset S$ open, $(e_1,e_2)$ a smooth
 orthonormal tangent frame on $U$, $e_3=e_1\cross e_2$, $(\vartheta^1,
-\vartheta^2)$ the dual coframe and $\omega=\omega_1^2=\de e_1\dotp e_2$.
-Then $\de\vartheta^1=\omega\wedge
-\vartheta^2$ and $\de\vartheta^2=-\omega\wedge\vartheta^1$, and $\omega$
-is the only $1$-form with these properties; and $\de\omega=-K\,
-\vartheta^1\wedge\vartheta^2$, where $K$ is the Gaussian curvature. So
-$K$ is determined by the coframe: it is intrinsic.
+\vartheta^2)$ the dual coframe and $\omega=\omega_1^2=\de e_1\dotp e_2$. Then
+$\de\vartheta^1=\omega\wedge \vartheta^2$ and
+$\de\vartheta^2=-\omega\wedge\vartheta^1$, and $\omega$ is the only $1$-form
+with these properties; and $\de\omega=-K\, \vartheta^1\wedge\vartheta^2$,
+where $K$ is the Gaussian curvature. So $K$ is determined by the coframe: it
+is intrinsic.
 \end{essthm}
 
 \begin{essex}[2]{The sphere by moving frames}{forms:ex:sphere-frame}
 On the unit sphere in latitude--longitude $\sigma(\theta,\varphi)=(\cos
-\theta\cos\varphi,\cos\theta\sin\varphi,\sin\theta)$, with the
-orthonormal frame
-$e_1=\sigma_\theta$, $e_2=\sigma_\varphi/\cos\theta$, the coframe is
-$\vartheta^1=\de\theta$,
-$\vartheta^2=\cos\theta\,\de\varphi$; then the connection form is
-$\omega=-\sin\theta\,\de
-\varphi$ and $\de\omega=-\vartheta^1\wedge\vartheta^2$: the Gaussian
-curvature is $K=1$, without using the normal.
+\theta\cos\varphi,\cos\theta\sin\varphi,\sin\theta)$, with the orthonormal
+frame $e_1=\sigma_\theta$, $e_2=\sigma_\varphi/\cos\theta$, the coframe is
+$\vartheta^1=\de\theta$, $\vartheta^2=\cos\theta\,\de\varphi$; then the
+connection form is $\omega=-\sin\theta\,\de \varphi$ and
+$\de\omega=-\vartheta^1\wedge\vartheta^2$: the Gaussian curvature is $K=1$,
+without using the normal.
 \end{essex}
 
 \begin{essmethod}[3]{compute with forms}
@@ -271,11 +249,10 @@ $X$ a vector field.
   \item Sign rules: $\de x\wedge\de y=-\de y\wedge\de x$; $\de(\omega
         \wedge\eta)$ carries $(-1)^k$ for $\omega$ of degree $k$; so
         does $\iota_X(\omega\wedge\eta)$.
-  \item The Lie derivative $\Lie_X$ on forms is not $\iota_X\de$ alone:
-        for a function
-        $\Lie_Xf=\iota_X\de f$, but for $\mu=\de x^1\wedge\dots\wedge\de
-        x^n$ on $\R^n$, $\iota_X\de\mu=0$
-        while $\Lie_X\mu=(\divg X)\mu$.
+  \item The Lie derivative $\Lie_X$ on forms is not $\iota_X\de$ alone: for a
+        function $\Lie_Xf=\iota_X\de f$, but for $\mu=\de
+        x^1\wedge\dots\wedge\de x^n$ on $\R^n$, $\iota_X\de\mu=0$ while
+        $\Lie_X\mu=(\divg X)\mu$.
 \end{tight}
 \end{esspitfall}
 
@@ -283,10 +260,9 @@ $X$ a vector field.
 \begin{tight}
   \item \exr{forms:exr:vector-calculus}: $\de$ is gradient, curl and
         divergence in $\R^3$ (\stars{3}).
-  \item \exr{forms:exr:sphere}: $\mu=x\,\de y\wedge\de z+y\,\de z\wedge
-        \de x+z\,\de x\wedge\de y$ on $\R^3$ pulled
-        back to the unit sphere by the latitude--longitude
-        parametrisation is
+  \item \exr{forms:exr:sphere}: $\mu=x\,\de y\wedge\de z+y\,\de z\wedge \de
+        x+z\,\de x\wedge\de y$ on $\R^3$ pulled back to the unit sphere by the
+        latitude--longitude parametrisation is
         $\cos\theta\,\de\varphi\wedge\de\theta=-\cos
         \theta\,\de\theta\wedge\de\varphi$, the area form for the outward
         normal; $\de\mu=3\,\de x\wedge\de y\wedge\de z$; $\mu/\norm x^3$ is
@@ -298,19 +274,16 @@ $X$ a vector field.
         fields $X,Y,Z$ on a manifold, $\de\omega(X,Y,Z)=X
         \omega(Y,Z)-Y\omega(X,Z)+Z\omega(X,Y)-\omega([X,Y],Z)+\omega([X,Z],
         Y)-\omega([Y,Z],X)$ (\stars{2}).
-  \item \exr{forms:exr:torus}: for the torus $((R+r\cos v)\cos u,(R+r
-        \cos v)\sin u,r\sin v)$, $R>r>0$, with $e_1,e_2$ the normalised
-        $\sigma_u,\sigma_v$, the coframe is $\vartheta^1=(R+r\cos v)\,
-        \de u$, $\vartheta^2=r\,\de v$, the connection form $\omega=\sin
-        v\,\de u$, and $K=\cos
-        v/(r(R+r\cos v))$ (\stars{2}).
-  \item \exr{forms:exr:lie-flow}: for a vector field $X$ with flow
-        $\theta$ and a form $\omega$ on a manifold,
-        $\frac{\de}{\de t}\theta_t^*\omega=
-        \theta_t^*\Lie_X\omega$, so the flow preserves $\omega$ if and
-        only if $\Lie_X\omega=0$; on $\R^n$ it preserves volume if and
-        only if $\divg X=0$
-        (\stars{2}).
+  \item \exr{forms:exr:torus}: for the torus $((R+r\cos v)\cos u,(R+r \cos
+        v)\sin u,r\sin v)$, $R>r>0$, with $e_1,e_2$ the normalised
+        $\sigma_u,\sigma_v$, the coframe is $\vartheta^1=(R+r\cos v)\, \de u$,
+        $\vartheta^2=r\,\de v$, the connection form $\omega=\sin v\,\de u$,
+        and $K=\cos v/(r(R+r\cos v))$ (\stars{2}).
+  \item \exr{forms:exr:lie-flow}: for a vector field $X$ with flow $\theta$
+        and a form $\omega$ on a manifold, $\frac{\de}{\de t}\theta_t^*\omega=
+        \theta_t^*\Lie_X\omega$, so the flow preserves $\omega$ if and only if
+        $\Lie_X\omega=0$; on $\R^n$ it preserves volume if and only if $\divg
+        X=0$ (\stars{2}).
   \item \exr{forms:exr:sphere-exact}: closed $1$-forms on $S^2$ are exact
         (\stars{2}).
 \end{tight}

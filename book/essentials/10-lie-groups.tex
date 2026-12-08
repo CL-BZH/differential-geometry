@@ -10,10 +10,6 @@ Rodrigues' formula and its analogue for twists give the exponential in
 closed form, and the adjoint representation moves Lie algebra elements
 between frames.}
 
-Throughout, $\sk\omega$ is the antisymmetric $3\times3$ matrix with $\sk
-\omega v=\omega\cross v$, and $e^\xi=\sum_k\xi^k/k!$ for a square matrix
-$\xi$.
-
 \esssection{Lie groups and Lie algebras}
 
 \begin{essdef}[3]{Lie group}{lie-groups:def:lie-group}
@@ -62,50 +58,46 @@ The Lie algebras of $\GL(n)$, $\SO(n)$, $\SL(n)$ and $\SE(n)$ are
 $\lie{gl}(n)=\R^{n\times n}$; $\lie{so}(n)=\{\xi\tp=-\xi\}$; $\lie{sl}(
 n)=\{\tr\xi=0\}$; $\lie{se}(n)=\{\begin{psmallmatrix}\Omega&v\\0&0
 \end{psmallmatrix}:\Omega\in\lie{so}(n),v\in\R^n\}$. For $\lie{so}(3)$,
-$\xi=\sk\omega$, the antisymmetric matrix with $\sk\omega v=\omega
-\cross v$, for $\omega\in\R^3$, and $[\sk\omega,\sk\eta]=\sk{\omega
-\cross\eta}$
+$\xi=\sk\omega$, the antisymmetric matrix with $\sk\omega v=\omega \cross v$,
+for $\omega\in\R^3$, and $[\sk\omega,\sk\eta]=\sk{\omega \cross\eta}$
 (\exr{lie-groups:exr:cross}).
 \end{essex}
 
 \esssection{The exponential map}
 
 \begin{essthm}[3]{One-parameter subgroups and the exponential}{lie-groups:thm:exp}
-Let $G$ be a Lie group with identity $e$ and Lie algebra $\lie g=T_eG$,
-and $\xi^L$ the left-invariant field with value $\xi\in\lie g$ at $e$.
-A one-parameter subgroup is a smooth homomorphism
-$\gamma:(\R,+)\to G$ (\bk{lie-groups:def:one-parameter}). Left-invariant
-fields are complete. For $\xi\in\lie g$ the integral curve $\gamma_\xi$
-of $\xi^L$ through $e$ is a one-parameter subgroup with $\gamma_\xi'(0)=
-\xi$, and every one-parameter subgroup is of this form. The exponential
-map $\exp(\xi)=\gamma_\xi(1)$ is smooth, $\exp(t\xi)=\gamma_\xi(t)$, and
-$\de\exp_0=\id$, so $\exp$ is a diffeomorphism from a neighbourhood of $0$
-onto a neighbourhood of $e$. The flow of $\xi^L$ is $g\mapsto g\exp(t
-\xi)$.
+Let $G$ be a Lie group with identity $e$ and Lie algebra $\lie g=T_eG$, and
+$\xi^L$ the left-invariant field with value $\xi\in\lie g$ at $e$. A
+one-parameter subgroup is a smooth homomorphism $\gamma:(\R,+)\to G$
+(\bk{lie-groups:def:one-parameter}). Left-invariant fields are complete. For
+$\xi\in\lie g$ the integral curve $\gamma_\xi$ of $\xi^L$ through $e$ is a
+one-parameter subgroup with $\gamma_\xi'(0)= \xi$, and every one-parameter
+subgroup is of this form. The exponential map $\exp(\xi)=\gamma_\xi(1)$ is
+smooth, $\exp(t\xi)=\gamma_\xi(t)$, and $\de\exp_0=\id$, so $\exp$ is a
+diffeomorphism from a neighbourhood of $0$ onto a neighbourhood of $e$. The
+flow of $\xi^L$ is $g\mapsto g\exp(t \xi)$.
 \end{essthm}
 
 \begin{essproof}[2]{Left translates of integral curves are integral curves}{lie-groups:thm:exp}
-Let $G$ be a Lie group, $\xi\in\lie g=T_eG$, $\xi^L$ its left-invariant
-field and $\gamma_\xi$ the maximal integral curve of $\xi^L$ through
-$e$; $\exp(\xi)=\gamma_\xi(1)$.
-\emph{Step 1.} If $\gamma$ is an integral curve of $\xi^L$, so is $L_g
-\circ\gamma$, by left-invariance. \emph{Step 2.} If $\gamma_\xi$ stopped
-at $b<\infty$, the curve $u\mapsto\gamma_\xi(s)\gamma_\xi(u-s)$ would
-extend it beyond $b$; so it is complete. \emph{Step 3.} By uniqueness,
+Let $G$ be a Lie group, $\xi\in\lie g=T_eG$, $\xi^L$ its left-invariant field
+and $\gamma_\xi$ the maximal integral curve of $\xi^L$ through $e$;
+$\exp(\xi)=\gamma_\xi(1)$. \emph{Step 1.} If $\gamma$ is an integral curve of
+$\xi^L$, so is $L_g \circ\gamma$, by left-invariance. \emph{Step 2.} If
+$\gamma_\xi$ stopped at $b<\infty$, the curve
+$u\mapsto\gamma_\xi(s)\gamma_\xi(u-s)$ would extend it beyond $b$; so it is
+complete. \emph{Step 3.} By uniqueness,
 $\gamma_\xi(s+t)=\gamma_\xi(s)\gamma_\xi(t)$; conversely a one-parameter
-subgroup with velocity $\xi$ is an integral curve of $\xi^L$.
-\emph{Step 4.} $s\mapsto\gamma_\xi(ts)$ is $\gamma_{t\xi}$, so $\exp(t
-\xi)=\gamma_\xi(t)$. \emph{Step 5.} $\exp$ is smooth as part of the flow
-of $(\xi^L_g,0)$ on $G\times\lie g$, and $\de\exp_0(\xi)=\gamma_\xi'(0)=
-\xi$.
+subgroup with velocity $\xi$ is an integral curve of $\xi^L$. \emph{Step 4.}
+$s\mapsto\gamma_\xi(ts)$ is $\gamma_{t\xi}$, so $\exp(t \xi)=\gamma_\xi(t)$.
+\emph{Step 5.} $\exp$ is smooth as part of the flow of $(\xi^L_g,0)$ on
+$G\times\lie g$, and $\de\exp_0(\xi)=\gamma_\xi'(0)= \xi$.
 \end{essproof}
 
 \begin{essthm}[3]{The exponential of a matrix group}{lie-groups:prop:matrix-exp}
 For $G=\GL(n)$ and its Lie subgroups, the exponential map is the matrix
 exponential: $\exp(\xi)=e^\xi=\sum_k\xi^k/k!$ for $\xi\in\lie g\subset
-\R^{n\times n}$. Moreover $e^{\xi+
-\eta}=e^\xi e^\eta$ when $\xi\eta=\eta\xi$, and $\det e^\xi=e^{\tr\xi}$,
-for $\xi,\eta\in\R^{n\times n}$.
+\R^{n\times n}$. Moreover $e^{\xi+ \eta}=e^\xi e^\eta$ when $\xi\eta=\eta\xi$,
+and $\det e^\xi=e^{\tr\xi}$, for $\xi,\eta\in\R^{n\times n}$.
 \end{essthm}
 
 \begin{essthm}[3]{Closed subgroups of $\GL(n)$}{lie-groups:thm:closed}
@@ -121,37 +113,36 @@ group $\mathrm U(n)$ has Lie algebra $\{\xi^*=-\xi\}$
 \esssection{Rotations and rigid motions}
 
 \begin{essthm}[2]{Rodrigues' formula}{lie-groups:thm:rodrigues}
-For $\omega\in\R^3$, let $\sk\omega$ be the antisymmetric $3\times3$
-matrix with $\sk\omega v=\omega\cross v$. If $\theta=\norm\omega>0$,
-let $k=\omega/\theta$
-and $K=\sk k$. Then the matrix exponential is
-$e^{\sk\omega}=I+\sin\theta\,K+(1-\cos\theta)K^2$,
-the rotation about the axis $k$ by the angle $\theta$.
+For $\omega\in\R^3$, let $\sk\omega$ be the antisymmetric $3\times3$ matrix
+with $\sk\omega v=\omega\cross v$. If $\theta=\norm\omega>0$, let
+$k=\omega/\theta$ and $K=\sk k$. Then the matrix exponential is
+$e^{\sk\omega}=I+\sin\theta\,K+(1-\cos\theta)K^2$, the rotation about the axis
+$k$ by the angle $\theta$.
 \end{essthm}
 
 \begin{essproof}[2]{Sum the series with $K^3=-K$}{lie-groups:thm:rodrigues}
-Let $k\in\R^3$ be a unit vector, $K=\sk k$ the matrix of $v\mapsto
-k\cross v$, and $\theta>0$; the claim is $e^{\theta K}=I+\sin\theta\,K+
-(1-\cos\theta)K^2$.
-\emph{Step 1.} $K^2=kk\tp-I$ and $K^3=-K$, so $K^{2m+1}=(-1)^mK$ and
-$K^{2m}=(-1)^{m-1}K^2$ for $m\ge1$. \emph{Step 2.} Grouping odd and even
-powers in $e^{\theta K}$ gives the series of $\sin\theta$ and $1-\cos
-\theta$. \emph{Step 3.} With $v=v_\parallel+v_\perp$ along and across
-$k$, $e^{\theta K}v=v_\parallel+\cos\theta\,v_\perp+\sin\theta\,k\cross
-v_\perp$: a rotation by $\theta$ about $k$.
+Let $k\in\R^3$ be a unit vector, $K=\sk k$ the matrix of $v\mapsto k\cross v$,
+and $\theta>0$; the claim is $e^{\theta K}=I+\sin\theta\,K+
+(1-\cos\theta)K^2$. \emph{Step 1.} $K^2=kk\tp-I$ and $K^3=-K$, so
+$K^{2m+1}=(-1)^mK$ and $K^{2m}=(-1)^{m-1}K^2$ for $m\ge1$. \emph{Step 2.}
+Grouping odd and even powers in $e^{\theta K}$ gives the series of
+$\sin\theta$ and $1-\cos \theta$. \emph{Step 3.} With $v=v_\parallel+v_\perp$
+along and across $k$, $e^{\theta
+K}v=v_\parallel+\cos\theta\,v_\perp+\sin\theta\,k\cross v_\perp$: a rotation
+by $\theta$ about $k$.
 \end{essproof}
 
 \begin{essthm}[3]{Exponential and logarithm of $\SO(3)$}{lie-groups:prop:log}
-For $\omega\in\R^3$, let $\sk\omega\in\lie{so}(3)$ be the antisymmetric
-matrix with $\sk\omega v=\omega\cross v$. The exponential
-$\exp:\lie{so}(3)\to\SO(3)$, $\sk\omega\mapsto e^{\sk\omega}$, is onto.
-For $R\in\SO(3)$ with $R\ne I$ and
-$\tr R\ne-1$, let $\theta=\arccos\frac{\tr R-1}2\in\left]0,\pi\right[$;
-then $R=e^{\sk\omega}$ with $\sk\omega=\frac\theta{2\sin\theta}(R-R\tp)$,
-the only $\omega$ with $\norm\omega<\pi$. If $\tr R=-1$, $R=e^{\pm\pi\sk
-k}$ for the unit vectors $\pm k$ spanning $\Ker(R-I)$. The logarithm
-$\Log R=\omega$ (with $\Log I=0$) is smooth on $\{R\in\SO(3):\tr R\ne
--1\}$, with values in the open ball of radius $\pi$.
+For $\omega\in\R^3$, let $\sk\omega\in\lie{so}(3)$ be the antisymmetric matrix
+with $\sk\omega v=\omega\cross v$. The exponential
+$\exp:\lie{so}(3)\to\SO(3)$, $\sk\omega\mapsto e^{\sk\omega}$, is onto. For
+$R\in\SO(3)$ with $R\ne I$ and $\tr R\ne-1$, let $\theta=\arccos\frac{\tr
+R-1}2\in\left]0,\pi\right[$; then $R=e^{\sk\omega}$ with
+$\sk\omega=\frac\theta{2\sin\theta}(R-R\tp)$, the only $\omega$ with
+$\norm\omega<\pi$. If $\tr R=-1$, $R=e^{\pm\pi\sk k}$ for the unit vectors
+$\pm k$ spanning $\Ker(R-I)$. The logarithm $\Log R=\omega$ (with $\Log I=0$)
+is smooth on $\{R\in\SO(3):\tr R\ne -1\}$, with values in the open ball of
+radius $\pi$.
 \end{essthm}
 
 \begin{essthm}[3]{Exponential of a twist}{lie-groups:prop:se3-exp}
@@ -184,10 +175,10 @@ robot with constant wheel speeds.
 
 \begin{essdef}[3]{Adjoint representation}{lie-groups:def:adjoint}
 Let $G$ be a Lie group with identity $e$, Lie algebra $\lie g=T_eG$ and
-exponential map $\exp$, and $C_g(h)=ghg^{-1}$ for $g,h\in G$. The
-adjoint representation is $\Ad_g=\de(C_g)_e:
-\lie g\to\lie g$, and $\ad_\xi=\frac{\de}{\de t}\big|_0\Ad_{\exp(t\xi)}$
-for $\xi\in\lie g$, a linear map of $\lie g$.
+exponential map $\exp$, and $C_g(h)=ghg^{-1}$ for $g,h\in G$. The adjoint
+representation is $\Ad_g=\de(C_g)_e: \lie g\to\lie g$, and
+$\ad_\xi=\frac{\de}{\de t}\big|_0\Ad_{\exp(t\xi)}$ for $\xi\in\lie g$, a
+linear map of $\lie g$.
 \end{essdef}
 
 \begin{essthm}[3]{Properties of the adjoint}{lie-groups:prop:adjoint}
@@ -210,15 +201,12 @@ the inverse of the matrix exponential near $I$, $\log(e^\xi e^\eta)=\xi+
 \end{essthm}
 
 \begin{essex}[3]{Quaternions and rotations}{lie-groups:ex:quaternions}
-Write a quaternion as $q=a+u$, $a\in\R$, $u\in\R^3$, with $\bar q=a-u$
-and $(a+u)(b+v)=ab-u\dotp v+av+bu+u\cross v$. Unit quaternions form the
-Lie group $S^3$, with $q^{-1}=\bar q$. The map $\rho_q(v)=qvq^{-1}$ on
-$v\in\R^3$ is the
+Write a quaternion as $q=a+u$, $a\in\R$, $u\in\R^3$, with $\bar q=a-u$ and
+$(a+u)(b+v)=ab-u\dotp v+av+bu+u\cross v$. Unit quaternions form the Lie group
+$S^3$, with $q^{-1}=\bar q$. The map $\rho_q(v)=qvq^{-1}$ on $v\in\R^3$ is the
 rotation by $\theta$ about the unit vector $k$ for $q=\cos\frac\theta2+
-\sin\frac\theta2\,k$, and $\rho:S^3\to\SO(3)$ is a surjective
-homomorphism with kernel
-$\{\pm1\}$,
-so $\SO(3)$ is in bijection with $S^3/\{\pm1\}=\RP^3$.
+\sin\frac\theta2\,k$, and $\rho:S^3\to\SO(3)$ is a surjective homomorphism
+with kernel $\{\pm1\}$, so $\SO(3)$ is in bijection with $S^3/\{\pm1\}=\RP^3$.
 \end{essex}
 
 \begin{essmethod}[3]{work with $\SO(3)$ and $\SE(3)$}
@@ -273,7 +261,6 @@ Here $\sk\omega$ is the antisymmetric matrix with $\sk\omega v=\omega
         rotation by $\theta$ about $k$ (\stars{2}).
   \item \exr{lie-groups:exr:small}: for small $\omega,\eta\in\R^3$,
         $e^{\sk\omega}e^{\sk\eta}=e^{\sk{
-        \omega+\eta+\frac12\omega\cross\eta}}$ up to third order
-        (\stars{2}).
+        \omega+\eta+\frac12\omega\cross\eta}}$ up to third order (\stars{2}).
 \end{tight}
 \end{essexercises}
