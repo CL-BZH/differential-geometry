@@ -70,12 +70,12 @@ the book are written `Theorem~\ref*{book-prefix:thm:name}`, not with
 ## Cross-references to the other books of the series
 
 Results of *Advanced Calculus for Machine Learning* (`\acml{...}`),
-*Topology* (`\topo{...}`), *Linear Algebra* (`\linalg{...}`), *Real
-Analysis* (`\realan{...}`) and *Measure Theory* (`\measure{...}`) are
-cited by number and not proved again. The book is independent of
-*Advanced Calculus for ML* for its geometry: cite it only for analysis
-in R^n, through Appendix A (`\cref{analysis:...}`), and in the sources
-boxes as further reading.
+*Topology* (`\topo{...}`), *Linear and Multilinear Algebra*
+(`\linalg{...}`), *Real Analysis* (`\realan{...}`) and *Measure Theory*
+(`\measure{...}`) are cited by number and not proved again. The book is
+independent of *Advanced Calculus for Machine Learning* for its
+geometry: cite it only for analysis in R^n, through Appendix A
+(`\cref{analysis:...}`), and in the sources boxes as further reading.
 
 ## Structure of a chapter of the Essentials
 
