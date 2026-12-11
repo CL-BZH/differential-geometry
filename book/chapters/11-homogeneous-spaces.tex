@@ -474,7 +474,10 @@ and only if they have the same principal angles.
 \begin{proof}
 \emph{Independence.} Other bases are $Y_UQ_1$, $Y_VQ_2$ with
 $Q_i\in\Orth(k)$, and $(Y_UQ_1)\tp Y_VQ_2=Q_1\tp(Y_U\tp Y_V)Q_2$ has the
-same singular values (\linalg{Theorem~11.2}). They are at most $1$
+same singular values: if $Y_U\tp Y_V=P\Sigma Q\tp$ is an SVD
+(\linalg{Theorem~11.2}), then $Q_1\tp(Y_U\tp Y_V)Q_2=(Q_1\tp P)\Sigma
+(Q_2\tp Q)\tp$ with $Q_1\tp P$, $Q_2\tp Q$ orthogonal, and
+\linalg{Proposition~11.3} reads off the singular values. They are at most $1$
 because $\norm{Y_U\tp Y_Vx}\le\norm{Y_Vx}=\norm x$ ($Y_U\tp$ is a
 projection followed by an isometry).
 

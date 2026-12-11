@@ -3,7 +3,10 @@
 
 % ---------------------------------------------------------------------
 \solution{curves:exr:segment}
-If $\gamma(b)=\gamma(a)$ there is nothing to prove. Otherwise let
+If $\gamma(b)=\gamma(a)$ the inequality is clear; for a regular curve
+and $a<b$ there is then no equality, since $L_a^b(\gamma)>0$
+($\norm{\gamma'}$ is continuous and positive), and $\gamma([a,b])$ is
+not a segment from $\gamma(a)$ to itself. Otherwise let
 $u=(\gamma(b)-\gamma(a))/\norm{\gamma(b)-\gamma(a)}$. By the fundamental
 theorem of calculus and the Cauchy--Schwarz inequality,
 \[
@@ -62,8 +65,8 @@ $4$ at the flat sides.)
 \solution{curves:exr:graph}
 \begin{enumerate}
   \item With $x(t)=t$ and $y(t)=f(t)$: $x'=1$, $x''=0$, $y'=f'$,
-        $y''=f''$, so the formula after Definition~\ref*{book-curves:def:signed}
-        gives
+        $y''=f''$, so the formula of
+        Proposition~\ref*{book-curves:prop:signed-formula} gives
         $\kappa_s=(1\cdot f''-0\cdot f')/(1+f'^2)^{3/2}$.
   \item Write $g=\nabla F\circ\gamma$. Differentiating $F(\gamma(s))=c$
         gives $g\dotp\T=0$: the gradient is orthogonal to the curve,

@@ -349,9 +349,10 @@ is $\T=\gamma'$ and its \emph{curvature} at $s$ is
   \kappa(s)=\norm{\T'(s)}=\norm{\gamma''(s)} .
 \]
 The curvature of a regular curve $\gamma:I\to\R^n$ at $t$ is the
-curvature of a unit-speed reparametrisation $\tilde\gamma$ of
-$\gamma$ at the parameter $s$ with $\tilde\gamma(s)=\gamma(t)$
-corresponding to $t$.
+curvature of a unit-speed reparametrisation
+$\tilde\gamma=\gamma\circ\varphi$ of $\gamma$ at the parameter
+$s=\varphi^{-1}(t)$ corresponding to $t$; it does not depend on the
+reparametrisation (\cref{curves:lem:curvature-defined}).
 \end{definition}
 
 The second sentence needs a check, since there are several unit-speed
@@ -531,24 +532,41 @@ $\kappa_s=\T'\dotp\Nc_s$ and $\abs{\kappa_s}=\kappa$. The sign is
 positive when the curve turns to the left (anticlockwise), negative
 when it turns to the right.
 
-For a regular plane curve $\gamma$ in an arbitrary parameter $t$, we
-define $\kappa_s(t)$ as the signed curvature, at $\sigma(t)$, of the
+\begin{definition}[Signed curvature of a regular plane curve]
+\label{curves:def:signed-regular}
+For a regular plane curve $\gamma=(x,y)$ in an arbitrary parameter $t$,
+$\kappa_s(t)$ is the signed curvature, at $\sigma(t)$, of the
 orientation-preserving unit-speed reparametrisation
-$\tilde\gamma=\gamma\circ\sigma^{-1}$ of \cref{curves:prop:arc-length}.
-This does not depend on the base point $t_0$ of $\sigma$: the other
-orientation-preserving unit-speed reparametrisations are $s\mapsto
-\tilde\gamma(s+c)$, which have the same $\T$ and $\T'$ at corresponding
-parameters. (Reversing the orientation changes the sign: $\T$ becomes
-$-\T$ and $\T'$ is unchanged.) In Step~2 of the proof of
-\cref{curves:prop:curvature-formula}, $\gamma'\cross\gamma''=v^3\,
-\T\cross\T'=v^3\kappa_s\,\T\cross J\T$, and $\T\cross J\T=(0,0,1)$
-because $(a,b,0)\cross(-b,a,0)=(0,0,a^2+b^2)$. Comparing third
-components,
+$\tilde\gamma=\gamma\circ\sigma^{-1}$ of \cref{curves:prop:arc-length},
+where $\sigma(t)=\int_{t_0}^t\norm{\gamma'}$; it does not depend on
+$t_0$ (\cref{curves:prop:signed-formula}).
+\end{definition}
+
+\begin{proposition}[Signed curvature in an arbitrary parameter]
+\label{curves:prop:signed-formula}
+In \cref{curves:def:signed-regular}, $\kappa_s(t)$ does not depend on the
+base point $t_0$, and
 \[
   \kappa_s=\frac{x'y''-x''y'}{(x'^2+y'^2)^{3/2}} ,
 \]
 the formula of \cref{curves:prop:curvature-formula} without the absolute
-value.
+value. Reversing the orientation of $\gamma$ changes the sign of
+$\kappa_s$.
+\end{proposition}
+
+\begin{proof}
+Another base point changes $\sigma$ by a constant $c$, and the
+reparametrisation into $s\mapsto\tilde\gamma(s+c)$, which has the same
+$\T$ and $\T'$ at corresponding parameters. Reversing the orientation
+replaces $\tilde\gamma(s)$ by $\tilde\gamma(-s)$: $\T$ becomes $-\T$,
+$\T'$ is unchanged, and $\Nc_s=J\T$ becomes $-\Nc_s$, so $\kappa_s$
+changes sign. For the formula, Step~2 of the proof of
+\cref{curves:prop:curvature-formula} gives $\gamma'\cross\gamma''=v^3\,
+\T\cross\T'=v^3\kappa_s\,\T\cross J\T$, with $v=\norm{\gamma'}$, and
+$\T\cross J\T=(0,0,1)$ because $(a,b,0)\cross(-b,a,0)=(0,0,a^2+b^2)$
+and $a^2+b^2=1$. Comparing third components,
+$x'y''-x''y'=v^3\kappa_s$, with $v^3=(x'^2+y'^2)^{3/2}$.
+\end{proof}
 
 A unit vector in the plane is $(\cos\theta,\sin\theta)$ for some
 angle $\theta$. Along a curve the angle of $\T$ can be chosen to vary
@@ -716,20 +734,34 @@ $\theta$, its \emph{rotation index} is
 \end{definition}
 
 The rotation index counts how many full turns the tangent makes while
-the curve is traced once. For a closed regular curve $\gamma$ that does
-not have unit speed, it is defined as the rotation index of the
-unit-speed reparametrisation $\tilde\gamma=\gamma\circ\sigma^{-1}$ of
-\cref{curves:prop:arc-length}. This is a closed curve: since $\norm
+the curve is traced once. For a closed regular curve $\gamma$ of period
+$L$ that does not have unit speed, let
+$\tilde\gamma=\gamma\circ\sigma^{-1}$ be the unit-speed
+reparametrisation of \cref{curves:prop:arc-length}. Since $\norm
 {\gamma'}$ has period $L$, $\sigma(t+L)-\sigma(t)=\int_t^{t+L}
 \norm{\gamma'}=\ell$ does not depend on $t$, so $\sigma^{-1}(s+\ell)=
-\sigma^{-1}(s)+L$ and $\tilde\gamma(s+\ell)=\tilde\gamma(s)$; its period
-is $\ell$, the length of one period (a smaller period of $\tilde\gamma$
-would give a smaller period of $\gamma$). Since
+\sigma^{-1}(s)+L$ and $\tilde\gamma(s+\ell)=\tilde\gamma(s)$: $\ell$, the
+length of one period of $\gamma$, is a period of $\tilde\gamma$, though
+not always the smallest one. (For
+$\gamma(t)=(\cos\phi(t),\sin\phi(t))$ with $\phi(t)=2t+\frac12\sin t$,
+the period of $\gamma$ is $2\pi$ and $\ell=\phi(2\pi)-\phi(0)=4\pi$,
+while $\tilde\gamma$ is the unit circle at unit speed, of period
+$2\pi$.) We define the rotation index of $\gamma$ as
+\[
+  I_\gamma=\frac{\theta(\ell)-\theta(0)}{2\pi},
+\]
+with $\theta$ a turning angle of $\tilde\gamma$: one period of
+$\gamma$, not of $\tilde\gamma$. It is an integer, since
+$(\cos\theta,\sin\theta)=\tilde\T$ takes the same value at $0$ and
+$\ell$, and for a unit-speed curve it is
+\cref{curves:def:rotation-index}. When $\gamma$ is simple, $\ell$ is the
+period of $\tilde\gamma$, which is then injective on $[0,\ell[$. Since
 $\tilde\T(\sigma(t))=\gamma'(t)/\norm{\gamma'(t)}$, a turning angle of
 $\tilde\gamma$ composed with $\sigma$ is a continuous angle of
 $\gamma'/\norm{\gamma'}$: the rotation index is the increment over one
-period of a continuous angle of $\gamma'/\norm{\gamma'}$, which is how
-\cref{curves:fig:limacon} computes it.
+period of $\gamma$ of a continuous angle of $\gamma'/\norm{\gamma'}$,
+divided by $2\pi$, which is how \cref{curves:fig:limacon} computes
+it; in the example it is $2$, the unit circle traced twice.
 
 \begin{proposition}[Total curvature of a closed curve]
 \label{curves:prop:total-curvature}
@@ -851,13 +883,24 @@ $\Nc$, since $(\T,\Nc,\B)$ is an orthonormal basis.
 \begin{definition}[Torsion]
 \label{curves:def:torsion}
 The \emph{torsion} $\tau(s)$ of $\gamma$ is the number with
-$\B'(s)=-\tau(s)\Nc(s)$.
-\end{definition}
-
+$\B'(s)=-\tau(s)\Nc(s)$, which exists by \cref{curves:lem:binormal}.
 For a regular curve $\gamma$ with $\kappa>0$ in an arbitrary parameter
 $t$, the principal normal $\Nc(t)$ and the torsion $\tau(t)$ are those of
-a unit-speed reparametrisation at the corresponding parameter. They do
-not depend on which one. By \cref{curves:prop:arc-length} the others are
+a unit-speed reparametrisation at the corresponding parameter; they do
+not depend on which one (\cref{curves:lem:frenet-defined}).
+\end{definition}
+
+\begin{lemma}[The normal and the torsion are well defined]
+\label{curves:lem:frenet-defined}
+All unit-speed reparametrisations of a regular curve $\gamma$ with
+$\kappa>0$ give the same principal normal and the same torsion at each
+parameter $t$; reversing the orientation changes the signs of $\T$ and
+$\B$ only.
+\end{lemma}
+
+\begin{proof}
+Let $\tilde\gamma$ be one unit-speed reparametrisation. By
+\cref{curves:prop:arc-length} the others are
 $\hat\gamma(u)=\tilde\gamma(\pm u+c)$. With the sign $+$ the whole frame
 is the same at corresponding parameters. With the sign $-$, at
 $s=-u+c$: $\hat\T(u)=-\tilde\T(s)$, $\hat\T'(u)=\tilde\T'(s)$, so
@@ -865,6 +908,7 @@ $\hat\Nc=\tilde\Nc$ and $\hat\B=\hat\T\cross\hat\Nc=-\tilde\B$; then
 $\hat\B'(u)=\tilde\B'(s)=-\tilde\tau(s)\tilde\Nc(s)$, so $\hat\tau(u)
 =\tilde\tau(s)$. Reversing the orientation changes the signs of $\T$ and
 $\B$ only.
+\end{proof}
 
 The minus sign is a convention, chosen so that the right-handed helix
 of \cref{curves:ex:helix-frenet} has positive torsion. The curvature
@@ -941,6 +985,7 @@ v^3\kappa\tau=v^6\kappa^2\tau$.
 \emph{Step 3.} Divide by $\norm{\gamma'\cross\gamma''}^2=v^6\kappa^2$.
 \end{proof}
 
+\input{figures/curves-frenet}
 \begin{example}[Frenet frame of the helix]
 \label{curves:ex:helix-frenet}
 For the helix $\gamma(t)=(\cos t,\sin t,ct)$, with $w=\sqrt{1+c^2}$,
@@ -954,15 +999,20 @@ $(\gamma'\cross\gamma'')\dotp\gamma'''=c$. Hence
   \kappa=\frac{w}{w^3}=\frac1{1+c^2},\qquad
   \tau=\frac{c}{w^2}=\frac c{1+c^2}.
 \]
-Both are constant. The frame is $\T=\gamma'/w$,
-$\Nc=(-\cos t,-\sin t,0)$, pointing horizontally to the axis, and
-$\B=(c\sin t,-c\cos t,1)/w$. For $c=\tfrac14$,
-$\kappa=\tfrac{16}{17}\approx0.9412$ and
-$\tau=\tfrac4{17}\approx0.2353$ (\cref{curves:fig:frenet}). For $c=0$
+Both are constant. The frame: $\T=\gamma'/w$; since the speed $v=w$ is
+constant, the derivative of $\T$ in arc length is
+$\gamma''/w^2=\kappa\,(-\cos t,-\sin t,0)$, so
+$\Nc=(-\cos t,-\sin t,0)$, pointing horizontally to the axis; and
+$\B=\T\cross\Nc=(\gamma'/w)\cross(\gamma''/(w^2\kappa))
+=(\gamma'\cross\gamma'')/w=(c\sin t,-c\cos t,1)/w$, as $w^2\kappa=1$.
+For $c=\tfrac14$,
+$\kappa=\tfrac{16}{17}\approx\pgfmathprintnumber[precision=4]{\helixkappa}$
+and $\tau=\tfrac4{17}\approx
+\pgfmathprintnumber[precision=4]{\helixtau}$ (\cref{curves:fig:frenet}).
+For $c=0$
 the helix is a circle: $\kappa=1$, $\tau=0$.
 \end{example}
 
-\input{figures/curves-frenet}
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}

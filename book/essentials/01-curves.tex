@@ -113,15 +113,14 @@ defined by $\T'=\kappa_s\Nc_s$; so $\kappa=\abs{\kappa_s}$, and
 $\kappa_s>0$ when the curve turns left.
 \end{essdef}
 
-\begin{essthm}[3]{Signed curvature in any parameter}{}
+\begin{essthm}[3]{Signed curvature in any parameter}{curves:prop:signed-formula}
 For a regular plane curve $\gamma=(x,y)$ in any parameter, the signed
 curvature $\kappa_s$ is that of its orientation-preserving unit-speed
 reparametrisation, and
 \[
 \kappa_s=\frac{x'y''-x''y'}{(x'^2+y'^2)^{3/2}} .
 \]
-Reversing the orientation changes the sign of $\kappa_s$ (book, text
-after \bk{curves:def:signed}).
+Reversing the orientation changes the sign of $\kappa_s$.
 \end{essthm}
 
 \begin{essthm}[3]{Turning angle}{curves:prop:turning}
@@ -169,6 +168,9 @@ for all $t$ and some $L>0$; the smallest such $L$ is its period
 $[0,L[$. If $\gamma$ has unit speed and $\theta:\R\to\R$ is a turning
 angle of $\gamma$ (a continuous function with $\gamma'=(\cos\theta,\sin
 \theta)$), its rotation index is $I_\gamma=(\theta(L)-\theta(0))/2\pi$.
+For any closed regular curve of period $L$, $I_\gamma=(\psi(L)-\psi(0))/
+2\pi$ with $\psi$ a continuous angle of $\gamma'/\norm{\gamma'}$, one
+period of $\gamma$ (book, text after the definition).
 \end{essdef}
 
 \begin{essthm}[2]{Total curvature; Hopf's rotation theorem}{curves:prop:total-curvature}

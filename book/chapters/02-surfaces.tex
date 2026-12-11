@@ -83,8 +83,7 @@ Why ask for a homeomorphism, and not just an injective map? Because
 otherwise points that are far apart on the surface could come from
 nearby parameters, or the reverse, and the parameters would not
 describe the shape near $p$. \Cref{surfaces:exr:figure-eight} gives an
-injective regular map that is not a homeomorphism onto its image (and
-whose image is in fact not a surface).
+injective regular map that is not a homeomorphism onto its image.
 
 \begin{example}[Graphs and the sphere]
 \label{surfaces:ex:graphs}
@@ -138,6 +137,8 @@ whose image is in fact not a surface).
   \end{axis}
   \draw[->,thick] ($(dom.east)+(0.1,0)$) -- node[above] {$\sigma$}
     ++(1.2,0);
+  % the point theta = 0.5, phi = 0.7 (radians), in degrees for pgfmath
+  \def\ta{deg(0.5)}\def\pa{deg(0.7)}
   \begin{axis}[at={($(dom.east)+(1.4cm,0)$)},anchor=west,width=7cm,
       height=7cm,view={130}{25},axis lines=none,colormap/blackwhite,
       xmin=-1,xmax=1,ymin=-1,ymax=1,zmin=-1,zmax=1]
@@ -147,22 +148,23 @@ whose image is in fact not a surface).
     % the image of U: 0.1 < theta < 0.9, 0.2 < phi < 1.2 (radians)
     \addplot3[surf,shader=faceted,draw=blue!60!black,
       colormap={pale}{rgb255=(200,215,245) rgb255=(225,235,250)},
-      domain=5.73:51.57,y domain=11.46:68.75,samples=5,samples y=5]
+      domain={deg(0.1)}:{deg(0.9)},
+      y domain={deg(0.2)}:{deg(1.2)},samples=5,samples y=5]
       ({cos(x)*cos(y)},{cos(x)*sin(y)},{sin(x)});
     \addplot3[only marks,mark=*,mark size=1.3pt] coordinates
-      {({cos(28.65)*cos(40.11)},{cos(28.65)*sin(40.11)},{sin(28.65)})};
+      {({cos(\ta)*cos(\pa)},{cos(\ta)*sin(\pa)},{sin(\ta)})};
     % sigma_theta (red) and sigma_phi (green) at theta=0.5, phi=0.7
     \addplot3[->,very thick,red!70!black] coordinates
-      {({cos(28.65)*cos(40.11)},{cos(28.65)*sin(40.11)},{sin(28.65)})
-       ({cos(28.65)*cos(40.11)-0.6*sin(28.65)*cos(40.11)},
-        {cos(28.65)*sin(40.11)-0.6*sin(28.65)*sin(40.11)},
-        {sin(28.65)+0.6*cos(28.65)})}
+      {({cos(\ta)*cos(\pa)},{cos(\ta)*sin(\pa)},{sin(\ta)})
+       ({cos(\ta)*cos(\pa)-0.6*sin(\ta)*cos(\pa)},
+        {cos(\ta)*sin(\pa)-0.6*sin(\ta)*sin(\pa)},
+        {sin(\ta)+0.6*cos(\ta)})}
       node[above left,inner sep=1pt] {$\sigma_\theta$};
     \addplot3[->,very thick,green!50!black] coordinates
-      {({cos(28.65)*cos(40.11)},{cos(28.65)*sin(40.11)},{sin(28.65)})
-       ({cos(28.65)*cos(40.11)-0.6*cos(28.65)*sin(40.11)},
-        {cos(28.65)*sin(40.11)+0.6*cos(28.65)*cos(40.11)},
-        {sin(28.65)})}
+      {({cos(\ta)*cos(\pa)},{cos(\ta)*sin(\pa)},{sin(\ta)})
+       ({cos(\ta)*cos(\pa)-0.6*cos(\ta)*sin(\pa)},
+        {cos(\ta)*sin(\pa)+0.6*cos(\ta)*cos(\pa)},
+        {sin(\ta)})}
       node[right,inner sep=2pt] {$\sigma_\varphi$};
   \end{axis}
 \end{tikzpicture}
@@ -294,8 +296,15 @@ Let $\sigma:U\to S$ be a parametrisation.
           =\iint_R\sqrt{EG-F^2}\dd u\dd v\in[0,\infty]
         \]
         does not change if $\sigma$ is replaced by
-        $\tilde\sigma=\sigma\circ\Phi$, for a diffeomorphism $\Phi$
-        between open sets of $\R^2$, and $R$ by $\Phi^{-1}(R)$.
+        $\tilde\sigma=\sigma\circ\Phi$, for a diffeomorphism
+        $\Phi:\tilde U\to U$ from an open set $\tilde U\subset\R^2$
+        onto $U$, and $R$ by $\Phi^{-1}(R)$.
+  \item If $\tilde\sigma:\tilde U\to S$ is another parametrisation and
+        $\sigma(R)=\tilde\sigma(\tilde R)$ for measurable
+        $R\subset U$ and $\tilde R\subset\tilde U$, the integrals of
+        $\norm{\sigma_u\cross\sigma_v}$ over $R$ and of
+        $\norm{\tilde\sigma_{\tilde u}\cross\tilde\sigma_{\tilde v}}$
+        over $\tilde R$ are equal.
 \end{enumerate}
 \end{proposition}
 
@@ -326,14 +335,24 @@ determinant.
   =\iint_R\norm{\sigma_u\cross\sigma_v}
 \]
 by the change of variables formula (\cref{analysis:thm:change}).
+
+(iv) Let $W$ and $\tilde W$ be the images. Since
+$\sigma(R)=\tilde\sigma(\tilde R)\subset W\cap\tilde W$ and $\sigma$,
+$\tilde\sigma$ are injective, $R\subset V=\sigma^{-1}(W\cap\tilde W)$
+and $\tilde R\subset\tilde V=\tilde\sigma^{-1}(W\cap\tilde W)$. By
+\cref{surfaces:prop:transition}, $\Phi=\sigma^{-1}\circ\tilde\sigma$ is
+a diffeomorphism from $\tilde V$ onto $V$ with
+$\tilde\sigma=\sigma\circ\Phi$ there, and
+$\tilde R=\tilde\sigma^{-1}(\sigma(R))=\Phi^{-1}(R)$. Apply (iii) to
+$\sigma$ restricted to $V$ and to $\Phi$.
 \end{proof}
 
 \begin{definition}[Area]
 \label{surfaces:def:area}
 The \emph{area} of $\sigma(R)$, for a measurable $R\subset U$, is
-$A(\sigma(R))=\iint_R\norm{\sigma_u\cross\sigma_v}\dd u\dd v$. By
-\cref{surfaces:prop:first}(iii) it depends only on the set $\sigma(R)$,
-not on the parametrisation.
+$A(\sigma(R))=\iint_R\norm{\sigma_u\cross\sigma_v}\dd u\dd v$; it
+depends only on the set $\sigma(R)$, not on the parametrisation, by
+\cref{surfaces:prop:first}(iv).
 \end{definition}
 
 \begin{intuition}
@@ -374,8 +393,9 @@ are \emph{locally isometric}.
 \end{definition}
 
 A local isometry preserves the lengths of all curves, by
-\cref{surfaces:prop:first}(i), and the angles and areas, by (ii) and
-(iii).
+\cref{surfaces:prop:first}(i), the angles, by (ii), and the areas, since
+$A(\sigma(R))=\iint_R\sqrt{EG-F^2}=A(\tilde\sigma(R))$ with the same
+$E$, $F$, $G$ (\cref{surfaces:def:area}).
 
 \begin{example}[Rolling up a sheet of paper]
 \label{surfaces:ex:cylinder}
@@ -698,7 +718,7 @@ $z=u^2$, bending up; along $u=-v$ it is $z=-u^2$, bending down
     \addplot3[->,very thick] coordinates {(0,0,0) (0,0,0.9)};
     \node at (axis cs:0.08,0,1.0) {$\Nsurf$};
   \end{axis}
-  \begin{axis}[at={($(s.east)+(0.8cm,0)$)},anchor=west,width=6.6cm,
+  \begin{axis}[at={($(s.east)+(1.8cm,0)$)},anchor=west,width=6.6cm,
       height=4.8cm,axis lines=left,xmin=0,xmax=3.1416,ymin=-1.2,
       ymax=1.2,xtick={0,0.7854,1.5708,2.3562,3.1416},
       xticklabels={$0$,$\frac\pi4$,$\frac\pi2$,$\frac{3\pi}4$,$\pi$},
@@ -762,8 +782,10 @@ the monkey saddle $z=u^3-3uv^2$ at the origin all have $K=0$.
 Rotate the circle of radius $r$ centred at $(R,0,0)$ in the $xz$-plane,
 with $R>r>0$, about the $z$-axis:
 \[
-  \sigma(u,v)=\bigl((R+r\cos v)\cos u,(R+r\cos v)\sin u,r\sin v\bigr).
+  \sigma(u,v)=\bigl((R+r\cos v)\cos u,(R+r\cos v)\sin u,r\sin v\bigr)
 \]
+on $U=\left]0,2\pi\right[^2$; its translates by multiples of $\pi$ in
+$u$ and $v$ give parametrisations that cover the torus.
 Write $a=R+r\cos v>0$. Then $\sigma_u=(-a\sin u,a\cos u,0)$ and
 $\sigma_v=(-r\sin v\cos u,-r\sin v\sin u,r\cos v)$, so $E=a^2$,
 $F=0$, $G=r^2$, and $\sigma_u\cross\sigma_v=ar\,(\cos u\cos v,\sin u
@@ -1067,8 +1089,7 @@ Let $c:\left]-\pi,\pi\right[\to\R^2$, $c(t)=(\sin2t,\sin t)$, and
 $\sigma(t,v)=(\sin2t,\sin t,v)$ on $U=\left]-\pi,\pi\right[\times\R$.
 Show that $\sigma$ is an injective regular parametrisation, but not a
 homeomorphism onto its image. (Near the origin, the image looks like
-two planes crossing along the $z$-axis; one can show that it is not a
-surface.)
+two planes crossing along the $z$-axis.)
 \hint{Look at points near $(0,0,0)$ coming from parameters $t$ near
 $\pm\pi$.}
 \end{exercise}
