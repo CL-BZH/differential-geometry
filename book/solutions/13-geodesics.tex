@@ -3,13 +3,6 @@
 
 % ---------------------------------------------------------------------
 \solution{geodesics:exr:hyperbolic}
-\emph{The vertical line.} For $\gamma(t)=(0,e^t)$: $\dot x=0$,
-$\dot y=\ddot y=e^t$. With the Christoffel symbols of
-Exercise~\ref*{book-riemannian:exr:hyperbolic}, the $x$-equation is
-$\ddot x+2\Gamma^x_{xy}\dot x\dot y=0$, true since $\dot x=0$, and the
-$y$-equation is $\ddot y+\Gamma^y_{xx}\dot x^2+\Gamma^y_{yy}\dot y^2
-=e^t-e^{-t}e^{2t}=0$. The speed is $\abs{\dot y}/y=1$.
-
 \emph{Half-circles.} Isometries map geodesics to geodesics
 (Proposition~\ref*{book-geodesics:prop:basic}). The maps $z\mapsto az+b$ send
 the
@@ -102,6 +95,13 @@ $\theta=\arccos(x\dotp y)<\pi$, larger than $\dist(x,y)=\theta$
 projection $\pi:\R^2\to T^2$ is a local isometry, so it maps straight
 lines to geodesics; the segments from $(0,0)$ to $(x+k,y+l)$,
 $(k,l)\in\Z^2$, give infinitely many geodesics from $[0,0]$ to $[x,y]$.
-A curve on $T^2$ lifts to a curve of the same length in $\R^2$ starting
-at $(0,0)$ and ending at some $(x+k,y+l)$, so
+A piecewise smooth curve $c:[0,1]\to T^2$ from $[0,0]$ lifts to a curve
+$\tilde c$ in $\R^2$ with $\pi\circ\tilde c=c$ and $\tilde c(0)=(0,0)$:
+$\pi$ restricted to any open disc of radius $\frac12$ is an isometry onto
+its image, an open set; by uniform continuity, cut $[0,1]$ into finitely
+many intervals $[t_{i-1},t_i]$ on which $c$ stays in the image of such a
+disc $D_i$ centred at a point over $c(t_{i-1})$, chosen inductively at
+$\tilde c(t_{i-1})$, and set $\tilde c=(\pi|_{D_i})^{-1}\circ c$ there.
+The lift has the same length ($\pi$ is a local isometry) and ends at a
+point $(x+k,y+l)$ over $[x,y]$, so
 $\dist([0,0],[x,y])=\min_{k,l}\sqrt{(x+k)^2+(y+l)^2}$.

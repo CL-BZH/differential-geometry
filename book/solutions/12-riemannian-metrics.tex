@@ -36,29 +36,22 @@ remains is $\frac{4\sum(\de u^i)^2}{(1+s)^2}$.
 
 % ---------------------------------------------------------------------
 \solution{riemannian:exr:hyperbolic}
-\emph{Christoffel symbols.} $g_{xx}=g_{yy}=y^{-2}$, $g_{xy}=0$; the only
-non-zero derivatives are $\partial_yg_{xx}=\partial_yg_{yy}=-2y^{-3}$.
-By (\ref*{book-riemannian:eq:christoffel}),
-\[
-  \Gamma^x_{xy}=\Gamma^x_{yx}=-\frac1y,\qquad\Gamma^y_{xx}=\frac1y,
-  \qquad\Gamma^y_{yy}=-\frac1y ,
-\]
-and the others vanish.
-
 \emph{Isometries.} For $w=az+b$, $\de w=a\,\de z$ and $\Im w=a\Im z$, so
 $\abs{\de w}^2/(\Im w)^2=\abs{\de z}^2/(\Im z)^2$. For $w=-1/z$,
 $\de w=\de z/z^2$ and $\Im w=\Im z/\abs z^2$, so again
-$\abs{\de w}^2/(\Im w)^2=\abs{\de z}^2/(\Im z)^2$. (They map the upper
-half-plane to itself.)
+$\abs{\de w}^2/(\Im w)^2=\abs{\de z}^2/(\Im z)^2$. Both map the upper
+half-plane to itself ($a>0$; $\Im(-1/z)=\Im z/\abs z^2>0$).
 
-\emph{Curvature.} With $\vartheta^1=\de x/y$, $\vartheta^2=\de y/y$:
-$\de\vartheta^1=-y^{-2}\de y\wedge\de x=y^{-2}\de x\wedge\de y$ and
-$\de\vartheta^2=0$. Writing $\omega=a\,\de x+b\,\de y$, the first
-structure equation $\de\vartheta^1=\omega\wedge\vartheta^2=(a/y)\,
-\de x\wedge\de y$ gives $a=1/y$, and the second,
-$0=-\omega\wedge\vartheta^1=(b/y)\,\de x\wedge\de y$, gives $b=0$. So
-$\omega=\de x/y$ and $\de\omega=y^{-2}\de x\wedge\de y=\vartheta^1\wedge
-\vartheta^2=-K\vartheta^1\wedge\vartheta^2$ with $K=-1$.
+\emph{Transitivity.} The point $x+iy$ is the image of $i$ by $z\mapsto
+yz+x$, so the maps $z\mapsto az+b$ send $i$ to every point, and any
+point to any other.
+
+\emph{Constant curvature.} The Gaussian curvature is preserved by
+isometries: it is defined from the metric alone (Theorema egregium in
+the form of Proposition~\ref*{book-curvature:prop:structure}(iii): an isometry
+maps an
+orthonormal coframe to an orthonormal coframe and commutes with $\de$).
+So $K(z)=K(i)$ for every $z$.
 
 % ---------------------------------------------------------------------
 \solution{riemannian:exr:isometry}

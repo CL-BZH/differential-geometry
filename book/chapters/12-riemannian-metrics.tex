@@ -100,7 +100,7 @@ $\tilde G=J\tp GJ$ with $J$ the Jacobian of $y\mapsto x$.
   \item \emph{The hyperbolic plane}: the upper half-plane
         $\mathbb H^2=\{(x,y):y>0\}$ with $g=(\de x^2+\de y^2)/y^2$. Near
         the $x$-axis, lengths are hugely magnified; it has constant
-        curvature $-1$ (\cref{riemannian:exr:hyperbolic}).
+        curvature $-1$ (\cref{curvature:ex:hyperbolic}).
   \item \emph{Flat tori}: the projection $\pi:\R^n\to T^n=\R^n/\Z^n$
         is a local diffeomorphism (\cref{quotients:thm:discrete}), so
         each $\de\pi_x$ is an isomorphism, and we may set
@@ -113,7 +113,14 @@ $\tilde G=J\tp GJ$ with $J$ the Jacobian of $y\mapsto x$.
         inverse of $\pi$, hence smooth.
   \item \emph{Left-invariant metrics} on a Lie group: any inner product
         on $\lie g$, transported by the left translations,
-        $\inner vw_g=\inner{\de L_{g^{-1}}v}{\de L_{g^{-1}}w}_e$.
+        $\inner vw_g=\inner{\de L_{g^{-1}}v}{\de L_{g^{-1}}w}_e$. It is
+        smooth: for a basis $(\xi_i)$ of $\lie g$, the left-invariant
+        fields $\xi_i^L$ form a smooth frame
+        (\cref{lie-groups:prop:parallelisable}) with constant inner
+        products $\inner{\xi_i^L}{\xi_j^L}=\inner{\xi_i}{\xi_j}_e$; in a
+        chart, $\partial_k=\sum_ib^i_k\xi_i^L$ with smooth $b^i_k$ (the
+        inverse of the matrix of the frame), so
+        $g_{kl}=\sum_{i,j}b^i_kb^j_l\inner{\xi_i}{\xi_j}_e$ is smooth.
 \end{enumerate}
 \end{example}
 
@@ -333,7 +340,9 @@ corrects for the turning of the coordinate basis.
 \begin{enumerate}
   \item On $\R^n$, the \emph{Euclidean connection}
         $\bar\nabla_XY=X(Y^k)\partial_k$: all $\Gamma^k_{ij}=0$ in
-        Cartesian coordinates.
+        Cartesian coordinates. On $\R$, $Y=x\partial_x$ vanishes at $0$
+        but $\bar\nabla_{\partial_x}Y=\partial_x$ does not: $(\nabla_XY)
+        _p$ depends on $Y$ near $p$, not only on $Y_p$.
   \item On a submanifold $M\subset\R^N$, the \emph{tangential
         connection} $\nabla_XY=P(\bar\nabla_X\tilde Y)$, where
         $\tilde Y$ is any extension of $Y$ to an open set of $\R^N$
@@ -478,6 +487,14 @@ vanishes on the coordinate fields when the $\Gamma^k_{ij}$ are
 symmetric. Symmetry is the analogue of the symmetry of second
 derivatives.
 
+Compatibility alone does not determine the connection. On $\R^2$ with
+the Euclidean metric, let $J$ be the rotation by $\pi/2$ and set
+$\nabla'_XY=\bar\nabla_XY+\de x(X)\,JY$. The added term is linear over
+$\Cinf{\R^2}$ in $X$ and $Y$, so $\nabla'$ is a connection; it is
+compatible, because $\inner{JY}Z+\inner Y{JZ}=0$; but its torsion is
+$\de x(X)JY-\de x(Y)JX$, which for $X=\partial_x$, $Y=\partial_y$ is
+$J\partial_y=-\partial_x\neq0$.
+
 \begin{theorem}[Fundamental theorem of Riemannian geometry]
 \label{riemannian:thm:levi-civita}
 A Riemannian manifold has exactly one connection that is compatible
@@ -555,14 +572,36 @@ cancel, $\inner{[X,Y]}Z-\inner{[Y,X]}Z=2\inner{[X,Y]}Z$, and the other
 brackets cancel. So $\inner{\nabla_XY-\nabla_YX}Z=\inner{[X,Y]}Z$ for all
 $Z$: symmetry.
 
-\emph{Step 5: coordinates.} On the domain of a chart, the restricted
-connection (\cref{riemannian:lem:local}) is the Levi-Civita connection
-of the restricted metric, so the Koszul formula holds there. Take
+\emph{Step 5: coordinates.} On the domain $U$ of a chart, the
+restricted connection $\nabla^U$ (\cref{riemannian:lem:local}) is the
+Levi-Civita connection of the restricted metric: compatibility and
+symmetry are identities between the values of fields at each point
+$q\in U$; given fields on $U$, take fields on $M$ equal to them near $q$
+(\cref{manifolds:cor:urysohn}), for which the identities hold, and
+both sides at $q$ only depend on the fields near $q$
+(\cref{riemannian:lem:local}(i); brackets and derivatives of functions
+are local). So the Koszul formula holds on $U$, by Step~1. Take
 $X=\partial_i$, $Y=\partial_j$,
 $Z=\partial_l$: brackets vanish and
 $2\Gamma^k_{ij}g_{kl}=\partial_ig_{jl}+\partial_jg_{il}-\partial_lg_{ij}$.
 Multiply by $g^{lm}$ and sum over $l$.
 \end{proof}
+
+\begin{example}[The hyperbolic plane]
+\label{riemannian:ex:hyperbolic}
+For $g=(\de x^2+\de y^2)/y^2$ on the upper half-plane, $g_{xx}=g_{yy}=
+y^{-2}$, $g_{xy}=0$, $g^{xx}=g^{yy}=y^2$, and the only non-zero
+derivatives of the $g_{ij}$ are $\partial_yg_{xx}=\partial_yg_{yy}=
+-2y^{-3}$. By \eqref{riemannian:eq:christoffel},
+\begin{align*}
+  \Gamma^x_{xy}=\Gamma^x_{yx}&=\tfrac12y^2\,\partial_yg_{xx}=-\frac1y,&
+  \Gamma^y_{xx}&=-\tfrac12y^2\,\partial_yg_{xx}=\frac1y,\\
+  \Gamma^y_{yy}&=\tfrac12y^2\,\partial_yg_{yy}=-\frac1y,&
+  \Gamma^x_{xx}&=\Gamma^x_{yy}=\Gamma^y_{xy}=0 ,
+\end{align*}
+the last three because each would need a derivative in $x$ or of
+$g_{xy}$.
+\end{example}
 
 Compare with \cref{surfaces:lem:christoffel}: for a surface, the
 Christoffel symbols were expressed through $E,F,G$ and their
@@ -618,7 +657,8 @@ for all $g\in G$. Give $G$ the corresponding left-invariant metric
         $\xi,\eta,\zeta\in\lie g$.
   \item $\nabla_{\xi^L}\eta^L=\frac12[\xi,\eta]^L$; in particular
         $\nabla_{\xi^L}\xi^L=0$.
-  \item The curves $t\mapsto g\exp(t\xi)$ are geodesics.
+  \item The curves $\gamma(t)=g\exp(t\xi)$ have $D_t\gamma'=0$: they are
+        geodesics in the sense of \cref{geodesics:def:geodesic}.
 \end{enumerate}
 \end{proposition}
 
@@ -642,8 +682,7 @@ $Z=\zeta^L$. Their inner products are constant
 ($\inner{\xi^L_g}{\eta^L_g}=\inner\xi\eta$ by definition of the metric),
 so the first three terms of the Koszul formula vanish, and their
 brackets are left-invariant: $[\xi^L,\eta^L]=[\xi,\eta]^L$
-(\cref{lie-groups:prop:left-invariant} and
-\cref{lie-groups:def:algebra}). What remains is
+(\cref{lie-groups:lem:algebra}). What remains is
 $2\inner{\nabla_XY}Z=\inner{[\xi,\eta]}\zeta-\inner{[\eta,\zeta]}\xi
 +\inner{[\zeta,\xi]}\eta$, constants computed in $\lie g$. By (ii) and
 antisymmetry of the bracket,
@@ -856,12 +895,11 @@ $4\abs{\de u}^2/(1+\abs u^2)^2$.
 
 \begin{exercise}[The hyperbolic plane]
 \label{riemannian:exr:hyperbolic}
-For $g=(\de x^2+\de y^2)/y^2$ on the upper half-plane, compute the
-Christoffel symbols. Show that the maps $z\mapsto az+b$ ($a>0$,
-$b\in\R$) and $z\mapsto-1/z$, with $z=x+iy$, are isometries. Using the
-orthonormal coframe $\vartheta^1=\de x/y$, $\vartheta^2=\de y/y$ and
-the structure equations (\cref{curvature:prop:structure}), show that
-the curvature is $-1$.
+For $g=(\de x^2+\de y^2)/y^2$ on the upper half-plane, show that the
+maps $z\mapsto az+b$ ($a>0$, $b\in\R$) and $z\mapsto-1/z$, with
+$z=x+iy$, are isometries, and that the maps $z\mapsto az+b$ alone act
+transitively. Why does this show, without computation, that the
+curvature of \cref{curvature:ex:hyperbolic} is constant?
 \end{exercise}
 
 \begin{exercise}[Compatibility and isometry]

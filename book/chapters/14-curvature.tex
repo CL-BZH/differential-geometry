@@ -100,8 +100,9 @@ order it comes back as $v-st\,R(X,Y)v$: the curvature is the
 infinitesimal holonomy (Lee, \emph{Introduction to Riemannian
 Manifolds}, Chapter~7). We saw a global version on the sphere in
 \cref{riemannian:ex:holonomy}: around a circle of latitude, the vector
-turned by an angle equal (modulo $2\pi$) to the enclosed area, that is
-to the integral of the curvature.
+turned, with respect to the frame, by $2\pi$ minus the area $A$ of the
+cap, that is by $-A$ modulo $2\pi$, minus the integral of the curvature
+$K=1$ over the cap.
 \end{intuition}
 
 \begin{theorem}[Flat manifolds]
@@ -179,25 +180,37 @@ $(Z,X,Y,W)$ as $(X,Y,Z,W)$ gives (iv).
 \label{curvature:sec:sectional}
 % =====================================================================
 
-\begin{definition}[Sectional curvature]
-\label{curvature:def:sectional}
-For a $2$-plane $\Pi\subset T_pM$ spanned by $u,v$, the \emph{sectional
-curvature} is
+\begin{lemma}[The sectional quotient]
+\label{curvature:lem:sectional}
+For linearly independent $u,v\in T_pM$, $\norm u^2\norm v^2-\inner
+uv^2>0$, and the quotient
 \[
-  K(\Pi)=K(u,v)=\frac{\mathrm{Rm}(u,v,v,u)}{\norm u^2\norm v^2
-  -\inner uv^2} .
+  K(u,v)=\frac{\mathrm{Rm}(u,v,v,u)}{\norm u^2\norm v^2-\inner uv^2}
 \]
-\end{definition}
+depends only on the plane spanned by $u$ and $v$.
+\end{lemma}
 
-It depends only on the plane. Let $u'=au+bv$, $v'=cu+dv$ be another
-basis of $\Pi$, and $\delta=ad-bc\neq0$. By \cref{curvature:prop:%
+\begin{proof}
+The denominator is positive by the equality case of the Cauchy--Schwarz
+inequality. Let $u'=au+bv$, $v'=cu+dv$ be another
+basis of the plane, and $\delta=ad-bc\neq0$. By \cref{curvature:prop:%
 symmetries}(i), $(x,y)\mapsto\mathrm{Rm}(x,y,z,w)$ is bilinear and
 antisymmetric, so $\mathrm{Rm}(u',v',z,w)=\delta\,\mathrm{Rm}(u,v,z,w)$;
 by (ii) the same holds for the last two arguments, so the numerator is
 multiplied by $\delta^2$. The denominator, the Gram determinant of
 $(u,v)$ (the squared area of the parallelogram), is also multiplied by
 $\delta^2$, being $\det(A\tp GA)=\det(A)^2\det G$ for the matrix $A$ of
-the change of basis. Conversely, the sectional curvatures of all planes
+the change of basis.
+\end{proof}
+
+\begin{definition}[Sectional curvature]
+\label{curvature:def:sectional}
+For a $2$-plane $\Pi\subset T_pM$ spanned by $u,v$, the \emph{sectional
+curvature} is $K(\Pi)=K(u,v)$, the quotient of
+\cref{curvature:lem:sectional}.
+\end{definition}
+
+Conversely, the sectional curvatures of all planes
 determine
 $\mathrm{Rm}$ (a consequence of the symmetries; Lee, Proposition~8.31).
 The sign convention is chosen so that the round sphere has $K=+1$
@@ -209,7 +222,7 @@ If $R(X,Y)Z=c\bigl(\inner YZX-\inner XZY\bigr)$, then $K(u,v)=c$ for
 every plane: $\mathrm{Rm}(u,v,v,u)=c(\norm v^2\norm u^2-\inner uv^2)$.
 This holds with $c=1$ for the unit sphere (\cref{curvature:ex:sphere}),
 $c=0$ for $\R^n$, and $c=-1$ for hyperbolic space (for the hyperbolic
-plane, \cref{riemannian:exr:hyperbolic}; in general, Lee,
+plane, \cref{curvature:ex:hyperbolic} below; in general, Lee,
 \emph{Introduction to Riemannian Manifolds}, Theorem~8.34 and
 Proposition~8.36), the three \emph{model spaces}.
 \end{example}
@@ -398,9 +411,25 @@ $\de\omega=-K\vartheta^1\wedge\vartheta^2$.
 \end{proof}
 
 By (ii), $\omega$ can be read off from $\de\vartheta^1$ and
-$\de\vartheta^2$, and then (iii) gives $K$; this is how the curvature
-$-1$ of the hyperbolic plane is computed in
-\cref{riemannian:exr:hyperbolic}.
+$\de\vartheta^2$, and then (iii) gives $K$.
+
+\begin{example}[The hyperbolic plane has curvature $-1$]
+\label{curvature:ex:hyperbolic}
+For $g=(\de x^2+\de y^2)/y^2$ on the upper half-plane
+(\cref{riemannian:ex:hyperbolic}), $e_1=y\partial_x$, $e_2=y\partial_y$
+is an orthonormal frame, with dual coframe $\vartheta^1=\de x/y$,
+$\vartheta^2=\de y/y$. Then $\de\vartheta^1=\de(y^{-1})\wedge\de x=
+-y^{-2}\de y\wedge\de x=y^{-2}\de x\wedge\de y$ and $\de\vartheta^2=
+\de(y^{-1})\wedge\de y=0$. Writing $\omega=a\,\de x+b\,\de y$, the first
+equation of (ii), $\de\vartheta^1=\omega\wedge\vartheta^2=(a/y)\,\de x
+\wedge\de y$, gives $a=1/y$; the second, $0=-\omega\wedge\vartheta^1=
+(b/y)\,\de x\wedge\de y$, gives $b=0$. So $\omega=\de x/y$, and
+\[
+  \de\omega=-y^{-2}\de y\wedge\de x=y^{-2}\de x\wedge\de y=\vartheta^1
+  \wedge\vartheta^2 ,
+\]
+so (iii) gives $K=-1$ at every point.
+\end{example}
 
 % =====================================================================
 \section{Curvature and geodesics}
@@ -594,16 +623,26 @@ Riemannian metric. Then
 \[
   \int_MK\dd A=2\pi\chi(M) ,
 \]
-where $\chi(M)=V-E+F$ for any triangulation of $M$ by curved triangles
-with $V$ vertices, $E$ edges and $F$ faces.
+where $\chi(M)=V-E+F$ for any smooth triangulation of $M$ (below) with
+$V$ vertices, $E$ edges and $F$ faces.
 \end{theorem}
 
+Here a \emph{smooth triangulation} is a finite family of curved
+triangles (curved polygons with three edges), each satisfying the
+hypotheses of \cref{curvature:thm:gauss-bonnet-local}, whose closed
+regions have disjoint interiors and cover $M$, any two of them meeting,
+if at all, in a single common vertex or a single common edge (Lee,
+\emph{Introduction to Riemannian Manifolds}, 2nd ed., Chapter~9, the
+section on the Gauss--Bonnet theorem).
+
 \begin{proof}
-\emph{Step 1: triangulate.} Every compact surface has a triangulation by
-curved triangles each of which satisfies the hypotheses of
-\cref{curvature:thm:gauss-bonnet-local} (a theorem of Rad\'o, which we quote;
-Lee, \emph{Introduction to Riemannian Manifolds}, Chapter~9). Each
-triangle is positively oriented as the boundary of its face.
+\emph{Step 1: triangulate.} Every compact surface has a smooth
+triangulation, and each edge belongs to exactly two triangles; we quote
+these facts (Lee, \emph{Introduction to Riemannian Manifolds}, 2nd ed.,
+Chapter~9, with an outline in Problem~9-5 using geodesic triangles in
+small convex balls; for topological surfaces this is Rad\'o's theorem
+of 1925). Each triangle is positively oriented as the boundary of its
+face.
 
 \emph{Step 2: apply the formula to each triangle and add.} Each edge is
 shared by two triangles, traversed in opposite directions, so the
@@ -614,7 +653,10 @@ integrals of $k_g$ cancel. Writing $\alpha$ for interior angles,
 \]
 
 \emph{Step 3: count.} The interior angles around each vertex add up to
-$2\pi$, so $\sum\alpha=2\pi V$. Each face has three edges and each edge
+$2\pi$ (the triangles at a vertex fill a neighbourhood of it; we quote
+this, as in the proof of Theorem~9.7 of Lee, \emph{Introduction to
+Riemannian Manifolds}, 2nd ed.), so $\sum\alpha=2\pi V$. Each face has three
+edges and each edge
 two faces, so $3F=2E$. Hence $\int_MK\dd A=2\pi V-\pi F=2\pi V-2\pi E
 +2\pi F$.
 \end{proof}

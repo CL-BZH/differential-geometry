@@ -32,7 +32,10 @@ def rhs(z):
                      -w * np.sin(v) / r * du * du])
 
 
-def integrate(alpha, T=14.0, N=7000):
+LENGTH = 14.0   # length of the geodesics drawn
+
+
+def integrate(alpha, T=LENGTH, N=7000):
     h = T / N
     # unit speed: (R + r)^2 u'^2 + r^2 v'^2 = 1 at v = 0
     z = np.array([0.0, 0.0, np.cos(alpha) / (R + r), np.sin(alpha) / r])
@@ -72,4 +75,6 @@ with open(OUT + "geo-torus.tex", "w") as f:
             % round(np.degrees(np.arccos(c))))
     # the steepest geodesic: the bound is below -1, so no restriction
     assert (R + r) * np.cos(np.radians(alphas[-1])) - R < -1
+    f.write("\\newcommand{\\geodrift}{%.1e}\n" % drift)
+    f.write("\\newcommand{\\geolength}{%g}\n" % LENGTH)
 print("max drift of Clairaut's constant: %.2e" % drift)

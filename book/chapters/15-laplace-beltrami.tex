@@ -76,17 +76,29 @@ holds with densities, but we keep orientations for simplicity.
 \label{laplacian:sec:divergence}
 % =====================================================================
 
+\begin{lemma}[Top-degree forms]
+\label{laplacian:lem:top}
+Every $n$-form $\alpha$ on an oriented Riemannian manifold of
+dimension $n$ is $\alpha=h\dd V$ for a unique function $h$, and $h$ is
+smooth.
+\end{lemma}
+
+\begin{proof}
+At each point the $n$-forms are a line, and $\dd V$ is non-zero there
+(it is $1$ on positive orthonormal bases), so $\alpha=h\dd V$ with a
+unique number $h$ at each point. In a positive chart, $\alpha=a\,\de x^1
+\wedge\dots\wedge\de x^n$ and $\dd V=\sqrt{\det(g_{ij})}\,\de x^1\wedge
+\dots\wedge\de x^n$ with smooth $a$, so $h=a/\sqrt{\det(g_{ij})}$ is a
+quotient of smooth functions with non-vanishing denominator.
+\end{proof}
+
 \begin{definition}[Divergence]
 \label{laplacian:def:divergence}
-The \emph{divergence} of a vector field $X$ is the function
-$\divg X$ with $\Lie_X\dd V=(\divg X)\dd V$.
+The \emph{divergence} of a vector field $X$ is the function $\divg X$
+with $\Lie_X\dd V=(\divg X)\dd V$ (\cref{laplacian:lem:top}).
 \end{definition}
 
-This defines a unique smooth function: $\Lie_X\dd V$ is a smooth
-$n$-form, and $\dd V$ is a nowhere vanishing $n$-form, so every $n$-form
-is $h\dd V$ for a unique function $h$ (compare the values on a positive
-orthonormal basis), smooth because in a chart $h$ is a quotient of
-smooth functions with non-vanishing denominator. Equivalently, by
+Equivalently, by
 Cartan's formula, $\de(\intp X\dd V)=(\divg X)\dd V$, since $\de\dd V=0$
 and $\Lie_X=\de\intp X+\intp X\de$ (\cref{forms:thm:cartan}). The first
 description says
@@ -239,7 +251,19 @@ $\lambda\ge0$, and $\lambda=0$ only for constants.
         harmonic}) is an eigenfunction with $\lambda=l(l+1)$, and these
         restrictions span a space of dimension $2l+1$. For $l=1$ they
         are $x,y,z$ (\cref{laplacian:ex:polar}(ii) and
-        \cref{laplacian:exr:sphere}). That there are no other
+        \cref{laplacian:exr:sphere}). \emph{The dimension.} Let $P_l$ be
+        the space of homogeneous polynomials of degree $l$ on $\R^3$,
+        of dimension $(l+1)(l+2)/2$, and $\inner pq=p(\partial)q$, where
+        $p(\partial)$ replaces each $x_i$ by $\partial_i$: on monomials
+        $\inner{x^\alpha}{x^\beta}=\alpha!$ if $\alpha=\beta$ and $0$
+        otherwise, so this is an inner product. Since
+        $(\norm x^2p)(\partial)=\Delta\circ p(\partial)=p(\partial)\circ
+        \Delta$, $\inner{\norm x^2p}q=\inner p{\Delta q}$: the map
+        $\Delta:P_l\to P_{l-2}$ is the adjoint of the injective map
+        $p\mapsto\norm x^2p$, hence onto. So its kernel, the harmonic
+        polynomials in $P_l$, has dimension $\frac{(l+1)(l+2)}2-
+        \frac{(l-1)l}2=2l+1$; and restriction to $S^2$ is injective on
+        it, since $p(x)=\norm x^lp(x/\norm x)$. That there are no other
         eigenvalues, so that the multiplicity of $l(l+1)$ is exactly
         $2l+1$, follows from the density of polynomials in $L^2(S^2)$;
         we quote it (Axler, Bourdon and Ramey, \emph{Harmonic Function

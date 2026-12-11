@@ -140,6 +140,12 @@ compatibility and symmetry. \emph{Step 3.} With coordinate fields, whose
 brackets vanish, the formula gives the Christoffel symbols.
 \end{essproof}
 
+\begin{essex}[2]{The hyperbolic plane}{riemannian:ex:hyperbolic}
+For $g=(\de x^2+\de y^2)/y^2$ on the upper half-plane, the Christoffel
+symbols are $\Gamma^x_{xy}=\Gamma^x_{yx}=-1/y$, $\Gamma^y_{xx}=1/y$,
+$\Gamma^y_{yy}=-1/y$, and the others vanish.
+\end{essex}
+
 \begin{essthm}[3]{Product rule along curves}{riemannian:prop:product-along}
 Let $(M,g)$ be a Riemannian manifold with its Levi-Civita connection, $\gamma$
 a smooth curve in $M$ and $D_t$ the covariant derivative along $\gamma$. For
@@ -187,9 +193,9 @@ Transport a vector in parallel, for the Levi-Civita connection, around the
 circle of latitude $\theta_0$ on the unit sphere, with latitude $\theta$ and
 longitude $\varphi$. In the orthonormal frame $e_1=\partial_\theta$,
 $e_2=\partial_\varphi/\cos \theta$, $V=ae_1+be_2$ is parallel when $(a,b)$
-rotates at angular speed $\sin\theta_0$; after one turn it has turned by
-$2\pi\sin\theta_0=2\pi- \text{(area of the cap)}$, and comes back unchanged
-only on the equator.
+rotates at angular speed $\sin\theta_0$; after one turn it has turned, with
+respect to the frame, by $2\pi\sin\theta_0=2\pi- \text{(area of the cap)}$,
+and comes back unchanged only on the equator.
 \end{essex}
 
 \begin{essmethod}[3]{compute a Levi-Civita connection}
@@ -215,12 +221,17 @@ repeated indices are summed.
   \item For a connection $\nabla$ on a manifold, $\nabla_XY$ is not
         tensorial in $Y$: $\nabla_X(fY)=(Xf)Y+f\nabla_X
         Y$, so $(\nabla_XY)_p$ depends on $Y$ near $p$, not only on $Y_p$.
+        On $\R$, $Y=x\partial_x$ vanishes at $0$, but $\bar\nabla_{
+        \partial_x}Y=\partial_x$ (\bk{riemannian:ex:connections}).
   \item Parallel transport depends on the path: on the unit sphere, around the
         circle of latitude $\theta_0$ it turns vectors by $2\pi\sin\theta_0$,
         around the equator not at all.
   \item Compatibility with the metric alone does not fix the connection of a
-        Riemannian manifold; compatibility and symmetry together do
-        (\bk{riemannian:thm:levi-civita}). Compatibility is equivalent to
+        Riemannian manifold: on $\R^2$, $\bar\nabla_XY+\de x(X)\,JY$, $J$
+        the rotation by $\pi/2$, is compatible but has torsion (book,
+        before \bk{riemannian:thm:levi-civita}); compatibility and symmetry
+        together do (\bk{riemannian:thm:levi-civita}). Compatibility is
+        equivalent to
         parallel transport preserving inner products
         (\exr{riemannian:exr:isometry}).
 \end{tight}
@@ -237,10 +248,9 @@ repeated indices are summed.
         in stereographic coordinates is $4\abs{\de u}^2/(1+\abs u^2)^2$
         (\stars{2}).
   \item \exr{riemannian:exr:hyperbolic}: for the hyperbolic plane
-        $(\de x^2+\de y^2)/y^2$ on $y>0$, with $z=x+iy$,
-        $\Gamma^x_{xy}=-1/y$, $\Gamma^y_{xx}=1/y$, $\Gamma^y_{yy}=-1/y$;
-        $z\mapsto az+b$ ($a>0$, $b\in\R$) and $z\mapsto-1/z$ are isometries;
-        the curvature is $-1$ (\stars{3}).
+        $(\de x^2+\de y^2)/y^2$ on $y>0$, with $z=x+iy$, $z\mapsto az+b$
+        ($a>0$, $b\in\R$) and $z\mapsto-1/z$ are isometries, the first
+        acting transitively, so the curvature is constant (\stars{2}).
   \item \exr{riemannian:exr:isometry}: a connection on a Riemannian
         manifold is compatible with the metric if and only if parallel
         transport preserves inner products (\stars{2}).

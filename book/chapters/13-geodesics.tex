@@ -107,9 +107,12 @@ $G$ through $(p,v)$ (\cref{vector-fields:thm:integral}) is the maximal
 geodesic, and two geodesics with the same initial data agree where both
 are defined. (ii) $\frac{\de}{\de t}
 \inner{\gamma'}{\gamma'}=2\inner{D_t\gamma'}{\gamma'}=0$
-(\cref{riemannian:prop:product-along}). (iii) The curve
-$t\mapsto\gamma_v(at)$ has velocity $a\gamma_v'(at)$ and acceleration
-$a^2(D_t\gamma_v')(at)=0$, and initial velocity $av$; apply uniqueness.
+(\cref{riemannian:prop:product-along}). (iii) In coordinates, if $y(t)$
+solves \eqref{geodesics:eq:geodesic}, so does $x(t)=y(at)$: $\ddot x^k
+(t)=a^2\ddot y^k(at)$ and $\dot x^i\dot x^j(t)=a^2\dot y^i\dot y^j(at)$,
+so the left side for $x$ at $t$ is $a^2$ times that for $y$ at $at$. So
+$t\mapsto\gamma_v(at)$ is a geodesic, with initial velocity $av$; apply
+uniqueness.
 (iv) Let $F:M\to N$ be an isometry. \emph{Step 1: $F$ carries the
 connection.} On $N$ set $\nabla'_XY=F_*(\nabla_{F^*X}F^*Y)$, with
 $F^*X=(F^{-1})_*X$. It is a connection, compatible with $h$ (because
@@ -165,8 +168,28 @@ follows a geodesic.
         For $\SO(3)$, the geodesics through $R$ are $Re^{t\sk\omega}$.
   \item In the hyperbolic half-plane, the vertical half-lines and the
         half-circles centred on the $x$-axis, suitably parametrised, are
-        geodesics (\cref{geodesics:exr:hyperbolic}). There are no
-        others: through a point $z$ with a vertical direction passes the
+        geodesics. With the Christoffel symbols of
+        \cref{riemannian:ex:hyperbolic}, the geodesic equation
+        \eqref{geodesics:eq:geodesic} reads
+        \[
+          \ddot x-\frac2y\,\dot x\dot y=0,\qquad
+          \ddot y+\frac1y\bigl(\dot x^2-\dot y^2\bigr)=0 .
+        \]
+        For $(x,y)=(c,e^t)$: $\dot x=\ddot x=0$ and $\ddot y+\frac1y(0-
+        \dot y^2)=e^t-e^{-t}e^{2t}=0$. For $(x,y)=(c+r\tanh t,\,
+        r\operatorname{sech}t)$, a parametrisation of the half-circle of
+        radius $r$ centred at $(c,0)$ (since $\tanh^2+\operatorname{sech}^2
+        =1$): $\dot x=r\operatorname{sech}^2t$, $\dot y=-r
+        \operatorname{sech}t\tanh t$, so $\ddot x=-2r\operatorname{sech}^2
+        t\tanh t=\frac2y\dot x\dot y$, and
+        \[
+          \ddot y=r\operatorname{sech}t\tanh^2t-r\operatorname{sech}^3t
+          =-\frac1y\bigl(\dot x^2-\dot y^2\bigr),
+        \]
+        because $\frac1y(\dot x^2-\dot y^2)=r\operatorname{sech}t\,
+        (\operatorname{sech}^2t-\tanh^2t)$. Both have unit speed:
+        $(\dot x^2+\dot y^2)/y^2=1$. There are no others: through a point $z$
+        with a vertical direction passes the
         vertical half-line, and with any other direction exactly one
         half-circle centred on the $x$-axis, whose centre is where the
         line through $z$ perpendicular to the direction meets the axis.
@@ -197,14 +220,14 @@ follows a geodesic.
 same point of the outer equator (black dot) at unit speed, making the
 angles $\geoalphaA^\circ$ (red), $\geoalphaB^\circ$ (green),
 $\geoalphaC^\circ$ (blue) and $\geoalphaD^\circ$ (violet) with the
-equator, followed for a length $14$. The three flatter ones oscillate
+equator, followed for a length $\geolength$. The three flatter ones oscillate
 between two parallels placed symmetrically about the outer equator,
 further apart for steeper starts, and never reach the innermost
 circle; the steepest one winds around the tube. Computed by integrating the
 geodesic equation
 \eqref{geodesics:eq:geodesic} (\texttt{tools/geodesics\_data.py});
 Clairaut's relation of \cref{geodesics:exr:clairaut} is preserved to
-about $10^{-13}$.}
+within $\pgfmathprintnumber[sci,precision=1]{\geodrift}$.}
 \label{geodesics:fig:torus}
 \end{figure}
 
@@ -360,9 +383,13 @@ $c'=\dot r\,\partial_r+W$, with $W$ tangent to the geodesic sphere. By
 the Gauss lemma, $\norm{c'}^2=\dot r^2+\norm W^2\ge\dot r^2$.
 
 \emph{Step 2: integrate.} If $c$ stays in the ball, then
-$L(c)\ge\int_0^1\abs{\dot r}\dd t\ge r(1)-r(0^+)=\norm v$. If $c$
-leaves the ball, its part before the first exit already has length at
-least $\eps>\norm v$ (by the same estimate up to radius $\eps$).
+$L(c)\ge\int_0^1\abs{\dot r}\dd t\ge r(1)-r(0^+)=\norm v$ ($r(t)\to0$ as
+$t\to0$, since $c(0)=p$). If $c$ leaves the ball, let $t^*$ be the first
+time with $c(t^*)\notin B_\eps(p)$. For $\eps'<\eps$, the set
+$K'=\Exp_p(\bar B(0,\eps'))$ is compact, hence closed, and does not
+contain $c(t^*)$; so there is $t<t^*$ with $c(t)\notin K'$, that is
+$r(t)>\eps'$, and the same estimate on $[0,t]$ gives $L(c)\ge r(t)>
+\eps'$. As $\eps'<\eps$ is arbitrary, $L(c)\ge\eps>\norm v$.
 
 \emph{Step 3: equality.} Equality forces $W=0$ and $\dot r\ge0$: $c$
 moves only radially and never backwards, so it runs along the radial
@@ -372,14 +399,20 @@ geodesic to $q$, monotonically.
 Conversely, a curve $c$ that minimises length between its end points,
 parametrised at constant speed, is a geodesic. Every piece of $c$
 minimises length between its own end points (otherwise replacing it
-would shorten $c$). Take $t_0$, a normal ball $B_\eps(c(t_0))$, and
-$t_1$ close to $t_0$ so that the piece between them has length $<\eps$.
-A point outside the normal ball is at distance $\ge\eps$ (Step~2 of
-the proof), so $c(t_1)$ is inside, and the equality case of the theorem
-shows that the piece is a monotone reparametrisation of a radial
-geodesic, hence, at constant speed, a geodesic. Such pieces cover the
-curve (use $t_1<t_0$ near the final time, reversing the curve). But geodesics
-need not minimise globally: going
+would shorten $c$). We use a fact that we quote: every point has a
+\emph{uniformly normal} neighbourhood $W$, contained in a normal ball of
+some fixed radius $\delta$ around each of its points (Lee,
+\emph{Introduction to Riemannian Manifolds}, 2nd ed., Lemma~6.14). Take
+$t_0$ and a connected neighbourhood $I_0$ of $t_0$ with $c(I_0)\subset
+W$. For $a'<b'$ in $I_0$, $c(b')$ lies in the normal ball of radius
+$\delta$ around $c(a')$, say $c(b')=\exp_{c(a')}(v)$; the piece of $c$
+on $[a',b']$ minimises, so its length is at most $\norm v$ (the length
+of the radial geodesic), hence equal to $\norm v$ by the theorem, and
+the equality case shows that it is a monotone reparametrisation of the
+radial geodesic, hence, at constant speed, a geodesic. So $c$ solves
+the geodesic equation near every $t_0$: it is a geodesic (this is Lee,
+Theorem~6.4, proved there by the first variation formula). But
+geodesics need not minimise globally: going
 around a great circle the long way is a geodesic, longer than the short
 way.
 
@@ -488,7 +521,8 @@ a geodesic of length $\dist(p,q)$, a \emph{minimising geodesic}.
 \end{theorem}
 
 We quote this theorem (Lee, \emph{Introduction to Riemannian
-Manifolds}, Chapter~6; Boumal, Section~10.1). The easiest consequence
+Manifolds}, 2nd ed., Theorem~6.19; Boumal, Section~10.1). The easiest
+consequence
 can be proved directly.
 
 \begin{proposition}[Compact manifolds are complete]
@@ -497,9 +531,15 @@ A compact Riemannian manifold is geodesically complete.
 \end{proposition}
 
 \begin{proof}
-The unit tangent bundle $UM=\{(p,v):\norm v=1\}$ is compact (it is a
-closed and bounded subset of $TM$ over each compact chart domain, and
-finitely many cover $M$). The flow domain $\mathcal D\subset\R\times
+The unit tangent bundle $UM=\{(p,v):\norm v=1\}$ is compact. Indeed,
+$M$ is covered by finitely many compact sets $K$, each inside the domain
+of a chart $\varphi$ (preimages of small closed balls). In the chart
+$\tilde\varphi$ of $TM$, the part of $UM$ over $K$ is $\{(x,v):x\in
+\varphi(K),\ g_{ij}(x)v^iv^j=1\}$, closed in $\R^{2n}$; it is bounded,
+because the smallest eigenvalue of $(g_{ij}(x))$ is a continuous
+positive function on the compact $\varphi(K)$, hence $\ge\lambda>0$, and
+then $\abs v^2\le1/\lambda$. So it is compact, and $UM$ is a finite union
+of compact sets. The flow domain $\mathcal D\subset\R\times
 TM$ of the geodesic vector field (\cref{geodesics:lem:geodesic-field})
 is open and contains $\{0\}\times UM$. Each $(0,v)$ with $v\in UM$ has a
 product neighbourhood $\left]-\eps_v,\eps_v\right[\times W_v$ in
@@ -639,11 +679,11 @@ sphere and the Grassmannian).
 
 \begin{exercise}[Geodesics of the hyperbolic plane]
 \label{geodesics:exr:hyperbolic}
-Using the Christoffel symbols of \cref{riemannian:exr:hyperbolic},
-show that $t\mapsto(0,e^t)$ is a unit-speed geodesic of the hyperbolic
-half-plane. Using the isometries of that exercise, deduce that the
-half-circles centred on the $x$-axis are geodesics too. Show that the
-distance from $(0,a)$ to $(0,b)$ is $\abs{\ln(b/a)}$.
+Using the isometries of \cref{riemannian:exr:hyperbolic} and the fact
+that $t\mapsto(0,e^t)$ is a geodesic, give a second proof that the
+half-circles centred on the $x$-axis are geodesics of the hyperbolic
+half-plane (\cref{geodesics:ex:models}(v)). Show that the distance from
+$(0,a)$ to $(0,b)$ is $\abs{\ln(b/a)}$.
 \end{exercise}
 
 \begin{exercise}[Clairaut's relation]
@@ -680,7 +720,7 @@ With the bi-invariant metric of \cref{riemannian:exr:bi-invariant},
 show that the curve $t\mapsto R_0e^{t\sk\omega}$, $0\le t\le1$, has
 length $\norm\omega$, and that the distance between $R_0$ and $R_1$ is
 at most $\norm{\Log(R_0\tp R_1)}$, the angle of the rotation
-$R_0\tp R_1$. (It is in fact equal.)
+$R_0\tp R_1$.
 \end{exercise}
 
 \begin{exercise}[Not every geodesic minimises]

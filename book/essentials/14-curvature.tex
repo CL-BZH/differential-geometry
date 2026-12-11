@@ -61,7 +61,6 @@ YZX-\inner XZY)$ for a constant $c$ and all vector fields $X,Y,Z$, then every
 sectional curvature is $c$. This holds for the model spaces: the unit sphere
 ($c=1$), $\R^n$ ($c=0$), hyperbolic space ($c=-1$).
 \end{essex}
-
 \esssection{Submanifolds}
 
 \begin{essdef}[2]{Second fundamental form}{curvature:def:second}
@@ -108,6 +107,14 @@ $\de\vartheta^1=\omega\wedge\vartheta^2$,
 $\de\vartheta^2=-\omega\wedge\vartheta^1$, and $\omega$ is the only $1$-form
 with these properties; and $\de\omega=-K\,\vartheta^1\wedge \vartheta^2$.
 \end{essthm}
+
+\begin{essex}[2]{The hyperbolic plane has curvature $-1$}{curvature:ex:hyperbolic}
+For $(\de x^2+\de y^2)/y^2$ on $y>0$, the coframe $\vartheta^1=\de x/y$,
+$\vartheta^2=\de y/y$ has $\de\vartheta^1=y^{-2}\de x\wedge\de y$,
+$\de\vartheta^2=0$; the structure equations give $\omega=\de x/y$ and
+$\de\omega=\vartheta^1\wedge\vartheta^2=-K\vartheta^1\wedge\vartheta^2$,
+so $K=-1$.
+\end{essex}
 
 \begin{essthm}[3]{Geodesic curvature and the turning angle}{curvature:lem:kg}
 Let $M$ be an oriented Riemannian surface with Levi-Civita connection
