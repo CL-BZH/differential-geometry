@@ -87,6 +87,12 @@ $\norm x=1$, the roots are $0$ and $-2x\dotp u/\norm u^2<0$, so
 $t(x)=0$ and $r(x)=x$. So $r$ is a smooth retraction of $\bar B$ onto
 $S^{n-1}$, contradicting Theorem~\ref*{book-integration:thm:brouwer}.
 
+For $n=1$ and $f(x)=-x$, $u=2x$ vanishes at the fixed point $0$. For
+$x\neq0$ the ray from $-x$ through $x$ leaves $[-1,1]$ at $x/\abs x$,
+so $r(x)=x/\abs x$, which equals $-1$ for $x<0$ and $1$ for $x>0$: it
+has no continuous extension at $0$. The construction needs $f$ to have
+no fixed point.
+
 % ---------------------------------------------------------------------
 \solution{integration:exr:solid-angle}
 With $\Omega=\de x\wedge\de y\wedge\de z$ and $\rho=\norm x$,
@@ -110,7 +116,12 @@ $\R^3$ minus the closed half-line $\{(0,0,z):z\le0\}$ is star-shaped
 with respect to $(0,0,1)$: the segment from $(0,0,1)$ to a point $p$
 not on the half-line meets the $z$-axis only at $(0,0,1)$ if $p$ is off
 the axis, and stays in $\{z>0\}$ if $p$ is on the axis above $0$. By
-Poincaré's lemma, $\eta$ is exact there.
+Poincaré's lemma (Theorem~\ref*{book-forms:thm:poincare}), applied
+after the translation $T(x)=x+(0,0,1)$, $\eta$ is exact there:
+$U=T^{-1}(\R^3\setminus\{(0,0,z):z\le0\})$ is star-shaped with respect
+to $0$, the closed form $T^*\eta$ on $U$ is $\de\beta$, and then
+$\eta=(T^{-1})^*\de\beta=\de\bigl((T^{-1})^*\beta\bigr)$, since pull-backs
+commute with $\de$.
 
 % ---------------------------------------------------------------------
 \solution{integration:exr:torus}

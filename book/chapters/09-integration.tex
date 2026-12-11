@@ -250,6 +250,51 @@ boundary points.
         $T_pM$ whose $n$-th component vanishes in a boundary chart.
 \end{itemize}
 
+The examples we need are cut out by an inequality.
+
+\begin{lemma}[Sublevel sets]
+\label{integration:lem:sublevel}
+Let $M$ be a manifold of dimension $n$ (without boundary), $f\in\Cinf
+M$, and $c$ a regular value of $f$: $\de f_p\neq0$ whenever $f(p)=c$.
+Then $D=\{f\le c\}$, with the subspace topology and the restrictions of
+the charts below, is a manifold with boundary $\partial D=\{f=c\}$. If
+$M$ is oriented and $n\ge2$, $D$ is oriented by the restrictions of
+positive charts of $M$. In
+particular, the closed ball $\bar B=\{x\in\R^n:\norm x^2\le1\}$ is a
+manifold with boundary $S^{n-1}$, oriented by $\R^n$.
+\end{lemma}
+
+\begin{proof}
+$D$ is Hausdorff and second countable as a subspace of $M$.
+
+\emph{Interior points.} The set $\{f<c\}$ is open in $M$. For $p$ in
+it, take a chart $\varphi$ of $M$ at $p$ whose domain lies in $\{f<c\}$
+and whose image is a ball; composed with a translation of $\R^n$, its
+image lies in $\{x^n>0\}$, an open subset of $\mathbb H^n$.
+
+\emph{Points with $f(p)=c$.} Take a chart $\varphi$ of $M$ with
+$\varphi(p)=0$, and let $h=c-f\circ\varphi^{-1}$. Then $Dh(0)\neq0$
+(it is the matrix of $-\de f_p$); after permuting the coordinates,
+$\partial_nh(0)\neq0$. The map $H(x)=(x^1,\dots,x^{n-1},h(x))$ has
+invertible derivative at $0$, so by the inverse function theorem it is
+a diffeomorphism from an open $W\ni0$ onto an open $W'$. The chart
+$\tilde\varphi=H\circ\varphi$ on $\varphi^{-1}(W)$ has $n$-th
+coordinate $c-f$, so it maps $D\cap\varphi^{-1}(W)$ onto $W'\cap
+\mathbb H^n$, an open subset of $\mathbb H^n$, and $p$ to $0\in
+\partial\mathbb H^n$.
+
+\emph{Atlas.} The restrictions to $D$ of these charts are homeomorphisms
+onto open subsets of $\mathbb H^n$, and their transition maps are
+restrictions of transition maps of $M$, smooth on open sets of $\R^n$.
+So $D$ is a manifold with boundary. A point with $f(p)<c$ is sent into
+$\{x^n>0\}$ by the first kind of chart, and a point with $f(p)=c$ into
+$\partial\mathbb H^n$ by the second; by
+\cref{integration:lem:boundary}, $\partial D=\{f=c\}$. If $M$ is
+oriented and $n\ge2$, composing with $x^1\mapsto-x^1$ where needed
+makes these charts positive without changing the $n$-th coordinate.
+For the ball, $f(x)=\norm x^2$ has $Df(x)=2x\tp\neq0$ on $S^{n-1}$.
+\end{proof}
+
 \begin{definition}[Outward vectors, boundary orientation]
 \label{integration:def:boundary-orientation}
 Let $p\in\partial M$. A vector $v\in T_pM$ is \emph{outward} if, in a
@@ -405,7 +450,8 @@ where each term is defined by \cref{integration:lem:chart}.
 Only finitely many terms of the sum are non-zero, and the result does
 not depend on the charts and the partition of unity. The integral is
 linear; it changes sign if the orientation is reversed; and if
-$F:N\to M$ is an orientation-preserving diffeomorphism,
+$F:N\to M$ is an orientation-preserving diffeomorphism (each $\de F_p$
+maps positive bases of $T_pN$ to positive bases of $T_{F(p)}M$),
 $\int_NF^*\omega=\int_M\omega$.
 \end{proposition}
 
@@ -429,8 +475,11 @@ all sums being finite.
 \emph{Properties.} Linearity is clear. Reversing the orientation
 replaces positive charts by charts composed with $x^1\mapsto-x^1$,
 which changes the sign of $f$ in \cref{integration:lem:chart}. For the
-diffeomorphism, the charts $\varphi\circ F$ are positive charts of $N$,
-and $((\varphi\circ F)^{-1})^*F^*\omega=(\varphi^{-1})^*\omega$.
+diffeomorphism, the charts $\varphi\circ F$ are positive charts of $N$
+(their differentials $\de\varphi_{F(p)}\circ\de F_p$ map positive bases
+to the positive bases of $\R^n$), they carry the partition of unity
+$(\psi_\alpha\circ F)$, and $((\varphi\circ
+F)^{-1})^*F^*\omega=(\varphi^{-1})^*\omega$.
 \end{proof}
 
 In practice one integrates with a single chart that misses a
@@ -455,14 +504,16 @@ variables $\varphi\circ\varphi_\alpha^{-1}$ between positive charts (as
 in \cref{integration:lem:chart}), it equals
 \[
   \int_{\varphi(U_\alpha\cap U)}(\psi_\alpha\circ\varphi^{-1})f .
-\] Summing the finitely many terms that
-are not zero, and using $\sum_\alpha\psi_\alpha=1$, gives
+\]
+Summing the finitely many terms that are not zero, and using
+$\sum_\alpha\psi_\alpha=1$, gives
 $\int_{\varphi(U)}f$.
 \end{proof}
 
 \begin{example}[Integrals on the sphere]
 \label{integration:ex:sphere}
-Orient $S^2$ as the boundary of the closed unit ball: by ``outward
+Orient $S^2$ as the boundary of the closed unit ball
+(\cref{integration:lem:sublevel}): by ``outward
 normal first'', a basis $(v_1,v_2)$ of $T_pS^2$ is positive when
 $(p,v_1,v_2)$ is a positive basis of $\R^3$. For the
 latitude--longitude parametrisation, $\sigma_\theta\cross\sigma_\varphi=
@@ -471,10 +522,17 @@ $\det(\sigma,\sigma_\varphi,\sigma_\theta)=\sigma\dotp(\sigma_\varphi\cross
 \sigma_\theta)=\cos\theta>0$: with the coordinates in the order
 $(\varphi,\theta)$, the inverse of $\sigma$ is a positive chart. It
 misses a meridian, the image of the smooth curve $t\mapsto(-\cos t,0,
-\sin t)$, whose image in any chart is a smooth curve of $\R^2$, of
-measure zero; so \cref{integration:prop:one-chart} applies. For the
-form $\mu$ of \cref{forms:exr:sphere},
-$\sigma^*\mu=\cos\theta\,\de\varphi\wedge\de\theta$ and
+\sin t)$, whose image in any chart is a smooth curve $c$ of $\R^2$, of
+measure zero: on a compact interval $[a,b]$ with $\norm{c'}\le L$,
+cutting $[a,b]$ into $k$ pieces of length $(b-a)/k$, each piece is
+mapped into a square of side $2L(b-a)/k$, of total area
+$4L^2(b-a)^2/k\to0$, and the curve is a countable union of such
+pieces. So \cref{integration:prop:one-chart} applies. For the
+form $\mu=x\,\de y\wedge\de z+y\,\de z\wedge\de x+z\,\de x\wedge\de y$
+of \cref{forms:exr:sphere}, expanding the determinant along its first
+column gives $\mu_x(u,v)=\det(x,u,v)$, so $(\sigma^*\mu)(\partial_\varphi,
+\partial_\theta)=\det(\sigma,\sigma_\varphi,\sigma_\theta)=\cos\theta$,
+that is $\sigma^*\mu=\cos\theta\,\de\varphi\wedge\de\theta$, and
 \[
   \int_{S^2}\mu=\int_{-\pi}^{\pi}\int_{-\pi/2}^{\pi/2}\cos\theta\dd\theta
   \dd\varphi=4\pi ,
@@ -516,7 +574,7 @@ point having positive outward direction, so $\eps=+1$; with a positive
 chart into $[0,\infty[$ it is $-\omega(0)$, with $\eps=-1$.)
 Transporting by $\varphi$ (both sides are invariant by
 \cref{integration:prop:integral} and the commutation of $\de$ with
-pull-backs), that $M$ is $\R^n$ or $\mathbb H^n$ and $\omega$ has
+pull-backs), we may assume that $M$ is $\R^n$ or $\mathbb H^n$ and $\omega$ has
 compact support in it. Write
 \[
   \omega=\sum_{i=1}^n\omega_i\,\de x^1\wedge\dots\wedge
@@ -528,7 +586,9 @@ the sign coming from moving $\de x^i$ to its place in
 $\de x^i\wedge\de x^1\wedge\dots\widehat{\de x^i}\dots\wedge\de x^n$.
 Choose $R$ with $\supp\omega\subset[-R,R]^n$.
 
-\emph{Step 2: $M=\R^n$.} By Fubini, integrate the $i$-th term first in
+\emph{Step 2: $M=\R^n$.} By Fubini's theorem (\measure{Theorem~8.6};
+the integrand is continuous with compact support, hence integrable),
+integrate the $i$-th term first in
 $x^i$:
 $\int_{-R}^R\partial_i\omega_i\,\de x^i=\omega_i(\dots,R,\dots)
 -\omega_i(\dots,-R,\dots)=0$. So $\int\de\omega=0$, and
@@ -571,13 +631,36 @@ outer walls remain. Stokes' theorem is this telescoping, made exact.
         at $a$ it is $-1$; see the convention for $n=1$ above), and the
         theorem says
         $\int_a^bf'=f(b)-f(a)$.
-  \item $n=2$, $M\subset\R^2$ a compact domain, $\omega=P\,\de x
-        +Q\,\de y$: Green's theorem $\iint_M(Q_x-P_y)\dd x\dd y
-        =\oint_{\partial M}P\,\de x+Q\,\de y$.
-  \item $n=3$ with the dictionary of \cref{forms:ex:vector-calculus}:
-        the divergence theorem (for $2$-forms) and the Kelvin--Stokes
-        theorem for surfaces with boundary (for $1$-forms on a surface
-        in $\R^3$).
+  \item $n=2$, $M\subset\R^2$ a compact manifold with boundary (for
+        instance $\{f\le c\}$ as in \cref{integration:lem:sublevel}),
+        oriented by $\R^2$, $\omega=P\,\de x+Q\,\de y$: since $\de\omega
+        =(Q_x-P_y)\,\de x\wedge\de y$ (\cref{forms:ex:vector-calculus}),
+        this is Green's theorem $\iint_M(Q_x-P_y)\dd x\dd y
+        =\oint_{\partial M}P\,\de x+Q\,\de y$, where $\oint$ is the
+        integral of $\iota^*\omega$ over $\partial M$ with the boundary
+        orientation: a tangent vector $T$ is positive when $(N,T)$ is a
+        positive basis for an outward $N$ (the region is on the left).
+  \item $n=3$, $M\subset\R^3$ a compact manifold with boundary, oriented
+        by $\R^3$, and a vector field $V=(P,Q,R)$ with $2$-form $\beta=
+        P\,\de y\wedge\de z+Q\,\de z\wedge\de x+R\,\de x\wedge\de y$.
+        Expanding $\det(V,u,v)$ along its first column shows
+        $\beta(u,v)=\det(V,u,v)$. For $u,v$ tangent to $\partial M$ and
+        $N$ the outward unit normal, write $V=(V\dotp N)N+V_T$ with $V_T$
+        tangent; $\det(V_T,u,v)=0$ (three vectors in a plane), so
+        $\iota^*\beta=(V\dotp N)\,\de A$, where $\de A(u,v)=\det(N,u,v)$
+        is the area form of $\partial M$, positive on positive bases of
+        the boundary orientation. With $\de\beta=(\divg V)\,\de x\wedge
+        \de y\wedge\de z$ (\cref{forms:ex:vector-calculus}), Stokes'
+        theorem is the divergence theorem $\iiint_M\divg V=
+        \iint_{\partial M}V\dotp N\,\de A$. In the same way, for a
+        surface $S$ with boundary in $\R^3$ oriented by a unit normal
+        $n$, the $1$-form $\alpha=P\,\de x+Q\,\de y+R\,\de z$ has
+        $\de\alpha=$ the $2$-form of $\operatorname{curl}V$, whose
+        restriction to $S$ is $(\operatorname{curl}V\dotp n)\,\de A$ by
+        the same computation, and Stokes' theorem is the Kelvin--Stokes
+        theorem $\iint_S\operatorname{curl}V\dotp n\,\de A=
+        \oint_{\partial S}V\dotp T\,\de s$, with $\alpha(T)=V\dotp T$
+        for the positive unit tangent $T$.
 \end{enumerate}
 \end{example}
 
@@ -646,10 +729,19 @@ Consequently every smooth map $f:\bar B\to\bar B$ has a fixed point.
 \end{theorem}
 
 \begin{proof}
-\emph{No retraction.} Let $\mu$ be a volume form on $S^{n-1}$ with
-$\int_{S^{n-1}}\mu>0$ (\cref{integration:prop:volume-form}; for
-instance the restriction of $\intp x(\de x^1\wedge\dots\wedge\de x^n)$).
-It is closed, being of top degree on $S^{n-1}$. If $r$ existed, then
+\emph{No retraction.} By \cref{integration:lem:sublevel}, $\bar B$ is
+an oriented manifold with boundary $S^{n-1}$, which we give the
+boundary orientation. Let $\mu=\iota^*\intp x(\de x^1\wedge\dots\wedge
+\de x^n)$, where $x$ is the position field: $\mu_p(v_1,\dots,v_{n-1})=
+\det(p,v_1,\dots,v_{n-1})$. Then $\int_{S^{n-1}}\mu>0$. For $n\ge2$,
+$p$ is an outward vector at $p$, so $\mu_p$ is positive on the positive
+bases of $T_pS^{n-1}$; in a positive chart its coefficient is then a
+positive function, and in \cref{integration:def:integral} every term is
+$\ge0$ and the terms with $\psi_\alpha(p)>0$ for a given $p$ are $>0$.
+For $n=1$, $S^0=\{\pm1\}$, $\mu(p)=p$, and the boundary orientation
+gives $\eps(1)=1$, $\eps(-1)=-1$, so $\int_{S^0}\mu=1\cdot1+(-1)\cdot
+(-1)=2$. The form $\mu$ is closed, being of top degree on $S^{n-1}$.
+If $r$ existed, then
 $r\circ\iota=\id$ on $S^{n-1}=\partial\bar B$, and by Stokes,
 \[
   0<\int_{S^{n-1}}\mu=\int_{\partial\bar B}\iota^*r^*\mu
@@ -742,7 +834,8 @@ space
 \leavevmode
 \begin{enumerate}
   \item $H^0(M)$ is the space of locally constant functions; its
-        dimension is the number of connected components of $M$.
+        dimension is the number of connected components of $M$ when
+        this number is finite.
   \item $H^k(\R^n)=0$ for $k\ge1$ (Poincaré's lemma); $H^k(M)=0$ for
         $k>\dim M$.
   \item $H^1(S^1)\cong\R$, the isomorphism being $[\alpha]\mapsto
@@ -757,7 +850,14 @@ space
 
 \begin{proof}
 (i) There are no exact $0$-forms other than $0$ ($\Forms{-1}=0$), and
-$\de f=0$ means $f$ locally constant.
+$\de f=0$ means $f$ locally constant (in a chart all partial
+derivatives vanish, so $f$ is constant on a ball around each point).
+A locally constant function is constant on each connected component $C$
+(the set where it equals its value at a point of $C$ is open and closed
+in $C$). The components are open, because $M$ is locally connected
+(chart balls are connected), so every function that is constant on each
+component is locally constant. If the components are $C_1,\dots,C_m$,
+the indicator functions of the $C_j$ therefore form a basis of $H^0(M)$.
 
 (ii) Poincaré's lemma (\cref{forms:thm:poincare}); and there are no non-zero
 forms of degree $>\dim M$.
@@ -863,16 +963,19 @@ Compute the area of the ellipse $x^2/a^2+y^2/b^2\le1$ this way.
 
 \begin{exercise}[The antipodal map]
 \label{integration:exr:antipodal}
-Complete Step~3 of the proof of \cref{integration:thm:hairy-ball}:
-show that $A^*\mu=(-1)^{n+1}\mu$ for the antipodal map $A$ of $S^n$.
+Without looking at Step~3 of the proof of
+\cref{integration:thm:hairy-ball}, show that $A^*\mu=(-1)^{n+1}\mu$ for
+the antipodal map $A$ of $S^n$, and deduce for which $n$ the map $A$
+preserves the orientation of $S^n$.
 \end{exercise}
 
 \begin{exercise}[Brouwer's retraction]
 \label{integration:exr:brouwer}
-Complete the proof of \cref{integration:thm:brouwer}: write
+Without looking at the proof of \cref{integration:thm:brouwer}, write
 $r(x)=x+t(x)(x-f(x))$ and show that $t(x)\ge0$ is the larger root of a
 quadratic equation with positive discriminant, hence smooth in $x$, and
-that $r$ is a retraction.
+that $r$ is a retraction. Write $r$ explicitly for $n=1$ and
+$f(x)=-x$, and explain why it fails to be continuous.
 \end{exercise}
 
 \begin{exercise}[A closed form on the punctured space]

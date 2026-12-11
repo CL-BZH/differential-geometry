@@ -149,8 +149,10 @@ $n$-form on $N$ and $H:[0,1]\times M\to N$ is smooth, then $\int_MH_0^*\omega
 \end{essthm}
 
 \begin{essthm}[2]{No smooth retraction; Brouwer}{integration:thm:brouwer}
-There is no smooth map $r$ from the closed unit ball $\bar B\subset\R^n$ to
-its boundary sphere $S^{n-1}$ with $r(x)=x$ on $S^{n-1}$. Consequently every
+The closed unit ball $\bar B\subset\R^n$ is a manifold with boundary
+$S^{n-1}$ (as the sublevel set $\{\norm x^2\le1\}$ at the regular value
+$1$, \bk{integration:lem:sublevel}). There is no smooth map $r$ from $\bar
+B$ to its boundary sphere with $r(x)=x$ on $S^{n-1}$. Consequently every
 smooth map $f:\bar B\to\bar B$ has a fixed point.
 \end{essthm}
 
@@ -184,7 +186,8 @@ closed $k$-forms modulo exact ones.
 Let $M$ be a smooth manifold of dimension $n\ge1$ and $H^k(M)$ its de Rham
 cohomology groups (closed $k$-forms modulo exact ones). $H^0(M)$ is the space
 of locally constant functions, of dimension the number of connected components
-of $M$; $H^k(\R^n)=0$ for $k\ge1$, and $H^k(M)=0$ for $k>\dim M$;
+of $M$ when it is finite; $H^k(\R^d)=0$ for $k\ge1$ and every $d$, and
+$H^k(M)=0$ for $k>n$;
 $H^1(S^1)\cong\R$ through $[\alpha]\mapsto\int_{S^1}\alpha$; for $M$ compact,
 connected, oriented without boundary, $[\omega]\mapsto\int_M\omega$ is well
 defined and maps $H^n(M)$ onto $\R$; a smooth map $F:M\to N$ into a smooth
@@ -219,9 +222,9 @@ without boundary, and integrate an $n$-form with compact support on $M$.
         integral $4\pi$ over every sphere centred at $0$, so it is closed but
         not exact on $\R^3\setminus \{0\}$
         (\exr{integration:exr:solid-angle}).
-  \item The hairy ball theorem is false in odd dimensions: the rotation
-        field on $S^1$, and $(iz,iw)$ on $S^3\subset\C^2$, vanish
-        nowhere.
+  \item The hairy ball theorem does not extend to odd-dimensional
+        spheres: the rotation field on $S^1$, and $(iz,iw)$ on $S^3
+        \subset\C^2$, vanish nowhere.
 \end{tight}
 \end{esspitfall}
 
