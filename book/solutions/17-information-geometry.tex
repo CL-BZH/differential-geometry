@@ -1,5 +1,6 @@
 % Solutions to the exercises of Chapter 17: Information Geometry
 \solchapter{ch:information}{Information Geometry}
+\input{figures/info}
 
 % ---------------------------------------------------------------------
 \solution{information:exr:coins}
@@ -101,6 +102,10 @@ For small $\delta$, $\operatorname{arcosh}(1+\eps)=\sqrt{2\eps}+O(\eps
 ^{3/2})$ gives $d_F=\delta+O(\delta^3)$: the two agree to first order.
 For large $\delta$, $\operatorname{arcosh}(1+\delta^2/4)=2\ln\delta+O(1)$,
 so $d_F\approx2\sqrt2\ln\delta$, much less than $\delta$: going through
-wider distributions is far shorter. For $\delta=6$ (the example of
-Figure~\ref*{book-information:fig:gaussian}), $d_F=\sqrt2
-\operatorname{arcosh}10\approx4.23<6$.
+wider distributions is far shorter. For the example of
+Figure~\ref*{book-information:fig:gaussian}, $\delta=2\mu/\sigma=
+\pgfmathparse{2*\infomu/\infosigma}\pgfmathprintnumber[precision=0]
+{\pgfmathresult}$, and $d_F=\sqrt2\operatorname{arcosh}(1+\delta^2/4)
+\approx\pgfmathprintnumber[precision=2]{\infofisher}<
+\pgfmathprintnumber[precision=0]{\infoflat}$, the lengths computed in
+\texttt{tools/information\_data.py}.

@@ -1,4 +1,5 @@
 % Essentials of Chapter 17: Information Geometry
+\input{figures/info}
 \esschapter{ch:information}{Information Geometry}{A family of
 probability distributions is a manifold, and the Fisher information is a
 Riemannian metric on it, the Hessian of the Kullback--Leibler divergence;
@@ -82,7 +83,7 @@ positive.
 \begin{essthm}[2]{Information monotonicity}{information:thm:monotonicity}
 Let $M$ be a statistical model on a finite set $\mathcal Y$ of outcomes, with
 mass functions $\rho(y;p)$ and Fisher metric $g$, $S:\mathcal Y\to\mathcal Z$
-a map, and $g^S$ the Fisher metric of the induced model
+a surjective map, and $g^S$ the Fisher metric of the induced model
 $\rho_S(z;p)=\sum_{S(y)=z}\rho(y; p)$ on $\mathcal Z$. Then $g^S_p(v,v)\le
 g_p(v,v)$ for all $p\in M$ and $v\in T_pM$, with equality for all $p$ and $v$
 if and only if the conditional distribution $\rho(y\mid z;p)=\rho(y;p)/
@@ -193,8 +194,9 @@ a $\nabla$-flat submanifold (in the chart $\theta$, the intersection of the
 domain with an affine subspace), and $p\in M$. A point $q^*\in S$ minimises
 $D(p\,\|\,\cdot)$ on $S$ if and only if the $\nabla^*$-geodesic direction $w$
 from $q^*$ to $p$, the vector of $T_{q^*} M$ with components
-$\eta_p-\eta_{q^*}$ in the chart $\eta$, is orthogonal to $T_{q^*}S$; such a
-minimiser is unique, the $\nabla^*$-projection of $p$ on $S$.
+$\eta_p-\eta_{q^*}$ in the chart $\eta$, is orthogonal to $T_{q^*}S$; there is
+at most one minimiser, which, when it exists, is the $\nabla^*$-projection of
+$p$ on $S$.
 \end{essthm}
 
 \begin{essex}[3]{Maximum likelihood is a projection}{information:sec:mle}
@@ -253,8 +255,11 @@ expectation $\mathbb E$ at $\theta$.
   \item The Fisher distance is not the naive one: between the Gaussians
         $\mathcal N( \mu_1,\sigma^2)$ and $\mathcal N(\mu_2,\sigma^2)$, with
         $\delta=\abs {\mu_1-\mu_2}/\sigma$, it is
-        $\sqrt2\operatorname{arcosh}(1+\delta^2 /4)$, for $\delta=6$ about
-        $4.23<6$, the length of the path at fixed $\sigma$: going through
+        $\sqrt2\operatorname{arcosh}(1+\delta^2 /4)$, for $\delta=
+        \pgfmathparse{2*\infomu/\infosigma}\pgfmathprintnumber[precision=0]
+        {\pgfmathresult}$ about $\pgfmathprintnumber[precision=2]
+        {\infofisher}<\pgfmathprintnumber[precision=0]{\infoflat}$, the
+        length of the path at fixed $\sigma$: going through
         wider distributions is shorter (\exr{information:exr:gaussian}).
 \end{tight}
 \end{esspitfall}

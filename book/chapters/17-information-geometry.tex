@@ -192,7 +192,8 @@ good summary loses none. The Fisher metric measures this exactly.
 
 \begin{theorem}[Information monotonicity]
 \label{information:thm:monotonicity}
-Let $\mathcal Y$ be finite, $S:\mathcal Y\to\mathcal Z$ a map, and
+Let $\mathcal Y$ be finite, $S:\mathcal Y\to\mathcal Z$ a surjective
+map (so that every $\rho_S(z;p)$ below is positive), and
 $\rho_S(z;p)=\sum_{S(y)=z}\rho(y;p)$ the induced model on $\mathcal Z$,
 with Fisher metric $g^S$. Then $g^S_p(v,v)\le g_p(v,v)$ for all $v$,
 and equality holds for all $p$ and $v$ if and only if the conditional
@@ -331,31 +332,49 @@ directions while $\nabla^*$ shrinks them in the same proportion.
 \label{information:sec:alpha}
 % =====================================================================
 
-\begin{definition}[Amari--Chentsov tensor, $\alpha$-connections]
-\label{information:def:alpha}
-The \emph{Amari--Chentsov tensor} of a statistical model is the
-symmetric $3$-tensor $T(u,v,w)=\mathbb E[\de\ell(u)\,\de\ell(v)\,
-\de\ell(w)]$. For $\alpha\in\R$, the \emph{$\alpha$-connection} is the
-connection $\nabla^{(\alpha)}$ with
-\[
-  \inner{\nabla^{(\alpha)}_XY}Z=\inner{\nabla_XY}Z-\frac\alpha2
-  T(X,Y,Z) ,
-\]
-where $\nabla$ is the Levi-Civita connection of the Fisher metric. The
-\emph{exponential} (or $e$-) connection is $\nabla^{(1)}$, the
-\emph{mixture} (or $m$-) connection is $\nabla^{(-1)}$.
+\begin{definition}[Amari--Chentsov tensor]
+\label{information:def:chentsov}
+The \emph{Amari--Chentsov tensor} of a statistical model is
+$T(u,v,w)=\mathbb E[\de\ell(u)\,\de\ell(v)\,\de\ell(w)]$.
 \end{definition}
 
-$T$ is a tensor because $\de\ell_y$ is a covector, and it is smooth (in
-a chart its components $\mathbb E[\partial_i\ell\,\partial_j\ell\,
-\partial_k\ell]$ are). So the definition makes sense: $\nabla^{(\alpha)}
-=\nabla+A$, where the vector field $A(X,Y)$ is defined by $\inner{A(X,Y)}
-Z=-\frac\alpha2T(X,Y,Z)$ for all $Z$. This is a connection, because
+\begin{lemma}[$\alpha$-connections]
+\label{information:lem:alpha}
+Let the model be regular, with Fisher metric $g$ and Levi-Civita
+connection $\nabla$, and $\alpha\in\R$. $T$ is a smooth symmetric
+covariant $3$-tensor field, and there is a unique connection
+$\nabla^{(\alpha)}$ with
+\[
+  \inner{\nabla^{(\alpha)}_XY}Z=\inner{\nabla_XY}Z-\frac\alpha2
+  T(X,Y,Z)
+\]
+for all vector fields $X,Y,Z$. It is symmetric.
+\end{lemma}
+
+\begin{proof}
+$T$ is a tensor because each $\de\ell_y$ is a covector, symmetric
+because the product is, and smooth because in a chart its components
+$\mathbb E[\partial_i\ell\,\partial_j\ell\,\partial_k\ell]$ are finite
+sums of smooth functions. Since $g$ is positive definite, for vector
+fields $X,Y$ there is a unique vector field $A(X,Y)$ with $\inner{A(X,Y)}
+Z=-\frac\alpha2T(X,Y,Z)$ for all $Z$ (the $\sharp$ of a smooth $1$-form),
+and $A$ is linear over $\Cinf M$ in $X$ and $Y$. Then $\nabla^{(\alpha)}
+=\nabla+A$ satisfies the identity, and it is the only connection that
+does, the metric being non-degenerate. It is a connection, because
 adding to a connection a map $A$ that is linear over $\Cinf M$ in both
 arguments preserves the three rules of
 \cref{riemannian:def:connection}: in the product rule,
 $A(X,fY)=fA(X,Y)$ adds no derivative of $f$. It is symmetric because
 $\nabla$ is and $A(X,Y)=A(Y,X)$, $T$ being symmetric.
+\end{proof}
+
+\begin{definition}[$\alpha$-connections]
+\label{information:def:alpha}
+The connection $\nabla^{(\alpha)}$ of \cref{information:lem:alpha} is
+the \emph{$\alpha$-connection}. The \emph{exponential} (or $e$-)
+connection is $\nabla^{(1)}$, the \emph{mixture} (or $m$-) connection is
+$\nabla^{(-1)}$.
+\end{definition}
 
 \begin{proposition}[The $\alpha$-connections in coordinates]
 \label{information:prop:alpha}
@@ -543,7 +562,11 @@ $\partial\theta^i/\partial\eta_j$ is the inverse of the Jacobian
 $(g_{jk})$ of Step~3.
 \end{proof}
 
-For a regular exponential family, $\psi=A$, the dual coordinates are the
+For a regular exponential family with a convex parameter set $\Theta$
+(for instance $\Theta=\R^d$; the theorem applies with $\nabla=
+\nabla^{(1)}$, whose Christoffel symbols vanish in $\theta$), one may
+take $\psi=A$, since $\partial_i\partial_jA=g_{ij}$
+(\cref{information:prop:exponential}); the dual coordinates are the
 \emph{expectation parameters} $\eta=\de A(\theta)=\mathbb E_\theta[T]$
 (\cref{information:prop:exponential}), and $\nabla^*=\nabla^{(-1)}$. The dual
 potential
@@ -639,7 +662,7 @@ M$ a \emph{$\nabla$-flat} submanifold (in the chart $\theta$, the
 intersection of the domain with an affine subspace), and $p\in M$. A
 point $q^*\in S$ minimises $D(p\,\|\,\cdot)$ on $S$ if and only if the
 $\nabla^*$-geodesic direction $w$ from $q^*$ to $p$ is orthogonal to
-$T_{q^*}S$. Such a minimiser is unique; it is the
+$T_{q^*}S$. There is at most one minimiser; when it exists, it is the
 \emph{$\nabla^*$-projection} of $p$ on $S$.
 \end{theorem}
 

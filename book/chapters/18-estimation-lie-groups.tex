@@ -74,8 +74,11 @@ $X$).
 \end{definition}
 
 So $\tau$ is a displacement expressed in the frame of $X$ (a
-\emph{right}, or local, perturbation), and $(X\oplus\tau)\ominus X=\tau$.
-The map $\tau\mapsto X\oplus\tau$ is a chart around $X$, and $(X,\tau)
+\emph{right}, or local, perturbation), and $(X\oplus\tau)\ominus X=\tau$
+for $\tau$ near $0$. Restricted to a neighbourhood of $0$ on which
+$\Exp$ is a diffeomorphism onto its image, $\tau\mapsto X\oplus\tau$ is
+a local parametrisation around $X$, the inverse of the chart $Y\mapsto
+Y\ominus X$; and $(X,\tau)
 \mapsto X\oplus\tau$ is a retraction (\cref{optimisation:def:retraction}):
 its velocity at $\tau=0$ in the direction $\tau$ is $X\tau^\wedge$.
 
@@ -133,8 +136,8 @@ g_Y\circ\de f_X$, written in these bases.
 \emph{(ii).} $X\Exp(\tau)Y=XY\bigl(Y^{-1}\Exp(\tau)Y\bigr)=XY
 \Exp(\Ad_{Y^{-1}}\tau)$, exactly; and $XY\Exp(\tau)=XY\oplus\tau$.
 
-\emph{(iii).} $R\Exp(\tau)p=R(I+\sk\tau+O(\abs\tau^2))p=Rp+R(\tau
-\cross p)+O(\abs\tau^2)$, and $\tau\cross p=-p\cross\tau=-\sk p\tau$.
+\emph{(iii).} $R\Exp(\tau)p=R(I+\sk\tau+O(\norm\tau^2))p=Rp+R(\tau
+\cross p)+O(\norm\tau^2)$, and $\tau\cross p=-p\cross\tau=-\sk p\tau$.
 The derivative in $p$ is that of a linear map.
 \end{proof}
 
@@ -161,7 +164,7 @@ by the defining property of $\Ad$.
   J_r(\tau)=\sum_{k\ge0}\frac{(-\ad_\tau)^k}{(k+1)!},\qquad
   J_l(\tau)=\sum_{k\ge0}\frac{\ad_\tau^k}{(k+1)!}=J_r(-\tau) .
 \]
-For $\SO(3)$, with $\theta=\abs\omega>0$,
+For $\SO(3)$, with $\theta=\norm\omega>0$,
 \[
   J_r(\omega)=I-\frac{1-\cos\theta}{\theta^2}\sk\omega+\frac{\theta-
   \sin\theta}{\theta^3}\sk\omega^2 ,
@@ -213,7 +216,7 @@ changes the sign of the odd terms and gives $V$.
 $J_r(\tau)\delta$ answers the question: if I change the parameters of a
 rotation by $\delta$, by how much does the rotation itself change,
 measured in its own frame? For small $\tau$, $J_r\approx I-\frac12\sk
-\tau$: the change is $\delta$, slightly turned. For $\theta=\abs\tau$
+\tau$: the change is $\delta$, slightly turned. For $\theta=\norm\tau$
 near $2\pi$ the map $\tau\mapsto\Exp(\tau)$ folds back on itself and
 $J_r$ becomes singular (\cref{estimation:exr:det}), which is why
 estimators keep their parameters small by re-centring at every step.
@@ -224,12 +227,23 @@ For inverting $J_r$, which is needed below, there is a closed form:
   J_r(\omega)^{-1}=I+\frac12\sk\omega+\Bigl(\frac1{\theta^2}-
   \frac{\cot(\theta/2)}{2\theta}\Bigr)\sk\omega^2\qquad(0<\theta<2\pi)
 \]
-(Sol\`a--Deray--Atchuthan, Appendix~B; Barfoot, Section~7.1). One checks
-it by multiplying by $J_r(\omega)=I-a\sk\omega+b\sk\omega^2$ and
-reducing the powers with $\sk\omega^3=-\theta^2\sk\omega$: the
-coefficients of $\sk\omega$ and $\sk\omega^2$ in the product vanish, by
-the half-angle identities $1-\cos\theta=2\sin^2(\theta/2)$ and
-$\sin\theta=2\sin(\theta/2)\cos(\theta/2)$. For $\SE(2)$ and $\SE(3)$ the
+(Sol\`a--Deray--Atchuthan, Appendix~B; Barfoot, Section~7.1). To check
+it, write $A=\sk\omega$, $J_r(\omega)=I-aA+bA^2$ with $a=(1-\cos\theta)
+/\theta^2$, $b=(\theta-\sin\theta)/\theta^3$, and $c$ for the
+coefficient of $A^2$ above; let $s=\sin(\theta/2)$, $k=\cos(\theta/2)$,
+so that $a=2s^2/\theta^2$, $b=(\theta-2sk)/\theta^3$ and $c=1/\theta^2-
+k/(2\theta s)$. Expanding $(I-aA+bA^2)(I+\frac12A+cA^2)$ and reducing
+with $A^3=-\theta^2A$, $A^4=-\theta^2A^2$, the product is $I$ plus
+$\bigl(\frac12-a-\theta^2\frac b2+\theta^2ac\bigr)A$ plus $\bigl(c-
+\frac a2+b-\theta^2bc\bigr)A^2$. The first coefficient is
+\[
+  \tfrac12-\tfrac{2s^2}{\theta^2}-\tfrac12+\tfrac{sk}\theta+
+  \tfrac{2s^2}{\theta^2}-\tfrac{sk}\theta=0 ,
+\]
+and, since $1-\theta^2b=2sk/\theta$, the second is
+$c\,\frac{2sk}\theta-\frac{s^2}{\theta^2}+\frac1{\theta^2}-\frac{2sk}
+{\theta^3}=\frac{2sk}{\theta^3}-\frac{k^2}{\theta^2}+\frac{1-s^2}
+{\theta^2}-\frac{2sk}{\theta^3}=0$. For $\SE(2)$ and $\SE(3)$ the
 Jacobians are also explicit
 (the same appendices).
 

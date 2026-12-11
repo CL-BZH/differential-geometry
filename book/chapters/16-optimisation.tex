@@ -356,7 +356,8 @@ Let $x^*$ be a critical point of $f$ with $\Hess f(x^*)$ invertible,
 and $R$ any retraction. There is a neighbourhood $U$ of $x^*$ such
 that, for every $x_0\in U$, Newton's method is defined for all $k$,
 $x_k\to x^*$, and, in any chart around $x^*$,
-$\abs{x_{k+1}-x^*}\le C\abs{x_k-x^*}^2$ for some constant $C$.
+$\abs{x_{k+1}-x^*}\le C\abs{x_k-x^*}^2$ for some constant $C$ and all
+large $k$.
 \end{theorem}
 
 \begin{proof}
@@ -393,10 +394,14 @@ $Cr\le\frac12$. Then $\abs x\le r$ implies $\abs{N(x)}\le\frac12
 \abs x\le r$: the ball is mapped into itself, the iterates stay in it,
 $\abs{x_k}\le2^{-k}\abs{x_0}\to0$, and $\abs{x_{k+1}}\le C\abs{x_k}^2$.
 
-\emph{Step 5: any chart.} If $\psi$ is the transition map to another
-chart around $x^*$, then $\psi$ and $\psi^{-1}$ are Lipschitz, with a
-constant $L$, on compact neighbourhoods of the points concerned (their
-derivatives are bounded there). So in the new coordinates
+\emph{Step 5: any chart.} Let $\psi$ be the transition map to another
+chart around $x^*$. Take closed balls $\bar B$ around $x^*$ and $\bar
+B'$ around $\psi(x^*)$, inside the domains of $\psi$ and $\psi^{-1}$,
+with $\psi(\bar B)\subset\bar B'$ (shrink $\bar B$, by continuity). On
+these convex compact sets, $\psi$ and $\psi^{-1}$ have bounded
+derivatives, so by the mean value inequality they are Lipschitz, with a
+common constant $L$. As $x_k\to x^*$, $x_k\in\bar B$ for $k$ large, and
+then in the new coordinates
 $\abs{\psi(x_{k+1})-\psi(x^*)}\le L\abs{x_{k+1}-x^*}\le LC\abs{x_k-
 x^*}^2\le L^3C\abs{\psi(x_k)-\psi(x^*)}^2$.
 \end{proof}
@@ -616,7 +621,9 @@ below $10^{-12}$ after \optfrechetits\ iterations. Computed by
 \paragraph{Existence and uniqueness.} On a compact manifold $F$ is
 continuous and has a minimiser, but the minimiser need not be unique: two
 antipodal points of the sphere have the whole equator as Fr\'echet
-means (\cref{optimisation:exr:frechet}). If the data lie in a ball of
+means: since $\dist(x,-p)=\pi-\dist(x,p)$ on the unit sphere, $F(x)=
+\frac14\bigl(t^2+(\pi-t)^2\bigr)$ with $t=\dist(x,p)$, smallest exactly
+for $t=\pi/2$. If the data lie in a ball of
 small enough radius, the mean is unique; we quote this result. On the
 unit sphere, for instance, data in an open ball of radius $\pi/4$ have a
 unique Fr\'echet mean, which lies in the ball (this goes back to
@@ -654,18 +661,30 @@ $\mathcal V_{\bar x}=\Ker\de\pi_{\bar x}$, and the \emph{horizontal space}
 $\mathcal H_{\bar x}$ is its
 orthogonal complement. The map $\pi$ is a \emph{Riemannian submersion}
 if $\de\pi_{\bar x}:\mathcal H_{\bar x}\to T_{\pi(\bar x)}M$ is an
-isometry for every $\bar x$. For $v\in T_xM$ and $\bar x\in\pi^{-1}(x)$,
-the \emph{horizontal lift} of $v$ at $\bar x$ is the unique
-$\bar v\in\mathcal H_{\bar x}$ with $\de\pi(\bar v)=v$.
+isometry for every $\bar x$.
 \end{definition}
 
 The fibre $\pi^{-1}(x)$ is an embedded submanifold with tangent space
 $\mathcal V_{\bar x}$ at $\bar x$ (\cref{tangent:thm:embedded}(ii), every
 value of a submersion being regular): the vertical vectors are those
-along the fibre. The restriction of $\de\pi_{\bar x}$ to
-$\mathcal H_{\bar x}$ is a linear bijection onto $T_xM$ (it is onto,
-and $\mathcal H_{\bar x}$ is a complement of its kernel), which is why
-the lift exists and is unique.
+along the fibre.
+
+\begin{lemma}[Horizontal lifts]
+\label{optimisation:lem:lift}
+In the setting of \cref{optimisation:def:submersion}, the restriction
+of $\de\pi_{\bar x}$ to $\mathcal H_{\bar x}$ is a linear bijection onto
+$T_xM$, $x=\pi(\bar x)$. So every $v\in T_xM$ has a unique
+\emph{horizontal lift} $\bar v\in\mathcal H_{\bar x}$ with
+$\de\pi(\bar v)=v$.
+\end{lemma}
+
+\begin{proof}
+$\de\pi_{\bar x}$ is onto, and $\mathcal H_{\bar x}$ is a complement of
+its kernel $\mathcal V_{\bar x}$: for $w\in T_xM$, write $w=\de\pi(u)$
+and $u=u_V+u_H$; then $w=\de\pi(u_H)$, and if $\de\pi(u_H)=0$ with
+$u_H\in\mathcal H_{\bar x}$, then $u_H\in\mathcal V_{\bar x}\cap
+\mathcal H_{\bar x}=\{0\}$.
+\end{proof}
 
 \begin{proposition}[Quotient metrics]
 \label{optimisation:prop:quotient-metric}
@@ -786,7 +805,8 @@ $H$ the horizontal lift of $v$ at $Y$. Let us check that it is one.
 When $\lambda_k>\lambda_{k+1}$ for the eigenvalues
 $\lambda_1\ge\dots\ge\lambda_n$ of $A$, the minimiser is the span of
 eigenvectors of $\lambda_1,\dots,\lambda_k$, the dominant invariant
-subspace (\cref{optimisation:exr:brockett}), and
+subspace (\cref{optimisation:exr:brockett}; its solution treats this
+case of a gap, with possibly repeated eigenvalues), and
 \cref{optimisation:fig:convergence} shows the linear convergence of
 this iteration, a Riemannian version of the subspace (power) iteration.
 \end{example}
@@ -978,8 +998,7 @@ $\{RS:S\tp=S\}$. Then compare the Taylor expansions up to order $2$.}
 \label{optimisation:exr:frechet}
 Show that the Fr\'echet mean of points of $\R^n$ is their average. On
 the unit circle, find the Fr\'echet means of two points at angular
-distance $\alpha<\pi$, and of two antipodal points. On $S^2$, show that
-every point of the equator is a Fr\'echet mean of the two poles.
+distance $\alpha<\pi$, and of two antipodal points.
 \end{exercise}
 
 \begin{exercise}[The dominant subspace]

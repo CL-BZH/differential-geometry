@@ -56,7 +56,7 @@ X\tau^\wedge X^{-1}$. Then
 $J_r(\tau)=\sum_{k\ge0}\frac{(-\ad_\tau)^k}{(k+1)!}$ and $J_l(\tau)=\sum
 _{k\ge0}\frac{\ad_\tau^k}{(k+1)!}=J_r(-\tau)$. For $\SO(3)$, with
 $\omega^\wedge=\sk\omega$ the matrix of $v\mapsto\omega\cross v$ and $\theta=
-\abs\omega>0$, $J_r(\omega)=I-\frac{1-\cos\theta}{\theta^2}\sk\omega+
+\norm\omega>0$, $J_r(\omega)=I-\frac{1-\cos\theta}{\theta^2}\sk\omega+
 \frac{\theta-\sin\theta}{\theta^3}\sk\omega^2$, and $J_l(\omega)=J_r(-
 \omega)$ is the matrix $V$ of \bk{lie-groups:prop:se3-exp}. Also $J_l(
 \tau)=\Ad_{\Exp(\tau)}J_r(\tau)$, and for $0<\theta<2\pi$, $J_r(\omega)^
@@ -174,7 +174,7 @@ and $X\in G$.
         between groups with (right) Jacobian $A$ at $X$, the left Jacobian is
         $\Ad_{f(X)}A \Ad_X^{-1}$ (\exr{estimation:exr:left-right}).
   \item The right Jacobian $J_r$ of $\Exp$ is not always invertible: on
-        $\SO(3)$, with $\theta=\abs\omega$, $\det J_r(\omega)=2(1
+        $\SO(3)$, with $\theta=\norm\omega$, $\det J_r(\omega)=2(1
         -\cos\theta)/\theta^2$ vanishes at $\theta\in2\pi\Z\setminus\{0\}$
         (\exr{estimation:exr:det}).
   \item Euler angles have singularities and discontinuities; updating a
@@ -192,7 +192,7 @@ and $X\in G$.
         respect to $X$ and $\Ad_X$ with respect to $Y$ (\stars{2}).
   \item \exr{estimation:exr:det}: the right Jacobian of $\Exp$ on
         $\SO(3)$ has $J_r(\omega)\omega=\omega$ and $\det
-        J_r(\omega)=2(1-\cos\theta)/\theta^2$, $\theta=\abs\omega$
+        J_r(\omega)=2(1-\cos\theta)/\theta^2$, $\theta=\norm\omega$
         (\stars{1}).
   \item \exr{estimation:exr:banana}: for a robot in $\SE(2)$ starting at the
         identity with a heading error $\alpha\sim\mathcal N(0,s^2)$, then

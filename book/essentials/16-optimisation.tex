@@ -161,7 +161,9 @@ $\bar x\in\bar M$, the vertical space is $\mathcal V_{\bar x}=\Ker
 complement; $\pi$ is a Riemannian submersion if $\de\pi_{\bar x}:\mathcal
 H_{\bar x}\to T_{\pi(\bar x)}M$ is an isometry for every $\bar x$. The
 horizontal lift of $v\in T_xM$ at $\bar x\in\pi^{-1}(x)$ is the unique $\bar
-v\in\mathcal H_{\bar x}$ with $\de\pi(\bar v)=v$. If a Lie group $G$ acts
+v\in\mathcal H_{\bar x}$ with $\de\pi(\bar v)=v$; it exists and is unique
+because $\de\pi_{\bar x}$ maps $\mathcal H_{\bar x}$ bijectively onto $T_xM$
+(\bk{optimisation:lem:lift}). If a Lie group $G$ acts
 freely, properly and by isometries on $\bar M$, $\bar M/G$ has a unique metric
 making $\pi$ a Riemannian submersion (\bk{optimisation:prop:quotient-metric}).
 \end{essdef}
@@ -201,7 +203,8 @@ r},U_p\in\R^{m\times r},V_p\in\R^{n\times r},U\tp U_p=0,V\tp V_p=0\}$, and the
 orthogonal projection of $Z\in\R^{m\times n}$ onto it is
 $P_X(Z)=P_UZ+ZP_V-P_UZP_V$, with $P_U=UU\tp$, $P_V=VV\tp$. The truncated SVD,
 the best rank-$r$ approximation of $X+\xi$, $\xi\in T_X\mathcal M_r$, is a
-retraction. For matrix completion, $f(X)=\frac12\norm{P_\Omega(X-A)}_F^2$,
+(second-order) retraction (quoted). For matrix completion,
+$f(X)=\frac12\norm{P_\Omega(X-A)}_F^2$,
 where $P_\Omega$ keeps the entries of a set $\Omega$ of positions of the
 target $A$ and zeroes the others, has $\grad f(X)=P_X(S)$ with $S=P_\Omega
 (X-A)$ (\bk{optimisation:ex:completion}).
@@ -231,8 +234,8 @@ and $f\in\Cinf M$ the function to minimise.
         Rayleigh quotient $x\tp Ax$ on the unit sphere, $2Ax$ against
         $2(Ax-\rho(x)x)$, $\rho(x)=x\tp Ax$).
   \item Fr\'echet means need not be unique: on $S^2$, every point of the
-        equator is a Fr\'echet mean of the two poles
-        (\exr{optimisation:exr:frechet}).
+        equator is a Fr\'echet mean of the two poles, since $\dist(x,S)=
+        \pi-\dist(x,N)$ (book, after \bk{optimisation:def:frechet}).
   \item The Riemannian Hessian of a function $f$ is not the second
         derivative along any curve: along the curve
         $c(t)=R_x(tv)$ of a retraction $R$ the term

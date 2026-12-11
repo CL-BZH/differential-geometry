@@ -79,11 +79,6 @@ lies on a half-circle between them, so $d_1+d_2=\pi$, and
 $F=\frac14(d_1^2+(\pi-d_1)^2)$ is minimal for $d_1=\pi/2$: the two
 means are $\pm\pi/2$.
 
-\emph{The poles of $S^2$.} For $x$ at height $z$,
-$\dist(x,N)=\arccos z$ and $\dist(x,S)=\arccos(-z)=\pi-\arccos z$. As
-above, $F$ is minimal iff both distances are $\pi/2$, that is $z=0$:
-every point of the equator is a Fr\'echet mean.
-
 % ---------------------------------------------------------------------
 \solution{optimisation:exr:brockett}
 Let $u_1,\dots,u_n$ be unit eigenvectors.
@@ -111,6 +106,23 @@ $U_I$, with
   =f(U_I)-\sin^2t\,(\lambda_j-\lambda_i)<f(U_I)
 \]
 for small $t\neq0$. So $U_I$ is not a local minimiser.
+
+\emph{With only a gap $\lambda_k>\lambda_{k+1}$} (eigenvalues
+$\lambda_1\ge\dots\ge\lambda_n$, possibly repeated, with an orthonormal
+eigenbasis $(u_i)$), the global minimiser is still the span $U$ of
+$u_1,\dots,u_k$. For $Y\in\St(n,k)$, let $w_i=\norm{Y\tp u_i}^2$, the
+squared norm of the projection of $u_i$ onto the column space; then
+$0\le w_i\le1$, $\sum_iw_i=\tr(Y\tp Y)=k$, and $\tr(Y\tp AY)=\sum_i
+\lambda_iw_i$ (expand $AY=\sum_i\lambda_iu_iu_i\tp Y$). With $\delta=
+\sum_{i>k}w_i=\sum_{i\le k}(1-w_i)$,
+\[
+  \sum_i\lambda_iw_i\le\sum_{i\le k}\lambda_i-\lambda_k\sum_{i\le k}
+  (1-w_i)+\lambda_{k+1}\delta=\sum_{i\le k}\lambda_i-(\lambda_k-
+  \lambda_{k+1})\delta .
+\]
+So $f([Y])\ge-\sum_{i\le k}\lambda_i=f(U)$, with equality only if
+$\delta=0$, that is $Y\tp u_i=0$ for $i>k$: the columns of $Y$ lie in
+$U$, and the column space, of dimension $k$, is $U$.
 
 % ---------------------------------------------------------------------
 \solution{optimisation:exr:fixed-rank}
