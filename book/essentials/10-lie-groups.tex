@@ -189,8 +189,11 @@ $\xi,\eta\in\lie g$. Then $(g,\eta)\mapsto\Ad_g\eta$ is smooth, and
 $\Ad_g\eta=g\eta g^{-1}$ for matrix groups; $\Ad_{gh}=\Ad_g\Ad_h$ and
 $g\exp(\eta)g^{-1}=\exp(\Ad_g\eta)$; $\ad_\xi\eta=[\xi,\eta]$; and
 $\Ad_{\exp\xi}=e^{\ad_\xi}$. For $R\in\SO(3)$ and $\omega\in\R^3$,
-with $\sk\omega v=\omega\cross v$, $R\sk\omega R\tp=\sk{R\omega}$
-(\exr{lie-groups:exr:ad-so3}).
+with $\sk\omega v=\omega\cross v$, $R\sk\omega R\tp=\sk{R\omega}$; for
+$T=\begin{psmallmatrix}R&t\\0&1\end{psmallmatrix}\in\SE(3)$, in the
+coordinates $(\rho,\omega)$ of $\lie{se}(3)$, $\Ad_T=
+\begin{psmallmatrix}R&\sk tR\\0&R\end{psmallmatrix}$
+(\bk{lie-groups:prop:ad-rigid}).
 \end{essthm}
 
 \begin{essthm}[2]{Baker--Campbell--Hausdorff to second order}{lie-groups:thm:bch}
@@ -231,8 +234,9 @@ Here $\sk\omega$ is the antisymmetric matrix with $\sk\omega v=\omega
         -1/2\end{psmallmatrix}\in\SL(2)$ is not $e^\xi$, since the
         eigenvalues of $e^\xi$, $\xi\in\lie{sl}(2)$, are $e^{\pm\lambda}$
         with $\lambda$ real or imaginary (\exr{lie-groups:exr:sl2}).
-  \item $e^{\xi+\eta}\ne e^\xi e^\eta$ unless $\xi$ and $\eta$ commute:
-        composing two small rotations $e^{\sk\omega}$, $e^{\sk\eta}$
+  \item $e^{\xi+\eta}=e^\xi e^\eta$ holds when $\xi$ and $\eta$ commute,
+        but not in general: composing two small rotations $e^{\sk\omega}$,
+        $e^{\sk\eta}$
         ($\sk\omega v=\omega\cross v$) in the two orders gives rotation
         vectors $\omega+\eta\pm\frac12\omega\cross\eta$, which differ at
         second order by $\omega\cross\eta$ (\exr{lie-groups:exr:small}).
@@ -247,18 +251,17 @@ Here $\sk\omega$ is the antisymmetric matrix with $\sk\omega v=\omega
   \item \exr{lie-groups:exr:cross}: with $\sk\omega$ the matrix of
         $v\mapsto\omega\cross v$ on $\R^3$,
         $[\sk\omega,\sk\eta]=\sk{\omega\cross\eta}$ (\stars{3}).
-  \item \exr{lie-groups:exr:ad-so3}: $R\sk\omega R\tp=\sk{R\omega}$ for
-        $R\in\SO(3)$ (\stars{3}).
-  \item \exr{lie-groups:exr:ad-se3}: for $T=\begin{psmallmatrix}R&t\\0&1
-        \end{psmallmatrix}\in\SE(3)$, in the coordinates $(\rho,\omega)$
-        of $\lie{se}(3)$, $\Ad_T$ is
-        $\begin{psmallmatrix}R&\sk tR\\0&R\end{psmallmatrix}$
-        (\stars{2}).
+  \item \exr{lie-groups:exr:ad-so3}: $R\sk\omega R\tp=(\det R)\,
+        \sk{R\omega}$ for $R\in\Orth(3)$: angular velocity is a
+        pseudovector (\stars{3}).
+  \item \exr{lie-groups:exr:ad-se2}: for $T\in\SE(2)$, $\Ad_T=
+        \begin{psmallmatrix}R&-Jt\\0&1\end{psmallmatrix}$ in the
+        coordinates $(v,\omega)$ (\stars{2}).
   \item \exr{lie-groups:exr:sl2}: an element of $\SL(2)$ that is not an
         exponential (\stars{2}).
-  \item \exr{lie-groups:exr:quaternions}: unit quaternions act on $\R^3$
-        by rotations, $q=\cos\frac\theta2+\sin\frac\theta2\,k$ giving the
-        rotation by $\theta$ about $k$ (\stars{2}).
+  \item \exr{lie-groups:exr:quaternions}: composing two quarter turns
+        with quaternions gives the rotation by $2\pi/3$ about
+        $(1,-1,1)/\sqrt3$ (\stars{2}).
   \item \exr{lie-groups:exr:small}: for small $\omega,\eta\in\R^3$,
         $e^{\sk\omega}e^{\sk\eta}=e^{\sk{
         \omega+\eta+\frac12\omega\cross\eta}}$ up to third order (\stars{2}).

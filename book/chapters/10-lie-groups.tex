@@ -53,8 +53,11 @@ the \emph{left translation} is $L_g(h)=gh$ and the \emph{right
 translation} is $R_g(h)=hg$; they are diffeomorphisms, with inverses
 $L_{g^{-1}}$ and $R_{g^{-1}}$. A subgroup $H\subset G$ that is an
 embedded submanifold is an \emph{(embedded) Lie subgroup}; it is a Lie
-group, because multiplication and inversion of $H$ are restrictions of
-those of $G$, hence smooth (\cref{tangent:thm:embedded}).
+group: multiplication and inversion of $H$ are the restrictions of
+those of $G$ to $H\times H$ and $H$, with values in $H$, hence smooth
+(\cref{tangent:cor:restriction}); $H\times H$ is an embedded
+submanifold of $G\times G$, since products of slice charts are slice
+charts after reordering the coordinates.
 \end{definition}
 
 \begin{example}[Lie groups]
@@ -137,10 +140,29 @@ $(L_g)_*[X,Y]=[(L_g)_*X,(L_g)_*Y]=[X,Y]$.
 \begin{definition}[Lie algebra of a Lie group]
 \label{lie-groups:def:algebra}
 The \emph{Lie algebra} of $G$ is $\lie g=T_eG$ with the bracket
-$[\xi,\eta]=[\xi^L,\eta^L]_e$. It is a Lie algebra: bilinear,
-antisymmetric, and satisfying the Jacobi identity (inherited from
-vector fields, \cref{vector-fields:prop:bracket-properties}).
+$[\xi,\eta]=[\xi^L,\eta^L]_e$.
 \end{definition}
+
+\begin{lemma}[The bracket of $\lie g$]
+\label{lie-groups:lem:algebra}
+For $\xi,\eta\in\lie g$, $[\xi^L,\eta^L]=[\xi,\eta]^L$. The bracket of
+$\lie g$ is bilinear, antisymmetric and satisfies the Jacobi identity:
+$\lie g$ is a Lie algebra.
+\end{lemma}
+
+\begin{proof}
+$[\xi^L,\eta^L]$ is left-invariant (\cref{lie-groups:prop:left-invariant}),
+so it is the left-invariant field with value $[\xi^L,\eta^L]_e=[\xi,
+\eta]$ at $e$, that is $[\xi,\eta]^L$. The map $\xi\mapsto\xi^L$ is
+linear and injective, and by the first part it sends brackets of $\lie
+g$ to brackets of vector fields. Bilinearity, antisymmetry and the
+Jacobi identity hold for vector fields
+(\cref{vector-fields:prop:bracket-properties}); applying them to
+$\xi^L,\eta^L,\zeta^L$ and evaluating at $e$ gives them for $\lie g$.
+For instance $[\xi,[\eta,\zeta]]=[\xi^L,[\eta,\zeta]^L]_e=[\xi^L,
+[\eta^L,\zeta^L]]_e$, and the Jacobi identity of the fields gives that of
+$\lie g$.
+\end{proof}
 
 \begin{proposition}[Parallelisability]
 \label{lie-groups:prop:parallelisable}
@@ -197,8 +219,16 @@ and, for $\SE(n)$,
   \Omega\in\lie{so}(n),\ v\in\R^n\Bigr\},
 \]
 the tangent vectors at $I$ of curves $\begin{psmallmatrix}R(t)&t(t)\\0&1
-\end{psmallmatrix}$. One checks directly that each is closed under the
-commutator, as the proposition predicts.
+\end{psmallmatrix}$. Each is closed under the commutator, as the
+proposition predicts: if $\xi\tp=-\xi$ and $\eta\tp=-\eta$, then
+$(\xi\eta-\eta\xi)\tp=\eta\tp\xi\tp-\xi\tp\eta\tp=\eta\xi-\xi\eta$;
+$\tr(\xi\eta-\eta\xi)=0$ for all $\xi,\eta$; and
+\[
+  \Bigl[\begin{pmatrix}\Omega&v\\0&0\end{pmatrix},
+  \begin{pmatrix}\Omega'&v'\\0&0\end{pmatrix}\Bigr]
+  =\begin{pmatrix}\Omega\Omega'-\Omega'\Omega&\Omega v'-\Omega'v\\
+  0&0\end{pmatrix}\in\lie{se}(n).
+\]
 \end{example}
 
 % =====================================================================
@@ -342,8 +372,9 @@ $e^{t\xi}=\lim e^{m_k\xi_k}\in G$.
 scalar multiplication. For $\xi,\eta\in\lie g$, let
 $g(t)=e^{t\xi}e^{t\eta}\in G$; near $t=0$, $g(t)=e^{\zeta(t)}$ with
 $\zeta(t)=\log g(t)=t(\xi+\eta)+O(t^2)$ (the derivative of $\log\circ
-g$ at $0$ is $\xi+\eta$). For $t_k=1/k$, $\zeta(t_k)\neq0$ unless
-$\xi+\eta=0$ (then there is nothing to prove), and
+g$ at $0$ is $\xi+\eta$). If $\xi+\eta=0$ there is nothing to prove.
+Otherwise, for $t_k=1/k$ and $k$ large, $\zeta(t_k)=t_k(\xi+\eta)+
+O(t_k^2)\neq0$, $g(t_k)\neq I$, $g(t_k)\to I$, and
 $\zeta(t_k)/\norm{\zeta(t_k)}\to(\xi+\eta)/\norm{\xi+\eta}$. By Step~1,
 $(\xi+\eta)/\norm{\xi+\eta}\in\lie g$, hence $\xi+\eta\in\lie g$.
 
@@ -361,9 +392,12 @@ so it is a diffeomorphism from a neighbourhood $U$ of $0$ onto a
 neighbourhood of $I$. We claim that there is a neighbourhood
 $V\subset\lie m$ of $0$ with $e^\eta\notin G$ for $\eta\in V\setminus
 \{0\}$. Otherwise there are $\eta_k\in\lie m\setminus\{0\}$,
-$\eta_k\to0$, with $e^{\eta_k}\in G$; passing to a subsequence,
-$\eta_k/\norm{\eta_k}\to\eta\in\lie m$ with $\norm\eta=1$ (the unit
-sphere of $\lie m$ is compact), and Step~1 gives $\eta\in\lie g$. But
+$\eta_k\to0$, with $g_k=e^{\eta_k}\in G$. For $k$ large, $\eta_k$ lies
+in the neighbourhood of $0$ on which $\exp$ is inverted by $\log$, so
+$\log g_k=\eta_k\neq0$ and $g_k\neq I$, $g_k\to I$. Passing to a
+subsequence, $\eta_k/\norm{\eta_k}\to\eta\in\lie m$ with $\norm\eta=1$
+(the unit sphere of $\lie m$ is compact), and Step~1 gives $\eta\in
+\lie g$. But
 $\lie g\cap\lie m=\{0\}$. Contradiction.
 
 \emph{Step 5: a slice chart at $I$.} Shrinking $U$ to
@@ -597,14 +631,19 @@ the top right.
 \end{tikzpicture}
 \caption{The exponential of $\lie{se}(2)$ (\cref{lie-groups:ex:se2}).
 Blue: the one-parameter subgroup $s\mapsto\exp(s\xi)$ for the twist
-$\xi$ with linear velocity $(1,0)$ and angular velocity
+$\xi$ with linear velocity $(\pgfmathprintnumber[precision=0]{\seVx},
+\pgfmathprintnumber[precision=0]{\seVy})$ and angular velocity
 $\omega=\pgfmathprintnumber[precision=1]{\seW}$, an arc of circle: the
 body drives and turns at the same time. Red: first translating by
-$(1,0)$, then rotating on the spot, ends elsewhere, because $\xi_v$
+$(\pgfmathprintnumber[precision=0]{\seVx},
+\pgfmathprintnumber[precision=0]{\seVy})$, then rotating on the spot, ends
+elsewhere, because $\xi_v$
 and $\xi_\omega$ do not commute. The green circle is the
 second-order Baker--Campbell--Hausdorff prediction
 $\exp(\xi_v+\xi_\omega+\frac12[\xi_v,\xi_\omega])$ for the red end
-point (\cref{lie-groups:thm:bch}). Computed in
+point (\cref{lie-groups:thm:bch}); it misses it by
+$\pgfmathprintnumber[precision=4]{\seGap}$, the effect of the neglected
+third-order terms. Computed in
 \texttt{tools/lie\_data.py}.}
 \label{lie-groups:fig:se2}
 \end{figure}
@@ -614,7 +653,8 @@ point (\cref{lie-groups:thm:bch}). Computed in
 In $\SE(2)$, a twist is $(v,\omega)\in\R^2\times\R$, and the same
 computation gives $\exp(v,\omega)=(R_\omega,V_\omega v)$ with
 $V_\omega=\frac1\omega\begin{psmallmatrix}\sin\omega&-(1-\cos\omega)\\
-1-\cos\omega&\sin\omega\end{psmallmatrix}$. The path
+1-\cos\omega&\sin\omega\end{psmallmatrix}$ for $\omega\neq0$, and
+$V_0=I$. The path
 $s\mapsto\exp(s\xi)$ is an arc of the circle of radius
 $\norm v/\abs\omega$ (\cref{lie-groups:fig:se2}): a robot with constant
 wheel speeds moves on a circle. This is the motion model of a
@@ -664,15 +704,41 @@ $F(0)=I$; by uniqueness of solutions of linear ODEs,
 $F(t)=e^{t\ad_\xi}$.
 \end{proof}
 
-For $\SO(3)$, $\Ad_R\sk\omega=R\sk\omega R\tp=\sk{R\omega}$
-(\cref{lie-groups:exr:ad-so3}): conjugating an infinitesimal rotation by
-$R$ rotates its axis. For $\SE(3)$, in the coordinates $(\rho,\omega)$,
+\begin{proposition}[Adjoint of rotations and rigid motions]
+\label{lie-groups:prop:ad-rigid}
+For $R\in\SO(3)$ and $\omega\in\R^3$, $\Ad_R\sk\omega=R\sk\omega R\tp=
+\sk{R\omega}$. For $T=\begin{psmallmatrix}R&t\\0&1\end{psmallmatrix}\in
+\SE(3)$, in the coordinates $(\rho,\omega)$ of $\lie{se}(3)$,
 \[
-  \Ad_T=\begin{pmatrix}R&\sk tR\\0&R\end{pmatrix}\qquad\text{for }
-  T=\begin{pmatrix}R&t\\0&1\end{pmatrix},
+  \Ad_T=\begin{pmatrix}R&\sk tR\\0&R\end{pmatrix} .
 \]
-a $6\times6$ matrix that transforms twists from one frame to another
-(\cref{lie-groups:exr:ad-se3}). It is ubiquitous in robotics: it moves
+\end{proposition}
+
+\begin{proof}
+\emph{Rotations.} For $a,b,w\in\R^3$, $(Ra\cross Rb)\dotp w=\det(Ra,Rb,
+w)=\det R\,\det(a,b,R\tp w)=(a\cross b)\dotp R\tp w=R(a\cross b)\dotp
+w$, so $Ra\cross Rb=R(a\cross b)$. Hence, for every $v$,
+$R\sk\omega R\tp v=R(\omega\cross R\tp v)=R\omega\cross RR\tp v=
+\sk{R\omega}v$.
+
+\emph{Rigid motions.} $T^{-1}=\begin{psmallmatrix}R\tp&-R\tp t\\0&1
+\end{psmallmatrix}$ and $T\hat\xi=\begin{psmallmatrix}R\sk\omega&R\rho
+\\0&0\end{psmallmatrix}$ for $\hat\xi=\begin{psmallmatrix}\sk\omega&
+\rho\\0&0\end{psmallmatrix}$, so by the first part
+\[
+  T\hat\xi T^{-1}=\begin{pmatrix}R\sk\omega R\tp&-R\sk\omega R\tp t
+  +R\rho\\0&0\end{pmatrix}=\begin{pmatrix}\sk{R\omega}&R\rho
+  +t\cross R\omega\\0&0\end{pmatrix},
+\]
+since $-\sk{R\omega}t=-(R\omega)\cross t=t\cross R\omega$. The new
+twist is $(\rho',\omega')=(R\rho+\sk tR\omega,R\omega)$, which is the
+matrix of the statement applied to $(\rho,\omega)$.
+\end{proof}
+
+Conjugating an infinitesimal rotation by $R$ rotates its axis. The
+$6\times6$ matrix $\Ad_T$ transforms twists from one frame to another
+(with the other common ordering $(\omega,\rho)$, the off-diagonal block
+moves to the bottom left). It is ubiquitous in robotics: it moves
 velocities and uncertainties between coordinate frames
 (\cref{ch:estimation}).
 
@@ -704,8 +770,9 @@ $I+Z=e^W=I+W+\frac12W^2+O(W^3)$ we get $W=Z-\frac12W^2+O(Z^3)=Z-\frac12Z^2
 \]
 \end{proof}
 
-So $e^\xi e^\eta\neq e^{\xi+\eta}$ unless the bracket (and the higher
-terms, which are iterated brackets) vanish. The full series, which we
+So in general $e^\xi e^\eta\neq e^{\xi+\eta}$: the two differ at second
+order by $\frac12[\xi,\eta]$, and the higher terms are iterated
+brackets. The full series, which we
 quote (Gorodski, Chapter~3; Barfoot, Section~7.1.5), continues with
 $\frac1{12}([\xi,[\xi,\eta]]+[\eta,[\eta,\xi]])$, and is entirely
 written in terms of brackets: the group law near $e$ is determined by
@@ -714,19 +781,42 @@ plus brackets, captures the geometry of $G$ near the identity.
 
 \begin{example}[Quaternions and rotations]
 \label{lie-groups:ex:quaternions}
-The quaternions $\mathbb H=\R^4$ have basis $1,i,j,k$ with
-$i^2=j^2=k^2=ijk=-1$. A quaternion is $q=a+u$ with $a\in\R$ and
-$u\in\R^3$ (the span of $i,j,k$), and $(a+u)(b+v)=ab-u\dotp v+av+bu
-+u\cross v$. With the conjugate $\bar q=a-u$, $q\bar q=\norm q^2$ and
-$\overline{pq}=\bar q\bar p$, so $\norm{pq}=\norm p\norm q$
-(\cref{lie-groups:exr:quaternions}). Hence the unit quaternions form a
-group $S^3$, a Lie group: the product is bilinear and the inverse
-$q^{-1}=\bar q$ is linear. For $q\in S^3$, the map $\rho_q(v)=qvq^{-1}$
-preserves $\R^3$ and norms, and $\rho_{pq}=\rho_p\rho_q$ by
-associativity. Every unit quaternion is $q=\cos\frac\theta2+
-\sin\frac\theta2\,k$ with $\theta\in[0,2\pi]$ and $k$ a unit vector of
-$\R^3$, and this $q$ gives the rotation by $\theta$ about $k$
-(\cref{lie-groups:exr:quaternions}). So $\rho:S^3\to\SO(3)$ is a smooth
+The quaternions $\mathbb H=\R^4$ have basis $1,i,j,k$, and the
+bilinear product with $1$ neutral and
+\[
+  i^2=j^2=k^2=-1,\quad ij=-ji=k,\quad jk=-kj=i,\quad ki=-ik=j
+\]
+(Hamilton's relations $i^2=j^2=k^2=ijk=-1$ summarise this table).
+\emph{It is associative:} the linear injective map $\phi:\mathbb H\to
+\C^{2\times2}$ with $\phi(1)=I$, $\phi(i)=\begin{psmallmatrix}\mathrm i&
+0\\0&-\mathrm i\end{psmallmatrix}$, $\phi(j)=\begin{psmallmatrix}0&1\\
+-1&0\end{psmallmatrix}$, $\phi(k)=\begin{psmallmatrix}0&\mathrm i\\
+\mathrm i&0\end{psmallmatrix}$ satisfies the same table (for instance
+$\phi(i)\phi(j)=\phi(k)$ and $\phi(k)^2=-I$, by multiplying the
+matrices), so by bilinearity $\phi(pq)=\phi(p)\phi(q)$, and the
+associativity of matrix products gives $(pq)r=p(qr)$. A quaternion is
+$q=a+u$ with $a\in\R$ and $u\in\R^3$ (the span of $i,j,k$), and checking
+on the basis gives $(a+u)(b+v)=ab-u\dotp v+av+bu+u\cross v$. With the
+conjugate $\bar q=a-u$, this formula gives $q\bar q=a^2+\norm u^2=\norm
+q^2$ and $\overline{pq}=\bar q\bar p$; so, real numbers commuting with
+everything, $\norm{pq}^2=pq\bar q\bar p=\norm q^2p\bar p=\norm p^2\norm
+q^2$. Hence the unit quaternions form a group $S^3$, with $q^{-1}=\bar
+q$, and a Lie group: the product is bilinear and the inverse is linear.
+For $q\in S^3$ and $v\in\R^3$, $\rho_q(v)=qv\bar q$ has
+$\overline{qv\bar q}=q\bar v\bar q=-qv\bar q$, so its real part is
+$0$: $\rho_q$ maps $\R^3$ to itself, preserves norms, and
+$\rho_{pq}=\rho_p\rho_q$ by associativity. Every unit quaternion is
+$q=c+s\,k$ with $c=\cos\frac\theta2$, $s=\sin\frac\theta2$,
+$\theta\in[0,2\pi]$ and $k$ a unit vector of $\R^3$, and this $q$ gives
+the rotation by $\theta$ about $k$: $k$ commutes with $q$, so $\rho_q(k)
+=k$; for $v\perp k$, $kv=k\cross v=-vk$, so $qv=cv+s\,k\cross v$ and
+\[
+  qv\bar q=(cv+s\,k\cross v)(c-sk)=c^2v+2cs\,k\cross v-s^2(k\cross v)k
+  =\cos\theta\,v+\sin\theta\,k\cross v ,
+\]
+using $(k\cross v)k=(k\cross v)\cross k=v$; by Step~3 of the proof of
+\cref{lie-groups:thm:rodrigues}, this is the rotation by $\theta$ about
+$k$. So $\rho:S^3\to\SO(3)$ is a smooth
 group homomorphism (its entries are quadratic in $q$); it is onto,
 because every rotation is a rotation by some $\theta$ about some axis
 (Step~1 of the proof of \cref{lie-groups:prop:log}); and $\rho_q=I$ if
@@ -796,18 +886,19 @@ $a\cross(b\cross c)=(a\dotp c)b-(a\dotp b)c$ (or the Jacobi identity
 for the cross product).}
 \end{exercise}
 
-\begin{exercise}[Adjoint on rotations]
+\begin{exercise}[Angular velocity is a pseudovector]
 \label{lie-groups:exr:ad-so3}
-Show that $R\sk\omega R\tp=\sk{R\omega}$ for $R\in\SO(3)$, using
-\cref{curves:exr:cross}.
+Show that $R\sk\omega R\tp=(\det R)\,\sk{R\omega}$ for $R\in\Orth(3)$.
+What does this say about the angular velocity of a body seen in a
+mirror?
 \end{exercise}
 
-\begin{exercise}[Adjoint on rigid motions]
-\label{lie-groups:exr:ad-se3}
-Compute $T\hat\xi T^{-1}$ for $T=\begin{psmallmatrix}R&t\\0&1
-\end{psmallmatrix}$ and $\hat\xi=\begin{psmallmatrix}\sk\omega&\rho\\
-0&0\end{psmallmatrix}$, and deduce the $6\times6$ matrix of $\Ad_T$ in
-the coordinates $(\rho,\omega)$.
+\begin{exercise}[Adjoint on planar motions]
+\label{lie-groups:exr:ad-se2}
+For $T=\begin{psmallmatrix}R&t\\0&1\end{psmallmatrix}\in\SE(2)$ and a
+twist $\hat\xi=\begin{psmallmatrix}\omega J&v\\0&0\end{psmallmatrix}$,
+$J$ the rotation by $\pi/2$, compute $T\hat\xi T^{-1}$ and deduce the
+$3\times3$ matrix of $\Ad_T$ in the coordinates $(v,\omega)$.
 \end{exercise}
 
 \begin{exercise}[Not an exponential]
@@ -821,12 +912,12 @@ $\lambda=0$.}
 
 \begin{exercise}[Quaternions]
 \label{lie-groups:exr:quaternions}
-With the notation of \cref{lie-groups:ex:quaternions}, show that
-$q^{-1}=\bar q=a-u$ for a unit quaternion, that $\rho_q$ maps $\R^3$ to
-itself and preserves norms, and that for $q=\cos\frac\theta2+
-\sin\frac\theta2\,k$, $\rho_q$ is the rotation by $\theta$ about $k$.
-\hint{Compute $qvq^{-1}$ for $v=k$ and for $v\perp k$, and compare with
-Rodrigues.}
+With the notation of \cref{lie-groups:ex:quaternions}, find the unit
+quaternion of the rotation by $\pi/2$ about $e_3$ followed by the
+rotation by $\pi/2$ about $e_1$, and deduce the axis and the angle of
+this composite rotation. Check the axis by applying the two rotations
+to it.
+\hint{$\rho_{pq}=\rho_p\rho_q$; identify $e_1,e_2,e_3$ with $i,j,k$.}
 \end{exercise}
 
 \begin{exercise}[Small rotations]

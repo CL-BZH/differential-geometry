@@ -640,9 +640,8 @@ $\begin{psmallmatrix}A_1&A_2\\0&I\end{psmallmatrix}$ with $A_1$
 invertible: invertible, so $H$ is a diffeomorphism from an open $W\ni0$
 onto an open $W'\ni0$.
 \emph{Step 3.} With the new chart $H\circ\varphi$ on the open set
-$\varphi^{-1}(W)$ of the source, $F$ reads $F\circ H^{-1}(z)=(z^1,\dots,z^n)$,
-because the first $n$
-components of $H$ are $F$.
+$\varphi^{-1}(W)$ of the source, $F$ reads $F\circ H^{-1}(z)=(z^1,
+\dots,z^n)$, because the first $n$ components of $H$ are $F$.
 \end{proof}
 
 \begin{definition}[Embedded submanifold]
@@ -684,6 +683,26 @@ smooth maps. These charts cover $S$, so they form a smooth atlas.
 $\iota$ reads $u\mapsto(u,0)$: it is smooth, an immersion, and a
 homeomorphism onto its image (the topology of $S$ is the subspace
 topology), so an embedding.
+\end{proof}
+
+\begin{corollary}[Maps out of and into embedded submanifolds]
+\label{tangent:cor:restriction}
+Let $S\subset N$ be an embedded submanifold.
+\begin{enumerate}
+  \item If $F:N\to P$ is smooth, so is its restriction $F|_S=F\circ
+        \iota$.
+  \item If $F:M\to N$ is smooth and $F(M)\subset S$, then $F$ is smooth
+        as a map $M\to S$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) A composite of smooth maps (\cref{manifolds:prop:smooth-map}).
+(ii) $F:M\to S$ is continuous, since $S$ has the subspace topology. Let
+$q\in M$ and $(V,\psi)$ a slice chart at $F(q)$. For a chart
+$(U,\varphi)$ of $M$ at $q$ with $U\subset F^{-1}(V)$ (an open set),
+the local representative of $F:M\to S$ in the charts $\varphi$ and
+$\hat\psi$ is $\pi_k\circ(\psi\circ F\circ\varphi^{-1})$, smooth.
 \end{proof}
 
 \begin{theorem}[Images of embeddings and regular level sets]

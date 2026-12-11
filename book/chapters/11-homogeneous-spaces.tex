@@ -203,13 +203,38 @@ $\pi$ reads $(g,s)\mapsto s$, a projection. \emph{Uniqueness of the
 smooth structure.} For another smooth structure on $M/G$ for which
 $\pi$ is a submersion, $\de\pi_s$ is onto and vanishes on the tangent
 space of the orbit $G\cdot s$ (since $\pi$ is constant on it), which is
-complementary to $T_sS_0$ (Step~4); so $\de(\pi|_{S_0})_s$ is onto, hence
-an isomorphism (the dimensions are equal). Then $\pi|_{S_0}$ is an
+complementary to $T_sS_0$ (Step~4); so $\de(\pi|_{S_0})_s$ is onto.
+Let $d$ be the dimension of $M/G$ for this structure; then $d\le m-k$.
+If $d<m-k$, $\pi|_{S_0}$ would be a submersion from a manifold of
+dimension $m-k$, whose non-empty fibres are embedded submanifolds of
+dimension $m-k-d>0$ (\cref{tangent:thm:embedded}(ii)), hence have more
+than one point, contradicting the injectivity of $\pi|_{S_0}$. So
+$d=m-k$, and $\de(\pi|_{S_0})_s$ is an isomorphism. Then $\pi|_{S_0}$ is an
 injective local diffeomorphism (\cref{tangent:thm:inverse}), so a
 diffeomorphism onto the open set $\pi(S_0)$, for both structures. The
 charts of $\pi(S_0)$ obtained from charts of $S_0$ are therefore common
 to both maximal atlases, which are equal
 (\cref{manifolds:prop:maximal}).
+\end{proof}
+
+\begin{corollary}[Smooth maps on the quotient]
+\label{homogeneous:cor:sections}
+In the setting of \cref{homogeneous:thm:quotient}:
+\begin{enumerate}
+  \item every point of $M/G$ has an open neighbourhood $V$ with a smooth
+        \emph{local section} $\sigma:V\to M$, $\pi\circ\sigma=\id_V$;
+  \item a map $F:M/G\to P$ into a manifold is smooth if and only if
+        $F\circ\pi$ is smooth.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) With a slice $S_0$ as in the proof, $\pi|_{S_0}$ is a
+diffeomorphism onto the open set $V=\pi(S_0)$ (Step~7); let $\sigma$
+be its inverse followed by the inclusion of $S_0$ in $M$, smooth by
+\cref{tangent:cor:restriction}(i). (ii) If $F$ is smooth, so is $F\circ
+\pi$. Conversely, on each $V$ as in (i), $F=(F\circ\pi)\circ\sigma$, a
+composite of smooth maps.
 \end{proof}
 
 \begin{intuition}
@@ -257,7 +282,12 @@ invertible since $Z=YA$ has rank $k$. The quotient is $\Gr(k,n)$, of
 dimension $nk-k^2=k(n-k)$. This structure agrees with that of
 \cref{ch:quotients}, by the uniqueness in \cref{homogeneous:thm:quotient},
 once we know that $\pi:Y\mapsto\spn(Y)$ is a submersion for the
-structure of \cref{ch:quotients}. In the graph chart of $\Gr(k,n)$ for
+structure of \cref{ch:quotients}. (The topologies agree then too: a
+submersion is open, since in the charts of
+\cref{tangent:thm:local-forms}(ii) it is a projection, which maps open
+sets to open sets; so the continuous open surjection $\pi$ is a
+quotient map, and the topology of \cref{ch:quotients} is the quotient
+topology.) In the graph chart of $\Gr(k,n)$ for
 $\R^n=\R^k\oplus\R^{n-k}$, writing $Y=\begin{psmallmatrix}Y_1\\Y_2
 \end{psmallmatrix}$ with $Y_1$ invertible, $\pi$ reads $Y\mapsto Y_2
 Y_1^{-1}$; its differential $\dot Y\mapsto\dot Y_2Y_1^{-1}-Y_2Y_1^{-1}\dot
@@ -285,11 +315,11 @@ by $g\cdot(g'H)=gg'H$.
 \emph{Free:} $gh=g$ implies $h=e$. \emph{Proper:} if $g_i\to g$ and
 $g_ih_i\to g'$, then $h_i=g_i^{-1}(g_ih_i)\to g^{-1}g'$, which lies in
 $H$ because $H$ is closed. By \cref{homogeneous:thm:quotient}, $G/H$ is
-a manifold. The action of $G$ is well defined, and smooth because
-$G\times G\to G\to G/H$, $(g,g')\mapsto gg'H$, is smooth and
-$\id\times\pi$ is a submersion (smooth maps on the quotient are those
-whose composite with the submersion is smooth; the local sections of
-$\pi$ given by the slices make this a composite of smooth maps).
+a manifold. The action of $G$ is well defined ($gg'hH=gg'H$). It is
+smooth: near a point of $G\times(G/H)$, take a local section $\sigma:V
+\to G$ of $\pi$ (\cref{homogeneous:cor:sections}); on $G\times V$ the
+action is $(g,x)\mapsto\pi(g\,\sigma(x))$, a composite of smooth
+maps.
 \end{proof}
 
 The hypothesis on $H$ is in fact automatic: by Cartan's closed subgroup
@@ -311,7 +341,8 @@ curve of $\xi^L$ in $G$ (left translations of $H$ are restrictions of
 those of $G$), so it is $t\mapsto\exp(t\xi)$, which therefore stays in
 $H$. ($\supset$) If $\exp(t\xi)\in H$ for all $t$, then $t\mapsto\exp(t
 \xi)$ is a smooth curve in $G$ with values in the embedded submanifold
-$H$, hence a smooth curve in $H$, and its velocity at $0$, $\xi$, lies in
+$H$, hence a smooth curve in $H$ (\cref{tangent:cor:restriction}(ii)),
+and its velocity at $0$, $\xi$, lies in
 $T_eH$.
 \end{proof}
 
@@ -325,7 +356,7 @@ $F:G/G_p\to M$, $F(gG_p)=g\cdot p$, is a diffeomorphism.
 \emph{Step 1: $F$ is a well-defined smooth bijection.} $g\cdot p=g'\cdot
 p$ if and only if $g^{-1}g'\in G_p$, so $F$ is well defined and
 injective; transitivity gives surjectivity. It is smooth because
-$F\circ\pi=\theta_p$ is smooth (\cref{homogeneous:thm:homogeneous}).
+$F\circ\pi=\theta_p$ is smooth (\cref{homogeneous:cor:sections}(ii)).
 
 \emph{Step 2: $F$ is an immersion.} At $[e]=G_p$, the kernel of
 $\de(\theta_p)_e$ is $\{\xi:\exp(t\xi)\in G_p\ \forall t\}$
@@ -359,17 +390,34 @@ diffeomorphism.
   \item $\St(n,k)\cong\Orth(n)/\Orth(n-k)$.
   \item $\Gr(k,n)\cong\Orth(n)/(\Orth(k)\times\Orth(n-k))$: $\Orth(n)$ acts
         transitively on subspaces, and the stabiliser of
-        $\spn(e_1,\dots,e_k)$ is the block-diagonal group. The action is
-        smooth, because $(Q,Y)\mapsto\pi(QY)$ is smooth on
-        $\Orth(n)\times\R^{n\times k}_*$ and $\id\times\pi$ is a
-        submersion (\cref{homogeneous:ex:grassmann-quotient}). Also
-        $\Gr(k,n)\cong\St(n,k)/\Orth(k)$: the right action of the compact
-        group $\Orth(k)$ (\cref{homogeneous:ex:actions}(iii)) is free and
-        proper, so the quotient is a manifold; the map
-        $[Y]\mapsto\spn(Y)$ is a smooth bijection onto $\Gr(k,n)$,
-        equivariant for the transitive actions of $\Orth(n)$, so both
-        sides are $\Orth(n)/(\Orth(k)\times\Orth(n-k))$ by
-        \cref{homogeneous:thm:transitive}, and it is a diffeomorphism.
+        $\spn(e_1,\dots,e_k)$ is the block-diagonal group
+        $K=\Orth(k)\times\Orth(n-k)$. The action is smooth: with a local
+        section $\sigma$ of $\pi:\R^{n\times k}_*\to\Gr(k,n)$
+        (\cref{homogeneous:ex:grassmann-quotient,homogeneous:cor:sections}),
+        it reads $(Q,V)\mapsto\pi(Q\sigma(V))$ locally.
+
+        Also $\Gr(k,n)\cong\St(n,k)/\Orth(k)$. \emph{Step 1.} The right
+        action of the compact group $\Orth(k)$ on $\St(n,k)$
+        (\cref{homogeneous:ex:actions}(iii)) is free and proper, so the
+        quotient is a manifold. \emph{Step 2.} The map $\Psi([Y])=
+        \spn(Y)$ is well defined ($\spn(YA)=\spn(Y)$) and smooth
+        (\cref{homogeneous:cor:sections}(ii): $Y\mapsto\pi(Y)$ is smooth
+        on $\St(n,k)$, by \cref{tangent:cor:restriction}(i)). It is
+        bijective: every $V\in\Gr(k,n)$ has an orthonormal basis, and if
+        $\spn(Y)=\spn(Y')$ with $Y,Y'\in\St(n,k)$, then $Y'=YA$ with
+        $A=Y\tp Y'$, and $A\tp A=Y'^{\mathsf T}YY\tp Y'=I$ because
+        $YY\tp$ is the orthogonal projection onto $\spn(Y)\ni$ the
+        columns of $Y'$. \emph{Step 3.} $\Orth(n)$ acts smoothly and
+        transitively on $\St(n,k)/\Orth(k)$ by $Q\cdot[Y]=[QY]$
+        (smooth by \cref{homogeneous:cor:sections}, as above), and
+        $\Psi$ is equivariant: $\Psi(Q\cdot[Y])=Q\spn(Y)$. The
+        stabiliser of $[Y_0]$, $Y_0=(e_1,\dots,e_k)$, is the set of $Q$
+        with $QY_0=Y_0A$ for some $A$, that is with $Q\spn(Y_0)=
+        \spn(Y_0)$: it is $K$, the stabiliser of $\spn(Y_0)$. By
+        \cref{homogeneous:thm:transitive}, $F_1:QK\mapsto Q\cdot[Y_0]$
+        and $F_2:QK\mapsto Q\spn(Y_0)$ are diffeomorphisms from
+        $\Orth(n)/K$, and $\Psi=F_2\circ F_1^{-1}$ by equivariance; so
+        $\Psi$ is a diffeomorphism.
   \item $\R^3\cong\SE(3)/\SO(3)$, and the set of \emph{oriented lines}
         in the plane is $\SE(2)/\R$ (\cref{homogeneous:exr:lines}).
 \end{enumerate}
@@ -508,7 +556,7 @@ w_i'$. Then $Qv_i=v_i'$, so $QU=U'$ and $QV=V'$.
 For two lines ($k=1$) the principal angle is the angle between them, in
 $[0,\pi/2]$. Natural distances on $\Gr(k,n)$ are functions of the
 principal angles; the Riemannian one, $\bigl(\sum_i\theta_i^2
-\bigr)^{1/2}$, is derived in \cref{ch:geodesics}.
+\bigr)^{1/2}$, is stated (and quoted) in \cref{ch:geodesics}.
 
 \begin{mlthread}[Comparing subspaces]
 Principal angles are the standard way to compare subspaces learned by

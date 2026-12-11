@@ -18,31 +18,32 @@ $\sk{\omega\cross\eta}$.
 
 % ---------------------------------------------------------------------
 \solution{lie-groups:exr:ad-so3}
-For every $v$, using $R\tp=R^{-1}$ and $Ra\cross Rb=R(a\cross b)$
-(Exercise~\ref*{book-curves:exr:cross}),
+For $R\in\Orth(3)$ and $a,b,w\in\R^3$, $(Ra\cross Rb)\dotp w=\det(Ra,Rb,
+w)=\det R\,\det(a,b,R\tp w)=\det R\,(a\cross b)\dotp R\tp w$, so
+$Ra\cross Rb=(\det R)\,R(a\cross b)$. Hence, for every $v$,
 \[
-  R\sk\omega R\tp v=R(\omega\cross R\tp v)=R\omega\cross RR\tp v
-  =(R\omega)\cross v=\sk{R\omega}v .
+  R\sk\omega R\tp v=R(\omega\cross R\tp v)=(\det R)\,R\omega\cross RR\tp
+  v=(\det R)\,\sk{R\omega}v .
 \]
-So $\Ad_R$ is $R$ itself in the coordinates given by the hat map.
+For a reflection ($\det R=-1$) the infinitesimal rotation $\sk\omega$
+becomes $-\sk{R\omega}$: the mirror image of a body spinning about
+$\omega$ spins about $-R\omega$, not about $R\omega$. Angular velocity
+transforms like a cross product, a \emph{pseudovector}.
 
 % ---------------------------------------------------------------------
-\solution{lie-groups:exr:ad-se3}
-$T^{-1}=\begin{psmallmatrix}R\tp&-R\tp t\\0&1\end{psmallmatrix}$ and
-$T\hat\xi=\begin{psmallmatrix}R\sk\omega&R\rho\\0&0\end{psmallmatrix}$,
-so
+\solution{lie-groups:exr:ad-se2}
+$JR=RJ$ for a rotation $R$ of the plane, $T^{-1}=\begin{psmallmatrix}
+R\tp&-R\tp t\\0&1\end{psmallmatrix}$ and $T\hat\xi=\begin{psmallmatrix}
+\omega RJ&Rv\\0&0\end{psmallmatrix}$, so
 \[
-  T\hat\xi T^{-1}=\begin{pmatrix}R\sk\omega R\tp&-R\sk\omega R\tp t
-  +R\rho\\0&0\end{pmatrix}=\begin{pmatrix}\sk{R\omega}&R\rho
-  +t\cross R\omega\\0&0\end{pmatrix},
+  T\hat\xi T^{-1}=\begin{pmatrix}\omega RJR\tp&-\omega RJR\tp t+Rv\\
+  0&0\end{pmatrix}=\begin{pmatrix}\omega J&Rv-\omega Jt\\0&0
+  \end{pmatrix}.
 \]
-using Exercise~\ref*{book-lie-groups:exr:ad-so3} and
-$-\sk{R\omega}t=-(R\omega)\cross
-t=t\cross R\omega$. The new twist is $(\rho',\omega')=(R\rho+\sk tR
-\omega,R\omega)$, so
-$\Ad_T=\begin{psmallmatrix}R&\sk tR\\0&R\end{psmallmatrix}$ in the
-coordinates $(\rho,\omega)$. (With the other common ordering
-$(\omega,\rho)$, the off-diagonal block moves to the bottom left.)
+The new twist is $(v',\omega')=(Rv-\omega Jt,\omega)$, so
+$\Ad_T=\begin{psmallmatrix}R&-Jt\\0&1\end{psmallmatrix}$ in the
+coordinates $(v,\omega)$: the angular velocity does not change, and the
+linear velocity is rotated and corrected by the motion of the new origin.
 
 % ---------------------------------------------------------------------
 \solution{lie-groups:exr:sl2}
@@ -58,31 +59,23 @@ $-2$ and $-\frac12$: these are real, negative and not of modulus $1$.
 
 % ---------------------------------------------------------------------
 \solution{lie-groups:exr:quaternions}
-\emph{Inverse.} For $q=a+u$, $\bar q=a-u$, the product formula gives
-$q\bar q=a^2+u\dotp u+(-au+au)-u\cross u=a^2+\norm u^2=\norm q^2$, so
-$q^{-1}=\bar q$ when $\norm q=1$.
-
-\emph{$\rho_q$ preserves $\R^3$ and norms.} For $v\in\R^3$, $\bar v=-v$,
-and $\overline{xy}=\bar y\bar x$ (check on the product formula), so
-$\overline{qv\bar q}=q\bar v\bar q=-qv\bar q$: the real part of
-$qv\bar q$ is zero. The norm is multiplicative ($\norm{xy}^2=xy\,
-\overline{xy}=x y\bar y\bar x=\norm x^2\norm y^2$), so
-$\norm{qv\bar q}=\norm v$.
-
-\emph{The rotation.} Let $q=c+sk$ with $c=\cos\frac\theta2$,
-$s=\sin\frac\theta2$, $\norm k=1$. For $v=k$: $k$ commutes with $q$, so
-$qk\bar q=k$. For $v\perp k$: $kv=-k\dotp v+k\cross v=k\cross v$, and
-$vk=v\cross k=-k\cross v$, so $qv=cv+sk\cross v$ and
+With $e_1,e_2,e_3$ identified with $i,j,k$, the rotation by $\pi/2$
+about $e_3$ is $\rho_{q_3}$ with $q_3=\cos\frac\pi4+\sin\frac\pi4\,k=
+(1+k)/\sqrt2$, and the one about $e_1$ is $\rho_{q_1}$, $q_1=(1+i)/
+\sqrt2$. The composite (first about $e_3$) is $\rho_{q_1}\rho_{q_3}=
+\rho_{q_1q_3}$, and
 \[
-  qv\bar q=(cv+s\,k\cross v)(c-sk)=c^2v+2cs\,k\cross v-s^2\,(k\cross v)
-  k ,
+  q_1q_3=\tfrac12(1+i)(1+k)=\tfrac12(1+i+k+ik)=\tfrac12(1+i-j+k),
 \]
-where we used $vk=-k\cross v$. Since $k\cross v\perp k$,
-$(k\cross v)k=(k\cross v)\cross k=v$ (for $v\perp k$, $\norm k=1$). So
-$qv\bar q=(c^2-s^2)v+2cs\,k\cross v=\cos\theta\,v+\sin\theta\,k\cross v$.
-By Step~3 of the proof of Theorem~\ref*{book-lie-groups:thm:rodrigues}, this is
-the
-rotation by $\theta$ about $k$.
+since $ik=-j$. Writing it as $\cos\frac\theta2+\sin\frac\theta2\,n$:
+$\cos\frac\theta2=\frac12$, so $\theta=\frac{2\pi}3$, and
+$\sin\frac\theta2\,n=\frac12(1,-1,1)$ with $\sin\frac\theta2=\frac{
+\sqrt3}2$, so $n=(1,-1,1)/\sqrt3$. \emph{Check.} The rotation about
+$e_3$ sends $e_1\mapsto e_2$, $e_2\mapsto-e_1$, $e_3\mapsto e_3$, and
+the one about $e_1$ sends $e_1\mapsto e_1$, $e_2\mapsto e_3$,
+$e_3\mapsto-e_2$. So the composite sends $e_1\mapsto e_3$, $e_2\mapsto
+-e_1$, $e_3\mapsto-e_2$, and $(1,-1,1)=e_1-e_2+e_3\mapsto e_3+e_1-e_2$:
+it is fixed.
 
 % ---------------------------------------------------------------------
 \solution{lie-groups:exr:small}
