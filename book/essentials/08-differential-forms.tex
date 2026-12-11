@@ -19,11 +19,12 @@ differential $k$-form is an alternating one, and $\Forms kM$ is the space of
 $k$-forms; $\Forms0M=\Cinf M$, and $1$-forms are covector fields
 (\bk{forms:def:one-form}). For a real vector space $V$ of dimension $n$,
 alternating $k$-forms on $V$ are identified with $\Ext^kV^*$ by
-$\alpha^1\wedge\dots\wedge\alpha^k\mapsto \det[\alpha^i(v_j)]$
+$\alpha^1\wedge\dots\wedge\alpha^k\mapsto\bigl((v_1,\dots,v_k)\mapsto
+\det[\alpha^i(v_j)]\bigr)$
 (\bk{forms:lem:alternating}).
 \end{essdef}
 
-\begin{essthm}[3]{Wedge product, forms in a chart}{}
+\begin{essthm}[3]{Forms in a chart; wedge product}{forms:prop:chart}
 On a smooth manifold $M$ of dimension $n$, the wedge product of forms is
 bilinear, associative and graded commutative:
 $\eta\wedge\omega=(-1)^{kl}\omega\wedge\eta$ for $\omega$ of degree $k$ and
@@ -31,8 +32,7 @@ $\eta$ of degree $l$. In a chart $(x^i)$, every $k$-form is
 $\omega=\sum_I\omega_I\,\de x^I$, the sum over $I=(i_1<\dots<i_k)$ with $\de
 x^I=\de x^{i_1}\wedge\dots\wedge\de x^{i_k}$, with smooth
 $\omega_I=\omega(\partial_{i_1}, \dots,\partial_{i_k})$; there are no non-zero
-$k$-forms for $k>n$, and an $n$-form is $f\,\de x^1\wedge\dots\wedge\de x^n$
-(book, after \bk{forms:def:form}).
+$k$-forms for $k>n$, and an $n$-form is $f\,\de x^1\wedge\dots\wedge\de x^n$.
 \end{essthm}
 
 \begin{essdef}[3]{Pull-back}{forms:def:pullback}
@@ -243,7 +243,7 @@ $X$ a vector field.
 \begin{esspitfall}
 \begin{tight}
   \item Closed does not imply exact: the angle form on $\R^2\setminus
-        \{0\}$. Poincar\'e's lemma needs a star-shaped
+        \{0\}$ (\bk{forms:ex:angle}). Poincar\'e's lemma needs a star-shaped
         domain. On $S^2$, however, every closed $1$-form is exact
         (\exr{forms:exr:sphere-exact}).
   \item Sign rules: $\de x\wedge\de y=-\de y\wedge\de x$; $\de(\omega
@@ -258,8 +258,9 @@ $X$ a vector field.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{forms:exr:vector-calculus}: $\de$ is gradient, curl and
-        divergence in $\R^3$ (\stars{3}).
+  \item \exr{forms:exr:vector-calculus}: the product rules for the curl
+        and the divergence of $fV$ from $\de(f\omega)=\de f\wedge\omega+
+        f\,\de\omega$ (\stars{3}).
   \item \exr{forms:exr:sphere}: $\mu=x\,\de y\wedge\de z+y\,\de z\wedge \de
         x+z\,\de x\wedge\de y$ on $\R^3$ pulled back to the unit sphere by the
         latitude--longitude parametrisation is

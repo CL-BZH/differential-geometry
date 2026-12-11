@@ -821,7 +821,10 @@ $\sum_\alpha\psi_\alpha=\sum_kg_k=1$.
 Let $A\subset M$ be closed and $U\supset A$ open. There is a smooth
 $\psi:M\to[0,1]$ with $\psi=1$ on $A$ and $\supp\psi\subset U$. If
 $f$ is a smooth function on $U$, the function equal to $\psi f$ on $U$
-and to $0$ outside $U$ is smooth on $M$ and equals $f$ on $A$.
+and to $0$ outside $U$ is smooth on $M$ and equals $f$ on $A$. In
+particular, for $p\in U$ there is such a $\psi$ equal to $1$ on a
+neighbourhood of $p$, and every smooth function on $U$ agrees on a
+neighbourhood of $p$ with a smooth function on $M$.
 \end{corollary}
 
 \begin{proof}
@@ -830,7 +833,14 @@ $\{U,M\setminus A\}$ and $\psi=\psi_0$: on $A$, $\psi_1=0$ because
 $\supp\psi_1\subset M\setminus A$, so $\psi_0=1$. For the extension,
 $\psi f$ is smooth on $U$ and vanishes on $U\setminus\supp\psi$, so the
 extended function is smooth on the open sets $U$ and
-$M\setminus\supp\psi$, which cover $M$.
+$M\setminus\supp\psi$, which cover $M$. For the last statement, take a
+chart $(V,\varphi)$ at $p$ with $V\subset U$ and $r>0$ with $\bar B(
+\varphi(p),r)\subset\varphi(V)$, and $A=\varphi^{-1}(\bar B(\varphi(p),
+r))$: it is compact, as the image of a compact set by the continuous
+map $\varphi^{-1}$, hence closed in the Hausdorff space $M$
+(\topo{Proposition~20.5}), and it contains the neighbourhood
+$\varphi^{-1}(B(\varphi(p),r))$ of $p$; apply the first part to this
+$A$.
 \end{proof}
 
 Bump functions also let us join points by smooth curves.

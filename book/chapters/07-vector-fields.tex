@@ -92,7 +92,14 @@ We shall use both points of view.
         \cref{tangent:exr:polar}).
   \item On $S^2\subset\R^3$, the field $X_p=e_3\cross p$ is tangent
         (orthogonal to $p$): it turns the sphere about the vertical
-        axis, and vanishes at the poles.
+        axis, and vanishes at the poles. It is smooth: for a
+        parametrisation $\psi$ of $S^2$, let $\pi$ be the smooth local
+        inverse of \cref{submanifolds:prop:local-inverse}; from
+        $\pi\circ\psi=\id$, $D\pi(\psi(t))D\psi(t)=I$, and since
+        $X_{\psi(t)}=D\psi(t)a(t)$ lies in $T_{\psi(t)}S^2=
+        \Img D\psi(t)$ (\cref{tangent:ex:submanifold}), its components
+        in the chart $\psi^{-1}$ are $a(t)=D\pi(\psi(t))(e_3\cross
+        \psi(t))$, smooth in $t$.
   \item A smooth function $f$ on $\R^n$ gives the \emph{gradient field}
         $\nabla f=\sum_i\partial_if\,\partial_i$. On a general manifold
         this needs a metric (\cref{ch:riemannian}).
@@ -304,7 +311,8 @@ or falling into a hole. On a compact manifold neither can happen.
 
 \begin{theorem}[Compact supports give complete fields]
 \label{vector-fields:thm:complete}
-A vector field with compact support is complete. In particular every
+A vector field with compact support (the support $\supp X$ is the
+closure of $\{p:X_p\neq0\}$) is complete. In particular every
 vector field on a compact manifold is complete.
 \end{theorem}
 
@@ -443,7 +451,12 @@ the derivative of $X$ along $Y$.
   \item The fields that rotate $\R^3$ about the coordinate axes,
         $R_1=y\partial_z-z\partial_y$, $R_2=z\partial_x-x\partial_z$,
         $R_3=x\partial_y-y\partial_x$, satisfy $[R_1,R_2]=-R_3$, and
-        cyclically (\cref{vector-fields:exr:rotations}). Up to sign, the
+        cyclically (\cref{vector-fields:exr:rotations}). For the first,
+        the components are $R_1=(0,-z,y)$ and $R_2=(z,0,-x)$ in
+        $(x,y,z)$; by \cref{vector-fields:prop:bracket},
+        $[R_1,R_2]$ has components $R_1(R_2^j)-R_2(R_1^j)$, that is
+        $(R_1z,\,0,\,R_1(-x))-(0,\,R_2(-z),\,R_2y)=(y,0,0)-(0,x,0)$,
+        so $[R_1,R_2]=y\partial_x-x\partial_y=-R_3$. Up to sign, the
         cross product of the axes.
 \end{enumerate}
 \end{example}
@@ -662,9 +675,10 @@ $(\theta_t)_*Y=Y$: $\theta_t(\eta_s(p))=\eta_s(\theta_t(p))$.
 
 \begin{intuition}
 Coordinate fields commute, and the theorem has a converse in this
-direction: if $X_1,\dots,X_n$ are independent at $p$ and pairwise
-commute, the map $(t_1,\dots,t_n)\mapsto\theta^1_{t_1}\circ\dots\circ
-\theta^n_{t_n}(p)$ is a chart around $p$ in which $X_i=\partial_i$
+direction: if $X_1,\dots,X_n$ are complete, independent at $p$ and
+pairwise commute, the map $(t_1,\dots,t_n)\mapsto\theta^1_{t_1}\circ
+\dots\circ\theta^n_{t_n}(p)$, restricted to a neighbourhood of $0$, is
+the inverse of a chart around $p$ in which $X_i=\partial_i$
 (\cref{vector-fields:exr:straighten}). So commuting fields are exactly
 those that can be straightened simultaneously. When the brackets do not
 vanish, they generate new directions of motion, as in the parking

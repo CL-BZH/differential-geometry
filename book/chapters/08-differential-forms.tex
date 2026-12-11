@@ -174,26 +174,51 @@ basis to an independent family of $\binom nk\ge\dim\mathrm{Alt}^kV$
 elements: it is an isomorphism.
 \end{proof}
 
-We identify $\Ext^kT_p^*M$ with $\mathrm{Alt}^kT_pM$ in this way. The
-\emph{wedge product} of \linalg{Proposition~15.7} is then a product of
-alternating forms: bilinear, associative and graded commutative,
-$\eta\wedge\omega=(-1)^{kl}\omega\wedge\eta$ for $\omega$ of degree $k$
-and $\eta$ of degree $l$; for covectors,
-\[
-  (\alpha^1\wedge\dots\wedge\alpha^k)(v_1,\dots,v_k)
-  =\det\bigl[\alpha^i(v_j)\bigr] ;
-\]
-and the forms $\de x^{i_1}\wedge\dots\wedge\de x^{i_k}$, $i_1<\dots<
-i_k$, form a basis of $\Ext^kT_p^*M$ (Step~3 above). So in a chart
-every $k$-form is
-\[
-  \omega=\sum_{i_1<\dots<i_k}\omega_{i_1\dots i_k}\,\de x^{i_1}\wedge
-  \dots\wedge\de x^{i_k},
-\]
-with smooth coefficients $\omega_{i_1\dots i_k}=\omega(\partial_{i_1},
-\dots,\partial_{i_k})$. In particular there are no non-zero $k$-forms
-for $k>n$, and an $n$-form is $f\,\de x^1\wedge\dots\wedge\de x^n$ in a
-chart.
+We identify $\Ext^kT_p^*M$ with $\mathrm{Alt}^kT_pM$ in this way, and
+define the \emph{wedge product} of forms pointwise, by the wedge
+product of \linalg{Proposition~15.7}. We write $\de x^I=\de x^{i_1}
+\wedge\dots\wedge\de x^{i_k}$ and $\partial_I=(\partial_{i_1},\dots,
+\partial_{i_k})$ for $I=(i_1<\dots<i_k)$.
+
+\begin{proposition}[Forms in a chart; wedge product]
+\label{forms:prop:chart}
+Let $M$ have dimension $n$.
+\begin{enumerate}
+  \item In a chart, every $k$-form is $\omega=\sum_I\omega_I\,\de x^I$,
+        the sum over $I=(i_1<\dots<i_k)$, with smooth coefficients
+        $\omega_I=\omega(\partial_I)$. There are no non-zero $k$-forms
+        for $k>n$, and an $n$-form is $f\,\de x^1\wedge\dots\wedge\de
+        x^n$ in a chart.
+  \item The wedge product of a $k$-form and an $l$-form is an
+        $(k+l)$-form. It is bilinear, associative and graded
+        commutative: $\eta\wedge\omega=(-1)^{kl}\omega\wedge\eta$ for
+        $\omega$ of degree $k$ and $\eta$ of degree $l$. For covectors,
+        \[
+          (\alpha^1\wedge\dots\wedge\alpha^k)(v_1,\dots,v_k)
+          =\det\bigl[\alpha^i(v_j)\bigr] .
+        \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) At $p$, the $\de x^i_p$ are the dual basis of the $\partial_i|_p$
+(\cref{ch:tangent}), so by Step~3 of the proof of
+\cref{forms:lem:alternating} the $\de x^I_p$ form a basis of
+$\Ext^kT_p^*M$, with $\de x^I_p(\partial_J)=1$ if $I=J$ and $0$
+otherwise, for increasing $I$, $J$. Writing $\omega_p=\sum_Ic_I\,\de
+x^I_p$ and evaluating on $\partial_J$ gives $c_J=\omega_p(\partial_J)$,
+which is smooth in $p$ by \cref{forms:def:tensor}. For $k>n$ there is
+no increasing $I$, and for $k=n$ there is only $I=(1,\dots,n)$.
+
+(ii) Bilinearity, associativity and graded commutativity hold at each
+point by \linalg{Proposition~15.7}, and the formula for covectors is the
+definition of the identification $\Phi$ of \cref{forms:lem:alternating}.
+The product $\omega\wedge\eta$ is alternating at each point; its
+components are smooth because, by (i) and bilinearity, $\omega\wedge
+\eta=\sum_{I,J}\omega_I\eta_J\,\de x^I\wedge\de x^J$ in a chart, where
+each $\de x^I\wedge\de x^J$ is $0$ (a repeated index) or $\pm\de x^K$
+($K$ the increasing reordering of $I$ and $J$).
+\end{proof}
 
 \begin{intuition}
 The value $(\de x\wedge\de y)(u,v)=u^1v^2-u^2v^1$ is the signed area
@@ -387,9 +412,24 @@ $P\,\de x+Q\,\de y+R\,\de z$ and with the $2$-form
 $P\,\de y\wedge\de z+Q\,\de z\wedge\de x+R\,\de x\wedge\de y$, and a
 function $f$ with the $3$-form $f\,\de x\wedge\de y\wedge\de z$. Then
 \eqref{forms:eq:d} gives: $\de$ on functions is the gradient, $\de$ on
-$1$-forms is the curl, $\de$ on $2$-forms is the divergence
-(\cref{forms:exr:vector-calculus}). The identity $\de\de=0$ contains
-both $\operatorname{curl}\grad=0$ and $\divg\operatorname{curl}=0$.
+$1$-forms is the curl, $\de$ on $2$-forms is the divergence. Indeed,
+$\de f=f_x\,\de x+f_y\,\de y+f_z\,\de z$ is the $1$-form of $\grad f$.
+For $\alpha=P\,\de x+Q\,\de y+R\,\de z$,
+$\de\alpha=\de P\wedge\de x+\de Q\wedge\de y+\de R\wedge\de z$; with
+$\de x\wedge\de x=0$ and so on, $\de P\wedge\de x=P_y\,\de y\wedge\de x
++P_z\,\de z\wedge\de x$, and similarly for $Q$ and $R$, so
+\[
+  \de\alpha=(R_y-Q_z)\,\de y\wedge\de z+(P_z-R_x)\,\de z\wedge\de x
+  +(Q_x-P_y)\,\de x\wedge\de y ,
+\]
+the $2$-form of $\operatorname{curl}(P,Q,R)$. For
+$\beta=P\,\de y\wedge\de z+Q\,\de z\wedge\de x+R\,\de x\wedge\de y$,
+only $P_x\,\de x$ survives in $\de P\wedge\de y\wedge\de z$, and so on;
+since $\de z\wedge\de x\wedge\de y$ and $\de y\wedge\de z\wedge\de x$
+are cyclic permutations of $\de x\wedge\de y\wedge\de z$, hence equal to
+it, $\de\beta=(P_x+Q_y+R_z)\,\de x\wedge\de y\wedge\de z$, the $3$-form
+of the divergence. The identity $\de\de=0$ contains both
+$\operatorname{curl}\grad=0$ and $\divg\operatorname{curl}=0$.
 \end{example}
 
 The coordinate formula hides the meaning of $\de$. Here is an invariant
@@ -528,12 +568,15 @@ the subject of de Rham cohomology (\cref{ch:integration}).
 \label{forms:sec:cartan}
 % =====================================================================
 
+\begin{definition}[Interior product]
+\label{forms:def:interior}
 The \emph{interior product} of a vector field $X$ and a $k$-form
 $\omega$, with $k\ge1$, is the $(k-1)$-form defined by
 \[
   (\intp X\omega)(X_2,\dots,X_k)=\omega(X,X_2,\dots,X_k) ;
 \]
 on functions, $\intp Xf=0$.
+\end{definition}
 
 \begin{lemma}[The interior product is an antiderivation]
 \label{forms:lem:interior}
@@ -898,9 +941,13 @@ and~25.
 
 \section*{Exercises}
 
-\begin{exercise}[Vector calculus]
+\begin{exercise}[Product rules of vector calculus]
 \label{forms:exr:vector-calculus}
-Check the three statements of \cref{forms:ex:vector-calculus}.
+With the identifications of \cref{forms:ex:vector-calculus}, deduce
+from $\de(f\omega)=\de f\wedge\omega+f\,\de\omega$ the product rules
+$\operatorname{curl}(fV)=f\operatorname{curl}V+\grad f\cross V$ and
+$\divg(fV)=f\divg V+\grad f\dotp V$ for a function $f$ and a vector
+field $V$ on $\R^3$.
 \end{exercise}
 
 \begin{exercise}[Pull-back to the sphere]

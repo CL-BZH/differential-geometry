@@ -126,7 +126,8 @@ Let $M$ be a smooth manifold of dimension $n$ and $TM=\bigsqcup_{p\in M}T_pM$,
 with elements $(p,v)$ and projection $\pi(p,v)=p$ (\bk{tangent:def:bundle}).
 For each chart $(U,\varphi)$ of $M$,
 $\tilde\varphi(p,\sum_iv^i\partial_i|_p)=(\varphi(p),v^1,\dots,v^n)$ satisfies
-the chart lemma, so $TM$ is a manifold of dimension $2\dim M$, and $\pi$ is
+the chart lemma (\bk{manifolds:thm:chart-lemma}), so $TM$ is a manifold of
+dimension $2\dim M$, and $\pi$ is
 smooth. It is a vector bundle: the charts give local trivialisations
 $\pi^{-1}(U)\to U\times\R^n$, linear on each fibre. A section is a smooth
 $s:M\to TM$ with $\pi\circ s=\id$; the cotangent bundle $T^*M
@@ -202,8 +203,10 @@ $v\in T_pM$; the differential is $\de F_p(v)$.
         continuous at the origin.
   \item Vectors and covectors transform differently under changes of
         coordinates: without an inner product, $x\leftarrow x-\eta\,\de
-        f$ makes no sense, and different inner products give different
-        gradient algorithms (\bk{tangent:rem:covectors}).
+        f$ makes no sense. For $f(x)=x$ on $\R$ it moves $x$ by $-\eta$,
+        but written in $u=2x$ it moves $x$ by $-\eta/4$; different inner
+        products give different gradient algorithms
+        (\bk{tangent:rem:covectors}).
   \item A second-order operator is not a derivation: $f\mapsto\partial_1
         \partial_2f(0)$ fails the product rule
         (\exr{tangent:exr:second-order}).

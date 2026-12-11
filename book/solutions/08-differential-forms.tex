@@ -3,24 +3,32 @@
 
 % ---------------------------------------------------------------------
 \solution{forms:exr:vector-calculus}
-By (\ref*{book-forms:eq:d}), $\de f=f_x\,\de x+f_y\,\de y+f_z\,\de z$: the
-$1$-form of $\grad f$. For $\alpha=P\,\de x+Q\,\de y+R\,\de z$,
+Let $V=(P,Q,R)$, with $1$-form $\alpha=P\,\de x+Q\,\de y+R\,\de z$ and
+$2$-form $\beta=P\,\de y\wedge\de z+Q\,\de z\wedge\de x+R\,\de x\wedge
+\de y$. The $1$-form of $fV$ is $f\alpha$ and its $2$-form is $f\beta$.
+By Theorem~\ref*{book-forms:thm:d}(ii) with $\omega=f$ of degree $0$
+(and $f\wedge\eta=f\eta$), $\de(f\alpha)=\de f\wedge\alpha+f\,\de\alpha$ and
+$\de(f\beta)=\de f\wedge\beta+f\,\de\beta$. By
+Example~\ref*{book-forms:ex:vector-calculus}, $\de\alpha$ is the
+$2$-form of $\operatorname{curl}V$ and $\de\beta$ the $3$-form of
+$\divg V$; it remains to compute the products with
+$\de f=f_x\,\de x+f_y\,\de y+f_z\,\de z$.
+
+\emph{Curl.} Using $\de x\wedge\de x=0$ and $\de y\wedge\de x=-\de x
+\wedge\de y$ and so on,
 \[
-  \de\alpha=\de P\wedge\de x+\de Q\wedge\de y+\de R\wedge\de z ,
+  \de f\wedge\alpha=(f_yR-f_zQ)\,\de y\wedge\de z
+  +(f_zP-f_xR)\,\de z\wedge\de x+(f_xQ-f_yP)\,\de x\wedge\de y ,
 \]
-and expanding, with $\de x\wedge\de x=0$ etc.,
-$\de P\wedge\de x=P_y\,\de y\wedge\de x+P_z\,\de z\wedge\de x$, and so
-on. Collecting,
-\[
-  \de\alpha=(R_y-Q_z)\,\de y\wedge\de z+(P_z-R_x)\,\de z\wedge\de x
-  +(Q_x-P_y)\,\de x\wedge\de y ,
-\]
-the $2$-form of $\operatorname{curl}(P,Q,R)$. For
-$\beta=P\,\de y\wedge\de z+Q\,\de z\wedge\de x+R\,\de x\wedge\de y$, only
-$P_x\,\de x$ survives in $\de P\wedge\de y\wedge\de z$, and so on:
-$\de\beta=(P_x+Q_y+R_z)\,\de x\wedge\de y\wedge\de z$, the $3$-form of
-the divergence (note $\de z\wedge\de x\wedge\de y=\de x\wedge\de y
-\wedge\de z$, a cyclic permutation).
+the $2$-form of $\grad f\cross V=(f_yR-f_zQ,\,f_zP-f_xR,\,f_xQ-f_yP)$.
+Hence $\operatorname{curl}(fV)=f\operatorname{curl}V+\grad f\cross V$.
+
+\emph{Divergence.} In $\de f\wedge\beta$ only $f_x\,\de x\wedge P\,\de
+y\wedge\de z$, $f_y\,\de y\wedge Q\,\de z\wedge\de x$ and $f_z\,\de z
+\wedge R\,\de x\wedge\de y$ survive, and each $3$-form is a cyclic
+permutation of $\de x\wedge\de y\wedge\de z$, so
+$\de f\wedge\beta=(f_xP+f_yQ+f_zR)\,\de x\wedge\de y\wedge\de z$, the
+$3$-form of $\grad f\dotp V$. Hence $\divg(fV)=f\divg V+\grad f\dotp V$.
 
 % ---------------------------------------------------------------------
 \solution{forms:exr:sphere}

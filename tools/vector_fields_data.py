@@ -68,9 +68,13 @@ def add_curve(lines, path):
 lines = ["x y"]
 for y0 in (0.5, 1.0, 1.5, 1.9):
     add_curve(lines, rk4(np.array([0.0, y0]), 0.02, 600))
-for y0 in (2.3, 2.8):
-    add_curve(lines, rk4(np.array([-3.6, y0]), 0.02, 600))
-    add_curve(lines, rk4(np.array([3.6, -y0]), 0.02, 600))
+# rotations: through (0, y0) and (0, -y0), integrated both ways in time
+# (y0 > 2, the separatrix value at x = 0)
+for y0 in (2.2, 2.6, 3.0):
+    for s in (1, -1):
+        z0 = np.array([0.0, s * y0])
+        back = rk4(z0, -0.02, 300)[::-1]
+        add_curve(lines, np.vstack([back, rk4(z0, 0.02, 300)[1:]]))
 open(OUT + "vf-pendulum-curves.dat", "w").write("\n".join(lines) + "\n")
 
 # the field on a grid, scaled for drawing
@@ -82,7 +86,7 @@ for x in np.linspace(-3.4, 3.4, 15):
 open(OUT + "vf-pendulum-field.dat", "w").write("\n".join(lines) + "\n")
 
 # a disc of radius 0.35 centred at (-1.2, 0.6), pushed by the flow
-th = np.linspace(0, 2 * np.pi, 121)
+th = np.linspace(0, 2 * np.pi, 721)
 disc = np.column_stack([-1.2 + 0.35 * np.cos(th), 0.6 + 0.35 * np.sin(th)])
 lines = ["x y"]
 areas = []
