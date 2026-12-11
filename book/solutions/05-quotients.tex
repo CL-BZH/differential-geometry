@@ -7,18 +7,39 @@ Let $G:\R^n\to\R^{2n}$, $G(x)=(\cos2\pi x^1,\sin2\pi x^1,\dots)$. It is
 smooth and $\Z^n$-periodic, so $F([x])=G(x)$ is well defined, with
 values in the product of circles $T=S^1\times\dots\times S^1$.
 
+\emph{The two structures on $T$.} $T$ is a submanifold of $\R^{2n}$:
+it is the zero set of $g(y)=(y_1^2+y_2^2-1,\dots,y_{2n-1}^2+y_{2n}^2-1)$,
+whose differential has rank $n$ at every point of $T$ (row $i$ is zero
+outside columns $2i-1$, $2i$, where it is $2(y_{2i-1},y_{2i})\neq0$),
+so Theorem~\ref*{book-submanifolds:thm:four}(b) applies. Its submanifold
+structure is the product structure of
+Example~\ref*{book-manifolds:ex:products}: if $\psi_i:\Omega_i\to
+S^1\cap V_i$ are parametrisations of $S^1$, then $\psi_1\times\dots\times
+\psi_n$ is a smooth immersion and a homeomorphism from $\Omega_1\times
+\dots\times\Omega_n$ onto $T\cap(V_1\times\dots\times V_n)$, that is a
+parametrisation of $T$ as in Theorem~\ref*{book-submanifolds:thm:four}(d).
+(The product topology of the circles is the subspace topology of
+$\R^{2n}$.) So the product charts are charts of the submanifold
+structure: its maximal atlas contains the product atlas, hence is the
+maximal atlas of the product structure, by the uniqueness in
+Proposition~\ref*{book-manifolds:prop:maximal}.
+
 \emph{Bijective.} $G(x)=G(y)$ if and only if each $x^i-y^i\in\Z$, that
 is $[x]=[y]$; and every point of $T$ is $G(x)$ for some $x$ (choose an
 angle for each circle).
 
 \emph{Smooth.} Near $[x]$, $F=G\circ(\pi|_U)^{-1}$ with $\pi|_U$ a
-diffeomorphism (Theorem~\ref*{book-quotients:thm:discrete}), so $F$ is smooth.
+diffeomorphism (Theorem~\ref*{book-quotients:thm:discrete}), so $F$ is
+smooth into $\R^{2n}$, hence into $T$
+(Example~\ref*{book-manifolds:ex:maps}(ii)(b)).
 
 \emph{Smooth inverse.} Each map $t\mapsto(\cos2\pi t,\sin2\pi t)$ has,
 near each point of $S^1$, a smooth local inverse (an angle function:
 for instance $\frac1{2\pi}\arctan(b/a)+\text{const}$ where $a>0$, and
 similar formulas on the other half-circles), so $G$ has smooth local
-inverses $L$ on small open sets of $T$, and there
+inverses $L$ on small open sets of $T$, restrictions of smooth maps on
+open sets of $\R^{2n}$, hence smooth on $T$
+(Example~\ref*{book-manifolds:ex:maps}(ii)(a)); there
 $F^{-1}=\pi\circ L$, which is smooth.
 
 % ---------------------------------------------------------------------
@@ -61,9 +82,10 @@ the orbit is then within $\eps$ of $[x,y]$.
 $T^2/\R$. Then $\pi^{-1}(V)$ is a non-empty open subset of $T^2$ that
 is a union of orbits; every orbit is dense, so meets it, so is
 contained in it. Hence $V$ is everything: the only open sets are
-$\emptyset$ and $T^2/\R$, which has more than one point (an orbit is
-the image of $\R$, a countable union of compact arcs of zero area, so
-there are uncountably many orbits). It is not Hausdorff.
+$\emptyset$ and $T^2/\R$, which has more than one point: $[0,\frac12]$ is
+not in the orbit of $[0,0]$, since $[t,\alpha t]=[0,\frac12]$ would need
+$t=m\in\Z$ and $\alpha m-\frac12=n\in\Z$, so $m\neq0$ and $\alpha=
+(2n+1)/(2m)$ would be rational. It is not Hausdorff.
 
 % ---------------------------------------------------------------------
 \solution{quotients:exr:complement}

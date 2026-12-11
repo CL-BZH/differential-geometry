@@ -76,8 +76,10 @@ the two origins $0_1$ and $0_2$ cannot be separated: every
 neighbourhood of $0_1$ contains a punctured interval around $0$, and so
 does every neighbourhood of $0_2$. In this space a sequence can have
 two limits ($1/k\to0_1$ and $1/k\to0_2$), and a solution of a
-differential equation is not determined by its initial value. The
-Hausdorff condition excludes it.
+differential equation is not determined by its initial value: with
+$c_i(t)=[(t,i)]$, each curve $c_i$ solves $x'=1$ in the chart of the
+$i$-th copy, and $c_1(-1)=c_2(-1)$, but $c_1(0)=0_1\ne
+0_2=c_2(0)$. The Hausdorff condition excludes it.
 \end{example}
 
 \begin{figure}[ht]
@@ -352,12 +354,19 @@ is an atlas. It is not compatible with $\{(\R,\id)\}$, because
 $\id\circ\psi^{-1}(y)=y^{1/3}$ is not differentiable at $0$. So $\R$
 carries two different smooth structures. They are nevertheless
 diffeomorphic (\cref{manifolds:exr:cube}): the identity is not a
-diffeomorphism between them, but $\psi$ is. On $\R^n$ for $n\ne4$, and
-on $S^n$ for $n\le3$, all smooth structures are diffeomorphic; but
-Milnor showed in 1956 that $S^7$ carries smooth structures not
-diffeomorphic to the standard one (\emph{exotic spheres}), and $\R^4$
-carries uncountably many. We quote these facts; they play no role in
-what follows.
+diffeomorphism between them, but $\psi$ is (in the charts $\psi$ and
+$\id$ its local representative is the identity). On $\R^n$ for $n\ne4$, and
+on $S^n$ for $n\le3$, all smooth structures are diffeomorphic (for
+$n\le3$ this goes back to E.~Moise, \emph{Affine structures in
+3-manifolds~V}, Ann.\ of Math.\ 56, 1952; for $\R^n$, $n\ge5$, to
+J.~Stallings, \emph{The piecewise-linear structure of Euclidean space},
+Proc.\ Cambridge Philos.\ Soc.\ 58, 1962). But $S^7$ carries smooth
+structures not diffeomorphic to the standard one (\emph{exotic
+spheres}: J.~Milnor, \emph{On manifolds homeomorphic to the 7-sphere},
+Ann.\ of Math.\ 64, 1956), and $\R^4$ carries uncountably many pairwise
+non-diffeomorphic ones (C.~H. Taubes, \emph{Gauge theory on
+asymptotically periodic 4-manifolds}, J.\ Differential Geom.\ 25, 1987).
+We quote these facts; they play no role in what follows.
 \end{example}
 
 % =====================================================================
@@ -584,11 +593,34 @@ changes of charts.
         with every chart, so it belongs to the maximal atlas. The
         charts are exactly the diffeomorphisms from open subsets of $M$
         onto open subsets of $\R^n$.
-  \item If $M\subset\R^N$ is a submanifold, the restriction of a smooth
-        function on an open set of $\R^N$ is smooth on $M$; conversely
-        a smooth function on $M$ has smooth local extensions
-        (\cref{submanifolds:prop:smooth-param}). The two notions of
-        smoothness of \cref{ch:submanifolds} and of this chapter agree.
+  \item Let $M\subset\R^m$ be a submanifold, with the charts $\psi^{-1}$
+        of \cref{manifolds:ex:first}(iii), and $\iota:M\to\R^m$ the
+        inclusion.
+        (a) A map $f:M\to\R^l$ is smooth in the sense of this chapter if
+        and only if $f\circ\psi$ is smooth for every parametrisation
+        $\psi$, that is (\cref{submanifolds:prop:smooth-param}) if and
+        only if it is smooth in the sense of
+        \cref{submanifolds:def:smooth}. So the restriction of a smooth
+        map on an open set of $\R^m$ is smooth on $M$ (in particular
+        $\iota$ is), and a smooth map on $M$ has smooth local
+        extensions.
+        (b) A map $F:N\to M$ from a manifold $N$ is smooth if and only
+        if $\iota\circ F:N\to\R^m$ is smooth. If $F$ is smooth, so is
+        $\iota\circ F$ (\cref{manifolds:prop:smooth-map}). Conversely,
+        let $\iota\circ F$ be smooth; then it is continuous, and so is
+        $F$, since $M$ has the subspace topology. Let $q\in N$, let
+        $\psi:\Omega\to M\cap V$ be a parametrisation with $F(q)=
+        \psi(t_0)$, and let $V_3$, $\pi$ be as in
+        \cref{submanifolds:prop:local-inverse}, with $V_3\subset V$
+        after shrinking. For a chart $(U,\varphi)$ of $N$ at $q$ with
+        $U\subset F^{-1}(V_3)$ (an open set, by continuity), the local
+        representative is $\psi^{-1}\circ F\circ\varphi^{-1}=\pi\circ
+        (\iota\circ F)\circ\varphi^{-1}$ on $\varphi(U)$, which is
+        smooth.
+        By (a) and (b), for submanifolds $N\subset\R^n$ and $M\subset
+        \R^m$ a map $N\to M$ is smooth in the sense of
+        \cref{submanifolds:def:smooth} if and only if it is smooth in
+        the sense of this chapter: the two notions agree.
   \item The projection $\pi:\R^{n+1}\setminus\{0\}\to\RP^n$,
         $x\mapsto[x]$, is smooth: in the chart $\varphi_i$ its
         representative is $x\mapsto(x^j/x^i)_{j\neq i}$ on the open set

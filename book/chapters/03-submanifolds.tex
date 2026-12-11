@@ -190,8 +190,10 @@ homeomorphism onto $M\cap V$; so $\psi(\Omega_1)=M\cap V_2$ for some
 open $V_2\subset\R^n$. Let $V_3=V\cap V_1\cap V_2$, an open
 neighbourhood of $p$. Then
 \[
-  M\cap V_3=\psi(\Omega_1)\cap V_1\cap V_3 .
+  M\cap V_3=(M\cap V_2)\cap V\cap V_1=\psi(\Omega_1)\cap V\cap V_1
+  =\psi(\Omega_1)\cap V_3 ,
 \]
+the last equality because $\psi(\Omega_1)\subset V_2$.
 \emph{This is the step where the homeomorphism condition is used}: it
 excludes points of $M$ near $p$ coming from parameters far from $t_0$,
 as in \cref{surfaces:exr:figure-eight}.
@@ -199,8 +201,10 @@ as in \cref{surfaces:exr:figure-eight}.
 \emph{Step 3: the straightening.} Let $\Phi=F^{-1}$ on $V_3$, a
 diffeomorphism onto the open set $F^{-1}(V_3)\subset\Omega_1\times B$.
 A point $x\in V_3$ is in $M$ if and only if $x=\psi(t)=F(t,0)$ for some
-$t\in\Omega_1$ (Step~2), that is, if and only if
-$\Phi(x)\in\R^k\times\{0\}$. So $\Phi(M\cap V_3)=\Phi(V_3)\cap
+$t\in\Omega_1$ (Step~2), that is, since $F$ is injective on
+$\Omega_1\times B$ and $(t,0)\in\Omega_1\times B$, if and only if
+$\Phi(x)=(t,0)$ for some $t$, i.e.\ $\Phi(x)\in\R^k\times\{0\}$. So
+$\Phi(M\cap V_3)=\Phi(V_3)\cap
 (\R^k\times\{0\})$.
 \end{proof}
 
@@ -316,14 +320,20 @@ origin, where $Dg=(2x,-2y)$ vanishes.}
         the origin, where $g=0$. Every $c\neq0$ is a regular value, and
         $g^{-1}(c)$ is a hyperbola. The level set $g^{-1}(0)$ is the
         union of the two diagonals (\cref{submanifolds:fig:levels});
-        it is not a submanifold. A submanifold of dimension $0$ is
-        discrete and one of dimension $2$ is open in $\R^2$; the cross
-        is neither. If it had dimension $1$, some neighbourhood $W$ of
-        the origin in it would be homeomorphic to an interval
-        (description (d)). Then $W$ minus the origin meets each of the
-        four open half-diagonals, which are open and closed in it, so
-        it has at least four connected components, whereas an interval
-        minus a point has two.
+        it is not a submanifold. A submanifold $M$ of dimension $0$ is
+        discrete: in (a), $\Phi(M\cap V)=\Phi(V)\cap\{0\}$ is one point.
+        One of dimension $2$ is open in $\R^2$: in (a), $\Phi(M\cap V)
+        =\Phi(V)$, so $M\cap V=V$. The cross is neither: points of the
+        diagonals accumulate at the origin, and no disc around the
+        origin lies in the cross. Suppose it had dimension $1$, and let
+        $\psi:\Omega\to M\cap V$ be as in (d) with $\psi(t_0)=0$. The
+        component $I$ of $\Omega$ containing $t_0$ is an open interval,
+        and $W=\psi(I)$ is open in $M\cap V$, so it is an open
+        neighbourhood of the origin in the cross, homeomorphic to $I$.
+        Then $W$ minus the origin meets each of the four open
+        half-diagonals, whose traces on it are open and closed in it and
+        disjoint, so it has at least four connected components, whereas
+        an interval minus a point has two.
 \end{enumerate}
 \end{example}
 
@@ -580,7 +590,11 @@ differential is $0$, consistent with the derivative of $\det$ at $I$
 being the trace (\cref{submanifolds:exr:sl}): $\tr H=0$ for every antisymmetric
 $H$. The two level sets $\SO(n)=\{\det=1\}$ and $\{\det=-1\}$ are open
 in $\Orth(n)$ (preimages of open sets of $\{\pm1\}$), so each is itself
-a submanifold of dimension $n(n-1)/2$.
+a submanifold of dimension $n(n-1)/2$. Indeed an open subset $O$ of a
+submanifold $M$ is a submanifold of the same dimension: $O=M\cap V'$ with
+$V'$ open in $\R^n$, and if $\Phi$ straightens $M$ on $V\ni p$, its
+restriction to $V\cap V'$ straightens $O$ near $p$, since $O\cap(V\cap
+V')=M\cap(V\cap V')$.
 \end{example}
 
 % =====================================================================

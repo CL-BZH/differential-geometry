@@ -5,8 +5,8 @@ ways: straightened by a local diffeomorphism, cut out by $n-k$ equations
 with independent differentials, a graph over $k$ coordinates, or covered
 by parametrisations that are immersions and homeomorphisms; the implicit
 and inverse function theorems pass from one to another. The regular
-value theorem produces the sphere, the orthogonal group, Stiefel
-manifolds and matrices of fixed rank. The tangent space is the space of
+value theorem produces the sphere, the orthogonal group and Stiefel
+manifolds; matrices of fixed rank are a graph. The tangent space is the space of
 velocities of curves, the kernel of the differential of the equations;
 the differential of a smooth map acts on velocities.}
 
@@ -85,8 +85,12 @@ $g^{-1}(c)$ is a submanifold of dimension $n-m$, or is empty.
 The sphere $S^{n-1}=\{x\in\R^n:\norm x^2=1\}$ is a submanifold of dimension
 $n-1$, since $D(\norm x^2)=2x\tp\ne0$ on it. For $g(x,y)=x^2-y^2$ on $\R^2$,
 every $c\ne0$ is a regular value (a hyperbola), but $g^{-1}(0)$, the two
-diagonals, is not a submanifold: removing the origin from a neighbourhood of
-it leaves at least four components, an interval minus a point two.
+diagonals, is not a submanifold. Of dimension $0$ it would be discrete, of
+dimension $2$ open in $\R^2$, which it is not; of dimension $1$, the origin
+would have a neighbourhood in it homeomorphic to an interval, but removing
+the origin from such a neighbourhood leaves at least four components, and an
+interval
+minus a point has two.
 \end{essex}
 
 \begin{essex}[3]{Orthogonal group and Stiefel manifolds}{submanifolds:ex:orthogonal}
@@ -172,15 +176,17 @@ The set is a subset $M$ of $\R^n$.
   \item The regular value theorem is sufficient, not necessary: $g(x,y)=
         y^2$ has the critical value $0$, but $g^{-1}(0)$ is the $x$-axis.
   \item Description (d) needs the homeomorphism: an injective immersion
-        may come back close to itself, like the figure eight of
+        need not be a homeomorphism onto its image, since it may come
+        back close to itself, like the figure eight of
         \exr{surfaces:exr:figure-eight}.
 \end{tight}
 \end{esspitfall}
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{submanifolds:exr:circle}: the four descriptions written out
-        for the circle; the change between the parametrisations by angles
+  \item \exr{submanifolds:exr:circle}: a straightening, a graph
+        description and two parametrisations of the circle; the change between
+        the parametrisations by angles
         in $\left]0,2\pi\right[$ and $\left]-\pi,\pi\right[$ is $t$ or
         $t-2\pi$ (\stars{2}).
   \item \exr{submanifolds:exr:cone}: the cone $z^2=x^2+y^2$ is not a

@@ -1,7 +1,7 @@
 % Essentials of Chapter 5: Quotient Manifolds
 \esschapter{ch:quotients}{Quotient Manifolds}{Gluing points together
 gives a manifold only if the quotient is Hausdorff: for an open
-relation, this means that the relation is closed. A countable group
+relation, this means that the relation is closed. A group
 acting by a covering action gives a quotient manifold for which the
 projection is a local diffeomorphism: tori, the Klein bottle and
 projective spaces arise this way. The Grassmannian of $k$-planes in
@@ -34,8 +34,10 @@ saturation of an open $O\subset X$ is $\bigcup_gg\cdot O$.
 \end{essthm}
 
 \begin{essthm}[2]{Projective space as a quotient}{quotients:prop:projective}
-The projection $\R^{n+1}\setminus\{0\}\to\RP^n$ is continuous, open and
-surjective, so the topology of $\RP^n$ is the quotient topology; its
+Give $\RP^n$, the set of lines through $0$ in $\R^{n+1}$, the topology
+of its charts (Chapter~4). The projection $\R^{n+1}\setminus\{0\}\to\RP^n$
+is continuous, open and surjective, so this topology is the quotient
+topology; its
 restriction to $S^n$ is a quotient map identifying exactly $x$ and $-x$;
 and $\RP^n$ is compact.
 \end{essthm}
@@ -55,14 +57,14 @@ all $g\in\Gamma$.
 \end{essdef}
 
 \begin{essthm}[3]{Quotients by covering actions}{quotients:thm:discrete}
-Let a countable group $\Gamma$ act on a manifold $M$ by a covering
+Let a group $\Gamma$ act on a manifold $M$ by a covering
 action. Then $M/\Gamma$ has a unique smooth structure for which $\pi:M\to
 M/\Gamma$ is a local diffeomorphism: every $p$ has an open neighbourhood
 $U$ with $\pi(U)$ open and $\pi|_U:U\to\pi(U)$ a diffeomorphism.
 \end{essthm}
 
 \begin{essproof}[2]{Charts pushed down by $\pi$}{quotients:thm:discrete}
-Let a countable group $\Gamma$ act on a smooth manifold $M$ by a
+Let a group $\Gamma$ act on a smooth manifold $M$ by a
 covering action, with projection $\pi:M\to M/\Gamma$.
 \emph{Step 1.} The orbit relation is open; condition (ii) of a covering
 action makes the quotient Hausdorff, and it is second countable.
@@ -119,16 +121,16 @@ $\Gr(k,n)$ is a manifold of dimension $k(n-k)$; it is compact.
 
 \begin{essex}[1]{Lines and planes in space}{quotients:ex:gr23}
 On the Grassmannians of linear subspaces of $\R^n$, $1\le k\le n-1$,
-$V\mapsto V^\perp$ is a diffeomorphism $\Gr(k,n)\to\Gr(n-k,n)$; for
-instance planes through $0$ in $\R^3$ correspond to their normal lines,
-$\Gr(2,3)\cong\RP^2$.
+$V\mapsto V^\perp$ is a diffeomorphism $\Gr(k,n)\to\Gr(n-k,n)$
+(\exr{quotients:exr:complement}); for instance planes through $0$ in
+$\R^3$ correspond to their normal lines, $\Gr(2,3)\cong\RP^2$.
 \end{essex}
 
 \begin{essmethod}[2]{show that an orbit space is a manifold}
 The orbit space is $M/\Gamma$, for a group $\Gamma$ acting on a smooth
 manifold $M$; the result used is \bk{quotients:thm:discrete}.
 \begin{steps}
-  \item Check that the group acts by diffeomorphisms and is countable.
+  \item Check that the group acts by diffeomorphisms.
   \item Find, for each point, a neighbourhood moved off itself by every
         $g\ne e$ (condition (i) of a covering action).
   \item Separate points of different orbits (condition (ii) of a covering
