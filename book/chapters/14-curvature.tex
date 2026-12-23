@@ -53,8 +53,20 @@ For a Riemannian manifold with its Levi-Civita connection, the
 
 The first two terms are the commutator of the second covariant
 derivatives in the directions $X,Y$; the third corrects for $X$ and $Y$
-not commuting. In $\R^n$ with the Euclidean connection, $R=0$: second
-derivatives commute.
+not commuting. In $\R^n$ with the Euclidean connection $\bar\nabla$,
+$R=0$. To see it, write $Z=Z^k\partial_k$ in the standard coordinates,
+in which the Christoffel symbols vanish, so that
+$\bar\nabla_YZ=(YZ^k)\partial_k$: the connection differentiates each
+component. Then
+\[
+  \bar\nabla_X\bar\nabla_YZ-\bar\nabla_Y\bar\nabla_XZ
+  =\bigl(X(YZ^k)-Y(XZ^k)\bigr)\partial_k
+  =\bigl([X,Y]Z^k\bigr)\partial_k=\bar\nabla_{[X,Y]}Z ,
+\]
+by the definition of the bracket, and the three terms of $R(X,Y)Z$
+cancel. The computation also shows why the third term is there: without
+it, the expression would not vanish in $\R^n$ for two fields with
+$[X,Y]\neq0$.
 
 \begin{proposition}[$R$ is a tensor]
 \label{curvature:prop:tensor}
@@ -69,17 +81,36 @@ $R(\partial_i,\partial_j)\partial_k=R_{ijk}{}^l\partial_l$ with
 \end{proposition}
 
 \begin{proof}
-\emph{In $X$} (and, by antisymmetry, in $Y$): $\nabla_{fX}\nabla_YZ=
-f\nabla_X\nabla_YZ$, $\nabla_Y\nabla_{fX}Z=f\nabla_Y\nabla_XZ+(Yf)
-\nabla_XZ$, and $[fX,Y]=f[X,Y]-(Yf)X$, so
-$\nabla_{[fX,Y]}Z=f\nabla_{[X,Y]}Z-(Yf)\nabla_XZ$. The terms with $Yf$
-cancel.
+\emph{In $X$.} Let $f\in\Cinf M$. The three terms of $R(fX,Y)Z$ are
+$\nabla_{fX}\nabla_YZ=f\nabla_X\nabla_YZ$, then
+$\nabla_Y\nabla_{fX}Z=\nabla_Y(f\nabla_XZ)=f\nabla_Y\nabla_XZ+(Yf)
+\nabla_XZ$, and, since $[fX,Y]=f[X,Y]-(Yf)X$
+(\cref{vector-fields:prop:bracket-properties}(iii)),
+$\nabla_{[fX,Y]}Z=f\nabla_{[X,Y]}Z-(Yf)\nabla_XZ$. Hence
+\[
+  R(fX,Y)Z=f\nabla_X\nabla_YZ-f\nabla_Y\nabla_XZ-(Yf)\nabla_XZ
+  -f\nabla_{[X,Y]}Z+(Yf)\nabla_XZ=f\,R(X,Y)Z .
+\]
 
-\emph{In $Z$:} $\nabla_X\nabla_Y(fZ)=\nabla_X((Yf)Z+f\nabla_YZ)
-=(XYf)Z+(Yf)\nabla_XZ+(Xf)\nabla_YZ+f\nabla_X\nabla_YZ$. Subtracting
-the same with $X$ and $Y$ exchanged leaves $([X,Y]f)Z+f(\nabla_X
-\nabla_YZ-\nabla_Y\nabla_XZ)$, and $\nabla_{[X,Y]}(fZ)=([X,Y]f)Z
-+f\nabla_{[X,Y]}Z$ removes the first term.
+\emph{In $Y$.} Exchanging $X$ and $Y$ in the definition exchanges the
+first two terms and, because $[Y,X]=-[X,Y]$, changes the sign of the
+third: $R(Y,X)Z=-R(X,Y)Z$. Therefore
+$R(X,fY)Z=-R(fY,X)Z=-f\,R(Y,X)Z=f\,R(X,Y)Z$ by the previous case.
+
+\emph{In $Z$.} By the product rule, twice,
+\[
+  \nabla_X\nabla_Y(fZ)=\nabla_X\bigl((Yf)Z+f\nabla_YZ\bigr)
+  =(XYf)Z+(Yf)\nabla_XZ+(Xf)\nabla_YZ+f\nabla_X\nabla_YZ .
+\]
+Subtract the same formula with $X$ and $Y$ exchanged: the two middle
+terms are symmetric in $X,Y$ and cancel, and what is left is
+\[
+  \nabla_X\nabla_Y(fZ)-\nabla_Y\nabla_X(fZ)
+  =([X,Y]f)Z+f\bigl(\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ\bigr) .
+\]
+The third term of $R(X,Y)(fZ)$ is
+$\nabla_{[X,Y]}(fZ)=([X,Y]f)Z+f\nabla_{[X,Y]}Z$. Subtracting it removes
+$([X,Y]f)Z$, so $R(X,Y)(fZ)=f\,R(X,Y)Z$.
 
 \emph{Pointwise.} By \cref{forms:lem:tensorial}(ii), a map from
 triples of vector fields to vector fields that is linear over $\Cinf M$
@@ -87,10 +118,22 @@ in each argument has a value at $p$ that depends only on the values of
 the arguments at $p$.
 
 \emph{Coordinates.} By \cref{riemannian:lem:local} we may compute on the
-domain of a chart. With $X=\partial_i$, $Y=\partial_j$, $Z=\partial_k$
-the bracket vanishes, and $\nabla_{\partial_i}(\Gamma^m_{jk}\partial_m)
-=\partial_i\Gamma^m_{jk}\partial_m+\Gamma^m_{jk}\Gamma^l_{im}
-\partial_l$; subtract the same with $i,j$ exchanged.
+domain of a chart. Take $X=\partial_i$, $Y=\partial_j$, $Z=\partial_k$.
+The bracket $[\partial_i,\partial_j]$ vanishes, so only the first two
+terms of $R$ remain. By the definition of the Christoffel symbols,
+$\nabla_{\partial_j}\partial_k=\Gamma^m_{jk}\partial_m$, and by the
+product rule
+\[
+  \nabla_{\partial_i}\nabla_{\partial_j}\partial_k
+  =\nabla_{\partial_i}\bigl(\Gamma^m_{jk}\partial_m\bigr)
+  =(\partial_i\Gamma^m_{jk})\,\partial_m+\Gamma^m_{jk}\Gamma^l_{im}\,
+  \partial_l
+  =\bigl(\partial_i\Gamma^l_{jk}+\Gamma^m_{jk}\Gamma^l_{im}\bigr)
+  \partial_l ,
+\]
+after renaming the summation index $m$ as $l$ in the first term.
+Subtracting the same expression with $i$ and $j$ exchanged gives
+\eqref{curvature:eq:coordinates}.
 \end{proof}
 
 \begin{intuition}
@@ -99,10 +142,16 @@ around a small parallelogram spanned by $sX$ and $tY$ at $p$. To second
 order it comes back as $v-st\,R(X,Y)v$: the curvature is the
 infinitesimal holonomy (Lee, \emph{Introduction to Riemannian
 Manifolds}, Chapter~7). We saw a global version on the sphere in
-\cref{riemannian:ex:holonomy}: around a circle of latitude, the vector
-turned, with respect to the frame, by $2\pi$ minus the area $A$ of the
-cap, that is by $-A$ modulo $2\pi$, minus the integral of the curvature
-$K=1$ over the cap.
+\cref{riemannian:ex:holonomy}: after one turn around the circle of
+latitude $\theta_0$, the transported vector had turned, with respect to
+the frame, by the angle $2\pi\sin\theta_0=2\pi-A$, where
+$A=2\pi(1-\sin\theta_0)$ is the area of the cap above the circle. A
+rotation by $2\pi-A$ is the same linear map as a rotation by $-A$, and
+$A=\int_{\text{cap}}K\dd A$ because $K=1$ on the unit sphere. So the
+vector comes back rotated by an angle equal, up to sign, to the
+integral of the curvature over the region enclosed by the loop; for a
+small parallelogram this integral is about $K$ times the area $st$,
+which is the formula $v-st\,R(X,Y)v$ above.
 \end{intuition}
 
 \begin{theorem}[Flat manifolds]
@@ -111,17 +160,41 @@ A Riemannian manifold is \emph{flat}, that is, locally isometric to
 $\R^n$, if and only if $R=0$.
 \end{theorem}
 
-The direct implication is short. If $F$ is an isometry from an open
-set of $\R^n$ onto an open set $V$ of $M$, it carries the Euclidean
-connection to the Levi-Civita connection of $V$ (Step~1 of the proof of
-\cref{geodesics:prop:basic}(iv), and \cref{riemannian:lem:local}),
-hence, by the definition of $R$, the curvature of $\R^n$, which is $0$,
-to the curvature of $M$ on $V$. The converse constructs Euclidean coordinates
-from
-a parallel orthonormal frame, which exists when parallel transport is
-locally path-independent (Lee, \emph{Introduction to Riemannian
-Manifolds}, Theorem~7.10). The flat torus is flat; the round sphere is
-not.
+We prove the direct implication and quote the converse. Suppose that
+$F$ is an isometry from an open set $U$ of $\R^n$ onto an open set $V$
+of $M$. Then $F$ carries the Euclidean connection $\bar\nabla$ of $U$
+to the Levi-Civita connection $\nabla$ of $V$: $F_*(\bar\nabla_XY)=
+\nabla_{F_*X}F_*Y$ (Step~1 of the proof of
+\cref{geodesics:prop:basic}(iv), and \cref{riemannian:lem:local}). It
+also carries brackets to brackets, $F_*[X,Y]=[F_*X,F_*Y]$
+(\cref{vector-fields:prop:bracket-properties}(iv)). The curvature is
+built from $\nabla$ and the bracket only; therefore
+$R(F_*X,F_*Y)F_*Z=F_*\bigl(\bar R(X,Y)Z\bigr)$, where $\bar R$ is the
+curvature of $\R^n$, which is $0$. Every vector field on $V$ is of the
+form $F_*X$, so $R=0$ on $V$. For the converse, one constructs
+Euclidean coordinates from a parallel orthonormal frame, which exists
+when parallel transport is locally path-independent (Lee,
+\emph{Introduction to Riemannian Manifolds}, Theorem~7.10). The flat
+torus is flat; the round sphere is not
+(\cref{curvature:ex:sphere}: its curvature tensor is not $0$).
+
+\begin{pitfall}[Flat does not mean ``not bent'', and local is not
+global]
+The cylinder $C=\{x^2+y^2=1\}\subset\R^3$ with the induced metric is
+flat. The map $F(u,v)=(\cos u,\sin u,v)$ from $\R^2$ to $C$ has
+$F_u=(-\sin u,\cos u,0)$ and $F_v=(0,0,1)$, so $F_u\dotp F_u=1$,
+$F_u\dotp F_v=0$ and $F_v\dotp F_v=1$: the pulled-back metric is
+$\de u^2+\de v^2$, and $F$, restricted to a strip
+$\left]u_0,u_0+2\pi\right[\times\R$ on which it is injective, is an
+isometry onto an open set of $C$. So $R=0$ on $C$, although $C$ is bent
+in $\R^3$: the tensor $R$ only sees what can be measured inside the
+manifold (lengths), and rolling up a sheet of paper changes no length.
+
+The theorem is also only local. The cylinder is not isometric to
+$\R^2$ as a whole: its circle $v=0$ is a closed geodesic (the image
+of the line $v=0$ of $\R^2$ under the local isometry $F$), while a
+geodesic of $\R^2$ is a straight line and never closes up.
+\end{pitfall}
 
 \begin{proposition}[Symmetries of the curvature]
 \label{curvature:prop:symmetries}
@@ -136,19 +209,58 @@ For the Levi-Civita connection and all vector fields:
 \end{proposition}
 
 \begin{proof}
-(i) is clear. (ii) It suffices that $\inner{R(X,Y)Z}Z=0$ (polarise).
-By compatibility, $XY\frac12\norm Z^2=X\inner{\nabla_YZ}Z=\inner{\nabla_X
-\nabla_YZ}Z+\inner{\nabla_YZ}{\nabla_XZ}$. Subtracting the same with
-$X,Y$ exchanged, and $[X,Y]\frac12\norm Z^2=\inner{\nabla_{[X,Y]}Z}Z$,
-gives $0=\inner{R(X,Y)Z}Z$, since $(XY-YX-[X,Y])\frac12\norm Z^2=0$
-and the products $\inner{\nabla_YZ}{\nabla_XZ}$ cancel.
+(i) We saw in the proof of \cref{curvature:prop:tensor} that
+$R(Y,X)Z=-R(X,Y)Z$; take the inner product with $W$.
 
-(iii) Use symmetry, $\nabla_YZ-\nabla_ZY=[Y,Z]$, to group the six
-second-derivative terms of the sum in pairs:
-$\nabla_X(\nabla_YZ-\nabla_ZY)+\dots=\nabla_X[Y,Z]+\nabla_Y[Z,X]
-+\nabla_Z[X,Y]$. The remaining terms are
-$-\nabla_{[X,Y]}Z-\nabla_{[Y,Z]}X-\nabla_{[Z,X]}Y$. Using symmetry
-again, the total is $[X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]=0$ (Jacobi).
+(ii) \emph{Step 1: it suffices to prove that $\inner{R(X,Y)Z}Z=0$ for
+all $X,Y,Z$.} If this holds, apply it to $Z+W$ and expand by linearity:
+\begin{align*}
+  0&=\inner{R(X,Y)(Z+W)}{Z+W}\\
+  &=\underbrace{\inner{R(X,Y)Z}Z}_{=0}+\inner{R(X,Y)Z}W
+  +\inner{R(X,Y)W}Z+\underbrace{\inner{R(X,Y)W}W}_{=0} ,
+\end{align*}
+which is $\mathrm{Rm}(X,Y,Z,W)+\mathrm{Rm}(X,Y,W,Z)=0$.
+
+\emph{Step 2: $\inner{R(X,Y)Z}Z=0$.} Let $f=\frac12\norm Z^2=\frac12
+\inner ZZ$. By compatibility of the connection with the metric,
+$Yf=\inner{\nabla_YZ}Z$, and then
+\[
+  X(Yf)=\inner{\nabla_X\nabla_YZ}Z+\inner{\nabla_YZ}{\nabla_XZ},
+  \qquad
+  Y(Xf)=\inner{\nabla_Y\nabla_XZ}Z+\inner{\nabla_XZ}{\nabla_YZ} ,
+\]
+and $[X,Y]f=\inner{\nabla_{[X,Y]}Z}Z$. By the definition of the
+bracket, $X(Yf)-Y(Xf)-[X,Y]f=0$. Insert the three expressions: the
+products $\inner{\nabla_YZ}{\nabla_XZ}$ cancel, and
+\[
+  0=\inner{\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z}Z
+  =\inner{R(X,Y)Z}Z .
+\]
+
+(iii) Write the nine terms of the sum, one curvature per line:
+\begin{align*}
+  R(X,Y)Z&=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z,\\
+  R(Y,Z)X&=\nabla_Y\nabla_ZX-\nabla_Z\nabla_YX-\nabla_{[Y,Z]}X,\\
+  R(Z,X)Y&=\nabla_Z\nabla_XY-\nabla_X\nabla_ZY-\nabla_{[Z,X]}Y .
+\end{align*}
+Group the six second-derivative terms by their outer derivative, and
+use the symmetry of the connection, $\nabla_YZ-\nabla_ZY=[Y,Z]$:
+\[
+  \nabla_X(\nabla_YZ-\nabla_ZY)+\nabla_Y(\nabla_ZX-\nabla_XZ)
+  +\nabla_Z(\nabla_XY-\nabla_YX)
+  =\nabla_X[Y,Z]+\nabla_Y[Z,X]+\nabla_Z[X,Y] .
+\]
+Pair each of these with one of the three remaining terms and use the
+symmetry again, in the form $\nabla_AB-\nabla_BA=[A,B]$ with
+$B=[Y,Z]$, and so on:
+\begin{multline*}
+  \bigl(\nabla_X[Y,Z]-\nabla_{[Y,Z]}X\bigr)
+  +\bigl(\nabla_Y[Z,X]-\nabla_{[Z,X]}Y\bigr)
+  +\bigl(\nabla_Z[X,Y]-\nabla_{[X,Y]}Z\bigr)\\
+  =[X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]] ,
+\end{multline*}
+which is $0$ by the Jacobi identity
+(\cref{vector-fields:prop:bracket-properties}(ii)).
 
 (iv) Take the inner product of (iii) with $W$, and write the three
 identities obtained by cycling $(X,Y,Z,W)\to(Y,Z,W,X)\to(Z,W,X,Y)\to
@@ -191,16 +303,36 @@ depends only on the plane spanned by $u$ and $v$.
 \end{lemma}
 
 \begin{proof}
-The denominator is positive by the equality case of the Cauchy--Schwarz
-inequality. Let $u'=au+bv$, $v'=cu+dv$ be another
-basis of the plane, and $\delta=ad-bc\neq0$. By \cref{curvature:prop:%
-symmetries}(i), $(x,y)\mapsto\mathrm{Rm}(x,y,z,w)$ is bilinear and
-antisymmetric, so $\mathrm{Rm}(u',v',z,w)=\delta\,\mathrm{Rm}(u,v,z,w)$;
-by (ii) the same holds for the last two arguments, so the numerator is
-multiplied by $\delta^2$. The denominator, the Gram determinant of
-$(u,v)$ (the squared area of the parallelogram), is also multiplied by
-$\delta^2$, being $\det(A\tp GA)=\det(A)^2\det G$ for the matrix $A$ of
-the change of basis.
+\emph{Step 1: the denominator is positive.} By the Cauchy--Schwarz
+inequality, $\inner uv^2\le\norm u^2\norm v^2$, with equality only when
+$u$ and $v$ are linearly dependent; here they are independent, so the
+inequality is strict.
+
+\emph{Step 2: the numerator under a change of basis.} Let $\tilde
+u=au+bv$, $\tilde v=cu+dv$ be another basis of the plane, and
+$\delta=ad-bc\neq0$. By \cref{curvature:prop:symmetries}(i), the map
+$(x,y)\mapsto\mathrm{Rm}(x,y,z,w)$ is bilinear and antisymmetric, so
+$\mathrm{Rm}(u,u,z,w)=\mathrm{Rm}(v,v,z,w)=0$ and
+\[
+  \mathrm{Rm}(au+bv,cu+dv,z,w)
+  =ad\,\mathrm{Rm}(u,v,z,w)+bc\,\mathrm{Rm}(v,u,z,w)
+  =\delta\,\mathrm{Rm}(u,v,z,w) .
+\]
+By (ii), the same computation applies to the last two arguments:
+$\mathrm{Rm}(x,y,cu+dv,au+bv)=(cb-da)\,\mathrm{Rm}(x,y,u,v)
+=\delta\,\mathrm{Rm}(x,y,v,u)$. Together,
+$\mathrm{Rm}(\tilde u,\tilde v,\tilde v,\tilde u)=\delta^2\,
+\mathrm{Rm}(u,v,v,u)$.
+
+\emph{Step 3: the denominator under a change of basis.} The
+denominator is the determinant of the Gram matrix
+$G=\begin{psmallmatrix}\inner uu&\inner uv\\\inner vu&\inner vv
+\end{psmallmatrix}$ of $(u,v)$ (the squared area of the parallelogram
+on $u$ and $v$). With $A=\begin{psmallmatrix}a&c\\b&d
+\end{psmallmatrix}$, the Gram matrix of $(\tilde u,\tilde v)$ is
+$A\tp GA$, and $\det(A\tp GA)=\det(A)^2\det G=\delta^2\det G$. So the
+numerator and the denominator are multiplied by the same number
+$\delta^2$, and the quotient does not change.
 \end{proof}
 
 \begin{definition}[Sectional curvature]
@@ -210,16 +342,62 @@ curvature} is $K(\Pi)=K(u,v)$, the quotient of
 \cref{curvature:lem:sectional}.
 \end{definition}
 
-Conversely, the sectional curvatures of all planes
-determine
-$\mathrm{Rm}$ (a consequence of the symmetries; Lee, Proposition~8.31).
-The sign convention is chosen so that the round sphere has $K=+1$
-(\cref{curvature:ex:constant}).
+For an orthonormal pair $u,v$ the denominator is $1\cdot1-0=1$, and
+$K(u,v)=\mathrm{Rm}(u,v,v,u)$: this is the form in which the definition
+is mostly used. Conversely, the sectional curvatures of all planes
+determine $\mathrm{Rm}$ (a consequence of the symmetries; Lee,
+Proposition~8.31). The sign convention is chosen so that the round
+sphere has $K=+1$ (\cref{curvature:ex:constant}).
+
+\begin{pitfall}[The order of the arguments]
+The numerator is $\mathrm{Rm}(u,v,v,u)$, with the two inner arguments
+equal. By \cref{curvature:prop:symmetries}(ii),
+$\mathrm{Rm}(u,v,u,v)=-\mathrm{Rm}(u,v,v,u)$: with this order the unit
+sphere would have curvature $-1$. Books do not agree on the sign of
+$R$ nor on the order of the arguments of $\mathrm{Rm}$; when comparing
+formulas, check the convention on the unit sphere, where the result
+must be $K=+1$.
+\end{pitfall}
+
+\paragraph{Surfaces: one number.} On a surface, $T_pM$ is the only
+plane in $T_pM$, so there is one sectional curvature $K(p)$ at each
+point, and it carries the whole curvature tensor:
+\begin{equation}
+\label{curvature:eq:surface}
+  R(X,Y)Z=K\bigl(\inner YZX-\inner XZY\bigr)\qquad(\dim M=2).
+\end{equation}
+To prove it, fix $p$ and an orthonormal basis $(e_1,e_2)$ of $T_pM$,
+and for $x,y,z,w\in T_pM$ let
+\[
+  T(x,y,z,w)=\mathrm{Rm}(x,y,z,w)-K(p)\bigl(\inner yz\inner xw-\inner
+  xz\inner yw\bigr) .
+\]
+Both terms are multilinear,
+antisymmetric in $(x,y)$ and antisymmetric in $(z,w)$ (for
+$\mathrm{Rm}$ by \cref{curvature:prop:symmetries}(i) and (ii), for the
+second term by inspection). A multilinear map is determined by its
+values on basis vectors, and $T(e_i,e_j,e_k,e_l)=0$ when $i=j$ or
+$k=l$ by antisymmetry. The four remaining values are
+$\pm T(e_1,e_2,e_2,e_1)$, and
+\[
+  T(e_1,e_2,e_2,e_1)=\mathrm{Rm}(e_1,e_2,e_2,e_1)-K(p)\bigl(1\cdot1
+  -0\cdot0\bigr)=K(p)-K(p)=0 .
+\]
+Hence $T=0$, that is $\inner{R(x,y)z}w=K(p)\inner{\inner yzx-\inner
+xzy}w$ for all $w$, which is \eqref{curvature:eq:surface}. In higher
+dimensions there are many planes, and $K$ is a function of the plane as
+well as of the point.
 
 \begin{example}[Constant curvature]
 \label{curvature:ex:constant}
-If $R(X,Y)Z=c\bigl(\inner YZX-\inner XZY\bigr)$, then $K(u,v)=c$ for
-every plane: $\mathrm{Rm}(u,v,v,u)=c(\norm v^2\norm u^2-\inner uv^2)$.
+If $R(X,Y)Z=c\bigl(\inner YZX-\inner XZY\bigr)$ for a constant $c$, then
+$K(u,v)=c$ for every plane. Indeed, with $X=u$, $Y=v$, $Z=v$,
+\[
+  \mathrm{Rm}(u,v,v,u)=\inner{R(u,v)v}u
+  =c\,\inner{\inner vvu-\inner uvv}u
+  =c\bigl(\norm v^2\norm u^2-\inner uv^2\bigr) ,
+\]
+which is $c$ times the denominator of the sectional quotient.
 This holds with $c=1$ for the unit sphere (\cref{curvature:ex:sphere}),
 $c=0$ for $\R^n$, and $c=-1$ for hyperbolic space (for the hyperbolic
 plane, \cref{curvature:ex:hyperbolic} below; in general, Lee,
@@ -241,26 +419,52 @@ orthonormal basis $(e_i)$ of $T_pM$, $\Ric(Y,Z)=\sum_i\inner{R(e_i,Y)Z}
 $\mathrm{Rm}(e_i,Y,Z,e_i)=\mathrm{Rm}(Z,e_i,e_i,Y)=\mathrm{Rm}(e_i,Z,Y,
 e_i)$, and summing gives $\Ric(Y,Z)=\Ric(Z,Y)$.
 
-If $(e_i)$ is an orthonormal basis with $e_1=v$ a unit vector,
-$\Ric(v,v)=\sum_{i\ge2}K(e_i,v)$: the Ricci curvature in the direction
-$v$ is the sum of the sectional curvatures of the planes containing
-$v$, and $\scal$ is twice the sum of the sectional curvatures of the
-coordinate planes. For the unit sphere $S^n$, $\Ric=(n-1)g$ and
-$\scal=n(n-1)$. Ricci curvature controls volumes: the volume of a small
-geodesic ball is $\omega_nr^n\bigl(1-\frac{\scal}{6(n+2)}r^2+O(r^3)
-\bigr)$, smaller than in $\R^n$ when $\scal>0$ (Lee, \emph{Introduction
-to Riemannian Manifolds}, Problem~10-6). It is
-the curvature in Einstein's equations of general relativity.
+Let $(e_i)$ be an orthonormal basis of $T_pM$ with $e_1=v$, a unit
+vector. In the sum $\Ric(v,v)=\sum_i\mathrm{Rm}(e_i,v,v,e_i)$ the term
+$i=1$ is $\mathrm{Rm}(v,v,v,v)=0$ (antisymmetry), and for $i\ge2$ the
+pair $(e_i,v)$ is orthonormal, so $\mathrm{Rm}(e_i,v,v,e_i)=K(e_i,v)$.
+Therefore
+\[
+  \Ric(v,v)=\sum_{i\ge2}K(e_i,v) :
+\]
+the Ricci curvature in the direction $v$ is the sum of the sectional
+curvatures of $n-1$ mutually orthogonal planes containing $v$. In an
+orthonormal basis $g^{ij}=\delta^{ij}$, so
+$\scal=\sum_j\Ric(e_j,e_j)=\sum_j\sum_{i\neq j}K(e_i,e_j)
+=2\sum_{i<j}K(e_i,e_j)$: twice the sum of the sectional curvatures of
+the $\frac{n(n-1)}2$ coordinate planes.
+
+Two cases to remember. On a surface ($n=2$) there is one plane:
+$\Ric(v,v)=K$ for every unit $v$, so $\Ric=Kg$, and $\scal=2K$. On the
+unit sphere $S^n$ every sectional curvature is $1$
+(\cref{curvature:ex:sphere}), so $\Ric(v,v)=n-1$ for every unit $v$,
+that is $\Ric=(n-1)g$ (a symmetric bilinear form is determined by its
+values $\Ric(v,v)$, by polarisation), and
+$\scal=2\cdot\frac{n(n-1)}2=n(n-1)$
+(\cref{curvature:exr:sphere} computes them from the tensor).
+
+The scalar curvature controls the volume of small balls: the volume of
+a geodesic ball of small radius $r$ is $\omega_nr^n\bigl(1-\frac{\scal}
+{6(n+2)}r^2+O(r^3)\bigr)$, where $\omega_n$ is the volume of the unit
+ball of $\R^n$; it is smaller than in $\R^n$ when $\scal>0$ (Lee,
+\emph{Introduction to Riemannian Manifolds}, Problem~10-6). The Ricci
+curvature is the curvature in Einstein's equations of general
+relativity.
 
 % =====================================================================
 \section{Submanifolds and the Gauss equation}
 \label{curvature:sec:gauss}
 % =====================================================================
 
-Let $M\subset\R^N$ be a submanifold with the induced metric. The
-Euclidean derivative of a tangent field splits into a tangential part,
-the Levi-Civita connection (\cref{riemannian:thm:tangential}), and a
-normal part.
+Let $M\subset\R^N$ be a submanifold with the induced metric. We use
+the notation of \cref{riemannian:thm:tangential}: $\bar\nabla$ is the
+Euclidean connection, $\tilde Y$ is a local extension to $\R^N$ of a
+vector field $Y$ on $M$, and $\bar\nabla_X\tilde Y(p)=(Y\circ c)'(0)$
+for a curve $c$ in $M$ with $c'(0)=X_p$. For $w\in\R^N$ we write
+$w^\perp$ for the component of $w$ orthogonal to $T_pM$. The Euclidean
+derivative of a tangent field splits into a tangential part, the
+Levi-Civita connection (\cref{riemannian:thm:tangential}), and a normal
+part.
 
 \begin{definition}[Second fundamental form]
 \label{curvature:def:second}
@@ -270,19 +474,103 @@ the Euclidean derivative. So $\bar\nabla_X\tilde Y=\nabla_XY
 +\mathrm{II}(X,Y)$ (the \emph{Gauss formula}).
 \end{definition}
 
-$\mathrm{II}$ is symmetric ($\bar\nabla_X\tilde Y-\bar\nabla_Y\tilde X
-=[X,Y]$ is tangent) and $\Cinf M$-bilinear, with values in the normal
-space: linearity over $\Cinf M$ in $X$ is that of $\bar\nabla$, and in
-$Y$ it follows by symmetry (or from $\bar\nabla_X(f\tilde Y)=(Xf)\tilde
-Y+f\bar\nabla_X\tilde Y$, whose first term is tangent). So
-$\mathrm{II}_p(v,w)$ depends only on $v,w\in T_pM$
-(\cref{forms:lem:tensorial}(i), applied to the components
-$\inner{\mathrm{II}(X,Y)}{e_k}$ in a basis $(e_k)$ of $\R^N$). For a surface in
-$\R^3$ with unit normal $\Nsurf$,
+Three properties of $\mathrm{II}$ are used all the time.
+\begin{itemize}
+  \item \emph{$\mathrm{II}$ is symmetric.} In the proof of
+        \cref{riemannian:thm:tangential} we saw that, on $M$,
+        $\bar\nabla_X\tilde Y-\bar\nabla_Y\tilde X=[X,Y]$, which is
+        tangent to $M$. Taking normal components,
+        $\mathrm{II}(X,Y)-\mathrm{II}(Y,X)=[X,Y]^\perp=0$.
+  \item \emph{$\mathrm{II}$ is $\Cinf M$-bilinear.} In $X$:
+        $\bar\nabla_{fX}\tilde Y=f\bar\nabla_X\tilde Y$. In $Y$:
+        $\bar\nabla_X(\tilde f\tilde Y)=(Xf)Y+f\bar\nabla_X\tilde Y$ on
+        $M$, and the first term is tangent, so its normal component is
+        $0$ and $\mathrm{II}(X,fY)=f\,\mathrm{II}(X,Y)$.
+  \item \emph{$\mathrm{II}$ is a pointwise object.} By
+        \cref{forms:lem:tensorial}(i), applied to the components
+        $\inner{\mathrm{II}(X,Y)}{e_k}$ in the standard basis $(e_k)$ of
+        $\R^N$, the value $\mathrm{II}(X,Y)(p)$ depends only on $X_p$
+        and $Y_p$. So $\mathrm{II}_p(v,w)$ is defined for $v,w\in
+        T_pM$: a symmetric bilinear map from $T_pM\times T_pM$ to the
+        normal space $(T_pM)^\perp$.
+\end{itemize}
+% the figure is declared here so that it lands at the bottom of the
+% page that carries the paragraph introducing it
+\begin{figure}[!b]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=2.15]
+  \draw[thick,gray] (0,0) circle (1);
+  \draw[dashed,gray] (0,-1.08) -- (0,1.12);
+  \node[below] at (0,-1.08) {\small axis};
+  \draw[very thick,gray!60] (-0.766,0.643) -- (0.766,0.643);
+  \fill (0,0) circle (0.6pt) node[below left] {$O$};
+  \fill (0,0.643) circle (0.6pt);
+  \node[below right=-1pt] at (0,0.643) {$C$};
+  % acceleration and its two parts at x = (cos 40, sin 40)
+  \draw[dashed,thin] (0.227,1.286) -- (-0.539,0.643);
+  \draw[dashed,thin] (0,0) -- (-0.539,0.643);
+  \draw[->,very thick,blue!70!black] (0.766,0.643) -- (-0.539,0.643);
+  \draw[->,very thick,red!70!black] (0.766,0.643) -- (0,0);
+  \draw[->,very thick,green!45!black] (0.766,0.643) -- (0.227,1.286);
+  \fill (0.766,0.643) circle (0.8pt) node[right=2pt] {$x$};
+  \node[blue!70!black,above] at (0.33,0.65) {$\gamma''$};
+  \node[red!70!black,right] at (0.42,0.26)
+    {$\mathrm{II}(\gamma',\gamma')=-x$};
+  \node[green!35!black,right] at (0.5,1.03) {$D_t\gamma'$};
+  \draw (0.3,0) arc (0:40:0.3);
+  \draw[thin] (0,0) -- (0.45,0);
+  \node at (0.4,0.13) {\small$\theta_0$};
+  \node[gray!70!black,left] at (-0.8,0.643) {\small parallel};
+\end{tikzpicture}
+\caption{The Gauss formula \eqref{curvature:eq:acceleration} for the
+parallel at latitude $\theta_0=40^\circ$ of the unit sphere, run at
+unit speed, seen in the plane through the axis and the point $x$. The
+parallel, a circle of centre $C$ and radius $\cos\theta_0$, appears as
+the grey segment. Its acceleration $\gamma''$ (blue) points to $C$ and
+has length $1/\cos\theta_0$. The normal part
+$\mathrm{II}(\gamma',\gamma')=-x$ (red) points to the centre $O$ and has
+length $1$. The tangential part $D_t\gamma'$ (green) points north and
+has length $\tan\theta_0$. The dashed lines complete the rectangle.}
+\label{curvature:fig:gauss-formula}
+\end{figure}
+For a regular curve $\gamma$ in $M$, the Gauss formula becomes a statement
+about its acceleration in $\R^N$. By
+\cref{riemannian:cor:along-submanifold}, the tangential part of
+$\gamma''$ is $D_t\gamma'$; the normal part is
+$\mathrm{II}(\gamma',\gamma')$ (extend $\gamma'$ to a field $Y$ near a
+point where $\gamma'\neq0$: then $\gamma''=(Y\circ\gamma)'
+=\bar\nabla_{\gamma'}\tilde Y$). So
+\begin{equation}
+\label{curvature:eq:acceleration}
+  \gamma''=D_t\gamma'+\mathrm{II}(\gamma',\gamma') :
+\end{equation}
+the first term is the acceleration felt inside $M$, the second is
+imposed by the shape of $M$ in $\R^N$ and is the same for all curves
+through the point with the same velocity
+(\cref{curvature:fig:gauss-formula}).
+
+For example, on the unit sphere $\mathrm{II}(v,w)=-\inner vwx$ at the
+point $x$ (\cref{curvature:ex:sphere} below). For the parallel at
+latitude $\theta_0$, a circle of radius $\cos\theta_0$ run at unit
+speed, $\gamma''=h/\cos\theta_0$ with $h$ the horizontal unit vector
+pointing to the axis. Its normal part is
+$\inner{\gamma''}xx=\frac{\inner hx}{\cos\theta_0}x=-x$, because
+$\inner hx=-\cos\theta_0$; this is $\mathrm{II}(\gamma',\gamma')$, as it
+must be. What is left, $D_t\gamma'=\gamma''+x$, is tangent to the
+sphere, and by Pythagoras its length is
+$\sqrt{1/\cos^2\theta_0-1}=\tan\theta_0$ for $0\le\theta_0<\frac\pi2$.
+
+For a surface in $\R^3$ with unit normal $\Nsurf$, the normal space is
+the line $\R\Nsurf$ and
 $\mathrm{II}(X,Y)=\mathrm{II}_{\mathrm{ch.\,2}}(X,Y)\,\Nsurf$, where
-$\mathrm{II}_{\mathrm{ch.\,2}}$ is the second fundamental form of
-\cref{surfaces:def:second}: both are $\sigma_{uu}\dotp\Nsurf$ on
-$(\sigma_u,\sigma_u)$, and so on.
+$\mathrm{II}_{\mathrm{ch.\,2}}$ is the scalar second fundamental form of
+\cref{surfaces:def:second}. Indeed, in a parametrisation $\sigma$,
+$\bar\nabla_{\sigma_u}\sigma_u=\sigma_{uu}$, so $\mathrm{II}(\sigma_u,
+\sigma_u)=(\sigma_{uu}\dotp\Nsurf)\Nsurf=L\,\Nsurf$, and in the same
+way $\mathrm{II}(\sigma_u,\sigma_v)=M\,\Nsurf$ and
+$\mathrm{II}(\sigma_v,\sigma_v)=N\,\Nsurf$, with the coefficients
+$L,M,N$ of \cref{surfaces:def:second}; two bilinear maps that agree on
+a basis are equal.
 
 \begin{theorem}[Gauss equation]
 \label{curvature:thm:gauss}
@@ -296,29 +584,61 @@ In particular $K(u,v)=\inner{\mathrm{II}(u,u)}{\mathrm{II}(v,v)}
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: the ambient curvature vanishes.} In $\R^N$,
-$\bar\nabla_X\bar\nabla_YZ-\bar\nabla_Y\bar\nabla_XZ-\bar\nabla_{[X,Y]}
-Z=0$ for extensions of tangent fields.
+Both sides are tensors, so we may extend the four tangent vectors to
+vector fields $X,Y,Z,W$ on $M$, and these to an open set of $\R^N$ (we
+do not write the tildes).
+
+\emph{Step 1: the ambient curvature vanishes.} The curvature of $\R^N$
+is $0$ (\cref{curvature:sec:tensor}): on $M$,
+\[
+  \bar\nabla_X\bar\nabla_YZ-\bar\nabla_Y\bar\nabla_XZ-\bar\nabla_{[X,Y]}
+  Z=0 .
+\]
 
 \emph{Step 2: expand with the Gauss formula.} $\bar\nabla_YZ=\nabla_YZ
-+\mathrm{II}(Y,Z)$, so
++\mathrm{II}(Y,Z)$. Apply $\bar\nabla_X$, and the Gauss formula once
+more to the tangent field $\nabla_YZ$:
 \[
   \bar\nabla_X\bar\nabla_YZ=\nabla_X\nabla_YZ+\mathrm{II}(X,\nabla_YZ)
   +\bar\nabla_X\bigl(\mathrm{II}(Y,Z)\bigr).
 \]
 
 \emph{Step 3: the tangential part of the derivative of a normal field.}
-For a normal field $N$ and a tangent $W$, $\inner NW=0$, so
-$\inner{\bar\nabla_XN}W=-\inner N{\bar\nabla_XW}=-\inner N
-{\mathrm{II}(X,W)}$.
-
-\emph{Step 4: take the inner product of Step~1 with $W$.} The terms
-$\mathrm{II}(\cdot,\cdot)$ that are not differentiated are normal and
-disappear; by Step~3,
+Let $\nu$ be a normal field (a smooth map on $M$ with $\nu(p)\perp
+T_pM$) and $W$ a tangent field. Then $\inner\nu W=0$ on $M$;
+differentiating this function along $X$ gives $0=\inner{\bar\nabla_X\nu}
+W+\inner\nu{\bar\nabla_XW}$. In the second term only the normal part
+$\mathrm{II}(X,W)$ of $\bar\nabla_XW$ counts, because $\nu$ is normal:
 \[
-  0=\inner{R(X,Y)Z}W-\inner{\mathrm{II}(Y,Z)}{\mathrm{II}(X,W)}
+  \inner{\bar\nabla_X\nu}W=-\inner\nu{\mathrm{II}(X,W)} .
+\]
+
+\emph{Step 4: take the inner product with $W$.} In Step~2,
+$\mathrm{II}(X,\nabla_YZ)$ is normal, so its product with $W$ is $0$;
+and Step~3 with $\nu=\mathrm{II}(Y,Z)$ gives the last term. So
+\begin{align*}
+  \inner{\bar\nabla_X\bar\nabla_YZ}W
+  &=\inner{\nabla_X\nabla_YZ}W-\inner{\mathrm{II}(Y,Z)}{\mathrm{II}(X,W)},\\
+  \inner{\bar\nabla_Y\bar\nabla_XZ}W
+  &=\inner{\nabla_Y\nabla_XZ}W-\inner{\mathrm{II}(X,Z)}{\mathrm{II}(Y,W)},\\
+  \inner{\bar\nabla_{[X,Y]}Z}W
+  &=\inner{\nabla_{[X,Y]}Z}W ,
+\end{align*}
+the second line being the first with $X$ and $Y$ exchanged, and the
+third the Gauss formula $\bar\nabla_{[X,Y]}Z=\nabla_{[X,Y]}Z
++\mathrm{II}([X,Y],Z)$, whose last term is normal. Subtract the second
+and the third lines from the first. By Step~1 the left side is $0$,
+and on the right the three terms with $\nabla$ add up to
+$\inner{R(X,Y)Z}W$:
+\[
+  0=\mathrm{Rm}(X,Y,Z,W)-\inner{\mathrm{II}(Y,Z)}{\mathrm{II}(X,W)}
   +\inner{\mathrm{II}(X,Z)}{\mathrm{II}(Y,W)} .
 \]
+
+\emph{Step 5: sectional curvature.} For orthonormal $u,v$,
+$K(u,v)=\mathrm{Rm}(u,v,v,u)=\inner{\mathrm{II}(v,v)}{\mathrm{II}(u,u)}
+-\inner{\mathrm{II}(u,v)}{\mathrm{II}(v,u)}$, and
+$\mathrm{II}(v,u)=\mathrm{II}(u,v)$.
 \end{proof}
 
 \begin{corollary}[Theorema Egregium, third proof]
@@ -328,23 +648,61 @@ is the Gaussian curvature $K=\kappa_1\kappa_2$ of \cref{ch:surfaces}.
 \end{corollary}
 
 \begin{proof}
-With an orthonormal basis $e_1,e_2$ of $T_pS$ and $h_{ij}=
-\mathrm{II}_{\mathrm{ch.\,2}}(e_i,e_j)$, the Gauss equation gives
-$K(e_1,e_2)=h_{11}h_{22}-h_{12}^2=\det W_p$.
+Let $(e_1,e_2)$ be an orthonormal basis of $T_pS$ and $h_{ij}=
+\mathrm{II}_{\mathrm{ch.\,2}}(e_i,e_j)=W_p(e_i)\dotp e_j$, where $W_p$
+is the Weingarten map (\cref{surfaces:def:second}). Since
+$\mathrm{II}(e_i,e_j)=h_{ij}\Nsurf$ and $\Nsurf\dotp\Nsurf=1$, the
+Gauss equation gives
+\[
+  K(e_1,e_2)=\inner{h_{11}\Nsurf}{h_{22}\Nsurf}-\norm{h_{12}\Nsurf}^2
+  =h_{11}h_{22}-h_{12}^2 .
+\]
+In an orthonormal basis, $(h_{ij})$ is the matrix of $W_p$, so the
+right side is $\det W_p=\kappa_1\kappa_2$, the Gaussian curvature of
+\cref{ch:surfaces}.
 \end{proof}
 
-The left side is intrinsic (built from the metric through the
-Levi-Civita connection), the right side extrinsic: this is Gauss's
-theorem in its modern form.
+In the equality $K(e_1,e_2)=\det W_p$, the left side is intrinsic (built
+from the metric through the Levi-Civita connection) and the right side
+is extrinsic (built from the normal): this is Gauss's theorem in its
+modern form.
+
+\begin{pitfall}[A non-zero second fundamental form does not mean
+curvature]
+$\mathrm{II}$ measures how $M$ bends in $\R^N$; the curvature tensor is
+only the combination of the Gauss equation. On the cylinder
+$\{x^2+y^2=1\}\subset\R^3$, at a point $p$ take the unit vectors $u$
+(horizontal, tangent to the circle) and $v=(0,0,1)$ (along the ruling).
+The circle through $p$ has acceleration $-(p_1,p_2,0)$, normal to the
+cylinder, so $\mathrm{II}(u,u)\neq0$ by
+\eqref{curvature:eq:acceleration}; the ruling is a straight line, so
+$\mathrm{II}(v,v)=0$; and $\mathrm{II}(u,v)=0$ (the field $v$ is
+constant, so $\bar\nabla_uv=0$). The Gauss equation gives
+$K=\inner{\mathrm{II}(u,u)}{0}-0=0$, in agreement with the flatness of
+the cylinder found after \cref{curvature:thm:flat}. To be curved, a
+surface has to bend in two independent directions at once.
+\end{pitfall}
 
 \begin{example}[The sphere]
 \label{curvature:ex:sphere}
-For the unit sphere $S^n\subset\R^{n+1}$, the normal at $x$ is $x$, and
-for tangent $X,Y$, $\mathrm{II}(X,Y)=-\inner XYx$ (differentiate
-$\inner{\tilde Y}x=0$ along $X$: $\inner{\bar\nabla_X\tilde Y}x=
--\inner YX$). The Gauss equation gives
-$\mathrm{Rm}(X,Y,Z,W)=\inner YZ\inner XW-\inner XZ\inner YW$, that is
-$R(X,Y)Z=\inner YZX-\inner XZY$: constant curvature $1$.
+For the unit sphere $S^n\subset\R^{n+1}$, the normal space at $x$ is
+the line $\R x$, so $\mathrm{II}(X,Y)=\inner{\bar\nabla_X\tilde Y}x\,x$.
+To compute the coefficient, let $c$ be a curve in $S^n$ with $c(0)=x$
+and $c'(0)=X$. The field $Y$ is tangent, so $\inner{Y(c(t))}{c(t)}=0$
+for all $t$; differentiating at $t=0$,
+\[
+  0=\inner{(Y\circ c)'(0)}x+\inner{Y(x)}{c'(0)}
+  =\inner{\bar\nabla_X\tilde Y}x+\inner YX ,
+  \qquad\text{so}\qquad \mathrm{II}(X,Y)=-\inner XY\,x .
+\]
+Since $\inner xx=1$, the Gauss equation gives
+\[
+  \mathrm{Rm}(X,Y,Z,W)=\inner YZ\inner XW-\inner XZ\inner YW
+  =\inner{\inner YZX-\inner XZY}W
+\]
+for all $W$, that is $R(X,Y)Z=\inner YZX-\inner XZY$: by
+\cref{curvature:ex:constant}, the unit sphere has constant curvature
+$1$.
 \end{example}
 
 \paragraph{Abstract surfaces.} For a surface with any Riemannian metric
@@ -417,7 +775,8 @@ $\de\vartheta^2$, and then (iii) gives $K$.
 \label{curvature:ex:hyperbolic}
 For $g=(\de x^2+\de y^2)/y^2$ on the upper half-plane
 (\cref{riemannian:ex:hyperbolic}), $e_1=y\partial_x$, $e_2=y\partial_y$
-is an orthonormal frame, with dual coframe $\vartheta^1=\de x/y$,
+is an orthonormal frame ($g(e_1,e_1)=y^2/y^2=1$, $g(e_2,e_2)=1$,
+$g(e_1,e_2)=0$), with dual coframe $\vartheta^1=\de x/y$,
 $\vartheta^2=\de y/y$. Then $\de\vartheta^1=\de(y^{-1})\wedge\de x=
 -y^{-2}\de y\wedge\de x=y^{-2}\de x\wedge\de y$ and $\de\vartheta^2=
 \de(y^{-1})\wedge\de y=0$. Writing $\omega=a\,\de x+b\,\de y$, the first
@@ -431,35 +790,76 @@ equation of (ii), $\de\vartheta^1=\omega\wedge\vartheta^2=(a/y)\,\de x
 so (iii) gives $K=-1$ at every point.
 \end{example}
 
+\paragraph{The same method on the sphere.} As a check of the signs,
+take the unit sphere with $g=\de\theta^2+\cos^2\theta\,\de\varphi^2$
+(latitude $\theta$, longitude $\varphi$,
+\cref{riemannian:ex:sphere-christoffel}) and the orthonormal frame
+$e_1=\partial_\varphi/\cos\theta$ (east), $e_2=\partial_\theta$ (north),
+with dual coframe $\vartheta^1=\cos\theta\,\de\varphi$,
+$\vartheta^2=\de\theta$. Then
+$\de\vartheta^1=-\sin\theta\,\de\theta\wedge\de\varphi
+=\sin\theta\,\de\varphi\wedge\de\theta$ and $\de\vartheta^2=0$. Write
+$\omega=a\,\de\varphi+b\,\de\theta$. The first equation of (ii),
+$\de\vartheta^1=\omega\wedge\vartheta^2=a\,\de\varphi\wedge\de\theta$,
+gives $a=\sin\theta$; the second,
+$0=-\omega\wedge\vartheta^1=b\cos\theta\,\de\varphi\wedge\de\theta$,
+gives $b=0$. So
+\[
+  \omega=\sin\theta\,\de\varphi,\qquad
+  \de\omega=\cos\theta\,\de\theta\wedge\de\varphi
+  =-\cos\theta\,\de\varphi\wedge\de\theta
+  =-\vartheta^1\wedge\vartheta^2 ,
+\]
+and (iii) gives $K=+1$, as in \cref{curvature:ex:sphere}. (In
+\cref{riemannian:ex:holonomy} the frame was taken in the other order,
+north then east, which changes $\omega$ into $-\omega=-\sin\theta\,
+\de\varphi$.) We use this $\omega$ again in
+\cref{curvature:sec:gauss-bonnet}.
+
 % =====================================================================
 \section{Curvature and geodesics}
 \label{curvature:sec:jacobi}
 % =====================================================================
 
 Positive curvature makes geodesics from a point converge, negative
-curvature makes them diverge. Precisely: if $\gamma_s(t)=\Exp_p(t\,v(s))$
-is a family of unit-speed geodesics with $v(s)$ turning at unit angular
-speed, the variation field $J=\partial_s\gamma_s|_{s=0}$ satisfies the
-\emph{Jacobi equation} $D_t^2J+R(J,\gamma')\gamma'=0$, and on a space
-of constant curvature $c$, the length of $J$ is $\norm{J(t)}=s_c(t)$
-with
+curvature makes them diverge. To measure this, fix a point $p$ and two
+orthonormal vectors $u,w\in T_pM$, and let $v(s)=\cos s\,u+\sin s\,w$:
+a unit vector turning at unit angular speed in the plane of $u$ and
+$w$. The curves
 \[
-  s_c(t)=\frac{\sin(\sqrt c\,t)}{\sqrt c}\ (c>0),\qquad s_0(t)=t,\qquad
-  s_c(t)=\frac{\sinh(\sqrt{-c}\,t)}{\sqrt{-c}}\ (c<0)
+  \gamma_s(t)=\Exp_p\bigl(t\,v(s)\bigr)
 \]
-(Lee, \emph{Introduction to Riemannian Manifolds}, Chapter~10). On the
-unit sphere, two geodesics leaving the north pole at a small angle
-$\delta$ are at distance about $\delta\sin t$ after a time $t$, and meet
-again at the south pole ($t=\pi$); on the hyperbolic plane they diverge
-exponentially (\cref{curvature:fig:jacobi}).
+are the unit-speed geodesics leaving $p$ in the directions $v(s)$: a
+fan of geodesics. Write $\gamma=\gamma_0$, and let
+\[
+  V(t)=\partial_s\gamma_s(t)\big|_{s=0}
+\]
+be the variation field of the fan along $\gamma$, as in
+\cref{geodesics:def:energy}. The geodesic in the direction making a
+small angle $s$ with $u$ is, at time $t$, displaced from $\gamma(t)$ by
+about $s\,V(t)$, so $\norm{V(t)}$ is the separation between
+neighbouring geodesics of the fan, per unit of angle.
 
-\begin{figure}[ht]
+\paragraph{Two direct computations.} In $\R^n$,
+$\gamma_s(t)=p+t(\cos s\,u+\sin s\,w)$, so $V(t)=t\,w$ and
+$\norm{V(t)}=t$: the rays spread linearly. On the unit sphere, by
+\cref{geodesics:ex:models}(ii),
+$\gamma_s(t)=\cos t\,p+\sin t\,(\cos s\,u+\sin s\,w)$, so
+\[
+  V(t)=\sin t\,w,\qquad\norm{V(t)}=\sin t .
+\]
+The great circles from $p$ first spread, more slowly than rays in a
+plane since $\sin t<t$, then come together again and all pass through
+the antipodal point $-p$ at $t=\pi$, where $V(\pi)=0$
+(\cref{curvature:fig:jacobi}).
+
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
   \begin{axis}[width=9cm,height=6cm,axis lines=left,xmin=0,xmax=3.3,
       ymin=0,ymax=4,xtick={0,1.5708,3.1416},
       xticklabels={$0$,$\frac\pi2$,$\pi$},xlabel={$t$},
-      ylabel={$\norm{J(t)}$},legend pos=north west,
+      ylabel={$\norm{V(t)}$},legend pos=north west,
       legend style={font=\small,draw=none}]
     \addplot[very thick,red!70!black,domain=0:pi,samples=60]
       {sin(deg(x))};
@@ -471,14 +871,49 @@ exponentially (\cref{curvature:fig:jacobi}).
     \addlegendentry{$K=-1$: $\sinh t$}
   \end{axis}
 \end{tikzpicture}
-\caption{The separation $\norm{J(t)}$ between neighbouring geodesics
+\caption{The separation $\norm{V(t)}$ between neighbouring geodesics
 leaving a point, per unit of initial angle, on the model spaces of
-curvature $1$, $0$ and $-1$ (\cref{curvature:sec:jacobi}). On the
-sphere the geodesics refocus at distance $\pi$; on the hyperbolic plane
-they separate exponentially. This is the geometric content of the sign
-of the curvature.}
+curvature $1$, $0$ and $-1$: $\sin t$ on the unit sphere (red) and $t$
+in the plane (green), computed above, and $\sinh t$ on the hyperbolic
+plane (blue), obtained below from the Jacobi equation. On the sphere
+the geodesics refocus at distance $\pi$; on the hyperbolic plane they
+separate exponentially. This is the geometric content of the sign of
+the curvature.}
 \label{curvature:fig:jacobi}
 \end{figure}
+
+\paragraph{The Jacobi equation.} In general, $V$ is the solution of a
+linear differential equation along $\gamma$ in which the curvature
+appears, the \emph{Jacobi equation}
+\[
+  D_t^2V+R(V,\gamma')\gamma'=0,\qquad V(0)=0,\quad D_tV(0)=w
+\]
+(Lee, \emph{Introduction to Riemannian Manifolds}, Chapter~10, which we
+quote; its solutions are called \emph{Jacobi fields} and are usually
+written $J$, a letter that we keep for the rotation by $\pi/2$ of
+\cref{curves:sec:plane} and \cref{curvature:sec:gauss-bonnet}). On a
+space of constant curvature $c$ the equation can be solved. Let $E$ be
+the parallel field along $\gamma$ with $E(0)=w$. Parallel transport
+preserves inner products (\cref{riemannian:prop:product-along}) and
+$\gamma'$ is parallel, so $\norm E=1$ and $\inner E{\gamma'}=0$ for all
+$t$. Look for a solution $V=fE$ with $f$ a function: $D_tE=0$ gives
+$D_t^2V=f''E$, and by \cref{curvature:ex:constant}
+\[
+  R(E,\gamma')\gamma'=c\bigl(\inner{\gamma'}{\gamma'}E-\inner E{\gamma'}
+  \gamma'\bigr)=cE .
+\]
+So $V=fE$ solves the Jacobi equation with the initial conditions above
+exactly when $f''+cf=0$, $f(0)=0$, $f'(0)=1$. The solution of this
+scalar equation is $f=s_c$, with
+\[
+  s_c(t)=\frac{\sin(\sqrt c\,t)}{\sqrt c}\ (c>0),\qquad s_0(t)=t,\qquad
+  s_c(t)=\frac{\sinh(\sqrt{-c}\,t)}{\sqrt{-c}}\ (c<0) ,
+\]
+and since a linear differential equation has only one solution with
+given initial values, $V=s_cE$ and $\norm{V(t)}=\abs{s_c(t)}$. For
+$c=0$ and $c=1$ we find again $t$ and $\sin t$. For $c=-1$, on the
+hyperbolic plane, $\norm{V(t)}=\sinh t$: the geodesics from a point
+separate exponentially (\cref{curvature:fig:jacobi}).
 
 % =====================================================================
 \section{The Gauss--Bonnet theorem}
@@ -491,9 +926,104 @@ $Je_2=-e_1$ for any positive orthonormal basis $(e_1,e_2)$ (it does not
 depend on the basis, since two such bases differ by a rotation, which
 commutes with $J$). For a unit-speed curve $\gamma$ in $M$, let
 $\Nc=J\gamma'$, the unit normal obtained by rotating $\gamma'$ by
-$+\pi/2$. The \emph{geodesic
+$+\pi/2$; it points to the left of the curve. The \emph{geodesic
 curvature} is $k_g=\inner{D_t\gamma'}\Nc$: the signed curvature of the
-curve as seen by an inhabitant of the surface. Geodesics have $k_g=0$.
+curve as seen by an inhabitant of the surface. Since $\gamma$ has unit
+speed, $\inner{D_t\gamma'}{\gamma'}=\frac12\frac{\de}{\de t}
+\norm{\gamma'}^2=0$, so $D_t\gamma'$ is a multiple of $\Nc$:
+\[
+  D_t\gamma'=k_g\,\Nc ,
+\]
+positive when the curve turns to its left.
+
+Three cases fix the ideas on the geodesic curvature.
+\begin{itemize}
+  \item Geodesics have $D_t\gamma'=0$, so $k_g=0$.
+  \item In the plane $\R^2$, $D_t\gamma'=\gamma''$ and $k_g$ is the
+        signed curvature $\kappa_s$ of \cref{curves:sec:plane}.
+  \item On a surface in $\R^3$, $D_t\gamma'$ is the tangential part of
+        $\gamma''$ and $\mathrm{II}(\gamma',\gamma')$ the normal part
+        \eqref{curvature:eq:acceleration}, so the curvature $\kappa=
+        \norm{\gamma''}$ of $\gamma$ as a space curve satisfies
+        $\kappa^2=k_g^2+\norm{\mathrm{II}(\gamma',\gamma')}^2$. A great
+        circle of the unit sphere has $\kappa=1$ and $k_g=0$: all of
+        its curvature is imposed by the sphere. The parallel at
+        latitude $\theta_0$, run eastwards, has $\kappa=1/\cos\theta_0$
+        and $k_g=\tan\theta_0$ (\cref{curvature:fig:gauss-formula}; the
+        north is on the left of a curve run eastwards when the sphere
+        is seen from outside).
+\end{itemize}
+\label{curvature:kg-reversal}%
+Reversing the direction of a curve changes the sign of $k_g$: for
+$\tilde\gamma(t)=\gamma(-t)$, the velocity changes sign and so does
+$\Nc=J\tilde\gamma'$, while $D_t\tilde\gamma'(t)=D_t\gamma'(-t)$ (two
+changes of sign).
+
+\Needspace{11cm}
+A \emph{curved polygon} is a piecewise smooth simple closed curve
+$\gamma$, regular on each smooth piece, whose one-sided unit tangents
+$T^-_i$ (arriving) and $T^+_i$ (leaving) at each corner $p_i$ are not
+opposite. Its \emph{exterior angle} at $p_i$ is the oriented angle
+$\eps_i\in\left]-\pi,\pi\right[$ from $T^-_i$ to $T^+_i$:
+$T^+_i=\cos\eps_i\,T^-_i+\sin\eps_i\,JT^-_i$. It is the jump of the
+tangent direction at the corner, and $\pi-\eps_i$ is the interior
+angle (\cref{curvature:fig:polygon}).
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.15]
+  \coordinate (p1) at (0,0);
+  \coordinate (p2) at (4.2,0.2);
+  \coordinate (p3) at (2.0,3.0);
+  \fill[blue!8] (p1) to[out=-15,in=200] (p2) to[out=110,in=330] (p3)
+    to[out=220,in=75] (p1);
+  % exterior angle at p2: from T^- (direction 20) to T^+ (direction 110)
+  \draw[->,thick,red!70!black] (p2) -- ++(20:1.1);
+  \draw[->,thick,red!70!black] (p2) -- ++(110:1.1);
+  \draw[red!70!black] (p2) ++(20:0.5) arc (20:110:0.5);
+  \node[red!70!black] at ($(p2)+(65:0.75)$) {$\eps_2$};
+  \node[red!70!black,right] at ($(p2)+(20:1.1)$) {$T_2^-$};
+  \node[red!70!black,right] at ($(p2)+(107:1.15)$) {$T_2^+$};
+  \draw[green!40!black] (p2) ++(110:0.4) arc (110:200:0.4);
+  \node[green!35!black] at ($(p2)+(152:0.98)$) {\small$\pi-\eps_2$};
+  % exterior angles at p3 and p1
+  \draw[dashed,gray] (p3) -- ++(150:1.0);
+  \draw[red!70!black] (p3) ++(150:0.5) arc (150:220:0.5);
+  \node[red!70!black] at ($(p3)+(185:0.78)$) {$\eps_3$};
+  \draw[dashed,gray] (p1) -- ++(255:1.0);
+  \draw[red!70!black] (p1) ++(255:0.5) arc (255:345:0.5);
+  \node[red!70!black] at ($(p1)+(300:0.78)$) {$\eps_1$};
+  % the boundary, with its direction
+  \draw[very thick,blue!70!black] (p1) to[out=-15,in=200]
+    coordinate[pos=0.3] (m) coordinate[pos=0.38] (m2) (p2);
+  \draw[very thick,blue!70!black] (p2) to[out=110,in=330]
+    coordinate[pos=0.5] (a) coordinate[pos=0.56] (a2) (p3);
+  \draw[very thick,blue!70!black] (p3) to[out=220,in=75]
+    coordinate[pos=0.5] (b) coordinate[pos=0.56] (b2) (p1);
+  \draw[->,very thick,blue!70!black] (a) -- (a2);
+  \draw[->,very thick,blue!70!black] (b) -- (b2);
+  % velocity and left normal on the first side
+  \draw[->,thick] (m) -- ($(m)!0.9cm!(m2)$) node[below] {$\gamma'$};
+  \draw[->,thick,violet] (m) -- ($(m)!0.9cm!90:(m2)$);
+  \node[violet,above] at ($(m)!0.9cm!90:(m2)$) {$\Nc=J\gamma'$};
+  \foreach \p in {p1,p2,p3} \fill (\p) circle (1.6pt);
+  \node[left] at (p1) {$p_1$};
+  \node[below right] at (p2) {$p_2$};
+  \node[above] at (p3) {$p_3$};
+  \node at (2.2,1.75) {$\Omega$};
+  \node[blue!70!black] at (0.55,2.0) {$\gamma$};
+\end{tikzpicture}
+\caption{A curved polygon $\gamma$ (blue) with three corners
+$p_1,p_2,p_3$, positively oriented as the boundary of the region
+$\Omega$ (light blue): $\Omega$ lies on the left, the side of the
+normal $\Nc=J\gamma'$ (violet). At $p_2$, the arriving tangent $T_2^-$
+and the leaving tangent $T_2^+$ are drawn in red; the exterior angle
+$\eps_2$ is the angle from $T_2^-$ to $T_2^+$ (red arc), and the
+interior angle is $\pi-\eps_2$ (green arc). The exterior angles
+$\eps_3$ and $\eps_1$ are marked in the same way, from the dashed
+continuation of the arriving side to the leaving side.}
+\label{curvature:fig:polygon}
+\end{figure}
 
 \begin{lemma}[Geodesic curvature and the turning angle]
 \label{curvature:lem:kg}
@@ -511,24 +1041,36 @@ $b=\inner{\gamma'}{e_2}$ are smooth with $a^2+b^2=1$; the proof of
 $\theta$ with $(a,b)=(\cos\theta,\sin\theta)$, unique once its initial
 value is chosen.
 
-\emph{Step 2: differentiate,} using $D_te_1=\omega(\gamma')e_2$ and
-$D_te_2=-\omega(\gamma')e_1$:
-\[
-  D_t\gamma'=\theta'(-\sin\theta\,e_1+\cos\theta\,e_2)
-  +\omega(\gamma')(\cos\theta\,e_2-\sin\theta\,e_1)
-  =(\theta'+\omega(\gamma'))\,\Nc ,
-\]
-since $\Nc=-\sin\theta\,e_1+\cos\theta\,e_2$.
+\emph{Step 2: differentiate.} Along $\gamma$, the field $e_1\circ
+\gamma$ is the restriction of the vector field $e_1$, so by the third
+rule of \cref{riemannian:prop:along} and
+\cref{curvature:prop:structure}(i),
+$D_t(e_1\circ\gamma)=\nabla_{\gamma'}e_1=\omega(\gamma')e_2$, and
+likewise $D_t(e_2\circ\gamma)=-\omega(\gamma')e_1$. With the product
+rule,
+\begin{align*}
+  D_t\gamma'&=D_t(\cos\theta\,e_1+\sin\theta\,e_2)\\
+  &=\theta'(-\sin\theta\,e_1+\cos\theta\,e_2)
+  +\cos\theta\,\omega(\gamma')e_2-\sin\theta\,\omega(\gamma')e_1\\
+  &=(\theta'+\omega(\gamma'))\,(-\sin\theta\,e_1+\cos\theta\,e_2) .
+\end{align*}
+
+\emph{Step 3: conclude.} Since $Je_1=e_2$ and $Je_2=-e_1$, the normal
+is $\Nc=J\gamma'=\cos\theta\,e_2-\sin\theta\,e_1$, the vector in the
+last bracket. So $D_t\gamma'=(\theta'+\omega(\gamma'))\Nc$ and
+$k_g=\inner{D_t\gamma'}\Nc=\theta'+\omega(\gamma')$.
 \end{proof}
 
-A \emph{curved polygon} is a piecewise smooth simple closed curve
-$\gamma$, regular on each smooth piece, whose one-sided unit tangents
-$T^-_i$ (arriving) and $T^+_i$ (leaving) at each corner $p_i$ are not
-opposite. Its \emph{exterior angle} at $p_i$ is the oriented angle
-$\eps_i\in\left]-\pi,\pi\right[$ from $T^-_i$ to $T^+_i$:
-$T^+_i=\cos\eps_i\,T^-_i+\sin\eps_i\,JT^-_i$. It is the jump of the
-tangent direction at the corner, and $\pi-\eps_i$ is the interior
-angle.
+The formula splits $k_g$ into the turning $\theta'$ of the curve with
+respect to the frame and the turning $\omega(\gamma')$ of the frame
+itself. For the parallel at latitude $\theta_0$ of the unit sphere, run
+eastwards at unit speed, and the frame (east, north) of
+\cref{curvature:sec:gauss}: $\gamma'=e_1=\partial_\varphi/\cos\theta_0$,
+so the angle between $\gamma'$ and $e_1$ is constantly $0$ and its
+derivative vanishes, while $\omega(\gamma')=\sin\theta_0\,
+\de\varphi(\partial_\varphi)/\cos\theta_0=\tan\theta_0$. Hence
+$k_g=0+\tan\theta_0$, the value read on
+\cref{curvature:fig:gauss-formula}.
 
 \begin{theorem}[Gauss--Bonnet formula]
 \label{curvature:thm:gauss-bonnet-local}
@@ -548,16 +1090,27 @@ $\Omega$), with exterior angles $\eps_1,\dots,\eps_k$. Then
 gives a positive orthonormal frame $e_1,e_2$ on $U$, with connection
 form $\omega$ (\cref{curvature:prop:structure}).
 
-\emph{Step 1: total turning.} Following the tangent angle $\theta$ of
-\cref{curvature:lem:kg} continuously along the smooth pieces and adding
-the jumps $\eps_i$ at the corners, the total change is $2\pi$: this is
-the rotation index theorem for curved polygons, Hopf's theorem
-(\cref{curves:thm:hopf}) transported to a surface (Lee, \emph{Introduction
-to Riemannian Manifolds}, Theorem~9.1 and Lemma~9.2, which we quote). So
-$\int_\gamma\theta'\dd s+\sum_i\eps_i=2\pi$.
+\emph{Step 1: total turning.} Parametrise $\gamma$ by arc length, and
+on each smooth piece let $\theta$ be the angle of
+\cref{curvature:lem:kg}, from $e_1$ to $\gamma'$. Following $\theta$
+continuously along the smooth pieces and adding the jumps $\eps_i$ at
+the corners, the total change is $2\pi$: this is the rotation index
+theorem for curved polygons, Hopf's theorem (\cref{curves:thm:hopf})
+transported to a surface (Lee, \emph{Introduction to Riemannian
+Manifolds}, Theorem~9.1 and Lemma~9.2, which we quote). The change of
+$\theta$ along a smooth piece is the integral of $\theta'$, so, writing
+$\int_\gamma$ for the sum of the integrals over the smooth pieces,
+\[
+  \int_\gamma\theta'\dd s+\sum_{i=1}^k\eps_i=2\pi .
+\]
 
 \emph{Step 2: the connection form.} By \cref{curvature:lem:kg},
-$\int_\gamma\theta'\dd s=\int_\gamma k_g\dd s-\int_\gamma\omega$.
+$\theta'=k_g-\omega(\gamma')$ on each smooth piece, and
+$\int\omega(\gamma'(s))\dd s$ is the line integral of the $1$-form
+$\omega$ along the piece. Hence
+\[
+  \int_\gamma\theta'\dd s=\int_\gamma k_g\dd s-\int_\gamma\omega .
+\]
 
 \emph{Step 3: Stokes.} The region $\Omega$ is not a manifold with
 boundary (its boundary has corners), but Stokes' theorem still holds
@@ -565,25 +1118,75 @@ for it: it is a manifold with corners, for which Lee proves the theorem
 (\emph{Introduction to Smooth Manifolds}, Chapter~16, as used in
 \emph{Introduction to Riemannian Manifolds}, proof of Theorem~9.3); we
 quote this extension of \cref{integration:thm:stokes}. So
-$\int_\gamma\omega=\int_\Omega\de\omega
-=-\int_\Omega K\,\vartheta^1\wedge\vartheta^2=-\int_\Omega K\dd A$, the
-area form being $\vartheta^1\wedge\vartheta^2$. Combining the three
-steps gives the formula.
+$\int_\gamma\omega=\int_\Omega\de\omega$. By
+\cref{curvature:prop:structure}(iii),
+$\de\omega=-K\,\vartheta^1\wedge\vartheta^2$, and
+$\vartheta^1\wedge\vartheta^2$ is the area form $\de A$, because the
+frame $(e_1,e_2)$ is orthonormal and positive. Therefore
+\[
+  \int_\gamma\omega=-\int_\Omega K\dd A .
+\]
+
+\emph{Step 4: combine.} Insert Step~3 into Step~2, and the result into
+Step~1:
+\[
+  2\pi=\int_\gamma\theta'\dd s+\sum_{i=1}^k\eps_i
+  =\int_\gamma k_g\dd s+\int_\Omega K\dd A+\sum_{i=1}^k\eps_i .
+  \qedhere
+\]
 \end{proof}
+
+Each of the three terms measures a way of turning: the curvature inside
+the region, the turning of the boundary along its smooth pieces, and
+the turning concentrated at the corners. Two checks in the plane, where
+$K=0$ and $k_g=\kappa_s$. For the disc of radius $r$, the boundary
+circle run anticlockwise has $k_g=1/r$ and length $2\pi r$, and no
+corner: $0+\frac1r\cdot2\pi r+0=2\pi$. For a square, the sides are
+straight ($k_g=0$) and the four exterior angles are $\frac\pi2$:
+$0+0+4\cdot\frac\pi2=2\pi$.
+
+\begin{pitfall}[The region must be a disc]
+The hypothesis that $\varphi(\Omega)$ is the region enclosed by
+\emph{one} simple closed curve cannot be dropped. Take the annulus
+$\Omega=\{1\le x^2+y^2\le4\}$ in the plane. Its boundary, oriented with
+$\Omega$ on the left, is the circle of radius $2$ run anticlockwise,
+with $k_g=\frac12$ and length $4\pi$, and the circle of radius $1$ run
+clockwise, with $k_g=-1$ and length $2\pi$. So
+\[
+  \int_\Omega K\dd A+\int_{\partial\Omega}k_g\dd s
+  =0+\tfrac12\cdot4\pi-1\cdot2\pi=0\neq2\pi .
+\]
+Steps~2 and~3 of the proof still hold for the annulus; what fails is
+Step~1, the total turning $2\pi$, which is a property of a single
+simple closed curve. The right-hand side $2\pi$ is in fact $2\pi$ times
+the Euler characteristic of the region ($1$ for a disc, $0$ for an
+annulus), as the Gauss--Bonnet theorem below makes precise for closed
+surfaces.
+\end{pitfall}
 
 \begin{example}[Geodesic triangles]
 \label{curvature:ex:triangles}
-For a geodesic triangle ($k_g=0$) with interior angles
-$\alpha_i=\pi-\eps_i$, the formula reads
+A \emph{geodesic triangle} is a curved polygon with three corners whose
+three sides are geodesics, so that $k_g=0$. With the interior angles
+$\alpha_i=\pi-\eps_i$, the formula reads $\int_\Omega K\dd A+0
++(3\pi-\alpha_1-\alpha_2-\alpha_3)=2\pi$, that is
 \[
   \alpha_1+\alpha_2+\alpha_3=\pi+\int_\Omega K\dd A .
 \]
-On the unit sphere the angle sum exceeds $\pi$ by the area: the triangle
-with vertices on the three positive axes has three right angles and
-area $\frac{4\pi}8=\frac\pi2$ (\cref{curvature:fig:triangle}). On the
-hyperbolic plane the angle sum is $\pi$ minus the area, so every
-triangle has area less than $\pi$. In the plane, $\pi$: Euclid's
-theorem.
+\begin{itemize}
+  \item In the plane, $K=0$ and the angle sum is $\pi$: Euclid's
+        theorem.
+  \item On the unit sphere, $K=1$ and the angle sum exceeds $\pi$ by
+        the area of the triangle. The triangle with vertices on the
+        three positive axes has three right angles, and it is one of
+        the eight congruent octants of the sphere, of area $\frac{4\pi}
+        8=\frac\pi2$: indeed $\frac{3\pi}2=\pi+\frac\pi2$
+        (\cref{curvature:fig:triangle}).
+  \item On the hyperbolic plane, $K=-1$ and the angle sum is $\pi$
+        minus the area. Since the angles are positive, every geodesic
+        triangle has area less than $\pi$, however long its sides
+        (\cref{curvature:exr:hyperbolic}).
+\end{itemize}
 \end{example}
 
 \begin{figure}[ht]
@@ -635,6 +1238,61 @@ if at all, in a single common vertex or a single common edge (Lee,
 \emph{Introduction to Riemannian Manifolds}, 2nd ed., Chapter~9, the
 section on the Gauss--Bonnet theorem).
 
+\begin{figure}[!ht]
+\noindent
+\begin{tikzpicture}[>=Stealth,scale=1.15]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (2.6,-0.9);
+  \coordinate (C) at (2.9,2.0);
+  \coordinate (D) at (5.3,0.5);
+  \fill[blue!8] (A) -- (B) -- (C) -- cycle;
+  \fill[orange!12] (B) -- (D) -- (C) -- cycle;
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (B) -- (D) -- (C);
+  \foreach \p in {A,B,C,D} \fill (\p) circle (1.5pt);
+  % orientation of each face (anticlockwise)
+  \draw[->,blue!70!black,thick] (1.85,0.05) arc (-60:230:0.38);
+  \draw[->,orange!80!black,thick] (3.85,0.25) arc (-60:230:0.38);
+  % the common edge, run in opposite directions
+  \draw[->,very thick,blue!70!black] ($(B)!0.25!(C)+(-0.13,0)$) --
+    ($(B)!0.75!(C)+(-0.13,0)$);
+  \draw[->,very thick,orange!80!black] ($(B)!0.75!(C)+(0.13,0)$) --
+    ($(B)!0.25!(C)+(0.13,0)$);
+  \node[blue!70!black] at (1.25,1.25) {$\Omega_1$};
+  \node[orange!80!black] at (4.55,1.5) {$\Omega_2$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[>=Stealth,scale=1.15]
+  \coordinate (O) at (0,0);
+  \foreach \a/\n in {10/1,80/2,150/3,225/4,300/5}
+    \coordinate (q\n) at (\a:1.9);
+  \fill[blue!8] (q1) -- (q2) -- (q3) -- (q4) -- (q5) -- cycle;
+  \draw[thick] (q1) -- (q2) -- (q3) -- (q4) -- (q5) -- cycle;
+  \foreach \n in {1,...,5} \draw[thick] (O) -- (q\n);
+  \draw[red!70!black,thick] (10:0.55) arc (10:80:0.55);
+  \draw[red!70!black,thick] (80:0.45) arc (80:150:0.45);
+  \draw[red!70!black,thick] (150:0.55) arc (150:225:0.55);
+  \draw[red!70!black,thick] (225:0.45) arc (225:300:0.45);
+  \draw[red!70!black,thick] (300:0.55) arc (300:370:0.55);
+  \node[red!70!black] at (45:0.85) {\small$\alpha$};
+  \node[red!70!black] at (115:0.8) {\small$\alpha'$};
+  \node[red!70!black] at (187:0.9) {\small$\alpha''$};
+  \fill (O) circle (1.6pt);
+  \foreach \n in {1,...,5} \fill (q\n) circle (1.5pt);
+\end{tikzpicture}
+\caption{A smooth triangulation seen near an edge and near a vertex,
+and the two counting arguments of the proof of
+\cref{curvature:thm:gauss-bonnet}. Left: two faces $\Omega_1$ (blue) and
+$\Omega_2$ (orange) of a triangulation with a common edge. Each face is
+on the left of its boundary (round arrows), so the common edge is run
+upwards as part of the boundary of $\Omega_1$ and downwards as part of
+the boundary of $\Omega_2$ (straight arrows), and the two integrals of
+$k_g$ along it cancel. Right: the five faces around a vertex; their
+interior angles at this vertex (red arcs, three of them labelled
+$\alpha,\alpha',\alpha''$) fill a full turn and add up to $2\pi$.}
+\label{curvature:fig:triangulation}
+\end{figure}
+
 \begin{proof}
 \emph{Step 1: triangulate.} Every compact surface has a smooth
 triangulation, and each edge belongs to exactly two triangles; we quote
@@ -644,45 +1302,102 @@ small convex balls; for topological surfaces this is Rad\'o's theorem
 of 1925). Each triangle is positively oriented as the boundary of its
 face.
 
-\emph{Step 2: apply the formula to each triangle and add.} Each edge is
-shared by two triangles, traversed in opposite directions, so the
-integrals of $k_g$ cancel. Writing $\alpha$ for interior angles,
+\emph{Step 2: apply the formula to each triangle.} For a face $\Omega$
+with boundary $\partial\Omega$ and interior angles $\alpha_1,\alpha_2,
+\alpha_3$, the exterior angles are $\pi-\alpha_i$, and
+\cref{curvature:thm:gauss-bonnet-local} reads
 \[
-  \int_MK\dd A=\sum_{\text{faces}}\Bigl(2\pi-\sum_{i=1}^3(\pi-
-  \alpha_i)\Bigr)=2\pi F-3\pi F+\sum_{\text{all}}\alpha .
+  \int_\Omega K\dd A+\int_{\partial\Omega}k_g\dd s
+  =2\pi-\sum_{i=1}^3(\pi-\alpha_i)=-\pi+\alpha_1+\alpha_2+\alpha_3 .
 \]
 
-\emph{Step 3: count.} The interior angles around each vertex add up to
-$2\pi$ (the triangles at a vertex fill a neighbourhood of it; we quote
-this, as in the proof of Theorem~9.7 of Lee, \emph{Introduction to
-Riemannian Manifolds}, 2nd ed.), so $\sum\alpha=2\pi V$. Each face has three
-edges and each edge
-two faces, so $3F=2E$. Hence $\int_MK\dd A=2\pi V-\pi F=2\pi V-2\pi E
-+2\pi F$.
+\emph{Step 3: add over the faces.} The faces cover $M$ and overlap only
+along edges, which have area $0$, so the integrals of $K$ add up to
+$\int_MK\dd A$. Each edge belongs to two faces and, as part of their
+boundaries, is run in opposite directions
+(\cref{curvature:fig:triangulation}, left); reversing a curve changes
+the sign of $k_g$ (p.~\pageref{curvature:kg-reversal}), so the two
+integrals of $k_g$ along the edge cancel. What remains is
+\[
+  \int_MK\dd A=-\pi F+\sum_{\text{all angles}}\alpha ,
+\]
+the last sum being over the $3F$ interior angles of all the faces.
+
+\emph{Step 4: count.} The interior angles around each vertex add up to
+$2\pi$ (the triangles at a vertex fill a neighbourhood of it,
+\cref{curvature:fig:triangulation}, right; we quote this, as in the
+proof of Theorem~9.7 of Lee, \emph{Introduction to Riemannian
+Manifolds}, 2nd ed.), so the sum of all the angles is $2\pi V$. Each
+face has three edges and each edge belongs to two faces, so counting
+the pairs (face, edge of that face) in two ways gives $3F=2E$, hence
+$-\pi F=2\pi F-3\pi F=2\pi F-2\pi E$. Therefore
+\[
+  \int_MK\dd A=2\pi V-\pi F=2\pi V-2\pi E+2\pi F=2\pi\chi(M) .
+  \qedhere
+\]
 \end{proof}
 
-The proof shows at the same time that $V-E+F$ does not depend on the
-triangulation (the left side does not), and that $\int K\dd A$ does not
-depend on the metric. For the sphere ($\chi=2$, e.g.\ the octahedron:
-$6-12+8$), $\int K\dd A=4\pi$ for every metric, round or not. For the
-torus ($\chi=0$), $\int K\dd A=0$: the positive curvature of the outer
-half is exactly compensated by the negative curvature of the inner half
-(\cref{surfaces:fig:torus}). By the classification of compact surfaces,
-which we quote (Lee, \emph{Introduction to Topological Manifolds},
-Chapters~6 and~10), a connected compact oriented surface is a sphere with $h$
-handles for some $h\ge0$, its \emph{genus}, and $\chi=2-2h$. So a
-connected compact oriented surface with $K>0$ everywhere has $\chi>0$,
-hence $h=0$: it is a sphere; and for $h\ge2$ the total curvature is
-negative.
+The equality has two sides, and each says something about the other.
+\begin{itemize}
+  \item \emph{$V-E+F$ does not depend on the triangulation.} The left
+        side $\int_MK\dd A$ is computed from the metric alone, so two
+        smooth triangulations of $M$ give the same number $V-E+F$.
+        This justifies the notation $\chi(M)$.
+  \item \emph{$\int_MK\dd A$ does not depend on the metric.} The
+        definition of a smooth triangulation does not involve the
+        metric, so the same triangulation serves for every metric on
+        $M$, and the right side $2\pi(V-E+F)$ is the same.
+\end{itemize}
+For the sphere, the eight octants cut out by the three coordinate
+planes form a smooth triangulation with the combinatorics of the
+octahedron: $V=6$, $E=12$, $F=8$, so $\chi=6-12+8=2$ and $\int K\dd
+A=4\pi$ for every metric on the sphere, round or not. For the round
+unit sphere this is its area $4\pi$, and each octant contributes
+$\frac\pi2$ (\cref{curvature:ex:triangles}). For the torus, $\chi=0$
+(\cref{curvature:exr:torus}) and $\int K\dd A=0$: on a torus of
+revolution, the positive curvature of the outer half is exactly
+compensated by the negative curvature of the inner half
+(\cref{surfaces:fig:torus}), and a flat torus has $K=0$ everywhere. By
+the classification of compact surfaces, which we quote (Lee,
+\emph{Introduction to Topological Manifolds}, Chapters~6 and~10), a
+connected compact oriented surface is a sphere with $h$ handles for
+some $h\ge0$, its \emph{genus}, and $\chi=2-2h$. Two consequences:
+\begin{itemize}
+  \item a connected compact oriented surface with $K>0$ everywhere has
+        $2\pi\chi=\int_MK\dd A>0$, so $2-2h>0$, hence $h=0$: the surface
+        is a sphere;
+  \item a surface of genus $h\ge2$ has $\int_MK\dd A=2\pi(2-2h)<0$: no
+        metric on it has $K\ge0$ everywhere, and in particular none is
+        flat.
+\end{itemize}
+
+\begin{pitfall}[Compact, and without boundary]
+Both hypotheses are needed for the total curvature to be a multiple of
+$2\pi$ fixed by the topology. The plane $\R^2$ is not compact: with
+the Euclidean metric $\int K\dd A=0$, while the same manifold with the
+metric of the unit sphere minus a point (pulled back by stereographic
+projection) has $\int K\dd A=4\pi$. The closed upper hemisphere of the
+unit sphere is compact, with boundary the equator, and $\int K\dd
+A=2\pi$ is its area; a flat closed disc has $\int K\dd A=0$. For a
+region with boundary the boundary terms of
+\cref{curvature:thm:gauss-bonnet-local} must be kept: for the
+hemisphere the equator is a geodesic, and $2\pi+0+0=2\pi$; for the flat
+disc of radius $r$, $0+\frac1r\cdot2\pi r+0=2\pi$.
+\end{pitfall}
 
 \begin{mlthread}[Discrete curvature]
 For a polyhedral surface, the curvature is concentrated at the
 vertices: the angle defect $2\pi-\sum\alpha$ at a vertex plays the role
-of $\int K\dd A$ over a neighbourhood (\cref{ch:surfaces}). Step~3 of
-the proof shows that the defects always add up to $2\pi\chi$
-(Descartes' theorem: $4\pi$ for a convex polyhedron; for the
+of $\int K\dd A$ over a neighbourhood (\cref{ch:surfaces}). The
+counting of Step~4 of the proof shows that, on a closed surface made of
+flat triangles, the defects always add up to $2\pi\chi$: the angles of
+each flat triangle add up to $\pi$, so the sum of all the angles is
+$\pi F$, and the sum over the vertices of $2\pi-\sum\alpha$ is $2\pi
+V-\pi F=2\pi V-2\pi E+2\pi F$, using $3F=2E$. This is Descartes'
+theorem: the total defect is $4\pi$ for a convex polyhedron; for the
 icosahedron, twelve vertices with defect $2\pi-5\cdot\frac\pi3
-=\frac\pi3$ each). Mesh processing software uses angle defects as
+=\frac\pi3$ each, and $12\cdot\frac\pi3=4\pi$. Mesh processing software
+uses angle defects as
 Gaussian curvature estimates, and checks them against this identity.
 \end{mlthread}
 

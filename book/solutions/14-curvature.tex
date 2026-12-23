@@ -8,11 +8,32 @@ With an orthonormal basis $(e_i)$ and $R(X,Y)Z=\inner YZX-\inner XZY$,
   \Ric(Y,Z)=\sum_i\inner{R(e_i,Y)Z}{e_i}=\sum_i\bigl(\inner YZ
   \inner{e_i}{e_i}-\inner{e_i}Z\inner Y{e_i}\bigr)=n\inner YZ-\inner YZ ,
 \]
-so $\Ric=(n-1)g$ and $\scal=\sum_i\Ric(e_i,e_i)=n(n-1)$. For the sphere
-of radius $r$, the unit normal is $x/r$ and
-$\mathrm{II}(X,Y)=-\inner XY\,x/r^2$, so the Gauss equation gives
-$R(X,Y)Z=r^{-2}(\inner YZX-\inner XZY)$: constant sectional curvature
-$1/r^2$.
+because $\inner{e_i}{e_i}=1$ for each of the $n$ indices and
+$\sum_i\inner{e_i}Z\inner Y{e_i}=\inner YZ$ (expansion of $Y$ and $Z$
+in the orthonormal basis). So $\Ric=(n-1)g$, and in an orthonormal
+basis $\scal=\sum_i\Ric(e_i,e_i)=n(n-1)$.
+
+For the sphere of radius $r$, repeat the computation of
+Example~\ref*{book-curvature:ex:sphere}. The unit normal at $x$ is
+$x/r$, so $\mathrm{II}(X,Y)=\inner{\bar\nabla_X\tilde Y}{x/r}\,x/r$.
+Along a curve $c$ in the sphere with $c(0)=x$, $c'(0)=X$, the relation
+$\inner{Y(c(t))}{c(t)}=0$ gives, at $t=0$, $\inner{\bar\nabla_X\tilde
+Y}x+\inner YX=0$. Hence
+\[
+  \mathrm{II}(X,Y)=-\frac{\inner XY}{r^2}\,x ,\qquad
+  \inner{\mathrm{II}(Y,Z)}{\mathrm{II}(X,W)}
+  =\frac{\inner YZ\inner XW}{r^4}\inner xx
+  =\frac{\inner YZ\inner XW}{r^2} ,
+\]
+and the Gauss equation (Theorem~\ref*{book-curvature:thm:gauss}) gives
+\[
+  \mathrm{Rm}(X,Y,Z,W)=r^{-2}\bigl(\inner YZ\inner XW-\inner XZ\inner
+  YW\bigr) ,
+\]
+that is $R(X,Y)Z=r^{-2}(\inner YZX-\inner XZY)$. By
+Example~\ref*{book-curvature:ex:constant}, the sphere of radius $r$ has
+constant sectional curvature $1/r^2$: the larger the sphere, the
+flatter.
 
 % ---------------------------------------------------------------------
 \solution{curvature:exr:product}
@@ -22,26 +43,62 @@ first factor and the second only on those of the second. By
 (\ref*{book-riemannian:eq:christoffel}), a Christoffel symbol vanishes
 unless its three indices belong to the same factor, where it is that
 factor's; then, by (\ref*{book-curvature:eq:coordinates}), the same holds
-for $R_{ijk}{}^l$. So, by multilinearity, the curvature tensor on
-$(u_1,u_2),(v_1,v_2),\dots$ is the sum of the curvature tensors of the
-factors applied to the components. For unit
-spheres, $\mathrm{Rm}_i(x,y,y,x)=\norm x^2\norm y^2-\inner xy^2
-=:\abs{x\wedge y}^2$. For orthonormal $u=(a_1,a_2)$, $v=(b_1,b_2)$,
+for $R_{ijk}{}^l$. Write a tangent vector of $S^2\times S^2$ as
+$x=(x_1,x_2)$, with $x_1$ tangent to the first factor and $x_2$ to the
+second. Expanding in the coordinate fields and using multilinearity,
+the terms that mix the two factors vanish, and
 \[
-  K(u,v)=\abs{a_1\wedge b_1}^2+\abs{a_2\wedge b_2}^2\ge0 .
+  \mathrm{Rm}(x,y,z,w)=\mathrm{Rm}_1(x_1,y_1,z_1,w_1)
+  +\mathrm{Rm}_2(x_2,y_2,z_2,w_2) ,
 \]
-For $u=(u_1,0)$, $v=(0,u_2)$ both terms vanish: $K=0$, although each
-factor is curved. Also $\abs{a_i\wedge b_i}^2\le\norm{a_i}^2\norm{b_i}^2$
-and $\norm{a_1}^2\norm{b_1}^2+\norm{a_2}^2\norm{b_2}^2\le(\norm{a_1}^2
-+\norm{a_2}^2)(\norm{b_1}^2+\norm{b_2}^2)=1$, so $K\le1$.
+where $\mathrm{Rm}_i$ is the Riemann tensor of the $i$-th factor. For
+the unit sphere, Example~\ref*{book-curvature:ex:sphere} gives
+$\mathrm{Rm}_i(x,y,y,x)=\norm x^2\norm y^2-\inner xy^2$, which we
+abbreviate as $\abs{x\wedge y}^2$ (the squared area of the
+parallelogram on $x$ and $y$). For orthonormal $u=(a_1,a_2)$,
+$v=(b_1,b_2)$ the denominator of the sectional quotient is $1$, and
+\[
+  K(u,v)=\mathrm{Rm}(u,v,v,u)
+  =\abs{a_1\wedge b_1}^2+\abs{a_2\wedge b_2}^2\ge0 .
+\]
+For $u=(u_1,0)$, $v=(0,u_2)$ we have $b_1=0$ and $a_2=0$, so both terms
+vanish: $K=0$, although each factor is curved. For the upper bound,
+$\abs{a_i\wedge b_i}^2\le\norm{a_i}^2\norm{b_i}^2$, and, adding the
+non-negative cross terms $\norm{a_1}^2\norm{b_2}^2+\norm{a_2}^2
+\norm{b_1}^2$,
+\[
+  K(u,v)\le\norm{a_1}^2\norm{b_1}^2+\norm{a_2}^2\norm{b_2}^2
+  \le\bigl(\norm{a_1}^2+\norm{a_2}^2\bigr)\bigl(\norm{b_1}^2
+  +\norm{b_2}^2\bigr)=\norm u^2\norm v^2=1 .
+\]
+So all sectional curvatures lie in $[0,1]$. The value $1$ is attained,
+for instance by a plane tangent to the first factor ($a_2=b_2=0$, with
+$a_1,b_1$ orthonormal).
 
 % ---------------------------------------------------------------------
 \solution{curvature:exr:torus}
-$\int K\dd A=\int_0^{2\pi}\int_0^{2\pi}\frac{\cos v}{r(R+r\cos v)}\,
-r(R+r\cos v)\dd u\dd v=2\pi\int_0^{2\pi}\cos v\dd v=0$. A triangulation
-of the torus (from a square divided into triangles, with opposite sides
-identified) has, for instance, $V=9$, $E=27$, $F=18$ (a $3\times3$
-grid), so $\chi=0$, as Gauss--Bonnet requires.
+The factor $r(R+r\cos v)$ of the area element cancels the denominator
+of $K$:
+\[
+  \int K\dd A=\int_0^{2\pi}\int_0^{2\pi}\frac{\cos v}{r(R+r\cos v)}\,
+  r(R+r\cos v)\dd u\dd v=2\pi\int_0^{2\pi}\cos v\dd v
+  =2\pi\bigl[\sin v\bigr]_0^{2\pi}=0 .
+\]
+The outer half $-\frac\pi2<v<\frac\pi2$, where $K>0$, contributes
+$2\pi[\sin v]_{-\pi/2}^{\pi/2}=4\pi$, and the inner half, where $K<0$,
+contributes $-4\pi$.
+
+For the Euler characteristic, cut the square $[0,2\pi]^2$ of the
+parameters $(u,v)$ into a $3\times3$ grid of small squares and each
+small square into two triangles by a diagonal; opposite sides of the
+big square are identified on the torus. There are $F=2\cdot9=18$
+triangles. The grid has $3\cdot3=9$ vertices after identification
+(each of the $3$ values of $u$ with each of the $3$ values of $v$), so
+$V=9$. Each vertex is the lower left corner of one small square, and to
+it we attach three edges of that square: the bottom side, the left side
+and the diagonal; every edge is counted once in this way, so
+$E=3\cdot9=27$. (Check: $3F=54=2E$.) Hence $\chi=9-27+18=0$ and
+$2\pi\chi=0$, as the Gauss--Bonnet theorem requires.
 
 % ---------------------------------------------------------------------
 \solution{curvature:exr:cap}
@@ -54,24 +111,56 @@ pointing north. The circle has
 radius $\cos\theta_0$, so at unit speed $\gamma''=h/\cos\theta_0$ with
 $h$ the horizontal unit vector towards the axis, and
 $h\dotp e_2=\sin\theta_0$. Hence
-$k_g=\inner{D_t\gamma'}{e_2}=\gamma''\dotp e_2=\tan\theta_0$, and
-$\int k_g\dd s=2\pi\cos\theta_0\tan\theta_0=2\pi\sin\theta_0$. The cap
-has area $2\pi(1-\sin\theta_0)$ and $K=1$, so
-$\int K\dd A+\int k_g\dd s=2\pi$, with no corners. The holonomy of
-Example~\ref*{book-riemannian:ex:holonomy} was the same angle $2\pi\sin\theta_0
-=2\pi-\int_{\text{cap}}K\dd A$.
+$k_g=\inner{D_t\gamma'}{e_2}=\gamma''\dotp e_2=\frac{\sin\theta_0}
+{\cos\theta_0}=\tan\theta_0$ (the tangential part $D_t\gamma'$ of
+$\gamma''$ and $\gamma''$ itself have the same product with the tangent
+vector $e_2$). The same value comes from
+Lemma~\ref*{book-curvature:lem:kg} with the connection form
+$\omega=\sin\theta\,\de\varphi$ of the frame (east, north), computed in
+Section~\ref*{book-curvature:sec:gauss}: $\gamma'=e_1$, so the angle
+between $\gamma'$ and $e_1$ is constant, and $k_g=\omega(\gamma')
+=\sin\theta_0/\cos\theta_0$.
+
+The circle has length $2\pi\cos\theta_0$, so
+\[
+  \int k_g\dd s=2\pi\cos\theta_0\tan\theta_0=2\pi\sin\theta_0 .
+\]
+The cap $\{\theta\ge\theta_0\}$ has area $\int_0^{2\pi}
+\int_{\theta_0}^{\pi/2}\cos\theta\dd\theta\dd\varphi=2\pi(1-\sin
+\theta_0)$ and $K=1$, and there are no corners, so
+\[
+  \int K\dd A+\int k_g\dd s=2\pi(1-\sin\theta_0)+2\pi\sin\theta_0=2\pi ,
+\]
+as the Gauss--Bonnet formula says (the cap is contained in the domain of
+a chart, for instance the projection to the $(x,y)$-plane, in which it
+is a disc). The holonomy of Example~\ref*{book-riemannian:ex:holonomy}
+was the same angle $2\pi\sin\theta_0=2\pi-\int_{\text{cap}}K\dd A$: by
+the lemma, $\int k_g\dd s=\int_\gamma\omega$ here, and $\int_\gamma
+\omega$ is the angle by which the frame turns with respect to a
+parallel vector.
 
 % ---------------------------------------------------------------------
 \solution{curvature:exr:hyperbolic}
 For a geodesic triangle, $k_g=0$ and $\eps_i=\pi-\alpha_i$, so
-Theorem~\ref*{book-curvature:thm:gauss-bonnet-local} gives $\int_\Omega K\dd A
-=\sum\alpha_i-\pi$. With $K=-1$, the area is
+Theorem~\ref*{book-curvature:thm:gauss-bonnet-local} gives
+$\int_\Omega K\dd A+0+\sum_i(\pi-\alpha_i)=2\pi$, that is
+$\int_\Omega K\dd A=\alpha_1+\alpha_2+\alpha_3-\pi$ (the half-plane is
+a single chart, so the theorem applies to every geodesic triangle).
+With $K=-1$ (Example~\ref*{book-curvature:ex:hyperbolic}) the left side
+is minus the area, so the area is
 $\pi-(\alpha_1+\alpha_2+\alpha_3)<\pi$. The area approaches $\pi$ when
 the three angles tend to $0$: triangles whose vertices run off to the
 boundary at infinity (the $x$-axis or $\infty$). The limiting
 \emph{ideal triangle} with vertices $-1$, $1$ and $\infty$, bounded by
-the vertical lines $x=\pm1$ and the half-circle $\abs z=1$, has area
+the vertical lines $x=\pm1$ and the half-circle $x^2+y^2=1$, $y>0$, is
+the region $\{-1<x<1,\ y>\sqrt{1-x^2}\}$. The area form of the
+hyperbolic plane is $\vartheta^1\wedge\vartheta^2=\de x\wedge\de
+y/y^2$ (Example~\ref*{book-curvature:ex:hyperbolic}), so the area of
+this region is
 \[
   \int_{-1}^1\int_{\sqrt{1-x^2}}^\infty\frac{\de y}{y^2}\dd x
-  =\int_{-1}^1\frac{\de x}{\sqrt{1-x^2}}=\pi .
+  =\int_{-1}^1\frac{\de x}{\sqrt{1-x^2}}
+  =\bigl[\arcsin x\bigr]_{-1}^1=\pi ,
 \]
+the upper bound that no triangle with vertices in the half-plane
+reaches.
