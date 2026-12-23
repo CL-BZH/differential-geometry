@@ -51,17 +51,41 @@ is $\Forms1M$.
 \end{definition}
 
 In a chart, $\alpha=\sum_i\alpha_i\,\de x^i$ with component functions
-$\alpha_i=\alpha(\partial_i)$, and $\alpha$ is smooth if and only if the
-$\alpha_i$ are: in the chart of $T^*M$, $\alpha$ reads $x\mapsto(x,
-\alpha_1,\dots,\alpha_n)$. So $1$-forms are the differential forms of
-degree $1$ of \cref{forms:def:form} below.
+$\alpha_i=\alpha(\partial_i)$: the two sides are linear forms on $T_pM$
+that take the same value $\alpha_p(\partial_j|_p)$ on each basis vector
+$\partial_j|_p$, because $\de x^i_p(\partial_j|_p)=\delta^i_j$
+(\cref{tangent:def:cotangent}). The covector field $\alpha$ is smooth
+if and only if the functions $\alpha_i$ are: in the chart of $T^*M$,
+$\alpha$ reads $x\mapsto(x,\alpha_1,\dots,\alpha_n)$. So $1$-forms are
+the differential forms of degree $1$ of \cref{forms:def:form} below. On
+a vector field $X=\sum_jX^j\partial_j$, the value is the function
+\[
+  \alpha(X)=\sum_i\alpha_iX^i .
+\]
 
 The basic example is the differential of a function,
 $\de f=\sum_i\partial_if\,\de x^i$ (\cref{tangent:eq:df}). A $1$-form
 eats a vector field and returns a function, $\alpha(X)$, and this is
 linear over $\Cinf M$: $\alpha(fX)=f\alpha(X)$. That is the difference
 with the action of a vector field on a function, $Xf$, which is not
-linear in $f$ over $\Cinf M$.
+linear in $f$ over $\Cinf M$: $X(gf)=g\,Xf+f\,Xg$.
+
+\Cref{forms:fig:one-forms}(a) gives a way of seeing the number
+$\de f_p(v)$, for $f=x^2+y^2$ on $\R^2$, where
+$\de f=2x\,\de x+2y\,\de y$. The level curves are drawn for the values
+$\frac14,\frac12,\frac34,\dots$ of $f$, so crossing one line outward
+increases $f$ by $0.25$. The red vector is $v=(0.3,0.2)$ at
+$p=(0.75,0.5)$:
+\[
+  \de f_p(v)=2\cdot0.75\cdot0.3+2\cdot0.5\cdot0.2=0.65 ,\qquad
+  f(p+v)-f(p)=1.5925-0.8125=0.78 ,
+\]
+that is about three lines of spacing $0.25$ (the two numbers differ by
+$\norm v^2=0.13$, the second-order term). The green vector is
+$w=(-0.204,0.2)$ at $q=(-1,-1.02)$:
+$\de f_q(w)=2\cdot(-1)\cdot(-0.204)+2\cdot(-1.02)\cdot0.2=0$; the vector
+is tangent to the level curve through $q$ and crosses no line to first
+order.
 
 \begin{figure}[ht]
 \centering
@@ -92,7 +116,8 @@ linear in $f$ over $\Cinf M$.
 draw the level sets of $f$ at equally spaced values; $\de f_p(v)$ is
 approximately the number of lines the vector $v$ crosses, counted with
 sign, times the spacing. The red vector crosses about three lines
-outward, the green one is nearly tangent and crosses about none. (b)
+outward, the green one is tangent to a level curve and crosses none to
+first order. (b)
 The angle form $\omega$ of \cref{forms:ex:angle} on
 $\R^2\setminus\{0\}$, pictured by rays at equal angles. Around the
 origin they look like the level lines of the polar angle $\theta$, and
@@ -165,14 +190,46 @@ by its values $\omega(e_J)=\omega(e_{j_1},\dots,e_{j_k})$ for
 $J=\{j_1<\dots<j_k\}$. So $\omega\mapsto(\omega(e_J))_J$ is injective,
 and $\dim\mathrm{Alt}^kV\le\binom nk$.
 
-\emph{Step 3: isomorphism.} With $(e^i)$ the dual basis and $e^I=e^{i_1}
-\wedge\dots\wedge e^{i_k}$, $\Phi(e^I)(e_J)$ is the determinant of the
-matrix $(e^{i_r}(e_{j_s}))$, which is $1$ if $I=J$ and has a zero row
-otherwise. So the $\binom nk$ forms $\Phi(e^I)$ are independent. As the
-$e^I$ form a basis of $\Ext^kV^*$ (\linalg{Theorem~15.4}), $\Phi$ maps a
-basis to an independent family of $\binom nk\ge\dim\mathrm{Alt}^kV$
-elements: it is an isomorphism.
+\emph{Step 3: isomorphism.} Let $(e^i)$ be the dual basis and
+$e^I=e^{i_1}\wedge\dots\wedge e^{i_k}$ for $I=\{i_1<\dots<i_k\}$. The
+number $\Phi(e^I)(e_J)$ is the determinant of the $k\times k$ matrix
+with entries $e^{i_r}(e_{j_s})=\delta^{i_r}_{j_s}$. If $I=J$ this is the
+identity matrix, with determinant $1$. If $I\neq J$, some $i_r$ is not
+in $J$ (the two sets have the same number of elements), so the row $r$
+is zero and the determinant is $0$. So the $\binom nk$ forms $\Phi(e^I)$
+are independent: if $\sum_Ic_I\Phi(e^I)=0$, evaluating on $e_J$ gives
+$c_J=0$. As the $e^I$ form a basis of $\Ext^kV^*$
+(\linalg{Theorem~15.4}), $\Phi$ maps a basis to an independent family of
+$\binom nk$ elements of $\mathrm{Alt}^kV$, a space of dimension at most
+$\binom nk$ (Step~2). So this family is a basis of $\mathrm{Alt}^kV$,
+and $\Phi$, which maps a basis to a basis, is an isomorphism.
 \end{proof}
+
+For $k=2$ the formula of the lemma reads
+\[
+  (\alpha\wedge\beta)(u,v)=\det\begin{pmatrix}\alpha(u)&\alpha(v)\\
+  \beta(u)&\beta(v)\end{pmatrix}=\alpha(u)\beta(v)-\alpha(v)\beta(u) .
+\]
+For instance, on $\R^3$ with $\alpha=\sum_ia_i\,\de x^i$ and
+$\beta=\sum_ib_i\,\de x^i$,
+\[
+  \alpha\wedge\beta=(a_2b_3-a_3b_2)\,\de x^2\wedge\de x^3
+  +(a_3b_1-a_1b_3)\,\de x^3\wedge\de x^1
+  +(a_1b_2-a_2b_1)\,\de x^1\wedge\de x^2 :
+\]
+the coefficients are the components of the cross product $a\cross b$.
+
+\begin{pitfall}[Two conventions for the wedge product]
+With the convention of this book,
+$(\alpha^1\wedge\dots\wedge\alpha^k)(v_1,\dots,v_k)=\det[\alpha^i(v_j)]$
+with no numerical factor, so that
+$(\de x^1\wedge\dots\wedge\de x^n)(e_1,\dots,e_n)=1$: the form
+$\de x^1\wedge\dots\wedge\de x^n$ gives the volume $1$ to the unit cube.
+Some textbooks put a factor $1/k!$ in front of the determinant; their
+formulas for $\de\omega(X,Y)$ and for the wedge product then differ from
+ours by such factors. When comparing with another book, check its value
+of $(\de x\wedge\de y)(e_1,e_2)$.
+\end{pitfall}
 
 We identify $\Ext^kT_p^*M$ with $\mathrm{Alt}^kT_pM$ in this way, and
 define the \emph{wedge product} of forms pointwise, by the wedge
@@ -220,6 +277,23 @@ each $\de x^I\wedge\de x^J$ is $0$ (a repeated index) or $\pm\de x^K$
 ($K$ the increasing reordering of $I$ and $J$).
 \end{proof}
 
+\begin{pitfall}[$\omega\wedge\omega=0$ holds in odd degree only]
+For a $1$-form, graded commutativity gives
+$\alpha\wedge\alpha=(-1)^{1\cdot1}\alpha\wedge\alpha=-\alpha\wedge
+\alpha$, so $\alpha\wedge\alpha=0$; the same holds for every form of odd
+degree. For a form of even degree the sign is $+1$ and nothing follows.
+On $\R^4$, the $2$-form
+$\omega=\de x^1\wedge\de x^2+\de x^3\wedge\de x^4$ has
+\[
+  \omega\wedge\omega=\de x^1\wedge\de x^2\wedge\de x^3\wedge\de x^4
+  +\de x^3\wedge\de x^4\wedge\de x^1\wedge\de x^2
+  =2\,\de x^1\wedge\de x^2\wedge\de x^3\wedge\de x^4\neq0 :
+\]
+the two squares $\de x^1\wedge\de x^2\wedge\de x^1\wedge\de x^2$ and
+$\de x^3\wedge\de x^4\wedge\de x^3\wedge\de x^4$ vanish (a repeated
+factor), and the two cross terms are equal, because $2$-forms commute.
+\end{pitfall}
+
 \begin{intuition}
 The value $(\de x\wedge\de y)(u,v)=u^1v^2-u^2v^1$ is the signed area
 of the parallelogram spanned by $u$ and $v$, and more generally
@@ -244,8 +318,15 @@ and $F^*f=f\circ F$ for a function.
 
 Unlike vector fields, forms can be pulled back by any smooth map, not
 only by diffeomorphisms: measuring a parallelepiped of $M$ by first
-pushing it to $N$ always makes sense. At one point the pull-back is
-linear algebra.
+pushing it to $N$ always makes sense. For the map $F(t)=t^2$ from $\R$
+to $\R$, which pushes no vector field forward (the pitfall ``Related
+fields when $F$ is not a diffeomorphism'',
+p.~\pageref{vector-fields:pit:related}), the pull-back of the $1$-form
+$\de x$ is simply $F^*\de x=2t\,\de t$: at the point $t$,
+$(F^*\de x)(\partial_t)=\de x(\de F_t(\partial_t))=\de x(2t\,\partial_x)
+=2t$. And for a constant map $F$, every $\de F_p$ is $0$, so
+$F^*\omega=0$ for every form $\omega$ of degree $k\ge1$. At one point
+the pull-back is linear algebra.
 
 \begin{lemma}[Pulling back alternating forms]
 \label{forms:lem:linear}
@@ -288,15 +369,33 @@ Let $F:M\to N$ and $G:N\to P$ be smooth.
 \end{proposition}
 
 \begin{proof}
-(i) holds at each point by \cref{forms:lem:linear}(i), with $L=\de
-F_p$. (ii) $\de(G\circ F)_p=\de G_{F(p)}\circ\de F_p$ (chain rule), and
-$(L_2L_1)^*=L_1^*L_2^*$ from the definition. (iii) $(F^*\de f)_p(v)=\de
-f(\de F_p(v))=\de(f\circ F)_p(v)$ by the chain rule. (iv) In charts, by
-(iii) with $f=y^j$, $F^*\de y^j=\de(\hat F^j)=\sum_i\partial_i\hat F^j\,
-\de x^i$, with smooth coefficients. By (i), $F^*(g\,\de y^{j_1}\wedge
-\dots\wedge\de y^{j_k})=(g\circ F)\,F^*\de y^{j_1}\wedge\dots\wedge
-F^*\de y^{j_k}$, which expands into a combination of the $\de x^I$ with
-smooth coefficients.
+(i) At each point $p$, $(F^*\omega)_p=L^*\omega_{F(p)}$ with the linear
+map $L=\de F_p$. The map $L^*$ is linear by its definition, and
+compatible with the wedge product by \cref{forms:lem:linear}(i).
+
+(ii) By the chain rule, $\de(G\circ F)_p=L_2L_1$ with $L_1=\de F_p$ and
+$L_2=\de G_{F(p)}$. For linear maps,
+$(L_2L_1)^*\omega(v_1,\dots,v_k)=\omega(L_2L_1v_1,\dots,L_2L_1v_k)
+=(L_2^*\omega)(L_1v_1,\dots,L_1v_k)=L_1^*(L_2^*\omega)(v_1,\dots,v_k)$.
+Hence $(G\circ F)^*\omega=F^*(G^*\omega)$.
+
+(iii) For $v\in T_pM$, $(F^*\de f)_p(v)=\de f_{F(p)}(\de F_p(v))
+=\de(f\circ F)_p(v)$, by the chain rule for $f\circ F$.
+
+(iv) Take charts $(x^i)$ of $M$ and $(y^j)$ of $N$. By (iii) with
+$f=y^j$, and since $y^j\circ F=\hat F^j$ in the chart,
+$F^*\de y^j=\de(\hat F^j)=\sum_i\partial_i\hat F^j\,\de x^i$, with
+smooth coefficients. By (i) (a function $g$ is a $0$-form, and
+$F^*g=g\circ F$),
+\[
+  F^*(g\,\de y^{j_1}\wedge\dots\wedge\de y^{j_k})
+  =(g\circ F)\,F^*\de y^{j_1}\wedge\dots\wedge F^*\de y^{j_k} .
+\]
+Substituting the expression of each $F^*\de y^j$ and expanding the
+product by multilinearity gives a combination of the $\de x^I$ whose
+coefficients are sums of products of the smooth functions $g\circ F$ and
+$\partial_i\hat F^j$. So the components of $F^*\omega$ are smooth, and
+$F^*\omega$ is a $k$-form.
 \end{proof}
 
 \begin{example}[Polar coordinates]
@@ -305,11 +404,19 @@ For $P(r,\theta)=(r\cos\theta,r\sin\theta)$,
 $P^*\de x=\cos\theta\,\de r-r\sin\theta\,\de\theta$ and
 $P^*\de y=\sin\theta\,\de r+r\cos\theta\,\de\theta$, so
 \[
-  P^*(\de x\wedge\de y)=(\cos\theta\cdot r\cos\theta+r\sin\theta\cdot
-  \sin\theta)\,\de r\wedge\de\theta=r\,\de r\wedge\de\theta ,
+  P^*(\de x\wedge\de y)=P^*\de x\wedge P^*\de y
+  =(\cos\theta\,\de r-r\sin\theta\,\de\theta)\wedge
+   (\sin\theta\,\de r+r\cos\theta\,\de\theta) .
 \]
-using $\de r\wedge\de r=\de\theta\wedge\de\theta=0$ and
-$\de\theta\wedge\de r=-\de r\wedge\de\theta$. The factor $r$ is the
+Expanding, the terms in $\de r\wedge\de r$ and
+$\de\theta\wedge\de\theta$ vanish, and
+$\de\theta\wedge\de r=-\de r\wedge\de\theta$, so
+\begin{align*}
+  P^*(\de x\wedge\de y)&=\cos\theta\cdot r\cos\theta\,\de r\wedge\de\theta
+  -r\sin\theta\cdot\sin\theta\,\de\theta\wedge\de r\\
+  &=r(\cos^2\theta+\sin^2\theta)\,\de r\wedge\de\theta
+  =r\,\de r\wedge\de\theta .
+\end{align*} The factor $r$ is the
 Jacobian determinant of polar coordinates: for top-degree forms, the
 pull-back multiplies by the Jacobian determinant
 (\cref{forms:lem:linear}(ii), with $L=\de P$ and both tangent spaces
@@ -366,10 +473,17 @@ Then
 \]
 moving the $1$-form $\de g$ past the $k$ factors of $\de x^I$; this is
 $\de_U\omega\wedge\eta+(-1)^k\omega\wedge\de_U\eta$. (iii): for a
-function, $\de_U\de_Uf=\sum_{i,j}\partial_j\partial_if\,\de x^j\wedge
-\de x^i=0$, since the coefficients are symmetric in $(i,j)$ and
-$\de x^j\wedge\de x^i$ antisymmetric. By \eqref{forms:eq:d}, $\de_U(\de
-x^I)=0$, and then (ii) gives $\de_U\de_U(f\,\de x^I)=\de_U(\de f\wedge
+function, $\de_U\de_Uf=\de_U\bigl(\sum_i\partial_if\,\de x^i\bigr)
+=\sum_{i,j}\partial_j\partial_if\,\de x^j\wedge\de x^i$. Call this sum
+$S$. Exchanging the names of the two indices, then using
+$\partial_i\partial_jf=\partial_j\partial_if$ and
+$\de x^i\wedge\de x^j=-\de x^j\wedge\de x^i$,
+\[
+  S=\sum_{i,j}\partial_i\partial_jf\,\de x^i\wedge\de x^j
+  =-\sum_{i,j}\partial_j\partial_if\,\de x^j\wedge\de x^i=-S ,
+\]
+so $S=0$. By \eqref{forms:eq:d}, $\de_U(\de x^I)=\de(1)\wedge\de x^I=0$,
+and then (ii) gives $\de_U\de_U(f\,\de x^I)=\de_U(\de f\wedge
 \de x^I)=\de_U\de_Uf\wedge\de x^I-\de f\wedge\de_U\de x^I=0$.
 
 \emph{Step 2: the formula is forced.} Let $W$ be an open subset of $U$
@@ -404,6 +518,19 @@ and (iii); so by (ii),
 \]
 using \cref{forms:prop:pullback}(i) and~(iii) once more.
 \end{proof}
+
+On $\R^2$ the formula \eqref{forms:eq:d} gives, for a $1$-form
+$\alpha=P\,\de x+Q\,\de y$,
+\[
+  \de\alpha=\de P\wedge\de x+\de Q\wedge\de y
+  =P_y\,\de y\wedge\de x+Q_x\,\de x\wedge\de y
+  =(Q_x-P_y)\,\de x\wedge\de y ,
+\]
+because $\de P=P_x\,\de x+P_y\,\de y$ and $\de x\wedge\de x=0$, and
+likewise for $Q$. For instance $\de(x\,\de y)=\de x\wedge\de y$,
+$\de(-y\,\de x)=\de x\wedge\de y$ and $\de(x\,\de x+y\,\de y)=0$. A
+$2$-form $f\,\de x\wedge\de y$ on $\R^2$ has $\de=0$: there are no
+non-zero $3$-forms on a surface.
 
 \begin{example}[Vector calculus]
 \label{forms:ex:vector-calculus}
@@ -462,9 +589,12 @@ $U$, the function $\psi g$, extended by $0$ outside $U$, is smooth on
 $M$; likewise for the fields $\psi\partial_j$ and the forms
 $\psi\,\de x^j$.
 
-\emph{Step 2: an argument that vanishes at $p$ gives $0$ at $p$.} By
-linearity in each argument separately, it suffices to show: if
-$X_1(p)=0$, then $A(X_1,\dots)(p)=0$. On $U$, $X_1=\sum_jX_1^j
+\emph{Step 2: an argument that vanishes at $p$ gives $0$ at $p$.} Two
+lists of arguments with the same values at $p$ can be transformed into
+one another by changing one argument at a time, and
+$A(X_1,\dots)-A(X_1',\dots)=A(X_1-X_1',\dots)$ by linearity. So it
+suffices to show: if $X_1(p)=0$, then $A(X_1,\dots)(p)=0$ (and the same
+for the other arguments). On $U$, $X_1=\sum_jX_1^j
 \partial_j$, so on $M$
 \[
   \psi^2X_1=\sum_j(\psi X_1^j)(\psi\partial_j) ,
@@ -484,6 +614,19 @@ $(X_1,\dots,\theta_l,\theta)\mapsto\theta(B(X_1,\dots,\theta_l))$, which
 is linear over $\Cinf M$ in all arguments, with $\theta=\psi\,\de x^j$.
 \end{proof}
 
+A $k$-form evaluated on vector fields, $(X_1,\dots,X_k)\mapsto
+\omega(X_1,\dots,X_k)$, is linear over $\Cinf M$, and its value at $p$
+is $\omega_p(X_1(p),\dots,X_k(p))$. The lemma is a converse: a
+$\Cinf M$-multilinear map on vector fields with values in functions
+\emph{is} a tensor field. The hypothesis cannot be weakened to linearity
+over $\R$. The map $X\mapsto Xf$ is $\Cinf M$-linear in $X$ and its
+value at $p$ depends only on $X_p$; but as a function of $f$ it is only
+$\R$-linear, and $(Xf)(p)$ depends on $f$ near $p$, not only on $f(p)$.
+The Lie bracket $(X,Y)\mapsto[X,Y]$ is only $\R$-bilinear, and
+$[X,Y]_p$ is not determined by $X_p$ and $Y_p$ (the pitfall ``The
+bracket at $p$ is not determined by $X_p$ and $Y_p$'',
+p.~\pageref{vector-fields:pit:bracket}).
+
 \begin{proposition}[Invariant formula for $\de$ of a $1$-form]
 \label{forms:prop:invariant}
 For $\alpha\in\Forms1M$ and $X,Y\in\VF M$,
@@ -495,14 +638,21 @@ For $\alpha\in\Forms1M$ and $X,Y\in\VF M$,
 
 \begin{proof}
 \emph{Step 1: both sides are $\Cinf M$-linear in $X$ and $Y$.} The left
-side is. For the right side, replace $X$ by $fX$: using
-$[fX,Y]=f[X,Y]-(Yf)X$ (\cref{vector-fields:prop:bracket-properties}),
-\[
-  fX(\alpha(Y))-Y(f\alpha(X))-\alpha(f[X,Y]-(Yf)X)
-  =f\bigl(X\alpha(Y)-Y\alpha(X)-\alpha([X,Y])\bigr),
-\]
+side is, because $\de\alpha$ is a $2$-form, evaluated pointwise. For the
+right side, each of the three terms is additive in $X$; replace $X$ by
+$fX$. By \cref{vector-fields:prop:bracket-properties}(iii),
+$[fX,Y]=f[X,Y]-(Yf)X$, and by the product rule
+$Y(f\alpha(X))=(Yf)\,\alpha(X)+f\,Y(\alpha(X))$. So
+\begin{align*}
+  &(fX)(\alpha(Y))-Y(\alpha(fX))-\alpha([fX,Y])\\
+  &\qquad=f\,X(\alpha(Y))-(Yf)\,\alpha(X)-f\,Y(\alpha(X))
+    -f\,\alpha([X,Y])+(Yf)\,\alpha(X)\\
+  &\qquad=f\bigl(X(\alpha(Y))-Y(\alpha(X))-\alpha([X,Y])\bigr),
+\end{align*}
 the terms $-(Yf)\alpha(X)$ and $+(Yf)\alpha(X)$ cancelling. Both sides
-are antisymmetric, so the same holds in $Y$.
+of the formula change sign when $X$ and $Y$ are exchanged (for the right
+side, $[Y,X]=-[X,Y]$), so linearity in $Y$ follows from linearity in
+$X$.
 
 \emph{Step 2: reduce to a computation in coordinates.} By
 \cref{forms:lem:tensorial}, both sides at $p$ depend only on $X_p$ and
@@ -512,11 +662,34 @@ near $p$, so $[X,Y]=0$ near $p$. Both sides are also linear in
 $\alpha$, and at $p$ they depend only on $\alpha$ near $p$ (they involve
 $\alpha$ and its first derivatives at $p$); writing $\alpha=\sum_k
 \alpha_k\,\de x^k$ near $p$, we may take $\alpha=g\,\de x^k$ near $p$. Then
-$\de\alpha=\de g\wedge\de x^k$ and
-$\de\alpha(\partial_i,\partial_j)=\partial_ig\,\delta^k_j
--\partial_jg\,\delta^k_i$, while the right side is
-$\partial_i(g\delta^k_j)-\partial_j(g\delta^k_i)$. They agree.
+$\de\alpha=\de g\wedge\de x^k$, and by the formula for the wedge of two
+covectors,
+\[
+  \de\alpha(\partial_i,\partial_j)
+  =\de g(\partial_i)\,\de x^k(\partial_j)
+  -\de g(\partial_j)\,\de x^k(\partial_i)
+  =\partial_ig\,\delta^k_j-\partial_jg\,\delta^k_i .
+\]
+On the right side of the formula, $\alpha(\partial_j)=g\,\delta^k_j$ and
+$\alpha(\partial_i)=g\,\delta^k_i$ near $p$, and the bracket term
+vanishes, which leaves
+$\partial_i(g\,\delta^k_j)-\partial_j(g\,\delta^k_i)$ at $p$. The two
+sides agree.
 \end{proof}
+
+\begin{pitfall}[The bracket term is needed]
+Each of the first two terms $X(\alpha(Y))$ and $Y(\alpha(X))$ depends on
+how the fields are chosen around $p$; only the combination with
+$-\alpha([X,Y])$ is pointwise. On $\R^2$ take $\alpha=\de y$, so that
+$\de\alpha=0$, with the fields $X=\partial_x$ and $Y=x\,\partial_y$ of
+\cref{vector-fields:ex:brackets}(ii), for which $[X,Y]=\partial_y$:
+\[
+  X(\alpha(Y))=\partial_x(x)=1,\qquad Y(\alpha(X))=Y(0)=0,\qquad
+  \alpha([X,Y])=\de y(\partial_y)=1 ,
+\]
+and indeed $1-0-1=0=\de\alpha(X,Y)$. Without the bracket term the
+right-hand side would be $1$.
+\end{pitfall}
 
 \begin{intuition}
 For coordinate fields the bracket term vanishes, and
@@ -526,8 +699,39 @@ divided by its area. Going along the bottom edge contributes
 $\alpha_x$ at $y$, along the top edge $-\alpha_x$ at $y+h$; together
 $-h\,\partial_y\alpha_x\cdot h$. The vertical edges give
 $h\,\partial_x\alpha_y\cdot h$. Stokes' theorem (\cref{ch:integration})
-turns this infinitesimal statement into a global one.
+turns this infinitesimal statement into a global one
+(\cref{forms:fig:circulation}).
 \end{intuition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.15]
+  \draw[->,gray] (-0.6,0) -- (6.2,0) node[right] {$x$};
+  \draw[->,gray] (0,-0.5) -- (0,3.3) node[above] {$y$};
+  \draw[fill=gray!10] (2.6,0.6) rectangle (4.6,2.6);
+  \draw[->,very thick,blue!70!black] (2.7,0.6) -- (4.5,0.6);
+  \draw[->,very thick,red!70!black] (4.6,0.7) -- (4.6,2.5);
+  \draw[->,very thick,blue!70!black] (4.5,2.6) -- (2.7,2.6);
+  \draw[->,very thick,red!70!black] (2.6,2.5) -- (2.6,0.7);
+  \node[blue!70!black,below] at (3.85,0.55) {\small$+h\,\alpha_x(x,y)$};
+  \node[blue!70!black,above] at (3.6,2.65) {\small$-h\,\alpha_x(x,y+h)$};
+  \node[red!70!black,right] at (4.65,1.6) {\small$+h\,\alpha_y(x+h,y)$};
+  \node[red!70!black,left] at (2.55,1.6) {\small$-h\,\alpha_y(x,y)$};
+  \node at (3.6,1.6) {\small area $h^2$};
+  \fill (2.6,0.6) circle (1.3pt);
+  \node[below left] at (2.62,0.6) {\small$(x,y)$};
+\end{tikzpicture}
+\caption{The circulation of a $1$-form
+$\alpha=\alpha_x\,\de x+\alpha_y\,\de y$ around a small square of side
+$h$ with lower left corner $(x,y)$, counterclockwise, to first order in
+$h$ on each edge. The two horizontal edges (blue) contribute
+$h\,\alpha_x(x,y)-h\,\alpha_x(x,y+h)\approx-h^2\,\partial_y\alpha_x$, the
+two vertical edges (red)
+$h\,\alpha_y(x+h,y)-h\,\alpha_y(x,y)\approx h^2\,\partial_x\alpha_y$. The
+sum is $(\partial_x\alpha_y-\partial_y\alpha_x)\,h^2
+=\de\alpha(\partial_x,\partial_y)$ times the area of the square.}
+\label{forms:fig:circulation}
+\end{figure}
 
 \begin{definition}[Closed and exact forms]
 \label{forms:def:closed}
@@ -546,9 +750,13 @@ locally exact}. Globally, it is not so.
 \label{forms:ex:angle}
 On $\R^2\setminus\{0\}$, let
 $\omega=(-y\,\de x+x\,\de y)/(x^2+y^2)$. With $r^2=x^2+y^2$,
+$\omega=P\,\de x+Q\,\de y$ with $P=-y/r^2$ and $Q=x/r^2$, and
+$\de\omega=(Q_x-P_y)\,\de x\wedge\de y$. Since $\partial_x(r^2)=2x$ and
+$\partial_y(r^2)=2y$,
 \[
-  \de\omega=\Bigl(\partial_x\frac x{r^2}+\partial_y\frac y{r^2}\Bigr)
-  \de x\wedge\de y=\frac{2r^2-2x^2-2y^2}{r^4}\,\de x\wedge\de y=0 .
+  Q_x=\frac{r^2-x\cdot2x}{r^4},\qquad
+  -P_y=\frac{r^2-y\cdot2y}{r^4},\qquad
+  \de\omega=\frac{2r^2-2x^2-2y^2}{r^4}\,\de x\wedge\de y=0 .
 \]
 By \cref{forms:ex:polar}, $P^*(-y\,\de x+x\,\de y)=-r\sin\theta(\cos
 \theta\,\de r-r\sin\theta\,\de\theta)+r\cos\theta(\sin\theta\,\de r+r
@@ -577,6 +785,15 @@ $\omega$, with $k\ge1$, is the $(k-1)$-form defined by
 \]
 on functions, $\intp Xf=0$.
 \end{definition}
+
+The interior product puts $X$ in the first slot. For a $1$-form,
+$\intp X\alpha=\alpha(X)$, a function. On $\R^2$, for
+$X=X^1\partial_x+X^2\partial_y$ and a vector $v=(v^1,v^2)$,
+$(\intp X(\de x\wedge\de y))(v)=(\de x\wedge\de y)(X,v)=X^1v^2-X^2v^1$,
+so
+\[
+  \intp X(\de x\wedge\de y)=X^1\,\de y-X^2\,\de x .
+\]
 
 \begin{lemma}[The interior product is an antiderivation]
 \label{forms:lem:interior}
@@ -670,10 +887,24 @@ $\mathcal C(\omega\wedge\eta)=\mathcal C\omega\wedge\eta
 $\de\mathcal C=\de\intp X\de=\mathcal C\de$, using $\de\de=0$. (d) It
 is local.
 
-\emph{Step 3: conclude.} By (a), $\Lie_X$ and $\mathcal C$ agree on
-functions; by (c), they agree on $\de f$. In a chart, $\omega$ is a sum
-of terms $f\,\de x^{i_1}\wedge\dots\wedge\de x^{i_k}$, and by (b) and
-(d) both operators act on such a term by the same product rule.
+\emph{Step 3: conclude.} By (a), $\Lie_Xf=\mathcal Cf$ for every
+function $f$. By (c) and (a),
+$\Lie_X(\de f)=\de(\Lie_Xf)=\de(\mathcal Cf)=\mathcal C(\de f)$: the two
+operators agree on differentials of functions. Now let $\omega$ be a
+$k$-form and $p\in M$. By (d) we may compute on the domain $U$ of a
+chart around $p$, where $\omega$ is a sum of terms
+$f\,\de x^{i_1}\wedge\dots\wedge\de x^{i_k}$. By (b), applied $k$ times,
+a derivation $D$ acts on such a term by
+\[
+  D(f\,\de x^{i_1}\wedge\dots\wedge\de x^{i_k})
+  =(Df)\,\de x^{i_1}\wedge\dots\wedge\de x^{i_k}
+  +\sum_{r=1}^kf\,\de x^{i_1}\wedge\dots\wedge D(\de x^{i_r})\wedge\dots
+  \wedge\de x^{i_k} .
+\]
+For $D=\Lie_X$ and for $D=\mathcal C$ the right-hand sides are equal,
+because the two operators agree on the function $f$ and on the
+differentials $\de x^{i_r}$. Hence $\Lie_X\omega=\mathcal C\omega$ on
+$U$.
 \end{proof}
 
 \begin{example}[Divergence]
@@ -685,6 +916,13 @@ gives $\Lie_X\mu=\de(\intp X\mu)$ (since $\de\mu=0$), and
   \widehat{\de x^i}\wedge\dots\wedge\de x^n ,\qquad
   \de(\intp X\mu)=\Bigl(\sum_i\partial_iX^i\Bigr)\mu .
 \]
+The first formula is \cref{forms:lem:interior} with
+$\alpha^i=\de x^i$ and $\de x^i(X)=X^i$. For the second, in
+$\de X^i=\sum_j\partial_jX^i\,\de x^j$ only the term $j=i$ survives the
+wedge with the factors $\de x^l$, $l\neq i$, and moving $\de x^i$ to its
+place past $i-1$ factors gives the sign $(-1)^{i-1}$ a second time:
+$(-1)^{i-1}\partial_iX^i\,\de x^i\wedge\de x^1\wedge\dots\wedge
+\widehat{\de x^i}\wedge\dots\wedge\de x^n=\partial_iX^i\,\mu$.
 So $\Lie_X\mu=(\divg X)\mu$: the divergence is the rate at which the
 flow changes volumes, as found in \cref{vector-fields:exr:liouville}.
 This will be the definition of the divergence on a Riemannian manifold
@@ -714,18 +952,28 @@ closed $k$-form on $U$, $k\ge1$. Then $\omega=\de\eta$, where
 As $\rho_t^*\de x^i=t\,\de x^i$, $\rho_t^*\omega=\sum_It^k\omega_I(tx)\,
 \de x^I$, whose coefficients are smooth in $(t,x)$ on $[0,1]\times U$.
 Their $t$-derivatives are $kt^{k-1}\omega_I(tx)+t^k\sum_jx^j\partial_j
-\omega_I(tx)$, so
+\omega_I(tx)$ (product rule and chain rule), so
 \[
   \frac{\de}{\de t}\rho_t^*\omega=\frac1t\,\rho_t^*\beta ,\qquad
   \beta=\sum_I\Bigl(\sum_jx^j\partial_j\omega_I+k\,\omega_I\Bigr)\de
   x^I .
 \]
+Indeed, pulling $\beta$ back by $\rho_t$ replaces $x$ by $tx$ in the
+coefficients and each $\de x^i$ by $t\,\de x^i$:
+$\rho_t^*\beta=\sum_It^k\bigl(\sum_jtx^j\partial_j\omega_I(tx)
++k\,\omega_I(tx)\bigr)\de x^I$, and dividing by $t$ gives the
+coefficients $t^k\sum_jx^j\partial_j\omega_I(tx)+kt^{k-1}\omega_I(tx)$.
 
 \emph{Step 2: $\beta$ is exact.} Let $E=\sum_jx^j\partial_j$ be the radial
 field. By Step~1 of the proof of \cref{forms:thm:cartan}, $\Lie_E$ is a
 derivation commuting with $\de$, and $\Lie_Ex^i=Ex^i=x^i$; so
-$\Lie_E\de x^i=\de x^i$, $\Lie_E\de x^I=k\,\de x^I$, and
-$\Lie_E\omega=\beta$. By Cartan's formula and $\de\omega=0$,
+$\Lie_E\de x^i=\de(\Lie_Ex^i)=\de x^i$, and by the product rule over the
+$k$ factors, $\Lie_E\de x^I=k\,\de x^I$. With
+$\Lie_E\omega_I=E\omega_I=\sum_jx^j\partial_j\omega_I$,
+\[
+  \Lie_E\omega=\sum_I\bigl((E\omega_I)\,\de x^I+\omega_I\,k\,\de x^I\bigr)
+  =\beta .
+\] By Cartan's formula and $\de\omega=0$,
 $\beta=\de(\intp E\omega)$. Since pull-backs commute with $\de$, for
 $0<t\le1$,
 \[
@@ -753,6 +1001,27 @@ the coefficients $t^k\omega_I(tx)$ of $\rho_t^*\omega$ being $\omega_I$
 at $t=1$ and $0$ at $t=0$.
 \end{proof}
 
+\begin{pitfall}[The formula at work, and the role of the hypothesis]
+\emph{An example.} On $U=\R^2$ take $\omega=\de x\wedge\de y$, closed,
+with $k=2$, one index set $I=(1,2)$ and $\omega_I=1$. Then
+$\int_0^1t^{k-1}\omega_I(tx)\dd t=\int_0^1t\dd t=\frac12$, and the two
+terms $r=1$ and $r=2$ of the formula give
+\[
+  \eta=\tfrac12\bigl(x\,\de y-y\,\de x\bigr),\qquad
+  \de\eta=\tfrac12(\de x\wedge\de y-\de y\wedge\de x)=\de x\wedge\de y .
+\]
+\emph{The potential is not unique:} $x\,\de y$ is another one, and
+$\eta+\de g$ is one for every function $g$.
+
+\emph{The domain matters.} On $\R^2\setminus\{0\}$, which is not
+star-shaped with respect to any point, the angle form of
+\cref{forms:ex:angle} is closed and not exact. The proof breaks at its
+first step: the segment from the centre to $x$ must stay in $U$ for
+$\omega_I(tx)$ to be defined. On the plane minus the half-line
+$\{(x,0):x\le0\}$, which is star-shaped with respect to the point
+$(1,0)$, the same form is exact, equal to $\de\theta$.
+\end{pitfall}
+
 % =====================================================================
 \section{Moving frames and the Theorema Egregium}
 \label{forms:sec:frames}
@@ -774,6 +1043,41 @@ $\de(\alpha\,e)=\de\alpha\,e-\alpha\wedge\de e$ (for a $1$-form
 $\alpha$ and a function $e$, componentwise from \cref{forms:thm:d}(ii))
 hold.
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[thick,fill=gray!10] plot[smooth cycle,tension=0.7] coordinates
+    {(-3.9,-0.3) (-2.3,1.4) (1.2,1.6) (4.0,0.7) (2.7,-1.0) (-0.8,-1.3)};
+  \node at (0.2,-0.8) {$S$};
+  \draw[gray,dashed] plot[smooth] coordinates
+    {(-1.9,-0.1) (-0.8,0.25) (0.6,0.3) (1.9,0.05)};
+  \fill (-1.9,-0.1) circle (1.5pt);
+  \fill (1.9,0.05) circle (1.5pt);
+  \node[below] at (-1.95,-0.15) {\small$p$};
+  \node[below] at (1.95,0.0) {\small$q$};
+  \draw[->,very thick,blue!70!black] (-1.9,-0.1) -- (-0.95,0.3);
+  \draw[->,very thick,green!50!black] (-1.9,-0.1) -- (-2.5,0.55);
+  \draw[->,very thick,red!70!black] (-1.9,-0.1) -- (-1.75,1.25);
+  \node[blue!70!black,below] at (-1.0,0.12) {\small$e_1$};
+  \node[green!50!black,left] at (-2.45,0.5) {\small$e_2$};
+  \node[red!70!black,right] at (-1.72,1.3) {\small$e_3$};
+  \draw[->,very thick,blue!70!black] (1.9,0.05) -- (2.9,-0.15);
+  \draw[->,very thick,green!50!black] (1.9,0.05) -- (1.55,0.85);
+  \draw[->,very thick,red!70!black] (1.9,0.05) -- (2.35,1.3);
+  \node[blue!70!black,above] at (2.75,-0.08) {\small$e_1$};
+  \node[green!50!black,left] at (1.55,0.9) {\small$e_2$};
+  \node[red!70!black,left] at (2.25,1.2) {\small$e_3$};
+\end{tikzpicture}
+\caption{A moving frame on a surface $S$: at each point, $e_1$ (blue)
+and $e_2$ (green) are orthonormal tangent vectors and $e_3$ (red) is the
+unit normal. Along a path from $p$ to $q$ (dashed) the frame turns; the
+connection forms $\omega_i^j$ of \cref{forms:def:coframe} record its
+rate of rotation: $\omega_1^2$ the rotation of $(e_1,e_2)$ inside the
+tangent plane, $\omega_1^3$ and $\omega_2^3$ the tilting of the tangent
+plane.}
+\label{forms:fig:frame}
+\end{figure}
+
 \begin{definition}[Coframe and connection forms]
 \label{forms:def:coframe}
 The \emph{coframe} is the pair of $1$-forms $\vartheta^1,\vartheta^2$ on
@@ -783,23 +1087,54 @@ $\omega_i^j=\de e_i\dotp e_j$ ($i,j=1,2,3$), so that
 $\de e_i=\sum_j\omega_i^je_j$.
 \end{definition}
 
-Since $e_i\dotp e_j$ is constant, differentiating gives
-$\omega_i^j=-\omega_j^i$, and $\omega_i^i=0$. Also
-$\de\iota=\vartheta^1e_1+\vartheta^2e_2$: a tangent vector $v$ is
-$\vartheta^1(v)e_1+\vartheta^2(v)e_2$, so $\mathrm I=(\vartheta^1)^2+
-(\vartheta^2)^2$. Conversely, the frame can be chosen from $\mathrm I$
-alone: Gram--Schmidt from $\sigma_u,\sigma_v$ gives $e_1=\sigma_u/\sqrt E$,
-$e_2=(E\sigma_v-F\sigma_u)/\sqrt{E(EG-F^2)}$, and then (evaluate on
-$\sigma_u$, $\sigma_v$)
+The relation $\de e_i=\sum_j\omega_i^je_j$ is the expansion of the
+vector $\de e_i(v)$ in the orthonormal basis $(e_1,e_2,e_3)$ of $\R^3$:
+its $j$-th coordinate is $\de e_i(v)\dotp e_j=\omega_i^j(v)$. Since the
+function $e_i\dotp e_j$ is constant ($1$ or $0$), differentiating it
+gives
+\[
+  0=\de(e_i\dotp e_j)=\de e_i\dotp e_j+e_i\dotp\de e_j
+  =\omega_i^j+\omega_j^i ,
+\]
+so $\omega_i^j=-\omega_j^i$, and $\omega_i^i=0$: only the three forms
+$\omega_1^2$, $\omega_1^3$, $\omega_2^3$ are needed. Also
+$\de\iota=\vartheta^1e_1+\vartheta^2e_2$: for a tangent vector $v$,
+$\de\iota(v)=v$, and the coordinates of $v$ in the basis $(e_1,e_2)$ of
+the tangent plane are $\vartheta^1(v)$ and $\vartheta^2(v)$. Since the
+basis is orthonormal,
+$\mathrm I(v,v)=\norm v^2=\vartheta^1(v)^2+\vartheta^2(v)^2$.
+
+Conversely, the frame can be chosen from $\mathrm I$ alone:
+Gram--Schmidt from $\sigma_u,\sigma_v$ gives $e_1=\sigma_u/\sqrt E$ and
+$e_2=(E\sigma_v-F\sigma_u)/\sqrt{E(EG-F^2)}$. The coframe is
+$\vartheta^i(v)=v\dotp e_i$, and its values on $\sigma_u$ and $\sigma_v$
+are, with $\sigma_u\dotp\sigma_u=E$, $\sigma_u\dotp\sigma_v=F$ and
+$\sigma_v\dotp\sigma_v=G$,
+\begin{align*}
+  \vartheta^1(\sigma_u)&=\frac E{\sqrt E}=\sqrt E, &
+  \vartheta^1(\sigma_v)&=\frac F{\sqrt E},\\
+  \vartheta^2(\sigma_u)&=\frac{EF-FE}{\sqrt{E(EG-F^2)}}=0, &
+  \vartheta^2(\sigma_v)&=\frac{EG-F^2}{\sqrt{E(EG-F^2)}}
+    =\sqrt{\frac{EG-F^2}E} .
+\end{align*}
+Since $(\sigma^*\vartheta^i)(\partial_u)=\vartheta^i(\sigma_u)$ and
+$(\sigma^*\vartheta^i)(\partial_v)=\vartheta^i(\sigma_v)$, these are the
+coefficients of $\de u$ and $\de v$:
 \begin{equation}
 \label{forms:eq:coframe}
   \sigma^*\vartheta^1=\sqrt E\,\de u+\frac F{\sqrt E}\,\de v,\qquad
   \sigma^*\vartheta^2=\sqrt{\frac{EG-F^2}E}\,\de v ,
 \end{equation}
 which involve only $E,F,G$.
-The forms $\omega_1^3,\omega_2^3$ encode the second fundamental form:
-$\omega_i^3(v)=\de e_i(v)\dotp e_3=-e_i\dotp\de e_3(v)=e_i\dotp W(v)
-=\mathrm{II}(v,e_i)$ for the normal $e_3$.
+
+The forms $\omega_1^3,\omega_2^3$ encode the second fundamental form.
+For $i=1,2$, differentiating $e_i\dotp e_3=0$ gives
+$\de e_i\dotp e_3=-e_i\dotp\de e_3$, and $-\de e_3(v)=W(v)$ is the shape
+operator for the normal $e_3$ (\cref{surfaces:def:shape}); hence
+\[
+  \omega_i^3(v)=\de e_i(v)\dotp e_3=-e_i\dotp\de e_3(v)=e_i\dotp W(v)
+  =\mathrm{II}(v,e_i) .
+\]
 
 \begin{theorem}[Structure equations of a surface]
 \label{forms:thm:structure}
@@ -830,7 +1165,11 @@ Expand $\de e_1=\omega e_2+\omega_1^3e_3$ and $\de e_2=-\omega e_1
   \de\vartheta^2-\vartheta^1\wedge\omega=0 ,
 \]
 which are the two equations of (i), since
-$\vartheta^2\wedge\omega=-\omega\wedge\vartheta^2$.
+$\vartheta^2\wedge\omega=-\omega\wedge\vartheta^2$ and
+$\vartheta^1\wedge\omega=-\omega\wedge\vartheta^1$. (The
+$e_3$-component gives a third relation,
+$\vartheta^1\wedge\omega_1^3+\vartheta^2\wedge\omega_2^3=0$, which
+expresses the symmetry of $\mathrm{II}$; it is not needed here.)
 
 \emph{Step 2: uniqueness.} If $\omega'$ also satisfies them, then
 $\beta=\omega-\omega'$ has $\beta\wedge\vartheta^1=\beta\wedge
@@ -844,18 +1183,27 @@ $\de e_1=\omega e_2+\omega_1^3e_3$:
   0=\de\omega\,e_2-\omega\wedge\de e_2+\de\omega_1^3e_3-\omega_1^3
   \wedge\de e_3 .
 \]
-The $e_2$-component: $\de e_2$ has no $e_2$-component
-($\omega_2^2=0$), and $\de e_3=\omega_3^1e_1+\omega_3^2e_2$ contributes
-$\omega_3^2=-\omega_2^3$. So $\de\omega+\omega_1^3\wedge\omega_2^3=0$.
+Take the $e_2$-component of each term. The first term gives $\de\omega$.
+The second gives nothing: $\de e_2=\omega_2^1e_1+\omega_2^3e_3$ has no
+$e_2$-component ($\omega_2^2=0$). The third is along $e_3$. In the
+fourth, $\de e_3=\omega_3^1e_1+\omega_3^2e_2$ has the $e_2$-component
+$\omega_3^2=-\omega_2^3$, which gives
+$-\omega_1^3\wedge\omega_3^2=\omega_1^3\wedge\omega_2^3$. So
+$\de\omega+\omega_1^3\wedge\omega_2^3=0$.
 
 \emph{Step 4: identify $K$.} Let $h_{ij}=\mathrm{II}(e_i,e_j)$, the
 matrix of the shape operator in the orthonormal basis $(e_1,e_2)$. Then
 $\omega_i^3=\sum_kh_{ik}\vartheta^k$ (both sides take the value
 $\mathrm{II}(e_k,e_i)$ on $e_k$), and
-\[
-  \omega_1^3\wedge\omega_2^3=(h_{11}h_{22}-h_{12}h_{21})\,\vartheta^1
+\begin{align*}
+  \omega_1^3\wedge\omega_2^3
+  &=(h_{11}\vartheta^1+h_{12}\vartheta^2)\wedge
+    (h_{21}\vartheta^1+h_{22}\vartheta^2)
+   =h_{11}h_{22}\,\vartheta^1\wedge\vartheta^2
+    +h_{12}h_{21}\,\vartheta^2\wedge\vartheta^1\\
+  &=(h_{11}h_{22}-h_{12}h_{21})\,\vartheta^1
   \wedge\vartheta^2=K\,\vartheta^1\wedge\vartheta^2 ,
-\]
+\end{align*}
 since $K=\det W$ (\cref{surfaces:def:principal}). With Step~3,
 $\de\omega=-K\vartheta^1\wedge\vartheta^2$.
 
@@ -881,10 +1229,14 @@ On the unit sphere with latitude $\theta$ and longitude $\varphi$
 $e_2=\sigma_\varphi/\cos\theta$. The coframe is
 $\vartheta^1=\de\theta$, $\vartheta^2=\cos\theta\,\de\varphi$.
 Then $\de\vartheta^1=0$ and $\de\vartheta^2=-\sin\theta\,
-\de\theta\wedge\de\varphi$. Trying $\omega=a\,\de\varphi$: the
-first equation, $0=a\cos\theta\,\de\varphi\wedge\de\varphi$,
-holds, and the second, $-\sin\theta\,\de\theta\wedge
-\de\varphi=-a\,\de\varphi\wedge\de\theta$, gives
+\de\theta\wedge\de\varphi$. Write the unknown form as
+$\omega=a\,\de\varphi+b\,\de\theta$. The first equation
+$\de\vartheta^1=\omega\wedge\vartheta^2$ reads
+$0=b\cos\theta\,\de\theta\wedge\de\varphi$ (the term
+$a\cos\theta\,\de\varphi\wedge\de\varphi$ vanishes), so $b=0$. The
+second, $\de\vartheta^2=-\omega\wedge\vartheta^1$, reads
+$-\sin\theta\,\de\theta\wedge\de\varphi=-a\,\de\varphi\wedge\de\theta
+=a\,\de\theta\wedge\de\varphi$, and gives
 $a=-\sin\theta$. So $\omega=-\sin\theta\,\de\varphi$ and
 $\de\omega=-\cos\theta\,\de\theta\wedge\de\varphi=-1\cdot
 \vartheta^1\wedge\vartheta^2$: $K=1$, without ever using the normal.
