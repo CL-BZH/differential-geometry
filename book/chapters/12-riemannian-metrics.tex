@@ -66,8 +66,13 @@ its inverse matrix is written $(g^{ij})$, so $g^{ik}g_{kj}=\delta^i_j$.
 
 Here $\de x^i\de x^j$ is the symmetric product
 $\frac12(\de x^i\otimes\de x^j+\de x^j\otimes\de x^i)$, so that
-$g(v,w)=g_{ij}v^iw^j$. Under a change of coordinates, by
-\eqref{tangent:eq:change}, $\tilde g_{kl}=g_{ij}\frac{\partial x^i}
+$g(v,w)=g_{ij}v^iw^j$ and $\norm v^2=g_{ij}v^iv^j$. Under a change of
+coordinates from $(x^i)$ to $(y^k)$, the coordinate vectors are related
+by $\frac{\partial}{\partial y^k}=\frac{\partial x^i}{\partial y^k}
+\frac{\partial}{\partial x^i}$ \eqref{tangent:eq:change}; so, by
+bilinearity, the components $\tilde g_{kl}=\inner{\frac{\partial}
+{\partial y^k}}{\frac{\partial}{\partial y^l}}$ of $g$ in the new
+coordinates are $\tilde g_{kl}=g_{ij}\frac{\partial x^i}
 {\partial y^k}\frac{\partial x^j}{\partial y^l}$: in matrix form
 $\tilde G=J\tp GJ$ with $J$ the Jacobian of $y\mapsto x$.
 
@@ -134,12 +139,27 @@ Cover $M$ by charts $(U_\alpha,\varphi_\alpha)$ with a subordinate
 partition of unity $(\psi_\alpha)$ (\cref{manifolds:thm:partition}). On
 $U_\alpha$, $g_\alpha=\varphi_\alpha^*\bar g$ (the Euclidean metric in
 the chart) is a metric. Let $g=\sum_\alpha\psi_\alpha g_\alpha$, each
-term extended by $0$. It is a smooth symmetric $2$-tensor field
-(locally a finite sum). At $p$, for $v\neq0$, $g_p(v,v)=\sum_\alpha
-\psi_\alpha(p)g_\alpha(v,v)$ is a sum of non-negative terms, one of
-which is positive. Positive definite forms are a convex cone, which is
-why averaging works.
+term $\psi_\alpha g_\alpha$ extended by $0$ outside the support of
+$\psi_\alpha$, which is contained in $U_\alpha$. It is a smooth
+symmetric $2$-tensor field: near each point only finitely many terms
+are non-zero, and each is smooth. At $p$, for $v\neq0$,
+\[
+  g_p(v,v)=\sum_\alpha\psi_\alpha(p)\,g_\alpha(v,v)>0 ,
+\]
+because every term is non-negative ($\psi_\alpha\ge0$ and
+$g_\alpha(v,v)>0$), and at least one $\psi_\alpha(p)$ is positive since
+$\sum_\alpha\psi_\alpha(p)=1$.
 \end{proof}
+
+Averaging works because a combination with non-negative coefficients,
+not all zero, of positive definite forms is positive definite. It
+fails for forms that are only non-degenerate: $\de x^2-\de y^2$ and
+$\de y^2-\de x^2$ are non-degenerate on $\R^2$, and their average is
+$0$. In fact the sphere $S^2$ has no smooth field of non-degenerate
+symmetric forms of signature $(1,1)$ (such a field would single out a
+continuous field of lines, the negative directions, and the hairy ball
+theorem forbids it; we do not prove this). The theorem is special to
+positive definite metrics.
 
 \begin{definition}[Isometry]
 \label{riemannian:def:isometry}
@@ -171,6 +191,58 @@ smooth curve $\gamma:[a,b]\to M$ is $L(\gamma)=\int_a^b\norm{\gamma'(t)}
   \text{ to }q\} .
 \]
 
+For instance, in the hyperbolic plane
+(\cref{riemannian:ex:metrics}(vi)), a vector $v=(v^x,v^y)$ at the point
+$(x,y)$ has length $\norm v=\sqrt{(v^x)^2+(v^y)^2}/y$: its Euclidean
+length divided by the height $y$. So:
+\begin{itemize}
+  \item the horizontal segment $\gamma(t)=(t,y_0)$, $0\le t\le\ell$,
+        has $\norm{\gamma'(t)}=1/y_0$ and length
+        $L(\gamma)=\int_0^\ell\frac{\de t}{y_0}=\ell/y_0$: the same
+        Euclidean segment is twice as long at half the height
+        (\cref{riemannian:fig:rulers});
+  \item the vertical segment $\gamma(t)=(x_0,t)$, $a\le t\le b$, has
+        $\norm{\gamma'(t)}=1/t$ and length $L(\gamma)=\int_a^b
+        \frac{\de t}t=\log\frac ba$. From height $1$ down to height
+        $a$ the length is $\log\frac1a$, which tends to $+\infty$ as
+        $a\to0$: the $x$-axis is infinitely far away.
+\end{itemize}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=2.6]
+  \fill[gray!8] (-0.3,0) rectangle (3.4,1.45);
+  \draw[thick] (-0.3,0) -- (3.4,0) node[right] {\small$x$};
+  \draw[->,gray] (0,0) -- (0,1.55) node[above] {\small$y$};
+  \foreach \y/\lab in {1/1,0.5/\frac12,0.25/\frac14} {
+    \draw[gray] (-0.03,\y) -- (0.03,\y);
+    \node[left] at (-0.03,\y) {\small$\lab$};
+  }
+  % unit rulers at heights 1, 1/2, 1/4
+  \draw[very thick,blue!70!black,|-|] (0.4,1) -- (1.4,1);
+  \draw[very thick,blue!70!black,|-|] (0.4,0.5) -- (0.9,0.5);
+  \draw[very thick,blue!70!black,|-|] (0.4,0.25) -- (0.65,0.25);
+  \node[blue!70!black,above] at (0.9,1) {\small length $1$};
+  \node[blue!70!black,right] at (0.92,0.5) {\small length $1$};
+  \node[blue!70!black,right] at (0.67,0.25) {\small length $1$};
+  % vertical segments of length log 2
+  \draw[very thick,red!70!black,|-|] (2.6,1) -- (2.6,0.5);
+  \draw[very thick,red!70!black,|-|] (2.6,0.5) -- (2.6,0.25);
+  \draw[very thick,red!70!black,|-|] (2.6,0.25) -- (2.6,0.125);
+  \node[red!70!black,right] at (2.63,0.75) {\small$\log2$};
+  \node[red!70!black,right] at (2.63,0.375) {\small$\log2$};
+  \node[red!70!black,left] at (2.57,0.1875) {\small$\log2$};
+\end{tikzpicture}
+\caption{Lengths in the hyperbolic plane $g=(\de x^2+\de y^2)/y^2$.
+The three blue horizontal segments, at the heights $1$, $\frac12$ and
+$\frac14$, have Euclidean lengths $1$, $\frac12$ and $\frac14$, and the
+same hyperbolic length $1$. The three red vertical segments, between the
+heights $1$, $\frac12$, $\frac14$ and $\frac18$, have the same
+hyperbolic length $\log2$: going down to the $x$-axis takes infinitely
+many of them.}
+\label{riemannian:fig:rulers}
+\end{figure}
+
 \begin{theorem}[The Riemannian distance]
 \label{riemannian:thm:distance}
 On a connected Riemannian manifold, $\dist$ is a metric (in the sense
@@ -178,27 +250,40 @@ of metric spaces) whose topology is the manifold topology.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: symmetry and triangle inequality.} Reversing a curve keeps
-its length, and concatenating curves adds lengths. Any two points are
+\emph{Step 1: symmetry and triangle inequality.} Any two points are
 joined by a piecewise smooth curve (\cref{manifolds:lem:path}), so
-$\dist$ is finite.
+$\dist$ is finite. Reversing a curve from $p$ to $q$ gives a curve from
+$q$ to $p$ of the same length, so $\dist(q,p)=\dist(p,q)$. Following a
+curve from $p$ to $q$ of length $<\dist(p,q)+\eta$ by a curve from $q$
+to $r$ of length $<\dist(q,r)+\eta$ gives a piecewise smooth curve from
+$p$ to $r$, whose length is the sum; so $\dist(p,r)<\dist(p,q)+\dist(q,
+r)+2\eta$ for every $\eta>0$, which is the triangle inequality. And
+$\dist(p,p)=0$ (constant curve). It remains to show that $\dist(p,q)>0$
+for $q\neq p$ (Step~3).
 
 \emph{Step 2: comparison with a chart.} Let $p\in M$ and $\varphi$ a
 chart with $\varphi(p)=0$, whose image contains the closed Euclidean
 ball $\bar B(0,\eps)$. The function $(x,v)\mapsto\norm v_g$ is
 continuous and positive on the compact set $\bar B(0,\eps)\times
-S^{n-1}$, so there are $0<c\le C$ with
+S^{n-1}$, so it has a minimum $c>0$ and a maximum $C$ there (a
+continuous function on a compact set attains its bounds). Applying this
+to $v/\abs v$ and multiplying by $\abs v$,
 \[
   c\abs v\le\norm v_g\le C\abs v
 \]
 for all $x\in\bar B(0,\eps)$ and $v\in\R^n$, where $\abs v$ is the
 Euclidean norm of the components and $\norm v_g$ the length for $g$.
 
-\emph{Step 3: positivity.} Let $q\neq p$. A curve from $p$ to $q$
+\emph{Step 3: positivity.} By Step~2, a curve $\gamma$ contained in
+$\varphi^{-1}(\bar B(0,\eps))$ has $L(\gamma)=\int\norm{\gamma'}_g\ge
+c\int\abs{(\varphi\circ\gamma)'}$, that is, $c$ times the Euclidean
+length of $\varphi\circ\gamma$. Let $q\neq p$. A curve from $p$ to $q$
 either leaves the coordinate ball $\varphi^{-1}(B(0,\eps))$, and then
-its part inside the ball has Euclidean length at least $\eps$, hence
+its part up to the first exit goes, in the chart, from $0$ to a point of
+norm $\eps$: it has Euclidean length at least $\eps$, hence
 $g$-length at least $c\eps$; or it stays inside, and its $g$-length is
-at least $c$ times the Euclidean distance $\abs{\varphi(q)}>0$. If
+at least $c$ times the Euclidean distance $\abs{\varphi(q)}>0$ between
+the end points. If
 $q$ is outside the ball, only the first case occurs. So $\dist(p,q)\ge
 c\eps$ when $q$ is outside the ball, and $\dist(p,q)\ge c\min(\eps,
 \abs{\varphi(q)})$ when it is inside: in both cases $\dist(p,q)>0$.
@@ -214,6 +299,18 @@ $c\abs{\varphi(q)}\le\dist(p,q)<c\delta$). So
 every metric ball around $p$ contains a coordinate ball and conversely:
 the two topologies have the same neighbourhoods of each point.
 \end{proof}
+
+\begin{pitfall}[The infimum need not be attained]
+The distance is an infimum of lengths, and there may be no shortest
+curve. In $M=\R^2\setminus\{0\}$ with the Euclidean metric, let
+$p=(-1,0)$ and $q=(1,0)$. Then $\dist(p,q)=2$: every curve from $p$ to
+$q$ has length at least $2$, the length of the straight segment in
+$\R^2$, and the paths through $(0,\eta)$ made of two segments have
+length $2\sqrt{1+\eta^2}\to2$ as $\eta\to0$. But a curve of length
+exactly $2$ in $\R^2$ is the segment, which passes through the missing
+point $0$: no curve of $M$ realises the distance. Whether shortest
+curves exist is the subject of \cref{geodesics:thm:hopf-rinow}.
+\end{pitfall}
 
 \paragraph{Gradient and musical isomorphisms.} The metric identifies
 each tangent space with its dual: $v\mapsto v^\flat=\inner v\cdot$, in
@@ -233,6 +330,61 @@ $v=\grad f/\norm{\grad f}$ (Cauchy--Schwarz): the gradient is the
 direction of steepest ascent \emph{for this metric}. Changing the metric
 changes the direction of steepest ascent, which is the whole point of
 the natural gradient (\cref{ch:information}).
+
+\Needspace{11cm}
+For instance, let $f(x,y)=x+y$ on $\R^2$, so $\de f=\de x+\de y$ and
+$\partial_xf=\partial_yf=1$. For the Euclidean metric, $g^{ij}=
+\delta^{ij}$ and $\grad f=\partial_x+\partial_y$. For the metric
+$g=\de x^2+4\,\de y^2$, the matrix $(g_{ij})=\diag(1,4)$ has inverse
+$(g^{ij})=\diag(1,\frac14)$, and
+\[
+  \grad f=g^{xx}\partial_xf\,\partial_x+g^{yy}\partial_yf\,\partial_y
+  =\partial_x+\tfrac14\partial_y .
+\]
+A step in the direction $y$ costs twice as much length for $g$, so the
+steepest ascent leans towards the direction $x$
+(\cref{riemannian:fig:gradient}). On the hyperbolic plane, $(g^{ij})
+=\diag(y^2,y^2)$ and $\grad f=y^2(\partial_xf\,\partial_x+\partial_yf\,
+\partial_y)$: the Euclidean gradient scaled by $y^2$.
+
+\begin{figure}[!ht]
+\noindent
+\begin{tikzpicture}[>=Stealth,scale=1.25]
+  \begin{scope}
+    \clip (-1.6,-1.25) rectangle (1.6,1.25);
+    \foreach \c in {-2,-1.5,...,2}
+      \draw[gray!60] (-2,{\c+2}) -- (2,{\c-2});
+    \draw[gray,dashed,thick] (-2,{1.4142+2}) -- (2,{1.4142-2});
+  \end{scope}
+  \draw[thick,blue!70!black] (0,0) circle (1);
+  \draw[->,very thick,red!70!black] (0,0) -- (0.7071,0.7071);
+  \fill (0,0) circle (1.2pt) node[below left=-1pt] {\small$p$};
+  \node[blue!70!black,fill=white,inner sep=1.5pt] at (-1.15,-1.05)
+    {\small$\norm v=1$};
+  \node at (0,-1.45) {\small$g=\de x^2+\de y^2$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[>=Stealth,scale=1.25]
+  \begin{scope}
+    \clip (-1.6,-1.25) rectangle (1.6,1.25);
+    \foreach \c in {-2,-1.5,...,2}
+      \draw[gray!60] (-2,{\c+2}) -- (2,{\c-2});
+    \draw[gray,dashed,thick] (-2,{1.118+2}) -- (2,{1.118-2});
+  \end{scope}
+  \draw[thick,blue!70!black] (0,0) ellipse (1 and 0.5);
+  \draw[->,very thick,red!70!black] (0,0) -- (0.8944,0.2236);
+  \fill (0,0) circle (1.2pt) node[below left=-1pt] {\small$p$};
+  \node[blue!70!black,fill=white,inner sep=1.5pt] at (-1.15,-1.05)
+    {\small$\norm v=1$};
+  \node at (0,-1.45) {\small$g=\de x^2+4\,\de y^2$};
+\end{tikzpicture}
+\caption{The gradient depends on the metric. Grey: level lines of
+$f(x,y)=x+y$ near a point $p$. Blue: the unit vectors at $p$ for the
+metric written under the panel. Red: the unit vector on which $\de f$ is
+largest, $\grad f/\norm{\grad f}$, where the blue curve touches the
+highest level line (dashed). Left: the direction of
+$\partial_x+\partial_y$. Right: that of $\partial_x+\frac14\partial_y$.}
+\label{riemannian:fig:gradient}
+\end{figure}
 
 \begin{mlthread}[The pull-back metric of a decoder]
 A generative model with decoder $f:\R^k\to\R^N$ (latent space to data
@@ -325,14 +477,37 @@ on $U$.
 
 So $\nabla_vY$ makes sense for a single vector $v\in T_pM$, and we write
 $\nabla$ for $\nabla^U$. In a chart, the \emph{Christoffel symbols} are
-the functions defined by $\nabla_{\partial_i}\partial_j=\Gamma^k_{ij}
-\partial_k$, and the rules give
+the $n^3$ smooth functions $\Gamma^k_{ij}$ defined by
+$\nabla_{\partial_i}\partial_j=\Gamma^k_{ij}\partial_k$. For
+$X=X^i\partial_i$ and $Y=Y^j\partial_j$, rule (i), then the product
+rule (iii), give
+\[
+  \nabla_XY=X^i\nabla_{\partial_i}(Y^j\partial_j)
+  =X^i\bigl(\partial_iY^j\,\partial_j+Y^j\,\Gamma^k_{ij}\partial_k\bigr),
+\]
+and, since $X^i\partial_iY^k=X(Y^k)$, renaming the summed index $j$ as
+$k$ in the first term,
 \begin{equation}
 \label{riemannian:eq:connection}
   \nabla_XY=\bigl(X(Y^k)+\Gamma^k_{ij}X^iY^j\bigr)\partial_k .
 \end{equation}
 The first term is the naive derivative of the components; the second
-corrects for the turning of the coordinate basis.
+corrects for the turning of the coordinate basis. Conversely, any
+choice of smooth functions $\Gamma^k_{ij}$ on a chart domain defines a
+connection there by this formula (the three rules are checked directly).
+
+\begin{pitfall}[Christoffel symbols are not a tensor]
+The $\Gamma^k_{ij}$ have three indices but are not the components of a
+tensor: a tensor whose components vanish in one chart vanishes in every
+chart, whereas the Euclidean connection of $\R^2$ has $\Gamma^k_{ij}=0$
+in Cartesian coordinates and $\Gamma^r_{\theta\theta}=-r$,
+$\Gamma^\theta_{r\theta}=\Gamma^\theta_{\theta r}=\frac1r$ in polar
+coordinates (\cref{riemannian:exr:polar}). Non-zero Christoffel symbols
+say that the coordinate vectors turn or stretch, not that the space is
+curved. What is tensorial is the \emph{difference} of two connections:
+$\nabla_XY-\nabla'_XY$ is $\Cinf M$-linear in $Y$ too, because the terms
+$(Xf)Y$ of the two product rules cancel.
+\end{pitfall}
 
 \begin{example}[Connections]
 \label{riemannian:ex:connections}
@@ -521,15 +696,26 @@ with the roles of $X,Y,Z$ permuted:
   Y\inner ZX&=\inner{\nabla_YZ}X+\inner Z{\nabla_YX},\\
   Z\inner XY&=\inner{\nabla_ZX}Y+\inner X{\nabla_ZY}.
 \end{align*}
-Add the first two and subtract the third. Using symmetry to replace
-$\nabla_XZ=\nabla_ZX+[X,Z]$, $\nabla_YX=\nabla_XY-[X,Y]$ and
-$\nabla_YZ=\nabla_ZY+[Y,Z]$, the terms pair up:
+Add the first two and subtract the third:
+\begin{align*}
+  X\inner YZ+Y\inner ZX-Z\inner XY
+  &=\inner{\nabla_XY}Z+\inner Y{\nabla_XZ}+\inner{\nabla_YZ}X\\
+  &\quad+\inner Z{\nabla_YX}-\inner{\nabla_ZX}Y-\inner X{\nabla_ZY} .
+\end{align*}
+Use symmetry to replace
+$\nabla_XZ=\nabla_ZX+[X,Z]$, $\nabla_YZ=\nabla_ZY+[Y,Z]$ and
+$\nabla_YX=\nabla_XY-[X,Y]$ in the second, third and fourth terms. The
+term $\inner Y{\nabla_ZX}$ then cancels the fifth, $\inner{\nabla_ZY}X$
+cancels the sixth, and $\inner Z{\nabla_XY}$ doubles the first:
 \[
   X\inner YZ+Y\inner ZX-Z\inner XY=2\inner{\nabla_XY}Z
-  +\inner Y{[X,Z]}-\inner Z{[X,Y]}+\inner X{[Y,Z]} ,
+  +\inner Y{[X,Z]}+\inner X{[Y,Z]}-\inner Z{[X,Y]} .
 \]
-which rearranges to the Koszul formula. Its right-hand side does not
-involve $\nabla$, and $Z$ is arbitrary, so $\nabla_XY$ is determined.
+Solving for $2\inner{\nabla_XY}Z$, with $-\inner Y{[X,Z]}=\inner{[Z,X]}
+Y$, gives the Koszul formula. Its right-hand side does not involve
+$\nabla$; so two compatible symmetric connections $\nabla$, $\nabla'$
+satisfy $\inner{\nabla_XY-\nabla'_XY}Z=0$ for every $Z$, hence
+$\nabla_XY=\nabla'_XY$.
 
 \emph{Step 2: existence, the definition.} Write $K(X,Y,Z)$ for the
 right-hand side of the Koszul formula. We check below that $K$ is
@@ -592,15 +778,22 @@ Multiply by $g^{lm}$ and sum over $l$.
 For $g=(\de x^2+\de y^2)/y^2$ on the upper half-plane, $g_{xx}=g_{yy}=
 y^{-2}$, $g_{xy}=0$, $g^{xx}=g^{yy}=y^2$, and the only non-zero
 derivatives of the $g_{ij}$ are $\partial_yg_{xx}=\partial_yg_{yy}=
--2y^{-3}$. By \eqref{riemannian:eq:christoffel},
+-2y^{-3}$. Since $(g^{kl})$ is diagonal, only $l=k$ contributes in
+\eqref{riemannian:eq:christoffel}: $\Gamma^k_{ij}=\frac12g^{kk}(
+\partial_ig_{jk}+\partial_jg_{ik}-\partial_kg_{ij})$ (no sum over $k$).
+So
 \begin{align*}
-  \Gamma^x_{xy}=\Gamma^x_{yx}&=\tfrac12y^2\,\partial_yg_{xx}=-\frac1y,&
-  \Gamma^y_{xx}&=-\tfrac12y^2\,\partial_yg_{xx}=\frac1y,\\
-  \Gamma^y_{yy}&=\tfrac12y^2\,\partial_yg_{yy}=-\frac1y,&
-  \Gamma^x_{xx}&=\Gamma^x_{yy}=\Gamma^y_{xy}=0 ,
+  \Gamma^x_{xy}=\Gamma^x_{yx}&=\tfrac12g^{xx}\bigl(\partial_xg_{yx}
+    +\partial_yg_{xx}-\partial_xg_{xy}\bigr)
+    =\tfrac12y^2\,\partial_yg_{xx}=-\frac1y,\\
+  \Gamma^y_{xx}&=\tfrac12g^{yy}\bigl(\partial_xg_{xy}+\partial_xg_{xy}
+    -\partial_yg_{xx}\bigr)=-\tfrac12y^2\,\partial_yg_{xx}=\frac1y,\\
+  \Gamma^y_{yy}&=\tfrac12g^{yy}\bigl(\partial_yg_{yy}+\partial_yg_{yy}
+    -\partial_yg_{yy}\bigr)=\tfrac12y^2\,\partial_yg_{yy}=-\frac1y,\\
+  \Gamma^x_{xx}&=\Gamma^x_{yy}=\Gamma^y_{xy}=\Gamma^y_{yx}=0 ,
 \end{align*}
-the last three because each would need a derivative in $x$ or of
-$g_{xy}$.
+the last ones because each involves only derivatives in $x$ or
+derivatives of $g_{xy}=0$.
 \end{example}
 
 Compare with \cref{surfaces:lem:christoffel}: for a surface, the
@@ -686,10 +879,19 @@ brackets are left-invariant: $[\xi^L,\eta^L]=[\xi,\eta]^L$
 $2\inner{\nabla_XY}Z=\inner{[\xi,\eta]}\zeta-\inner{[\eta,\zeta]}\xi
 +\inner{[\zeta,\xi]}\eta$, constants computed in $\lie g$. By (ii) and
 antisymmetry of the bracket,
-$\inner{[\eta,\zeta]}\xi=-\inner\zeta{[\eta,\xi]}=\inner{[\xi,\eta]}
-\zeta$ and $\inner{[\zeta,\xi]}\eta=-\inner\xi{[\zeta,\eta]}=\inner\xi
-{[\eta,\zeta]}=\inner{[\xi,\eta]}\zeta$. So $2\inner{\nabla_XY}Z=
-\inner{[\xi,\eta]}\zeta$. The fields $\zeta^L$ fill each tangent space,
+\begin{align*}
+  \inner{[\eta,\zeta]}\xi&=-\inner\zeta{[\eta,\xi]}
+    =\inner\zeta{[\xi,\eta]}=\inner{[\xi,\eta]}\zeta ,\\
+  \inner{[\zeta,\xi]}\eta&=-\inner\xi{[\zeta,\eta]}
+    =\inner\xi{[\eta,\zeta]}=-\inner{[\eta,\xi]}\zeta
+    =\inner{[\xi,\eta]}\zeta
+\end{align*}
+(in the second line, the third equality is (ii) again, with $\eta$ in
+the role of $\zeta$). So
+$2\inner{\nabla_XY}Z=\inner{[\xi,\eta]}\zeta-\inner{[\xi,\eta]}\zeta
++\inner{[\xi,\eta]}\zeta=\inner{[\xi,\eta]}\zeta
+=\inner{[\xi,\eta]^L}{\zeta^L}$. At each point the vectors $\zeta^L_g$,
+$\zeta\in\lie g$, fill the tangent space;
 hence $\nabla_{\xi^L}\eta^L=\frac12[\xi,\eta]^L$; with $\eta=\xi$ the
 bracket vanishes.
 
@@ -699,6 +901,31 @@ bracket vanishes.
 third rule of \cref{riemannian:prop:along}, $D_t\gamma'=
 \nabla_{\gamma'}\xi^L=(\nabla_{\xi^L}\xi^L)\circ\gamma=0$.
 \end{proof}
+
+\begin{pitfall}[Left-invariant is not bi-invariant]
+The proposition needs $\Ad$-invariance. Compact groups such as $\SO(3)$
+have $\Ad$-invariant inner products (\cref{riemannian:exr:bi-invariant}),
+but many groups have none, and for a metric that is only
+left-invariant the one-parameter subgroups need not be geodesics. The
+hyperbolic plane is an example. The maps $z\mapsto az+b$, $a>0$,
+$b\in\R$, form a Lie group $G$ which acts on $\mathbb H^2$ by
+isometries, and each point $x+\mathrm iy$ is the image of $\mathrm i$
+by exactly one of them, $z\mapsto yz+x$
+(\cref{riemannian:exr:hyperbolic}). Identifying $G$ with
+$\mathbb H^2$ in this way, the left translations of $G$ become these
+isometries: the hyperbolic metric is a left-invariant metric on $G$.
+The translations $z\mapsto z+t$ form a one-parameter subgroup, which
+corresponds to the horizontal line $\gamma(t)=(t,1)$. With
+$\dot x=1$, $\dot y=0$ and the Christoffel symbols of
+\cref{riemannian:ex:hyperbolic}, \eqref{riemannian:eq:along} gives
+\[
+  D_t\gamma'=\Gamma^x_{xx}\dot x^2\,\partial_x
+  +\Gamma^y_{xx}\dot x^2\,\partial_y=\frac1y\,\partial_y=\partial_y
+  \neq0 .
+\]
+So this one-parameter subgroup is not a geodesic, and the hyperbolic
+metric is not bi-invariant.
+\end{pitfall}
 
 \begin{theorem}[The tangential connection is Levi-Civita]
 \label{riemannian:thm:tangential}
@@ -758,6 +985,33 @@ $V=Y\circ\gamma$ and $\tilde Y$ extends $Y$, then $V'=D\tilde Y
 $\nabla_{\gamma'}Y$ by \cref{riemannian:thm:tangential}.
 \end{proof}
 
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.5]
+  \draw[thick,blue!70!black] (25:2.2) arc[start angle=25,end angle=155,
+    radius=2.2];
+  \node[blue!70!black] at (150:2.42) {$M$};
+  \coordinate (P) at (70:2.2);
+  % tangent line at P: direction (-sin70, cos70)
+  \draw[gray] ($(P)+(160:1.5)$) -- ($(P)+(-20:2.0)$);
+  \node[gray] at ($(P)+(160:1.5)+(0.05,0.2)$) {\small$T_{\gamma(t)}M$};
+  % V'(t)
+  \coordinate (Q) at ($(P)+(-20:1.3)+(250:0.8)$);
+  \draw[->,very thick] (P) -- (Q) node[below right=-2pt] {$V'(t)$};
+  \draw[->,very thick,green!50!black] (P) -- ++(-20:1.3)
+    node[above right=-1pt] {$D_tV=P\bigl(V'(t)\bigr)$};
+  \draw[dashed,thick,orange!80!black] ($(P)+(-20:1.3)$) -- (Q);
+  \fill (P) circle (1.3pt) node[above=2pt] {$\gamma(t)$};
+\end{tikzpicture}
+\caption{The covariant derivative on a submanifold $M$ of $\R^N$ (blue;
+\cref{riemannian:cor:along-submanifold}). The ordinary derivative
+$V'(t)$ of the vector field $V$ along $\gamma$ (black) is a vector of
+$\R^N$ that need not be tangent to $M$. Its orthogonal projection onto
+the tangent space $T_{\gamma(t)}M$ (grey line) is $D_tV$ (green); the
+normal part (dashed, orange) is discarded.}
+\label{riemannian:fig:projection}
+\end{figure}
+
 \begin{intuition}
 An ant on a surface that wants to carry a vector ``without turning
 it'' can only remove the part of the change that it perceives: the
@@ -772,13 +1026,21 @@ from lengths alone, with no knowledge of the surrounding space.
 For $g=\de\theta^2+\cos^2\theta\,\de\varphi^2$ on the sphere
 (\cref{surfaces:ex:sphere-first}), the only non-zero derivative of the
 metric is $\partial_\theta g_{\varphi\varphi}=-2\sin\theta\cos\theta$,
-and \eqref{riemannian:eq:christoffel} gives
-\[
-  \Gamma^\theta_{\varphi\varphi}=\sin\theta\cos\theta,\qquad
+and $g^{\theta\theta}=1$, $g^{\varphi\varphi}=1/\cos^2\theta$. So
+\eqref{riemannian:eq:christoffel} gives
+\begin{align*}
+  \Gamma^\theta_{\varphi\varphi}&=\tfrac12g^{\theta\theta}\bigl(
+    \partial_\varphi g_{\varphi\theta}+\partial_\varphi g_{\varphi\theta}
+    -\partial_\theta g_{\varphi\varphi}\bigr)
+    =-\tfrac12\,\partial_\theta g_{\varphi\varphi}
+    =\sin\theta\cos\theta,\\
   \Gamma^\varphi_{\theta\varphi}=\Gamma^\varphi_{\varphi\theta}
-  =-\tan\theta ,
-\]
-all others zero. So, for instance, $\nabla_{\partial_\varphi}
+    &=\tfrac12g^{\varphi\varphi}\bigl(\partial_\theta g_{\varphi\varphi}
+    +\partial_\varphi g_{\theta\varphi}-\partial_\varphi g_{\theta\varphi}
+    \bigr)=\frac{-2\sin\theta\cos\theta}{2\cos^2\theta}=-\tan\theta ,
+\end{align*}
+all others zero (they involve only derivatives in $\varphi$, or
+$\partial_\theta g_{\theta\theta}=0$, or $g_{\theta\varphi}=0$). So, for instance, $\nabla_{\partial_\varphi}
 \partial_\varphi=\sin\theta\cos\theta\,\partial_\theta$: moving along a
 parallel, the vector $\partial_\varphi$ turns towards the pole as seen
 by the ant, because a parallel (other than the equator) is not a
@@ -829,10 +1091,19 @@ $\varphi=t$, $\omega(\gamma')=-\sin\theta_0$. For $V=ae_1+be_2$,
 \[
   D_tV=(\dot a+b\sin\theta_0)e_1+(\dot b-a\sin\theta_0)e_2 ,
 \]
-so $V$ is parallel when $(a,b)$ rotates at angular speed $\sin\theta_0$
-from $e_1$ towards $e_2$. After one turn the frame is back to its
+because $D_t(ae_1+be_2)=\dot ae_1+a\,\omega(\gamma')e_2+\dot be_2-b\,
+\omega(\gamma')e_1$ by the product rule. So $V$ is parallel when
+$\dot a=-b\sin\theta_0$ and $\dot b=a\sin\theta_0$; with $V(0)=e_1$ the
+solution is
+\[
+  a(t)=\cos(t\sin\theta_0),\qquad b(t)=\sin(t\sin\theta_0) :
+\]
+$(a,b)$ rotates at angular speed $\sin\theta_0$ from $e_1$ towards
+$e_2$. After one turn ($t=2\pi$) the frame is back to its
 initial position, but $V$ has turned by $2\pi\sin\theta_0$ with respect
-to it (\cref{riemannian:fig:holonomy}). Only on the equator
+to it (\cref{riemannian:fig:holonomy}). For $\theta_0=35^\circ$,
+$2\pi\sin\theta_0$ is $360^\circ\times0.5736=206.5^\circ$, the same
+rotation as $206.5^\circ-360^\circ=-153.5^\circ$. Only on the equator
 ($\theta_0=0$), a great circle, does the vector come back unchanged. The
 angle is related to the enclosed area: the cap above the circle has
 area $2\pi(1-\sin\theta_0)$, and $2\pi\sin\theta_0=2\pi-\text{area}$.
