@@ -95,7 +95,7 @@ Such a $\Phi$ \emph{straightens} $M$ near $p$. The number $n-k$ is the
     \draw[gray] (-1.3,-1.05) rectangle (1.3,1.05);
     \draw[very thick,blue!70!black] (-1.3,0) -- (1.3,0);
     \fill (0,0) circle (1.4pt) node[above] {$\Phi(p)$};
-    \node at (-0.75,0.72) {$\Phi(V)$};
+    \node at (0.8,0.75) {$\Phi(V)$};
     \node[blue!70!black] at (0.55,-0.4) {\small$\R^k\times\{0\}$};
   \end{scope}
 \end{tikzpicture}
@@ -105,6 +105,15 @@ the flat subspace $\R^k\times\{0\}$ inside $\Phi(V)$. Here $n=2$,
 $k=1$.}
 \label{submanifolds:fig:straightening}
 \end{figure}
+
+For instance, the parabola $M=\{(x,y)\in\R^2:y=x^2\}$ is a submanifold
+of dimension $1$ of $\R^2$. Take $V=\R^2$ and $\Phi(x,y)=(x,y-x^2)$, a
+diffeomorphism of $\R^2$ with inverse $(x,y)\mapsto(x,y+x^2)$. A point
+$(x,y)$ is on $M$ exactly when the second component $y-x^2$ of
+$\Phi(x,y)$ vanishes, so $\Phi(M)=\R\times\{0\}$: one map $\Phi$
+straightens the whole parabola. For a circle no single $\Phi$ can do
+this, and one needs a different $\Phi$ near different points
+(\cref{submanifolds:exr:circle}).
 
 The definition is easy to state and to prove things with, but hard to
 check directly: finding $\Phi$ is usually the difficult part. The next
@@ -217,6 +226,67 @@ pieces: the pages of an atlas. The inverse function theorem translates
 between them, provided the derivatives have full rank.
 \end{intuition}
 
+\Needspace{9cm}
+\Cref{submanifolds:fig:thicken} shows the idea of the last implication:
+the parametrisation $\psi$ only fills $k$ of the $n$ dimensions, so we
+add $n-k$ new parameters that move the point off $M$ in directions
+transverse to $M$. The inverse function theorem then applies, and the
+inverse map, which recovers the parameters from the point, is the
+straightening.
+
+\begin{figure}[ht]
+\centering
+\noindent
+\begin{tikzpicture}[>=Stealth,scale=1.15]
+  \fill[blue!6] (-1.6,-0.9) rectangle (1.6,0.9);
+  \draw[gray] (-1.6,-0.9) rectangle (1.6,0.9);
+  \foreach \y in {-0.6,-0.3,0.3,0.6}
+    \draw[gray,thin] (-1.6,\y) -- (1.6,\y);
+  \foreach \x in {-1.2,-0.8,-0.4,0,0.4,0.8,1.2}
+    \draw[green!50!black,thin] (\x,-0.9) -- (\x,0.9);
+  \draw[very thick,blue!70!black] (-1.6,0) -- (1.6,0);
+  \fill (0,0) circle (1.4pt);
+  \node[fill=blue!6,inner sep=1.5pt,anchor=north west] at (0.06,-0.08)
+    {\small$(t_0,0)$};
+  \node at (0,1.15) {\small$\Omega_1\times B$};
+  \node[blue!70!black] at (2.15,0) {\small$y=0$};
+  \draw[->] (-1.9,-1.2) -- (-1.2,-1.2) node[right] {\small$t$};
+  \draw[->] (-1.9,-1.2) -- (-1.9,-0.5) node[above] {\small$y$};
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}[>=Stealth,scale=1.15]
+  \fill[blue!6]
+    plot[domain=-1.6:1.6,samples=40] ({\x-0.27},{0.5*sin(1.4*\x r)-0.9})
+    -- plot[domain=1.6:-1.6,samples=40] ({\x+0.27},{0.5*sin(1.4*\x r)+0.9})
+    -- cycle;
+  \foreach \y in {-0.9,-0.6,-0.3,0.3,0.6,0.9}
+    \draw[gray,thin,domain=-1.6:1.6,samples=40]
+      plot ({\x+0.3*\y},{0.5*sin(1.4*\x r)+\y});
+  \foreach \x in {-1.6,-1.2,-0.8,-0.4,0,0.4,0.8,1.2,1.6}
+    \draw[green!50!black,thin] ({\x-0.27},{0.5*sin(1.4*\x r)-0.9}) --
+      ({\x+0.27},{0.5*sin(1.4*\x r)+0.9});
+  \draw[very thick,blue!70!black,domain=-1.6:1.6,samples=40]
+    plot (\x,{0.5*sin(1.4*\x r)});
+  \fill (0,0) circle (1.4pt);
+  \node[fill=blue!6,inner sep=1.5pt,anchor=north west] at (0.1,-0.1)
+    {\small$p$};
+  \draw[->,very thick,red!70!black] (0,0) -- (0.21,0.7);
+  \node[fill=blue!6,inner sep=1pt,text=red!70!black,anchor=east] at (0.1,0.6)
+    {\small$w_1$};
+  \node[blue!70!black] at (2.55,0.45) {\small$\psi(\Omega_1)\subset M$};
+  \node at (0,1.75) {\small$V_1=F(\Omega_1\times B)$};
+\end{tikzpicture}
+\caption{The proof of (d)$\Rightarrow$(a) for $n=2$, $k=1$. Left: the
+parameter domain $\Omega_1\times B$, with the line $y=0$ in blue.
+Right: its image under $F(t,y)=\psi(t)+yw_1$. The line $y=0$ goes to the
+curve $\psi(\Omega_1)$ (blue); each vertical segment (green) goes to a
+segment through a point of the curve in the direction $w_1$ (red,
+drawn at $p$); each horizontal line (grey) goes to a translate of the
+curve. The map $F$ is a diffeomorphism from $\Omega_1\times B$ onto
+$V_1$, and $\Phi=F^{-1}$ sends the curve back to the line $y=0$.}
+\label{submanifolds:fig:thicken}
+\end{figure}
+
 Two consequences of the proof will be used constantly. The first says
 that the inverse of a parametrisation, defined only on $M$, is locally
 the restriction of a smooth map on an open set of $\R^n$; this is what
@@ -280,10 +350,39 @@ At each $p\in M$, $g-c$ is a submersion and $M\cap V=\{g-c=0\}$: this
 is (b) of \cref{submanifolds:thm:four} with $k=n-m$.
 \end{proof}
 
-\begin{figure}[ht]
+
+\begin{example}[Regular and critical values]
+\label{submanifolds:ex:hyperbola}
+\leavevmode
+\begin{enumerate}
+  \item The sphere $S^{n-1}=\{x\in\R^n:\norm x^2=1\}$ is the level set of
+        $g(x)=\norm x^2$, with $Dg(x)=2x\tp\neq0$ on it: a submanifold
+        of dimension $n-1$.
+  \item For $g(x,y)=x^2-y^2$ on $\R^2$, $Dg=(2x,-2y)$ vanishes only at
+        the origin, where $g=0$. Every $c\neq0$ is a regular value, and
+        $g^{-1}(c)$ is a hyperbola. The level set $g^{-1}(0)$ is the
+        union of the two diagonals (\cref{submanifolds:fig:levels});
+        it is not a submanifold. A submanifold $M$ of dimension $0$ is
+        discrete: in (a), $\Phi(M\cap V)=\Phi(V)\cap\{0\}$ is one point.
+        One of dimension $2$ is open in $\R^2$: in (a), $\Phi(M\cap V)
+        =\Phi(V)$, so $M\cap V=V$. The cross is neither: points of the
+        diagonals accumulate at the origin, and no disc around the
+        origin lies in the cross. Suppose it had dimension $1$. By
+        \cref{submanifolds:thm:four}(c) there would be open intervals
+        $A\ni0$ and $B\ni0$ and a smooth $h:A\to B$ such that the part
+        of the cross in $A\times B$ is the graph of $h$ (if the graph is
+        over the $y$-axis, exchange $x$ and $y$: the cross is unchanged).
+        Choose $x\neq0$ so small that $x\in A$ and $x,-x\in B$. Then
+        $(x,x)$ and $(x,-x)$ are two points of the cross in $A\times B$
+        with the same first coordinate, which is impossible on a
+        graph.
+\end{enumerate}
+\end{example}
+
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
-  \begin{axis}[width=7cm,height=7cm,axis equal image,axis lines=middle,
+  \begin{axis}[width=6.2cm,height=6.2cm,axis equal image,axis lines=middle,
       xmin=-2.1,xmax=2.1,ymin=-2.1,ymax=2.1,xtick=\empty,ytick=\empty,
       xlabel={$x$},ylabel={$y$}]
     \foreach \c in {0.3,1}{
@@ -309,37 +408,44 @@ origin, where $Dg=(2x,-2y)$ vanishes.}
 \label{submanifolds:fig:levels}
 \end{figure}
 
-\begin{example}[Regular and critical values]
-\label{submanifolds:ex:hyperbola}
-\leavevmode
-\begin{enumerate}
-  \item The sphere $S^{n-1}=\{x\in\R^n:\norm x^2=1\}$ is the level set of
-        $g(x)=\norm x^2$, with $Dg(x)=2x\tp\neq0$ on it: a submanifold
-        of dimension $n-1$.
-  \item For $g(x,y)=x^2-y^2$ on $\R^2$, $Dg=(2x,-2y)$ vanishes only at
-        the origin, where $g=0$. Every $c\neq0$ is a regular value, and
-        $g^{-1}(c)$ is a hyperbola. The level set $g^{-1}(0)$ is the
-        union of the two diagonals (\cref{submanifolds:fig:levels});
-        it is not a submanifold. A submanifold $M$ of dimension $0$ is
-        discrete: in (a), $\Phi(M\cap V)=\Phi(V)\cap\{0\}$ is one point.
-        One of dimension $2$ is open in $\R^2$: in (a), $\Phi(M\cap V)
-        =\Phi(V)$, so $M\cap V=V$. The cross is neither: points of the
-        diagonals accumulate at the origin, and no disc around the
-        origin lies in the cross. Suppose it had dimension $1$, and let
-        $\psi:\Omega\to M\cap V$ be as in (d) with $\psi(t_0)=0$. The
-        component $I$ of $\Omega$ containing $t_0$ is an open interval,
-        and $W=\psi(I)$ is open in $M\cap V$, so it is an open
-        neighbourhood of the origin in the cross, homeomorphic to $I$.
-        Then $W$ minus the origin meets each of the four open
-        half-diagonals, whose traces on it are open and closed in it and
-        disjoint, so it has at least four connected components, whereas
-        an interval minus a point has two.
-\end{enumerate}
-\end{example}
 
 The theorem gives a condition that is sufficient, not necessary:
 $g(x,y)=y^2$ has the critical value $0$, but $g^{-1}(0)$ is the
 $x$-axis, a submanifold.
+
+\begin{pitfall}[Each hypothesis of the four descriptions is needed]
+The letters (b), (c), (d) refer to \cref{submanifolds:thm:four}.
+
+\emph{Full rank in (d).} The cusp $\psi(t)=(t^2,t^3)$ of
+\cref{curves:ex:three} is smooth and is a homeomorphism from $\R$ onto
+its image $C=\{(x,y):y^2=x^3\}$ (its inverse is $(x,y)\mapsto y^{1/3}$,
+which is continuous), but $D\psi(0)=0$: $\psi$ is not an immersion at
+$0$. And $C$ is not a submanifold of $\R^2$ near the origin. It is
+not of dimension $0$ or $2$: the origin is not an isolated point of
+$C$, and $C$ contains no disc. If $C$ were of dimension $1$, then by
+(c) it would be, near the origin, the graph of a smooth function over
+the $x$-axis or over the $y$-axis. It is not a graph over the $x$-axis:
+above each $x>0$ there are the two points $(x,\pm x^{3/2})$, as close to
+the origin as we wish. Over the $y$-axis, $C$ is the graph of the
+function $x=y^{2/3}$, the only possible one, and it is not
+differentiable at $0$.
+
+\emph{Homeomorphism in (d).} The figure eight
+$c(t)=(\sin2t,\sin t)$, $-\pi<t<\pi$, of \cref{surfaces:fig:eight} is
+an injective immersion, but its image is not a submanifold near the
+origin. It is not of dimension $0$ or $2$, for the same reasons as
+$C$. If it were of dimension $1$, by (c) it would be a graph over one
+of the axes near the origin; but the
+vertical line $x=a$ meets the image, near the origin, in two points for
+every small $a\ne0$, while the horizontal line $y=b$ does the same for
+every small $b\neq0$ (the two branches through the origin have the
+slopes $\frac12$ and $-\frac12$).
+
+\emph{Full rank in (b).} The cross $\{x^2-y^2=0\}$ of
+\cref{submanifolds:ex:hyperbola}(ii) is the zero set of a smooth
+function whose derivative vanishes at the origin, and it is not a
+submanifold.
+\end{pitfall}
 
 \begin{example}[The orthogonal group]
 \label{submanifolds:ex:orthogonal}
@@ -357,6 +463,14 @@ a regular value. The \emph{orthogonal group} $\Orth(n)$ is a
 submanifold of $\R^{n\times n}$ of dimension
 $n^2-\frac{n(n+1)}2=\frac{n(n-1)}2$. For $n=3$ it has dimension $3$:
 a rotation is determined by three angles.
+
+The choice of the target space matters. Seen as a map into
+$\R^{n\times n}$, $g$ is never a submersion: $Dg(X)H=H\tp X+X\tp H$ is
+always a symmetric matrix, so $Dg(X)$ is not onto $\R^{n\times n}$ for
+$n\ge2$, and the regular value theorem would not apply. The $n^2$
+scalar equations $X\tp X=I$ are redundant (the $(i,j)$ and $(j,i)$
+entries give the same equation); taking values in $\mathrm{Sym}_n$
+keeps the $n(n+1)/2$ independent ones.
 \end{example}
 
 \begin{example}[Stiefel manifolds]
@@ -422,6 +536,34 @@ next section.
 \label{submanifolds:sec:tangent}
 % =====================================================================
 
+A curve that stays on the circle can only move, at each instant, along
+the tangent line: its velocity at $p$ is orthogonal to the radius
+(\cref{submanifolds:fig:tangent}). In general, the velocities at $p$ of
+the curves that stay on a submanifold form a vector space of the same
+dimension as the submanifold. This space is the linear approximation of
+the submanifold at $p$, and each of the four descriptions gives a formula for
+it.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.3]
+  \draw[very thick,blue!70!black] (0,0) circle (1);
+  \coordinate (p) at ({cos(50)},{sin(50)});
+  \draw[thick,green!50!black] ($(p)+({-1.2*sin(50)},{1.2*cos(50)})$) --
+    ($(p)+({1.2*sin(50)},{-1.2*cos(50)})$);
+  \draw[->,very thick,red!70!black] (p) -- ++({0.8*cos(50)},
+    {0.8*sin(50)}) node[right] {$\nabla g(p)$};
+  \fill (p) circle (1.2pt) node[below left] {$p$};
+  \node[green!50!black] at (2.15,-0.05) {$p+T_pM$};
+  \node[blue!70!black] at (-1.25,-0.6) {$M$};
+\end{tikzpicture}
+\caption{For the circle $M=g^{-1}(1)$, $g(x,y)=x^2+y^2$, the tangent
+space $T_pM=\Ker Dg(p)$ is the line orthogonal to the gradient
+$\nabla g(p)=2p$ (\cref{submanifolds:thm:tangent}). The tangent line is
+drawn through $p$.}
+\label{submanifolds:fig:tangent}
+\end{figure}
+
 \begin{definition}[Tangent space]
 \label{submanifolds:def:tangent}
 Let $M\subset\R^n$ be a submanifold and $p\in M$. The \emph{tangent
@@ -465,25 +607,6 @@ $\{(u,Dh(p')u)\}$. For the straightening, take $g=(\Phi_{k+1},\dots,
 \R^k\times\{0\}\}=D\Phi(p)^{-1}(\R^k\times\{0\})$.
 \end{proof}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[>=Stealth,scale=1.5]
-  \draw[very thick,blue!70!black] (0,0) circle (1);
-  \coordinate (p) at ({cos(50)},{sin(50)});
-  \draw[thick,green!50!black] ($(p)+({-1.2*sin(50)},{1.2*cos(50)})$) --
-    ($(p)+({1.2*sin(50)},{-1.2*cos(50)})$);
-  \draw[->,very thick,red!70!black] (p) -- ++({0.8*cos(50)},
-    {0.8*sin(50)}) node[right] {$\nabla g(p)$};
-  \fill (p) circle (1.2pt) node[below left] {$p$};
-  \node[green!50!black] at (2.15,-0.05) {$p+T_pM$};
-  \node[blue!70!black] at (-1.25,-0.6) {$M$};
-\end{tikzpicture}
-\caption{For the circle $M=g^{-1}(1)$, $g(x,y)=x^2+y^2$, the tangent
-space $T_pM=\Ker Dg(p)$ is the line orthogonal to the gradient
-$\nabla g(p)=2p$ (\cref{submanifolds:thm:tangent}). The tangent line is
-drawn through $p$.}
-\label{submanifolds:fig:tangent}
-\end{figure}
 
 \begin{example}[Tangent spaces of the examples]
 \label{submanifolds:ex:tangent}
@@ -582,6 +705,22 @@ $\de(f_2\circ f_1)_p(c'(0))=(f_2\circ f_1\circ c)'(0)
 =\de(f_2)_{f_1(p)}((f_1\circ c)'(0))$.
 \end{proof}
 
+\begin{pitfall}[Only the restriction of $DF(p)$ to $T_pM$ is meaningful]
+A smooth function on a submanifold has no partial derivatives
+$\partial f/\partial x_i$: they would depend on the extension. On the
+circle $S^1\subset\R^2$, the function $f(x,y)=x$ has the two extensions
+$F_1(x,y)=x$ and $F_2(x,y)=x+(x^2+y^2-1)$, which agree on $S^1$. Their
+derivatives at $p=(a,b)\in S^1$ are different,
+\[
+  DF_1(p)=\begin{pmatrix}1&0\end{pmatrix},\qquad
+  DF_2(p)=\begin{pmatrix}1+2a&2b\end{pmatrix},
+\]
+but they differ by $2p\tp$, which vanishes on the tangent line
+$T_pS^1=p^\perp$. On the tangent vector $v=(-b,a)$ both give
+$\de f_p(v)=-b$, as \cref{submanifolds:prop:differential} says they
+must.
+\end{pitfall}
+
 \begin{example}[The determinant on the orthogonal group]
 \label{submanifolds:ex:det}
 The function $\det:\Orth(n)\to\R$ is smooth (it is the restriction of a
@@ -595,6 +734,28 @@ submanifold $M$ is a submanifold of the same dimension: $O=M\cap V'$ with
 $V'$ open in $\R^n$, and if $\Phi$ straightens $M$ on $V\ni p$, its
 restriction to $V\cap V'$ straightens $O$ near $p$, since $O\cap(V\cap
 V')=M\cap(V\cap V')$.
+\end{example}
+
+\begin{example}[Two maps on the sphere]
+\label{submanifolds:ex:sphere-maps}
+\leavevmode
+\begin{enumerate}
+  \item \emph{The height function} $f:S^{n-1}\to\R$, $f(x)=x_n$, is
+        smooth: it is the restriction of the linear function
+        $F(x)=x_n$, with $DF(p)v=v_n$. By
+        \cref{submanifolds:prop:differential}, $\de f_p(v)=v_n$ for
+        $v\in T_pS^{n-1}=p^\perp$. So $\de f_p=0$ exactly when every
+        vector orthogonal to $p$ has last component $0$, that is, when
+        $p^\perp=e_n^\perp$, that is, at the two poles $p=\pm e_n$:
+        the highest and the lowest point. Note that $DF(p)$ itself is
+        never zero.
+  \item \emph{The antipodal map} $a:S^{n-1}\to S^{n-1}$, $a(x)=-x$, is
+        the restriction of the linear map $F(x)=-x$, so
+        $\de a_p(v)=-v$. It maps $T_pS^{n-1}=p^\perp$ onto
+        $T_{-p}S^{n-1}=(-p)^\perp$, which is the same subspace of
+        $\R^n$. The map $a$ is a diffeomorphism of the sphere, equal to
+        its own inverse.
+\end{enumerate}
 \end{example}
 
 % =====================================================================
