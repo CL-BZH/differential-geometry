@@ -73,9 +73,27 @@ for every curve $\gamma$ through $p$.
 \end{lemma}
 
 \begin{proof}
-For small $t$, $\psi\circ\gamma=(\psi\circ\varphi^{-1})\circ
-(\varphi\circ\gamma)$, a composite of maps between open sets of
-Euclidean spaces; apply the chain rule at $t=0$.
+Let $\gamma$ be a curve through $p$. The set $U\cap V$ is an open
+neighbourhood of $p=\gamma(0)$ and $\gamma$ is continuous, so there is
+$\delta>0$ with $\gamma(t)\in U\cap V$ for $\abs t<\delta$. For these
+$t$,
+\[
+  \psi\circ\gamma(t)=(\psi\circ\varphi^{-1})\bigl(\varphi\circ\gamma(t)
+  \bigr) .
+\]
+The right-hand side is a composite of two smooth maps between open sets
+of Euclidean spaces: the curve $\varphi\circ\gamma$, with values in
+$\varphi(U\cap V)\subset\R^n$, and the transition map
+$\psi\circ\varphi^{-1}:\varphi(U\cap V)\to\psi(U\cap V)$. The chain rule
+of $\R^n$ at $t=0$, where $\varphi\circ\gamma(0)=\varphi(p)$, gives
+\eqref{tangent:eq:velocity-change}.
+
+For the first statement, apply \eqref{tangent:eq:velocity-change} to
+$\gamma_1$ and to $\gamma_2$. The two right-hand sides are the same
+matrix applied to the vectors $(\varphi\circ\gamma_1)'(0)$ and
+$(\varphi\circ\gamma_2)'(0)$, which are equal by hypothesis; hence the
+left-hand sides $(\psi\circ\gamma_1)'(0)$ and $(\psi\circ\gamma_2)'(0)$
+are equal.
 \end{proof}
 
 \begin{definition}[Tangent space]
@@ -136,21 +154,62 @@ vector space of dimension $n$.
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: bijection.} It is well defined and injective by the
-definition of the equivalence. It is surjective: for $v\in\R^n$, the
-curve $\gamma(t)=\varphi^{-1}(\varphi(p)+tv)$, defined for small $t$, has
-$(\varphi\circ\gamma)'(0)=v$.
+\emph{Step 1: bijection.} The map $\Phi_\varphi$ is well defined: two
+curves $\gamma_1,\gamma_2$ in the same class are tangent at $p$, which
+means $(\varphi\circ\gamma_1)'(0)=(\varphi\circ\gamma_2)'(0)$
+(\cref{tangent:def:tangent,tangent:lem:velocity}). It is injective: if
+$\Phi_\varphi[\gamma_1]=\Phi_\varphi[\gamma_2]$, the two curves have the
+same velocity in the chart $\varphi$, so they are tangent at $p$ and
+$[\gamma_1]=[\gamma_2]$. It is surjective: let $v\in\R^n$. Since
+$\varphi(U)$ is open, there is $\delta>0$ with
+$\varphi(p)+tv\in\varphi(U)$ for $\abs t<\delta$, and
+$\gamma(t)=\varphi^{-1}(\varphi(p)+tv)$ is a curve through $p$ with
+$\varphi\circ\gamma(t)=\varphi(p)+tv$; hence
+$\Phi_\varphi[\gamma]=(\varphi\circ\gamma)'(0)=v$.
 
-\emph{Step 2: independence.} For another chart $\psi$,
-\eqref{tangent:eq:velocity-change} says
+\emph{Step 2: independence.} The structure transported by
+$\Phi_\varphi$ is the one for which $\Phi_\varphi$ is linear: for
+$a,b\in T_pM$ and $\lambda\in\R$,
+\[
+  a+b=\Phi_\varphi^{-1}(\Phi_\varphi a+\Phi_\varphi b),\qquad
+  \lambda a=\Phi_\varphi^{-1}(\lambda\,\Phi_\varphi a) .
+\]
+For another chart $\psi$, \eqref{tangent:eq:velocity-change} says
 $\Phi_\psi=L\circ\Phi_\varphi$ with $L=D(\psi\circ\varphi^{-1})
-(\varphi(p))$, an invertible linear map. Transporting the operations of
-$\R^n$ by $\Phi_\varphi$ or by $\Phi_\psi$ therefore gives the same
-operations: for instance
-$\Phi_\psi^{-1}(\Phi_\psi a+\Phi_\psi b)=\Phi_\varphi^{-1}L^{-1}
-(L\Phi_\varphi a+L\Phi_\varphi b)=\Phi_\varphi^{-1}(\Phi_\varphi a
-+\Phi_\varphi b)$, by linearity of $L$.
+(\varphi(p))$. The matrix $L$ is invertible: its inverse is
+$D(\varphi\circ\psi^{-1})(\psi(p))$, by the chain rule applied to
+$(\varphi\circ\psi^{-1})\circ(\psi\circ\varphi^{-1})=\id$. So
+$\Phi_\psi^{-1}=\Phi_\varphi^{-1}\circ L^{-1}$, and by linearity of $L$
+and of $L^{-1}$,
+\begin{align*}
+  \Phi_\psi^{-1}(\Phi_\psi a+\Phi_\psi b)
+  &=\Phi_\varphi^{-1}L^{-1}(L\Phi_\varphi a+L\Phi_\varphi b)
+   =\Phi_\varphi^{-1}(\Phi_\varphi a+\Phi_\varphi b),\\
+  \Phi_\psi^{-1}(\lambda\,\Phi_\psi a)
+  &=\Phi_\varphi^{-1}L^{-1}(\lambda L\Phi_\varphi a)
+   =\Phi_\varphi^{-1}(\lambda\,\Phi_\varphi a) .
+\end{align*}
+The sum and the multiples computed with $\psi$ are those computed with
+$\varphi$.
+
+\emph{Step 3: dimension.} With this structure $\Phi_\varphi$ is a linear
+bijection from $T_pM$ onto $\R^n$; therefore $\dim T_pM=n$.
 \end{proof}
+
+\begin{pitfall}[Curves are not added, velocities are]
+On a manifold the expression $\gamma_1(t)+\gamma_2(t)$ has no meaning:
+there is no addition of points. The sum of two tangent vectors is
+defined through a chart. If $[\gamma_1]$ and $[\gamma_2]$ have the
+velocities $v_1=(\varphi\circ\gamma_1)'(0)$ and
+$v_2=(\varphi\circ\gamma_2)'(0)$ in the chart $\varphi$, then
+$[\gamma_1]+[\gamma_2]$ is the class of the curve
+\[
+  t\mapsto\varphi^{-1}\bigl(\varphi(p)+t(v_1+v_2)\bigr),
+\]
+because the velocity of this curve in the chart $\varphi$ is $v_1+v_2$.
+Another chart gives another curve, but in the same class (Step~2 of the
+proof of \cref{tangent:prop:vector-space}).
+\end{pitfall}
 
 \begin{definition}[Coordinate vectors]
 \label{tangent:def:coordinate}
@@ -164,10 +223,13 @@ $(v^1,\dots,v^n)=\Phi_\varphi(v)$ its \emph{components} in the chart.
 \end{definition}
 
 If $(V,\psi)$ is another chart, with coordinates $y^1,\dots,y^n$, the
-components change by the Jacobian matrix of the transition map, by
-\eqref{tangent:eq:velocity-change}: if
-$v=\sum_iv^i\,\partial/\partial x^i|_p=\sum_jw^j\,\partial/\partial y^j|_p$,
-then
+components change by the Jacobian matrix of the transition map. Let
+$v=[\gamma]\in T_pM$, with components $(v^i)=\Phi_\varphi(v)
+=(\varphi\circ\gamma)'(0)$ in the chart $\varphi$ and
+$(w^j)=\Phi_\psi(v)=(\psi\circ\gamma)'(0)$ in the chart $\psi$, so that
+$v=\sum_iv^i\,\partial/\partial x^i|_p=\sum_jw^j\,\partial/\partial
+y^j|_p$. Then \eqref{tangent:eq:velocity-change} reads
+$(w^j)=D(\psi\circ\varphi^{-1})(\varphi(p))\,(v^i)$, that is
 \begin{equation}
 \label{tangent:eq:change}
   w^j=\sum_{i=1}^n\pd{y^j}{x^i}(p)\,v^i ,\qquad
@@ -176,22 +238,139 @@ then
 where $\partial y^j/\partial x^i$ is the partial derivative of the
 $j$-th component of $\psi\circ\varphi^{-1}$ with respect to its $i$-th
 variable, at $\varphi(p)$. The second formula is the first applied to
-$v=\partial/\partial x^i$, whose components are $v^k=\delta^k_i$.
+$v=\partial/\partial x^i|_p$: the components of this vector in the chart
+$\varphi$ are $v^k=\delta^k_i$ ($1$ if $k=i$, $0$ otherwise), so its
+components in the chart $\psi$ are
+$w^j=\sum_k(\partial y^j/\partial x^k)\,\delta^k_i
+=\partial y^j/\partial x^i$.
+
+\begin{pitfall}[$\partial/\partial x^1$ depends on the whole chart, not
+only on the function $x^1$]
+\label{tangent:pit:coordinate}
+The coordinate vector $\partial/\partial x^1|_p$ is the velocity of the
+curve along which $x^1$ increases at unit rate \emph{while
+$x^2,\dots,x^n$ are constant}; changing the other coordinates changes
+this curve. On $\R^2$ take the chart $(x,y)$ (the identity) and the
+chart $(u,w)$ with
+\[
+  u=x,\qquad w=x+y,\qquad\text{that is}\qquad x=u,\qquad y=w-u .
+\]
+The first coordinate functions are equal, $u=x$. By
+\eqref{tangent:eq:change}, with $(u,w)$ in the role of $(x^i)$ and
+$(x,y)$ in the role of $(y^j)$,
+\[
+  \pdat u=\pd xu\pdat x+\pd yu\pdat y=\pdat x-\pdat y ,\qquad
+  \pdat w=\pd xw\pdat x+\pd yw\pdat y=\pdat y .
+\]
+So $\partial/\partial u\neq\partial/\partial x$ although $u=x$: along
+the coordinate curve of $u$ the function $w=x+y$ is constant, so $y$
+must decrease when $x$ increases (\cref{tangent:fig:coordinate-vectors}).
+\end{pitfall}
+
+\begin{figure}[ht]
+\noindent
+\begin{tikzpicture}[>=Stealth,scale=1.5]
+  \begin{scope}
+    \clip (-0.05,-0.05) rectangle (3.05,3.05);
+    \foreach \k in {0,0.5,...,3}{
+      \draw[gray!55] (\k,0) -- (\k,3);
+      \draw[gray!55] (0,\k) -- (3,\k);
+    }
+    \draw[thick,blue!70!black] (0,1.5) -- (3,1.5);
+    \draw[thick,red!70!black] (1.5,0) -- (1.5,3);
+  \end{scope}
+  \draw[->,very thick,blue!70!black] (1.5,1.5) -- (2.5,1.5);
+  \draw[->,very thick,red!70!black] (1.5,1.5) -- (1.5,2.5);
+  \fill (1.5,1.5) circle (1.2pt);
+  \node[below left] at (1.5,1.5) {$p$};
+  \node[blue!70!black,fill=white,inner sep=1pt] at (2.3,1.22)
+    {$\partial/\partial x$};
+  \node[red!70!black,fill=white,inner sep=1pt] at (1.02,2.3)
+    {$\partial/\partial y$};
+  \node at (1.5,-0.3) {\small chart $(x,y)$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[>=Stealth,scale=1.5]
+  \begin{scope}
+    \clip (-0.05,-0.05) rectangle (3.05,3.05);
+    \foreach \k in {0,0.5,...,3}
+      \draw[gray!55] (\k,0) -- (\k,3);
+    \foreach \k in {0.5,1,...,5.5}
+      \draw[gray!55] (\k,0) -- (0,\k);
+    \draw[thick,blue!70!black] (3,0) -- (0,3);
+    \draw[thick,red!70!black] (1.5,0) -- (1.5,3);
+  \end{scope}
+  \draw[->,very thick,blue!70!black] (1.5,1.5) -- (2.5,0.5);
+  \draw[->,very thick,red!70!black] (1.5,1.5) -- (1.5,2.5);
+  \fill (1.5,1.5) circle (1.2pt);
+  \node[left] at (1.45,1.4) {$p$};
+  \node[blue!70!black,fill=white,inner sep=1pt] at (2.62,0.95)
+    {$\partial/\partial u$};
+  \node[red!70!black,fill=white,inner sep=1pt] at (1.02,2.45)
+    {$\partial/\partial w$};
+  \node at (1.5,-0.3) {\small chart $(u,w)=(x,x+y)$};
+\end{tikzpicture}
+\caption{Coordinate vectors depend on the whole chart. Left: in the chart
+$(x,y)$ the coordinate curves through $p$ are the horizontal line
+(blue), along which $y$ is constant, and the vertical line (red), along
+which $x$ is constant; their velocities are $\partial/\partial x$ and
+$\partial/\partial y$. Right: in the chart $(u,w)=(x,x+y)$ the grey
+lines are the lines $u=\text{constant}$ (vertical) and
+$w=\text{constant}$ (slope $-1$). The curve through $p$ along which $w$
+is constant is the blue line of slope $-1$, so
+$\partial/\partial u=\partial/\partial x-\partial/\partial y$ although
+$u=x$; the curve along which $u$ is constant is the vertical red line,
+and $\partial/\partial w=\partial/\partial y$.}
+\label{tangent:fig:coordinate-vectors}
+\end{figure}
 
 \begin{example}[Submanifolds]
 \label{tangent:ex:submanifold}
-Let $M\subset\R^N$ be a submanifold with the charts of
-\cref{manifolds:ex:first}(iii), $p\in M$, and $\psi$ a parametrisation
-with $\psi(t_0)=p$. The map $[\gamma]\mapsto\gamma'(0)\in\R^N$ is well
-defined (if $\gamma_1,\gamma_2$ are tangent in the
-chart $\psi^{-1}$, then $\gamma_i=\psi\circ(\psi^{-1}\circ\gamma_i)$
-and the chain rule gives $\gamma_1'(0)=D\psi\cdot(\psi^{-1}\circ
-\gamma_1)'(0)=\gamma_2'(0)$), linear (it is $D\psi(t_0)\circ
-\Phi_{\psi^{-1}}$), injective ($D\psi(t_0)$ is), and its image
-$\Img D\psi(t_0)$ is the tangent space of \cref{submanifolds:def:tangent},
-by \cref{submanifolds:thm:tangent}. So the abstract
-tangent space is canonically isomorphic to the concrete one, and we
-identify them.
+Let $M\subset\R^N$ be a submanifold of dimension $k$ with the charts of
+\cref{manifolds:ex:first}(iii), $p\in M$, and $\psi:\Omega\to M\cap V$ a
+parametrisation with $\psi(t_0)=p$, so that $\psi^{-1}$ is a chart
+around $p$. A curve $\gamma$ through $p$ in the manifold $M$ is also a
+smooth curve in $\R^N$, because near $t=0$ it is the composite
+$\gamma=\psi\circ(\psi^{-1}\circ\gamma)$ of two smooth maps; so it has
+an ordinary velocity $\gamma'(0)\in\R^N$. We compare the abstract
+tangent space $T_pM$ of \cref{tangent:def:tangent} with the subspace of
+$\R^N$ of \cref{submanifolds:def:tangent} through the map
+\[
+  \Theta:T_pM\to\R^N,\qquad\Theta([\gamma])=\gamma'(0) .
+\]
+\begin{enumerate}
+  \item \emph{$\Theta$ is well defined.} By the chain rule applied to
+        $\gamma=\psi\circ(\psi^{-1}\circ\gamma)$,
+        \[
+          \gamma'(0)=D\psi(t_0)\,(\psi^{-1}\circ\gamma)'(0)
+          =D\psi(t_0)\,\Phi_{\psi^{-1}}([\gamma]) ,
+        \]
+        with $\Phi_{\psi^{-1}}$ the bijection of
+        \cref{tangent:prop:vector-space} for the chart $\psi^{-1}$. The
+        right-hand side depends only on the class $[\gamma]$.
+  \item \emph{$\Theta$ is linear and injective.} By (i),
+        $\Theta=D\psi(t_0)\circ\Phi_{\psi^{-1}}$. The map
+        $\Phi_{\psi^{-1}}:T_pM\to\R^k$ is a linear bijection, and
+        $D\psi(t_0):\R^k\to\R^N$ is linear and injective, because a
+        parametrisation is an immersion (\cref{submanifolds:thm:four}(d)).
+  \item \emph{The image of $\Theta$.} Since $\Phi_{\psi^{-1}}$ is onto
+        $\R^k$, the image of $\Theta$ is $\Img D\psi(t_0)$; by
+        \cref{submanifolds:thm:tangent}, $\Img D\psi(t_0)$ is the
+        tangent space of \cref{submanifolds:def:tangent}.
+\end{enumerate}
+Therefore $\Theta$ is a linear isomorphism from the abstract tangent
+space onto the concrete one. It does not depend on any choice, and we
+identify the two spaces: for a submanifold, a tangent vector \emph{is}
+the vector $\gamma'(0)\in\R^N$. For instance $T_pS^{n}=p^\perp$
+(\cref{submanifolds:ex:tangent}).
+
+Two special cases are used constantly. For an open set $O\subset\R^n$
+(a submanifold of dimension $n$, with the chart $\id$),
+$\Theta:T_pO\to\R^n$ is an isomorphism onto $\R^n$: we write
+$T_pO=\R^n$, a tangent vector $v$ is the velocity of
+$t\mapsto p+tv$, and $\partial_i|_p=e_i$. The same holds for an open
+subset of a finite-dimensional vector space $E$
+(\cref{manifolds:ex:first}(i)): $T_pO=E$. For instance
+$T_X\GL(n)=\R^{n\times n}$.
 \end{example}
 
 % =====================================================================
@@ -204,9 +383,12 @@ it. For $v=[\gamma]\in T_pM$ and $f\in\Cinf M$, let
 \[
   v(f)=(f\circ\gamma)'(0) ,
 \]
-the \emph{directional derivative} of $f$ along $v$. It is well defined:
-in a chart, $f\circ\gamma=(f\circ\varphi^{-1})\circ(\varphi\circ\gamma)$,
-so
+the \emph{directional derivative} of $f$ along $v$. It is well defined,
+that is, it does not depend on the curve $\gamma$ chosen in the class
+$v$: in a chart $(U,\varphi)$ around $p$, for small $t$,
+$f\circ\gamma=(f\circ\varphi^{-1})\circ(\varphi\circ\gamma)$, and the
+chain rule of $\R^n$ gives, with $(v^i)=(\varphi\circ\gamma)'(0)$ the
+components of $v$,
 \begin{equation}
 \label{tangent:eq:directional}
   v(f)=\sum_iv^i\,\pd{\hat f}{x^i}(\varphi(p)),\qquad
@@ -214,8 +396,19 @@ so
 \end{equation}
 which depends only on the components $v^i$. In particular
 $\partial_i|_p(f)=\partial\hat f/\partial x^i(\varphi(p))$, which
-justifies the notation. The map $f\mapsto v(f)$ is linear and satisfies
-the product rule $v(fg)=f(p)v(g)+g(p)v(f)$.
+justifies the notation: the coordinate vector $\partial_i|_p$
+differentiates $f$, read in the chart, with respect to the $i$-th
+variable.
+
+The map $f\mapsto v(f)$ is linear, because
+$((af+bg)\circ\gamma)'(0)=a(f\circ\gamma)'(0)+b(g\circ\gamma)'(0)$ for
+$a,b\in\R$. It satisfies a product rule: since
+$(fg)\circ\gamma=(f\circ\gamma)(g\circ\gamma)$ is a product of two
+functions of $t$, and $\gamma(0)=p$,
+\[
+  v(fg)=(f\circ\gamma)(0)\,(g\circ\gamma)'(0)
+  +(g\circ\gamma)(0)\,(f\circ\gamma)'(0)=f(p)\,v(g)+g(p)\,v(f) .
+\]
 
 \begin{definition}[Derivation]
 \label{tangent:def:derivation}
@@ -239,7 +432,10 @@ $g_i(0)=\partial_if(0)$ and
 \end{lemma}
 
 \begin{proof}
-For $x\in B$, the segment $tx$, $0\le t\le1$, lies in $B$, and
+For $x\in B$, the segment $tx$, $0\le t\le1$, lies in $B$ (a ball
+centred at $0$ contains $tx$ with $x$, since $\norm{tx}\le\norm x$). By
+the fundamental theorem of calculus, and then the chain rule
+$\frac{\de}{\de t}f(tx)=\sum_i\partial_if(tx)\,x^i$,
 \[
   f(x)-f(0)=\int_0^1\frac{\de}{\de t}f(tx)\dd t
   =\sum_ix^i\int_0^1\partial_if(tx)\dd t .
@@ -264,40 +460,65 @@ is a derivation (see above), and by \eqref{tangent:eq:directional},
 $(av+bw)(f)=a\,v(f)+b\,w(f)$, since the components of $av+bw$ are
 $av^i+bw^i$.
 
-\emph{Step 1: properties of a derivation.} (a) $D(1)=0$: $D(1)=D(1\cdot
-1)=2D(1)$; by linearity $D$ kills constants. (b) \emph{Locality}: if
-$f=g$ on a neighbourhood $W$ of $p$, then $D(f)=D(g)$. Indeed, let
-$h=f-g$, and choose by \cref{manifolds:cor:urysohn} a smooth $\psi$
-with $\psi(p)=1$ and $\supp\psi\subset W$ (the closed set $\{p\}$ and
-the open set $W$). Then $\psi h=0$ everywhere, so
-$0=D(\psi h)=\psi(p)D(h)+h(p)D(\psi)=D(h)$, since $h(p)=0$.
+\emph{Step 1: properties of a derivation $D$.} (a) \emph{$D$ kills
+constants.} By the product rule with $f=g=1$,
+$D(1)=D(1\cdot1)=1\cdot D(1)+1\cdot D(1)=2D(1)$, so $D(1)=0$; by
+linearity, $D(c)=c\,D(1)=0$ for every constant function $c$.
+
+(b) \emph{Locality: if $f=g$ on an open neighbourhood $W$ of $p$, then
+$D(f)=D(g)$.} Let $h=f-g$, so that $h=0$ on $W$, and choose by
+\cref{manifolds:cor:urysohn} (applied to the closed set $\{p\}$ and the
+open set $W$) a smooth function $\rho$ on $M$ with $\rho(p)=1$ and
+$\supp\rho\subset W$. The product $\rho h$ is $0$ everywhere: on $W$
+because $h=0$ there, outside $W$ because $\rho=0$ there. By linearity
+$D(0)=0$, so the product rule gives
+\[
+  0=D(\rho h)=\rho(p)D(h)+h(p)D(\rho)=1\cdot D(h)+0\cdot D(\rho)=D(h) ,
+\]
+since $h(p)=0$. Hence $D(f)-D(g)=D(h)=0$.
 
 \emph{Step 2: coordinate functions.} Let $(U,\varphi)$ be a chart at
 $p$. Replacing $\varphi$ by $\varphi-\varphi(p)$ changes neither the
 coordinate vectors $\partial_i|_p$ (the coordinate curves are the same)
 nor $D(x^i)$ ($D$ kills constants), so we may assume $\varphi(p)=0$;
-the open set $\varphi(U)$ then contains a ball $B$ centred at $0$. By
-\cref{manifolds:cor:urysohn} there are smooth functions on $M$ equal to
-$x^i$ near $p$; by locality $D(x^i)$ does not depend on the choice.
+the open set $\varphi(U)$ then contains a ball $B$ centred at $0$. The
+coordinate function $x^i$ is defined on $U$ only, whereas $D$ acts on
+functions defined on all of $M$. By the last statement of
+\cref{manifolds:cor:urysohn} there is a smooth function on $M$ equal to
+$x^i$ on a neighbourhood of $p$; two such functions agree on a
+neighbourhood of $p$, so by locality $D$ takes the same value on them.
+This common value is what $D(x^i)$ denotes.
 
 \emph{Step 3: every derivation is a combination of the
 $\partial_i|_p$.} Let $f\in\Cinf M$ and $\hat f=f\circ\varphi^{-1}$ on
 $B$. By Hadamard's lemma, $\hat f(x)=\hat f(0)+\sum_ix^ig_i(x)$, so on
 the neighbourhood $W=\varphi^{-1}(B)$ of $p$,
-$f=f(p)+\sum_ix^i\,(g_i\circ\varphi)$. Extend $g_i\circ\varphi$ and
-$x^i$ to smooth functions on $M$ that agree with them near $p$
-(\cref{manifolds:cor:urysohn}); by locality and the product rule,
+$f=f(p)+\sum_ix^i\,(g_i\circ\varphi)$. As in Step~2, let $\tilde x^i$
+and $\tilde g_i$ be smooth functions on $M$ that agree with $x^i$ and
+with $g_i\circ\varphi$ on a neighbourhood of $p$
+(\cref{manifolds:cor:urysohn}). Then $f$ and
+$f(p)+\sum_i\tilde x^i\tilde g_i$ are smooth functions on $M$ that agree
+on a neighbourhood of $p$. By locality, linearity, Step~1(a) for the
+constant $f(p)$ and the product rule,
 \[
-  D(f)=0+\sum_i\bigl(x^i(p)D(g_i\circ\varphi)+g_i(0)D(x^i)\bigr)
+  D(f)=D\bigl(f(p)\bigr)+\sum_iD(\tilde x^i\tilde g_i)
+  =0+\sum_i\bigl(\tilde x^i(p)D(\tilde g_i)+\tilde g_i(p)D(\tilde x^i)
+  \bigr)
   =\sum_iD(x^i)\,\partial_i\hat f(0),
 \]
-since $x^i(p)=0$ and $g_i(0)=\partial_i\hat f(0)$. By
+since $\tilde x^i(p)=x^i(p)=0$ and
+$\tilde g_i(p)=g_i(0)=\partial_i\hat f(0)$. By
 \eqref{tangent:eq:directional} the right-hand side is $v(f)$ for the
-tangent vector $v=\sum_iD(x^i)\partial_i|_p$. So the map is surjective.
+tangent vector $v=\sum_iD(x^i)\partial_i|_p$. So $D$ is the derivation
+defined by $v$, and the map is surjective.
 
-\emph{Step 4: injective.} If $v(f)=0$ for all $f$, apply it to
-(extensions of) the coordinate functions: $v(x^j)=\sum_iv^i\partial_i
-x^j=v^j=0$. So $v=0$.
+\emph{Step 4: injective.} Let $v=\sum_iv^i\partial_i|_p$ with $v(f)=0$
+for all $f\in\Cinf M$. Apply this to the function $\tilde x^j$ of
+Step~3, which reads $\hat f(x)=x^j$ in the chart near $\varphi(p)$: by
+\eqref{tangent:eq:directional},
+$0=v(\tilde x^j)=\sum_iv^i\,\partial x^j/\partial x^i
+=\sum_iv^i\delta^j_i=v^j$. So every component of $v$ vanishes, $v=0$;
+a linear map with kernel $\{0\}$ is injective.
 \end{proof}
 
 \begin{intuition}
@@ -345,17 +566,75 @@ If $G:N\to P$ is smooth, $\de(G\circ F)_p=\de G_{F(p)}\circ\de F_p$.
 \end{proposition}
 
 \begin{proof}
-\emph{Coordinates.} $\psi\circ F\circ\gamma=\hat F\circ(\varphi\circ
-\gamma)$ near $0$, so by the chain rule
-$(\psi\circ F\circ\gamma)'(0)=D\hat F(\varphi(p))(\varphi\circ\gamma)'(0)$:
-in components, the components of $\de F_p(v)$ are the Jacobian matrix
-times those of $v$. This shows that $\de F_p(\gamma'(0))$ depends only
-on $\gamma'(0)$, and linearly. \emph{Chain rule:}
-$\de(G\circ F)_p(\gamma'(0))=(G\circ F\circ\gamma)'(0)
-=\de G_{F(p)}((F\circ\gamma)'(0))$. The description by derivations
-follows from $(g\circ F\circ\gamma)'(0)$ being both
-$[F\circ\gamma](g)$ and $[\gamma](g\circ F)$.
+\emph{Step 1: coordinates; $\de F_p$ is well defined and linear.} Let
+$\gamma$ be a curve through $p$. For small $t$,
+$\psi\circ F\circ\gamma=\hat F\circ(\varphi\circ\gamma)$, so by the
+chain rule of $\R^n$,
+\[
+  (\psi\circ F\circ\gamma)'(0)=D\hat F(\varphi(p))\,
+  (\varphi\circ\gamma)'(0) .
+\]
+The left-hand side is the column of components of the tangent vector
+$[F\circ\gamma]$ in the chart $\psi$, and $(\varphi\circ\gamma)'(0)$ is
+the column of components of $[\gamma]$ in the chart $\varphi$
+(\cref{tangent:def:coordinate}). So the components of $[F\circ\gamma]$
+are the Jacobian matrix $D\hat F(\varphi(p))$ times those of $[\gamma]$.
+Consequently $[F\circ\gamma]$ depends only on the class $[\gamma]$, so
+$\de F_p$ is well defined; $\de F_p$ is linear; and the matrix of
+$\de F_p$ in the coordinate bases is $D\hat F(\varphi(p))$. Its $i$-th
+column gives the image of $\partial/\partial x^i|_p$, which is the
+displayed formula.
+
+\emph{Step 2: chain rule.} Let $v=\gamma'(0)\in T_pM$. The curve
+$F\circ\gamma$ passes through $F(p)$ and its class is $\de F_p(v)$.
+Applying the definition of the differential to $G\circ F$, then to $G$
+and the curve $F\circ\gamma$,
+\[
+  \de(G\circ F)_p(v)=\bigl(G\circ(F\circ\gamma)\bigr)'(0)
+  =\de G_{F(p)}\bigl((F\circ\gamma)'(0)\bigr)
+  =\de G_{F(p)}\bigl(\de F_p(v)\bigr) .
+\]
+
+\emph{Step 3: derivations.} For $g\in\Cinf N$ and $v=[\gamma]$, the
+number $(g\circ F\circ\gamma)'(0)$ is the derivative of $g$ along the
+curve $F\circ\gamma$, and also the derivative of $g\circ F$ along the
+curve $\gamma$:
+\[
+  \de F_p(v)(g)=[F\circ\gamma](g)=(g\circ F\circ\gamma)'(0)
+  =[\gamma](g\circ F)=v(g\circ F) .
+\]
 \end{proof}
+
+\begin{intuition}[In practice: computing a differential]
+The definition is also the method. To compute $\de F_p(v)$, choose any
+curve $\gamma$ with $\gamma(0)=p$ and $\gamma'(0)=v$, and differentiate
+$F\circ\gamma$ at $t=0$. All the curves of the class give the same
+result, so take the simplest one.
+\begin{itemize}
+  \item \emph{On an open set $O$ of $\R^m$ or of a vector space}, where
+        $T_pO=\R^m$ (\cref{tangent:ex:submanifold}), take
+        $\gamma(t)=p+tv$: for $F:O\to\R^n$,
+        $\de F_p(v)=\frac{\de}{\de t}F(p+tv)\big|_{t=0}=DF(p)\,v$, the
+        ordinary derivative. For $F(X)=X\tp X$ on $\R^{n\times n}$,
+        \[
+          F(X+tH)=X\tp X+t\,(H\tp X+X\tp H)+t^2H\tp H ,\qquad
+          \text{so}\qquad\de F_X(H)=H\tp X+X\tp H .
+        \]
+  \item \emph{On a submanifold}, use a curve that stays in the
+        submanifold, without writing it down. Let $a\in\R^{n+1}$ and
+        $f:S^n\to\R$, $f(x)=\inner ax$ (for $a=e_{n+1}$, the height).
+        For $v\in T_pS^n=p^\perp$ and a curve $\gamma$ in $S^n$ with
+        $\gamma(0)=p$, $\gamma'(0)=v$,
+        \[
+          \de f_p(v)=\frac{\de}{\de t}\inner a{\gamma(t)}\Big|_{t=0}
+          =\inner a{\gamma'(0)}=\inner av .
+        \]
+        So $\de f_p$ is the restriction of $\inner a\cdot$ to
+        $p^\perp$. It is $0$ exactly when $a$ is orthogonal to
+        $p^\perp$, that is when $p=\pm a/\norm a$ (for $a\neq0$): the
+        two points of the sphere where $f$ is largest and smallest.
+\end{itemize}
+\end{intuition}
 
 \paragraph{Velocity at any time.} For a smooth curve $\gamma:J\to M$ on
 an open interval and $t\in J$, the \emph{velocity} at $t$ is
@@ -367,25 +646,62 @@ chain rule.
 
 \begin{theorem}[Inverse function theorem on manifolds]
 \label{tangent:thm:inverse}
-If $F:M\to N$ is smooth and $\de F_p$ is invertible, there are open
-$U\ni p$ and $V\ni F(p)$ such that $F|_U:U\to V$ is a diffeomorphism.
+If $F:M\to N$ is smooth and $\de F_p$ is invertible (so that
+$\dim M=\dim N$), there are open $U\ni p$ and $V\ni F(p)$ such that
+$F|_U:U\to V$ is a diffeomorphism.
 \end{theorem}
 
 \begin{proof}
-In charts, $D\hat F(\varphi(p))$ is the matrix of $\de F_p$ in bases,
-hence invertible. The inverse function theorem in $\R^n$
-(\cref{analysis:thm:inverse}) gives open sets on which
-$\hat F$ is a diffeomorphism; transport them back by the charts.
+Choose a chart $(V_0,\psi)$ of $N$ around $F(p)$ and a chart
+$(U_0,\varphi)$ of $M$ around $p$ with $F(U_0)\subset V_0$ (restrict a
+chart around $p$ to the open set $F^{-1}(V_0)$). The local
+representative $\hat F=\psi\circ F\circ\varphi^{-1}:\varphi(U_0)\to
+\psi(V_0)$ is a smooth map between open sets of $\R^n$, and
+$D\hat F(\varphi(p))$ is the matrix of $\de F_p$ in the coordinate bases
+(\cref{tangent:prop:differential}), hence invertible. By the inverse
+function theorem in $\R^n$ (\cref{analysis:thm:inverse}) there are open
+sets $A\ni\varphi(p)$ in $\varphi(U_0)$ and $B\ni\hat F(\varphi(p))$ in
+$\psi(V_0)$ such that $\hat F|_A:A\to B$ is a diffeomorphism. Let
+$U=\varphi^{-1}(A)$ and $V=\psi^{-1}(B)$, open sets containing $p$ and
+$F(p)$. Then $F|_U=\psi^{-1}\circ\hat F|_A\circ\varphi|_U$ is a
+bijection from $U$ onto $V$. In the charts $\varphi|_U$ and $\psi|_V$
+the map $F|_U$ reads $\hat F|_A$ and the inverse of $F|_U$ reads
+$(\hat F|_A)^{-1}$, both smooth; therefore $F|_U:U\to V$ is a
+diffeomorphism.
 \end{proof}
 
 A smooth map with $\de F_p$ invertible at every $p$ is a \emph{local
-diffeomorphism}. By the theorem, and by the chain rule applied to
-$(F|_U)^{-1}\circ F|_U=\id$ in the other direction, this is the same as
-the notion of \cref{quotients:thm:discrete}: every point has an open
-neighbourhood $U$ such that $F(U)$ is open and $F|_U:U\to F(U)$ is a
-diffeomorphism. The projections $\R^n\to T^n$ and $S^n\to\RP^n$ of
-\cref{ch:quotients} are examples; a local diffeomorphism need not be
-injective.
+diffeomorphism}. This is the same as the notion of
+\cref{quotients:thm:discrete}: every point $p$ has an open neighbourhood
+$U$ such that $F(U)$ is open and $F|_U:U\to F(U)$ is a diffeomorphism.
+In one direction this is the theorem. In the other, let $G:F(U)\to U$ be
+the inverse of $F|_U$. The differential of $F|_U$ at $p$ is $\de F_p$
+(a curve through $p$ stays in the open set $U$ for small $t$), so the
+chain rule applied to $G\circ F|_U=\id_U$ and to $F|_U\circ G=\id_{F(U)}$
+gives
+\[
+  \de G_{F(p)}\circ\de F_p=\id_{T_pM},\qquad
+  \de F_p\circ\de G_{F(p)}=\id_{T_{F(p)}N} ;
+\]
+hence $\de F_p$ is invertible, with inverse $\de G_{F(p)}$. The
+projections $\R^n\to T^n$ and $S^n\to\RP^n$ of \cref{ch:quotients} are
+local diffeomorphisms.
+
+\begin{pitfall}[What the inverse function theorem does not say]
+\emph{The conclusion is local.} The map $F:\R\to S^1$,
+$F(t)=(\cos t,\sin t)$, has $F'(t)=(-\sin t,\cos t)\neq0$, so every
+$\de F_t:\R\to T_{F(t)}S^1$ is an injective linear map between spaces of
+dimension $1$, hence invertible. So $F$ is a local diffeomorphism; but
+$F(t+2\pi)=F(t)$, so $F$ is not injective and is not a diffeomorphism.
+
+\emph{A smooth bijection need not be a diffeomorphism.} The map
+$F:\R\to\R$, $F(t)=t^3$, is smooth and a homeomorphism, but
+$\de F_0=F'(0)=0$ is not invertible, and the inverse map
+$s\mapsto s^{1/3}$ is not differentiable at $0$. By the chain rule
+computation above, the differential of a diffeomorphism is invertible at
+every point, so $F$ is not a diffeomorphism from any neighbourhood of
+$0$ onto its image.
+\end{pitfall}
 
 % =====================================================================
 \section{The tangent and cotangent bundles}
@@ -417,22 +733,54 @@ smooth.
 \end{theorem}
 
 \begin{proof}
-\emph{(i)} $\tilde\varphi$ is a bijection onto the open set
-$\varphi(U)\times\R^n$, and $\tilde\varphi(\pi^{-1}(U\cap V))
-=\varphi(U\cap V)\times\R^n$ is open. \emph{(ii)} For another chart
-$\psi$, by \eqref{tangent:eq:change},
+We check the four conditions of \cref{manifolds:thm:chart-lemma} for
+the subsets $\pi^{-1}(U)\subset TM$ and the maps $\tilde\varphi$, with
+values in $\R^n\times\R^n=\R^{2n}$.
+
+\emph{(i)} $\tilde\varphi$ is a bijection from $\pi^{-1}(U)$ onto
+$\varphi(U)\times\R^n$, because $\varphi:U\to\varphi(U)$ is a bijection
+and, for each $p\in U$, $v\mapsto(v^1,\dots,v^n)$ is a bijection from
+$T_pM$ onto $\R^n$ (\cref{tangent:prop:vector-space}). The set
+$\varphi(U)\times\R^n$ is open in $\R^{2n}$. For two charts,
+$\pi^{-1}(U)\cap\pi^{-1}(V)=\pi^{-1}(U\cap V)$, and
+$\tilde\varphi(\pi^{-1}(U\cap V))=\varphi(U\cap V)\times\R^n$ is open.
+
+\emph{(ii)} Let $(V,\psi)$ be another chart, $x\in\varphi(U\cap V)$ and
+$v\in\R^n$. The point $\tilde\varphi^{-1}(x,v)$ is the tangent vector at
+$p=\varphi^{-1}(x)$ with components $v$ in the chart $\varphi$; by
+\eqref{tangent:eq:change}, its components in the chart $\psi$ are
+$D(\psi\circ\varphi^{-1})(x)\,v$. Hence
 \[
   \tilde\psi\circ\tilde\varphi^{-1}(x,v)=\bigl(\psi\circ\varphi^{-1}(x),
-  D(\psi\circ\varphi^{-1})(x)v\bigr),
+  D(\psi\circ\varphi^{-1})(x)\,v\bigr) .
 \]
-smooth because the transition map and its derivative are.
-\emph{(iii)} Countably many charts cover $M$ ($M$ is second countable,
-hence Lindel\"of: \topo{Proposition~14.10}), and the corresponding
-$\pi^{-1}(U)$ cover $TM$. \emph{(iv)} Two points $(p,v)$, $(q,w)$ with
-$p\neq q$ lie in $\pi^{-1}(U)$, $\pi^{-1}(V)$ for disjoint chart domains
-$U\ni p$, $V\ni q$ ($M$ is Hausdorff); with $p=q$ they lie in one
-$\pi^{-1}(U)$. In these charts $\pi$ is $(x,v)\mapsto x$, smooth.
+This map is smooth on $\varphi(U\cap V)\times\R^n$: the transition map
+$\psi\circ\varphi^{-1}$ is smooth, so the entries of its Jacobian matrix
+are smooth functions of $x$, and the second component is a sum of
+products of these entries with the $v^i$.
+
+\emph{(iii)} Countably many chart domains $U$ cover $M$ ($M$ is second
+countable, hence Lindel\"of: \topo{Proposition~14.10}), and the
+corresponding sets $\pi^{-1}(U)$ cover $TM$.
+
+\emph{(iv)} Let $(p,v)\neq(q,w)$ in $TM$. If $p\neq q$, there are
+disjoint chart domains $U\ni p$ and $V\ni q$ ($M$ is Hausdorff, and a
+chart can be restricted to a smaller open set), and
+$\pi^{-1}(U)\ni(p,v)$, $\pi^{-1}(V)\ni(q,w)$ are disjoint. If $p=q$,
+both points lie in $\pi^{-1}(U)$ for any chart domain $U\ni p$.
+
+\emph{The projection.} In the charts $\tilde\varphi$ of $TM$ and
+$\varphi$ of $M$, $\pi$ reads $(x,v)\mapsto x$; therefore $\pi$ is
+smooth.
 \end{proof}
+
+A point of $TM$ thus has $2n$ coordinates $(x^1,\dots,x^n,v^1,\dots,
+v^n)$: the coordinates of the base point and the components of the
+vector. A tangent vector is never given without its base point: the
+spaces $T_pM$ and $T_qM$ for $p\neq q$ are disjoint, and there is no
+canonical way of comparing a vector at $p$ with a vector at $q$ (the
+components in a chart can be compared, but the result depends on the
+chart).
 
 \begin{example}[Tangent bundles of the circle and of $\R^n$]
 \label{tangent:ex:bundles}
@@ -518,16 +866,34 @@ they form the \emph{dual basis} of $(\partial_i|_p)$ (\linalg{Chapter~4}).
 Hence
 \begin{equation}
 \label{tangent:eq:df}
-  \de f_p=\sum_i\pd{\hat f}{x^i}(\varphi(p))\,\de x^i_p ,
+  \de f_p=\sum_i\pd{\hat f}{x^i}(\varphi(p))\,\de x^i_p .
 \end{equation}
-as one checks by evaluating both sides on $\partial_j|_p$. Under a
-change of coordinates, $\de y^j_p=\sum_i(\partial y^j/\partial x^i)\,
-\de x^i_p$ (apply \eqref{tangent:eq:df} to $f=y^j$). So if
-$\sum_i\xi_i\de x^i_p=\sum_j\eta_j\de y^j_p$, then $\xi_i=\sum_j(\partial
-y^j/\partial x^i)\eta_j$, that is $\xi=D\tau\tp\eta$ and $\eta=(D\tau
-\tp)^{-1}\xi$, with $D\tau$ the Jacobian matrix $(\partial y^j/\partial
-x^i)$, which changes vector components ($w=D\tau\,v$): covector
-components change with the inverse transpose of that matrix.
+To check this, evaluate both sides on the basis vector $\partial_j|_p$:
+the left-hand side is $\de f_p(\partial_j|_p)=\partial_j|_p(f)
+=\partial\hat f/\partial x^j(\varphi(p))$ by
+\eqref{tangent:eq:directional}, and the right-hand side is
+$\sum_i\partial\hat f/\partial x^i(\varphi(p))\,\delta^i_j$, the same
+number. Two linear forms that agree on a basis are equal.
+
+Under a change of coordinates, \eqref{tangent:eq:df} applied to the
+function $f=y^j$ gives $\de y^j_p=\sum_i(\partial y^j/\partial x^i)\,
+\de x^i_p$. So if a covector is written
+$\sum_i\xi_i\de x^i_p=\sum_j\eta_j\de y^j_p$, then
+\[
+  \sum_j\eta_j\de y^j_p=\sum_j\eta_j\sum_i\pd{y^j}{x^i}\,\de x^i_p
+  =\sum_i\Bigl(\sum_j\pd{y^j}{x^i}\,\eta_j\Bigr)\de x^i_p ,
+  \qquad\text{hence}\qquad\xi_i=\sum_j\pd{y^j}{x^i}\,\eta_j .
+\]
+In matrix form $\xi=D\tau\tp\eta$ and $\eta=(D\tau\tp)^{-1}\xi$, with
+$D\tau$ the Jacobian matrix $(\partial y^j/\partial x^i)$, the matrix
+that changes vector components ($w=D\tau\,v$, \eqref{tangent:eq:change}):
+covector components change with the inverse transpose of that matrix.
+Unlike the coordinate vector $\partial/\partial x^i$, the differential
+$\de x^i$ depends only on the function $x^i$, not on the other
+coordinates: in the pitfall ``$\partial/\partial x^1$ depends on the
+whole chart'' (p.~\pageref{tangent:pit:coordinate}), $u=x$ gives
+$\de u=\de x$, although $\partial/\partial u\neq\partial/\partial x$.
+
 As for $TM$, the \emph{cotangent bundle} $T^*M=\bigsqcup_pT^*_pM$ is a
 vector bundle of rank $n$, with charts
 $(p,\sum_i\xi_i\de x^i_p)\mapsto(\varphi(p),\xi_1,\dots,\xi_n)$. The
@@ -598,9 +964,45 @@ interval, with no point approached from two directions.}
 \label{tangent:fig:immersions}
 \end{figure}
 
+The first examples are linear: the inclusion $\R^m\to\R^m\times
+\R^{n-m}$, $x\mapsto(x,0)$, is an immersion (and an embedding), and the
+projection $\R^m\times\R^{n-m}\to\R^m$, $(x,y)\mapsto x$, is a
+submersion; each is its own differential at every point. A local
+diffeomorphism is both an immersion and a submersion. A smooth curve
+$\gamma:I\to\R^n$ is an immersion exactly when it is regular
+(\cref{ch:curves}), because $\de\gamma_t(1)=\gamma'(t)$ and a linear map
+defined on $\R$ is injective exactly when it is not zero. A function
+$f\in\Cinf M$ is a submersion exactly when $\de f_p\neq0$ at every $p$,
+because a linear map into $\R$ is surjective exactly when it is not
+zero. By the rank theorem
+($\dim T_pM=\dim\Ker\de F_p+\dim\Img\de F_p$), an immersion $M\to N$
+requires $\dim M\le\dim N$ and a submersion $\dim M\ge\dim N$.
+
+\begin{pitfall}[The conditions in the definition of an embedding are
+independent]
+An embedding is an immersion, injective, with continuous inverse
+$F(M)\to M$. No two of these three conditions imply the third.
+\begin{itemize}
+  \item \emph{An immersion need not be injective.} On the whole of $\R$,
+        $F(t)=(\sin2t,\sin t)$ has $F'(t)=(2\cos2t,\cos t)\neq0$ (if
+        $\cos t=0$ then $\cos2t=2\cos^2t-1=-1$), and $F(0)=F(\pi)$.
+  \item \emph{An injective immersion need not have a continuous
+        inverse.} In \cref{tangent:fig:immersions}(a), $F(t)\to(0,0)
+        =F(0)$ as $t\to\pi$. If $F^{-1}:F(M)\to M$ were continuous at
+        the origin, $t=F^{-1}(F(t))$ would tend to $F^{-1}(0,0)=0$ as
+        $t\to\pi$, which is false.
+  \item \emph{A smooth homeomorphism onto its image need not be an
+        immersion.} The map $F:\R\to\R^2$, $F(t)=(t^2,t^3)$, is smooth
+        and injective (its second component is), and its inverse
+        $(x,y)\mapsto y^{1/3}$ is continuous on the image; but
+        $F'(0)=(0,0)$, so $\de F_0$ is not injective. The image has a
+        cusp at the origin (\cref{curves:ex:three}(iii)).
+\end{itemize}
+\end{pitfall}
+
 Near a point, immersions and submersions look like the simplest linear
 models: the inclusion $\R^m\to\R^m\times\R^{n-m}$ and the projection
-$\R^m\times\R^{n-m}\to\R^m$.
+$\R^m\times\R^{n-m}\to\R^m$ (\cref{tangent:fig:local-forms}).
 
 \begin{theorem}[Local forms]
 \label{tangent:thm:local-forms}
@@ -614,34 +1016,110 @@ Let $F:M\to N$ be smooth, $\dim M=m$, $\dim N=n$, $p\in M$.
 \end{enumerate}
 \end{theorem}
 
+\begin{figure}[ht]
+\noindent
+\begin{tikzpicture}[>=Stealth]
+  \draw[gray] (0,0) rectangle (2.6,2.6);
+  \draw[very thick,blue!70!black] plot[smooth] coordinates
+    {(0.25,0.5) (0.9,1.3) (1.5,1.2) (2.0,1.9) (2.35,2.3)};
+  \node[blue!70!black] at (1.8,0.85) {\small$F(U)$};
+  \node at (1.3,-0.3) {\small chart $\psi$};
+  \draw[->,thick] (2.8,1.3) -- node[above] {\small$G^{-1}$} (3.7,1.3);
+  \begin{scope}[xshift=3.9cm]
+    \draw[gray] (0,0) rectangle (2.6,2.6);
+    \draw[very thick,blue!70!black] (0.25,1.3) -- (2.35,1.3);
+    \node[blue!70!black] at (1.3,0.95) {\small$(x,0)$};
+    \node at (1.3,-0.3) {\small chart $G^{-1}\circ\psi$};
+  \end{scope}
+  \node at (3.25,-0.85) {\small(a) immersion, $m=1$, $n=2$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[>=Stealth]
+  \draw[gray] (0,0) rectangle (2.6,2.6);
+  \begin{scope}
+    \clip (0,0) rectangle (2.6,2.6);
+    \foreach \s in {-0.3,0.3,0.9,1.5}
+      \draw[thick,red!70!black] plot[smooth] coordinates
+        {({\s+0.9},-0.1) ({\s+0.45},0.7) ({\s+0.55},1.4)
+         ({\s+0.15},2.0) ({\s+0.1},2.7)};
+  \end{scope}
+  \node at (1.3,-0.3) {\small chart $\varphi$};
+  \draw[->,thick] (2.8,1.3) -- node[above] {\small$H$} (3.7,1.3);
+  \begin{scope}[xshift=3.9cm]
+    \draw[gray] (0,0) rectangle (2.6,2.6);
+    \foreach \s in {0.4,1.0,1.6,2.2}
+      \draw[thick,red!70!black] (\s,0) -- (\s,2.6);
+    \node at (1.3,-0.3) {\small chart $H\circ\varphi$};
+  \end{scope}
+  \node at (3.25,-0.85) {\small(b) submersion, $m=2$, $n=1$};
+\end{tikzpicture}
+\caption{The local forms of \cref{tangent:thm:local-forms}, with the
+notation of the proof. (a) An immersion of a curve into a surface: in a
+first chart $\psi$ of the target the image $F(U)$ is a curve (blue); the
+new chart $G^{-1}\circ\psi$ straightens it into a piece of the first
+coordinate axis. (b) A submersion from a surface to a curve: in a first
+chart $\varphi$ of the source the level sets of $F$ are curves (red);
+the new chart $H\circ\varphi$ straightens them into the lines
+$x^1=\text{constant}$, so that $F$ becomes the first coordinate.}
+\label{tangent:fig:local-forms}
+\end{figure}
+
 \begin{proof}
-Start with any charts, so that $F$ is replaced by its local
-representative, a smooth map between open sets of $\R^m$ and $\R^n$
-with $p=0$, $F(0)=0$. Write $A=DF(0)$; it is the matrix of $\de F_p$
-in the coordinate bases (\cref{tangent:prop:differential}), so it has
-the rank of $\de F_p$. Permuting coordinates is a change of chart.
+Start with any charts $(U,\varphi)$ around $p$ and $(V,\psi)$ around
+$F(p)$ with $F(U)\subset V$, $\varphi(p)=0$ and $\psi(F(p))=0$
+(subtract constants from the charts). In the proof we write $F$ for the
+local representative $\psi\circ F\circ\varphi^{-1}$: a smooth map from
+the open set $\varphi(U)\subset\R^m$ to $\R^n$ with $F(0)=0$. Let
+$A=DF(0)$, an $n\times m$ matrix; it is the matrix of $\de F_p$ in the
+coordinate bases (\cref{tangent:prop:differential}), so it has the rank
+of $\de F_p$. A new chart is obtained by composing $\varphi$ or $\psi$
+with a diffeomorphism between open sets of $\R^m$ or of $\R^n$; for
+instance with a permutation of the coordinates.
 
-(i) \emph{Step 1.} $A$ has rank $m$; after permuting the coordinates of
-$\R^n$, its first $m$ rows are independent. \emph{Step 2.} Define
-$G(x,y)=F(x)+(0,y)$ for $x\in\R^m$ near $0$ and $y\in\R^{n-m}$. Its
-derivative at $0$ is $\begin{psmallmatrix}A_1&0\\A_2&I\end{psmallmatrix}$,
-with $A_1$ the invertible top $m\times m$ block: invertible. By the
-inverse function theorem, $G$ is a diffeomorphism from an open
-$W\ni0$ onto an open $W'\ni0$.
-\emph{Step 3.} On the open set $\psi^{-1}(W')$, $G^{-1}\circ\psi$ is a
-chart of $N$. On the open set of $x$ with $(x,0)\in W$, $G(x,0)=F(x)
-\in W'$, so in the new chart $G^{-1}\circ\psi$ on the target, $F$
-reads $x\mapsto G^{-1}(F(x))=(x,0)$.
+(i) \emph{Step 1: a square invertible block.} Since $\de F_p$ is
+injective, $A$ has rank $m$, so $m$ of its $n$ rows are linearly
+independent. After permuting the coordinates of $\R^n$, these are the
+first $m$ rows:
+$A=\begin{psmallmatrix}A_1\\A_2\end{psmallmatrix}$ with $A_1$ an
+invertible $m\times m$ matrix.
 
-(ii) \emph{Step 1.} $A$ has rank $n$; after permuting the coordinates
-of $\R^m$, its first $n$ columns are independent. \emph{Step 2.} Define
-$H(x)=(F(x),x^{n+1},\dots,x^m)$. Its derivative at $0$ is
-$\begin{psmallmatrix}A_1&A_2\\0&I\end{psmallmatrix}$ with $A_1$
-invertible: invertible, so $H$ is a diffeomorphism from an open $W\ni0$
-onto an open $W'\ni0$.
-\emph{Step 3.} With the new chart $H\circ\varphi$ on the open set
-$\varphi^{-1}(W)$ of the source, $F$ reads $F\circ H^{-1}(z)=(z^1,
-\dots,z^n)$, because the first $n$ components of $H$ are $F$.
+\emph{Step 2: completing $F$ to a local diffeomorphism.} Define
+$G(x,y)=F(x)+(0,y)$ for $x\in\varphi(U)\subset\R^m$ and
+$y\in\R^{n-m}$. The map $G$ is smooth with values in $\R^n$, $G(0,0)=0$,
+and its derivative at $(0,0)$ is the $n\times n$ matrix
+$\begin{psmallmatrix}A_1&0\\A_2&I\end{psmallmatrix}$, whose determinant
+is $\det A_1\cdot\det I=\det A_1\neq0$ (the matrix is block triangular).
+By the inverse function theorem (\cref{analysis:thm:inverse}), $G$ is a
+diffeomorphism from an open set $W\ni(0,0)$ onto an open set $W'\ni0$ of
+$\R^n$; shrinking $W$ and $W'$ we may assume $W'\subset\psi(V)$.
+
+\emph{Step 3: the new chart.} On the open set $\psi^{-1}(W')$ of $N$,
+the map $G^{-1}\circ\psi$ is a chart of $N$. Let
+$U_1=\{x\in\varphi(U):(x,0)\in W\}$, an open set containing $0$. For
+$x\in U_1$, $G(x,0)=F(x)+(0,0)=F(x)$; hence $F(x)\in W'$ and
+$G^{-1}(F(x))=(x,0)$. So in the charts $\varphi$ (restricted to
+$\varphi^{-1}(U_1)$) and $G^{-1}\circ\psi$, the map $F$ reads
+$x\mapsto(x,0)$.
+
+(ii) \emph{Step 1: a square invertible block.} Since $\de F_p$ is
+surjective, $A$ has rank $n$, so $n$ of its $m$ columns are linearly
+independent. After permuting the coordinates of $\R^m$, these are the
+first $n$ columns: $A=\begin{psmallmatrix}A_1&A_2\end{psmallmatrix}$
+with $A_1$ an invertible $n\times n$ matrix.
+
+\emph{Step 2: completing $F$ to a local diffeomorphism.} Define
+$H(x)=(F(x),x^{n+1},\dots,x^m)$ for $x\in\varphi(U)$. The map $H$ is
+smooth with values in $\R^m$, $H(0)=0$, and its derivative at $0$ is the
+$m\times m$ matrix $\begin{psmallmatrix}A_1&A_2\\0&I\end{psmallmatrix}$,
+whose determinant is $\det A_1\neq0$. By the inverse function theorem,
+$H$ is a diffeomorphism from an open set $W\ni0$ of $\varphi(U)$ onto an
+open set $W'\ni0$ of $\R^m$.
+
+\emph{Step 3: the new chart.} On the open set $\varphi^{-1}(W)$ of $M$,
+the map $H\circ\varphi$ is a chart of $M$. Let $z\in W'$ and
+$x=H^{-1}(z)$. The first $n$ components of $z=H(x)$ are the components
+of $F(x)$, so $F(H^{-1}(z))=F(x)=(z^1,\dots,z^n)$. So in the charts
+$H\circ\varphi$ and $\psi$, the map $F$ reads
+$z\mapsto(z^1,\dots,z^n)$.
 \end{proof}
 
 \begin{definition}[Embedded submanifold]
@@ -670,20 +1148,32 @@ points of $S$ separated by disjoint open sets of $N$ are separated by
 their traces on $S$, and the traces on $S$ of a countable base of $N$
 form a countable base of $S$.
 
-\emph{Step 2: charts.} $\hat\psi$ is a bijection from the open set
-$S\cap V$ of $S$ onto the open set $\{u\in\R^k:(u,0)\in\psi(V)\}$ of
-$\R^k$, continuous, with continuous inverse $u\mapsto\psi^{-1}(u,0)$: a
-homeomorphism.
+\emph{Step 2: charts.} The set $S\cap V$ is open in $S$ (the trace of
+an open set of $N$). By the slice condition, $\psi$ maps $S\cap V$
+bijectively onto $\psi(V)\cap(\R^k\times\{0\})$, and $\pi_k$ maps this
+set bijectively onto $\Omega=\{u\in\R^k:(u,0)\in\psi(V)\}$, which is
+open in $\R^k$ as the preimage of the open set $\psi(V)$ by the
+continuous map $u\mapsto(u,0)$. So $\hat\psi:S\cap V\to\Omega$ is a
+bijection; $\hat\psi$ is continuous, as a composite of continuous maps,
+and so is its inverse $u\mapsto\psi^{-1}(u,0)$. Therefore $\hat\psi$ is
+a homeomorphism onto an open set of $\R^k$.
 
 \emph{Step 3: transitions.} For two slice charts, $\hat\psi'\circ
 \hat\psi^{-1}(u)=\pi_k\circ\psi'\circ\psi^{-1}(u,0)$, a composite of
 smooth maps. These charts cover $S$, so they form a smooth atlas.
 
 \emph{Step 4: the inclusion.} In the charts $\hat\psi$ and $\psi$,
-$\iota$ reads $u\mapsto(u,0)$: it is smooth, an immersion, and a
-homeomorphism onto its image (the topology of $S$ is the subspace
-topology), so an embedding.
+$\iota$ reads $u\mapsto(u,0)$: it is smooth, an immersion (the
+derivative of $u\mapsto(u,0)$ is injective), and a homeomorphism onto
+its image (the topology of $S$ is the subspace topology); therefore
+$\iota$ is an embedding.
 \end{proof}
+
+The identification is the obvious one: a curve $\gamma$ in $S$ is also a
+curve in $N$, and $\de\iota_p$ sends the class of $\gamma$ in $T_pS$ to
+the class of the same curve in $T_pN$. In a slice chart with
+coordinates $y^1,\dots,y^n$, $T_pS$ is the subspace of $T_pN$ spanned by
+$\partial/\partial y^1|_p,\dots,\partial/\partial y^k|_p$.
 
 \begin{corollary}[Maps out of and into embedded submanifolds]
 \label{tangent:cor:restriction}
@@ -705,6 +1195,22 @@ the local representative of $F:M\to S$ in the charts $\varphi$ and
 $\hat\psi$ is $\pi_k\circ(\psi\circ F\circ\varphi^{-1})$, smooth.
 \end{proof}
 
+By the chain rule, the differential of a restriction is the restriction
+of the differential: for $p\in S$ and $v\in T_pS$,
+$\de(F|_S)_p(v)=\de(F\circ\iota)_p(v)=\de F_p(\de\iota_p(v))$, that is
+$\de(F|_S)_p=\de F_p|_{T_pS}$ once $T_pS$ is identified with a subspace
+of $T_pN$.
+
+Part~(ii) needs the slice charts. Let $S$ be the image of the injective
+immersion $F(t)=(\sin2t,\sin t)$, $t\in\left]-\pi,\pi\right[$, of
+\cref{tangent:fig:immersions}(a), with the smooth structure for which
+$F:\left]-\pi,\pi\right[\to S$ is a diffeomorphism. The curve
+$c(s)=(\sin2s,-\sin s)=F(\pi+s)$, $\abs s<1$ (extending $F$ to $\R$ by
+the same formula), is smooth as a map into $\R^2$ and has its values in
+$S$. But as a map into $S$ the curve $c$ is not even continuous: the
+parameter $F^{-1}(c(s))$ is $\pi+s$ for $s<0$, $0$ for $s=0$ and
+$-\pi+s$ for $s>0$.
+
 \begin{theorem}[Images of embeddings and regular level sets]
 \label{tangent:thm:embedded}
 \leavevmode
@@ -719,12 +1225,34 @@ $\hat\psi$ is $\pi_k\circ(\psi\circ F\circ\varphi^{-1})$, smooth.
 \end{theorem}
 
 \begin{proof}
-(ii) By \cref{tangent:thm:local-forms}(ii), near $p\in F^{-1}(q)$ there
-are charts with $\hat F(x)=(x^1,\dots,x^n)$ and $q$ at the origin. In
-the chart $\varphi$, $F^{-1}(q)$ is $\{x^1=\dots=x^n=0\}$; reordering
-the coordinates gives a slice chart, of dimension $m-n$. A curve in
-$F^{-1}(q)$ has $F\circ\gamma$ constant, so its velocity is in
-$\Ker\de F_p$; the dimensions agree ($m-n$).
+Let $m=\dim M$ and $n=\dim N$.
+
+(ii) \emph{Step 1: a slice chart.} Let $S=F^{-1}(q)$ and $p\in S$. By
+\cref{tangent:thm:local-forms}(ii) there are charts $(U,\varphi)$ around
+$p$ and $(V,\psi)$ around $q$, with $F(U)\subset V$, in which
+$\hat F(x^1,\dots,x^m)=(x^1,\dots,x^n)$; subtracting the constant
+$\psi(q)=(c^1,\dots,c^n)$ from $\psi$ and $(c^1,\dots,c^n,0,\dots,0)$
+from $\varphi$, we may assume $\psi(q)=0$, and $\hat F$ is unchanged.
+For $a\in U$,
+\[
+  F(a)=q\iff\psi(F(a))=0\iff\hat F(\varphi(a))=0\iff
+  x^1(a)=\dots=x^n(a)=0 .
+\]
+So $\varphi(S\cap U)=\varphi(U)\cap(\{0\}\times\R^{m-n})$. Composing
+$\varphi$ with the permutation of coordinates
+$(x^1,\dots,x^m)\mapsto(x^{n+1},\dots,x^m,x^1,\dots,x^n)$ gives a slice
+chart with $k=m-n$; therefore $S$ is an embedded submanifold of
+dimension $m-n$.
+
+\emph{Step 2: the tangent space.} Let $\iota:S\to M$ be the inclusion.
+The map $F\circ\iota$ is constant, equal to $q$, so its differential is
+$0$ (for a curve $\gamma$ in $S$, $F\circ\gamma$ is a constant curve,
+whose velocity in a chart is $0$). By the chain rule,
+$\de F_p\circ\de\iota_p=0$, that is $T_pS=\de\iota_p(T_pS)\subset
+\Ker\de F_p$. Both spaces have dimension $m-n$: $\dim T_pS=m-n$ by
+Step~1, and $\dim\Ker\de F_p=\dim T_pM-\dim\Img\de F_p=m-n$ because
+$\de F_p$ is surjective. A subspace of the same finite dimension as the
+whole space is the whole space; hence $T_pS=\Ker\de F_p$.
 
 (i) Let $p\in M$. By \cref{tangent:thm:local-forms}(i) there are charts
 $\varphi$ on $U\ni p$ and $\psi$ on $V\ni F(p)$ with $\hat F(x)=(x,0)$.
@@ -736,9 +1264,29 @@ with $O$ open in $N$. Restricting $\psi$ to $V\cap O\cap
 gives a slice chart: a point of $F(M)$ in this set is in $F(U)$, so it
 is $F(x)$ with $\psi(F(x))=(\varphi(x),0)$, and conversely every point
 $(u,0)$ of the image with $u\in\varphi(U)$ is $\psi(F(\varphi^{-1}u))$.
-In these charts $F$ reads $x\mapsto x$, so it is a diffeomorphism onto
-its image.
+In the chart $\varphi$ of $M$ and the chart $\hat\psi$ of $F(M)$ given
+by this slice chart (\cref{tangent:prop:embedded}), the bijection
+$F:M\to F(M)$ reads $x\mapsto x$; so $F$ and its inverse are smooth,
+and $F$ is a diffeomorphism onto its image.
 \end{proof}
+
+\begin{pitfall}[What fails without the hypotheses of the theorem]
+\emph{Injective immersions.} The image $E$ of the injective immersion
+of \cref{tangent:fig:immersions}(a), the figure eight, is not an
+embedded submanifold of $\R^2$. The argument is the one given for the
+cross in \cref{submanifolds:ex:hyperbola}(ii): a small neighbourhood of
+the origin in $E$, with the origin removed, has four connected
+components (two branches cross), whereas an interval with a point
+removed has two. The homeomorphism onto the image is what excludes this.
+
+\emph{Critical values.} If $q$ is not a regular value, $F^{-1}(q)$ may
+fail to be a submanifold: the level set $x^2-y^2=0$ in $\R^2$ is the
+same cross. It may also be a submanifold for which the formula
+$T_pS=\Ker\de F_p$ fails: for $F(x,y)=y^2$ on $\R^2$, $F^{-1}(0)$ is the
+$x$-axis $S$, an embedded submanifold with $T_pS=\R\times\{0\}$; but
+$\de F_p=2y\,\de y=0$ at the points of $S$, so $\Ker\de F_p=\R^2$. Only
+the inclusion $T_pS\subset\Ker\de F_p$ of Step~2 holds in general.
+\end{pitfall}
 
 \begin{theorem}[Compact manifolds embed in Euclidean space]
 \label{tangent:thm:whitney-compact}
@@ -746,27 +1294,52 @@ Every compact manifold $M$ has an embedding into some $\R^N$.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: finitely many charts and bumps.} Each point has a chart
-$(U,\varphi)$ and a smaller open set $W\ni p$ with $\bar W\subset U$;
-by compactness finitely many $W_1,\dots,W_k$ cover $M$. By
-\cref{manifolds:cor:urysohn} choose smooth $\rho_i:M\to[0,1]$ with
-$\rho_i=1$ on $\bar W_i$ and $\supp\rho_i\subset U_i$.
+The idea is to use the charts themselves as components of the map: a
+chart is injective with injective differential, but is defined only on
+its domain; multiplying it by a bump function extends it to $M$, and the
+bump functions are added as further components to keep track of where
+each chart is used.
 
-\emph{Step 2: the map.} Let $F:M\to\R^{k(n+1)}$,
+\emph{Step 1: finitely many charts and bumps.} For each $p\in M$ choose
+a chart $(U_p,\varphi_p)$ around $p$ and $r>0$ with
+$\bar B(\varphi_p(p),r)\subset\varphi_p(U_p)$, and let
+$W_p=\varphi_p^{-1}(B(\varphi_p(p),r))$, an open neighbourhood of $p$.
+The set $K_p=\varphi_p^{-1}(\bar B(\varphi_p(p),r))$ is compact, as the
+image of a compact set by the continuous map $\varphi_p^{-1}$, hence
+closed in the Hausdorff space $M$ (\topo{Proposition~20.5}); it contains
+$W_p$, so $\bar W_p\subset K_p\subset U_p$. The open sets $W_p$ cover
+the compact space $M$, so finitely many of them cover $M$: call them
+$W_1,\dots,W_k$, with the charts $(U_1,\varphi_1),\dots,(U_k,\varphi_k)$.
+By \cref{manifolds:cor:urysohn} (for the closed set $\bar W_i$ and the
+open set $U_i$) choose smooth $\rho_i:M\to[0,1]$ with $\rho_i=1$ on
+$\bar W_i$ and $\supp\rho_i\subset U_i$.
+
+\emph{Step 2: the map.} Let $F:M\to\R^{kn+k}=\R^{k(n+1)}$,
 \[
   F=(\rho_1\varphi_1,\dots,\rho_k\varphi_k,\rho_1,\dots,\rho_k),
 \]
-where $\rho_i\varphi_i$, defined as $0$ outside $U_i$, is smooth
-(\cref{manifolds:cor:urysohn}).
+where $\rho_i\varphi_i:M\to\R^n$ is defined as $0$ outside $U_i$; it is
+smooth by the second statement of \cref{manifolds:cor:urysohn}, applied
+to each of the $n$ components of $\varphi_i$.
 
-\emph{Step 3: injective.} If $F(p)=F(q)$, choose $i$ with $p\in W_i$.
-Then $\rho_i(q)=\rho_i(p)=1$, so $q\in U_i$, and
+\emph{Step 3: $F$ is injective.} Let $F(p)=F(q)$, and choose $i$ with
+$p\in W_i$. Comparing the components $\rho_i$ of $F(p)$ and $F(q)$,
+$\rho_i(q)=\rho_i(p)=1$; so $q\in\supp\rho_i\subset U_i$. Comparing the
+components $\rho_i\varphi_i$,
 $\varphi_i(p)=\rho_i(p)\varphi_i(p)=\rho_i(q)\varphi_i(q)=\varphi_i(q)$.
-Since $\varphi_i$ is injective, $p=q$.
+Since $\varphi_i$ is injective on $U_i$, $p=q$.
 
-\emph{Step 4: immersion.} For $p\in W_i$, on the neighbourhood $W_i$ the
-component $\rho_i\varphi_i$ equals $\varphi_i$, whose differential is
-injective (it is a chart). So $\de F_p$ is injective.
+\emph{Step 4: $F$ is an immersion.} Let $p\in M$, choose $i$ with
+$p\in W_i$, and let $v\in T_pM$ with $\de F_p(v)=0$. The map
+$G_i=\rho_i\varphi_i:M\to\R^n$ is $P_i\circ F$, with
+$P_i:\R^{k(n+1)}\to\R^n$ the linear projection onto the $i$-th block of
+$n$ coordinates; by the chain rule,
+$\de(G_i)_p(v)=P_i(\de F_p(v))=0$. On the open set $W_i$, $\rho_i=1$,
+so $G_i=\varphi_i$ there, and for a curve $\gamma$ through $p$ with
+$[\gamma]=v$,
+$\de(G_i)_p(v)=(\varphi_i\circ\gamma)'(0)=\Phi_{\varphi_i}(v)$, the
+components of $v$ in the chart $\varphi_i$. So these components are $0$
+and $v=0$; therefore $\de F_p$ is injective.
 
 \emph{Step 5: embedding.} $F$ is a continuous injection from a compact
 space to a Hausdorff space, hence a homeomorphism onto its image

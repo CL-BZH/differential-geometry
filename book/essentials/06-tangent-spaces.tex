@@ -197,6 +197,18 @@ $v\in T_pM$; the differential is $\de F_p(v)$.
 
 \begin{esspitfall}
 \begin{tight}
+  \item The coordinate vector $\partial/\partial x^1$ depends on the
+        whole chart, not only on the function $x^1$: on $\R^2$ with
+        $(u,w)=(x,x+y)$, $u=x$ but $\partial/\partial u=\partial/\partial
+        x-\partial/\partial y$ (book,
+        p.~\pageref{book-tangent:pit:coordinate}); the differential
+        $\de u=\de x$ depends only on the function.
+  \item A smooth bijection need not be a diffeomorphism: $t\mapsto t^3$
+        on $\R$ has differential $0$ at $0$, and its inverse is not
+        differentiable there.
+  \item At a critical value the formula $T_pS=\Ker\de F_p$ can fail even
+        when the level set $S$ is a submanifold: for $F(x,y)=y^2$, $S$
+        is the $x$-axis and $\Ker\de F_p=\R^2$ on $S$.
   \item An injective immersion need not be an embedding: $t\mapsto(\sin
         2t,\sin t)$ on $\left]-\pi,\pi\right[$ is a figure eight whose
         crossing is approached as $t\to\pm\pi$; its inverse is not
