@@ -49,10 +49,17 @@ You will learn:
 
 Let $(M,g)$ be a Riemannian manifold and $f\in\Cinf M$. The gradient
 $\grad f$ is defined by $\inner{\grad f(x)}v=\de f_x(v)$
-(\cref{riemannian:def:gradient}). A point is \emph{critical} if
-$\grad f(x)=0$; every local minimiser is critical, since
-$t\mapsto f(\gamma(t))$ has a minimum at $0$ for every curve $\gamma$
-through $x$.
+(\cref{riemannian:def:gradient}). A point $x$ is \emph{critical} if
+$\grad f(x)=0$. Every local minimiser is critical: for $v\in T_xM$,
+take a curve $\gamma$ in $M$ with $\gamma(0)=x$ and $\gamma'(0)=v$; the
+function $t\mapsto f(\gamma(t))$ has a local minimum at $0$, so its
+derivative $\de f_x(v)=\inner{\grad f(x)}v$ vanishes there. This holds
+for every $v$, in particular for $v=\grad f(x)$, so $\grad f(x)=0$.
+
+To decrease $f$ from a point $x$ we want to move in the direction
+$-\grad f(x)$. In $\R^n$ this means going to $x-\eta\grad f(x)$; on a
+manifold $x+v$ has no meaning, and we need a rule that turns a point
+$x$ and a tangent vector $v$ into a new point of $M$.
 
 \begin{definition}[Retraction]
 \label{optimisation:def:retraction}
@@ -62,10 +69,48 @@ containing every $(x,0)$, such that the curve $t\mapsto R_x(tv)$ passes
 through $x$ at $t=0$ with velocity $v$.
 \end{definition}
 
-The exponential map is a retraction: $\Exp_x(tv)=\gamma_v(t)$ has
-velocity $v$ at $0$, and $\Exp$ is smooth on an open set containing the
-zero section (\cref{geodesics:def:exp}). It is rarely the cheapest one.
-On a submanifold, projecting back is enough.
+In formulas, the two conditions are $R_x(0)=x$ and $\frac{\de}{\de t}
+\big|_{t=0}R_x(tv)=v$, that is, $\de(R_x)_0=\id_{T_xM}$: a retraction
+is a way of moving away from $x$ that is correct to first order. The
+exponential map is a retraction: $\Exp_x(tv)=\gamma_v(t)$ has velocity
+$v$ at $0$, and $\Exp$ is smooth on an open set containing the zero
+section (\cref{geodesics:def:exp}). It is rarely the cheapest one. On a
+submanifold, projecting back is enough
+(\cref{optimisation:fig:retraction}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=2.6]
+  \draw[thick,gray] (-20:1) arc (-20:100:1);
+  \fill (0,0) circle (0.6pt) node[below left] {$O$};
+  % tangent line at x = (1,0), v = (0,1.1)
+  \draw[gray] (1,-0.3) -- (1,1.35);
+  \draw[->,very thick,blue!70!black] (1,0) -- (1,1.1);
+  \node[blue!70!black,right] at (1,0.55) {$v$};
+  \draw[dashed] (0,0) -- (1,1.1);
+  \fill (1,0) circle (0.8pt) node[below right] {$x$};
+  \fill (1,1.1) circle (0.8pt) node[right] {$x+v$};
+  % projection retraction: angle atan(1.1) = 47.7 degrees
+  \fill[red!70!black] (47.73:1) circle (0.9pt);
+  \draw[red!70!black,thin] (47.73:0.97) -- (0.36,0.72);
+  \node[red!70!black,left] at (0.38,0.72) {$R_x(v)$};
+  % exponential: angle 1.1 rad = 63.0 degrees
+  \draw[very thick,green!45!black] (0:1.02) arc (0:63.03:1.02);
+  \fill[green!45!black] (63.03:1) circle (0.9pt);
+  \node[green!35!black,above left=-1pt] at (63.03:1.03) {$\Exp_x(v)$};
+  \node[gray,right] at (1,1.3) {\small$x+T_xM$};
+\end{tikzpicture}
+\caption{Two retractions on the unit circle, at $x=(1,0)$ with
+$v=(0,1.1)$. The point $x+v$ (black) lies on the tangent line, outside
+the circle. The projection retraction $R_x(v)=(x+v)/\norm{x+v}$ (red)
+brings it back along the dashed ray through the centre $O$, to the
+point of angle
+$\arctan1.1\approx0.83$. The exponential map (green) follows the circle
+for a length $\norm v=1.1$, to the point of angle $1.1$. For a vector
+$tv$ the two angles are $\arctan(1.1\,t)$ and $1.1\,t$: they agree to
+first order in $t$, which is all that the definition asks.}
+\label{optimisation:fig:retraction}
+\end{figure}
 
 \begin{proposition}[Projection retractions]
 \label{optimisation:prop:projection}
@@ -80,9 +125,11 @@ The map $(x,v)\mapsto x+v$ is smooth on $TM$: in the chart of $TM$
 given by a parametrisation $\psi$ of $M$ (\cref{tangent:ex:submanifold}),
 $(x,v)=(\psi(t),D\psi(t)w)$, so the map reads $(t,w)\mapsto\psi(t)+
 D\psi(t)w$. Hence $\mathcal O$ is open, it contains every $(x,0)$, and
-$R$ is smooth. For $v\in T_xM$, choose a curve $c$ in $M$ with
-$c(0)=x$ and $c'(0)=v$. Since $\varrho\circ c=c$, $D\varrho(x)v=v$, so
-the velocity of $t\mapsto\varrho(x+tv)$ at $0$ is $D\varrho(x)v=v$.
+$R$ is smooth, with $R_x(0)=\varrho(x)=x$. For $v\in T_xM$, choose a
+curve $c$ in $M$ with $c(0)=x$ and $c'(0)=v$. Since $\varrho(c(t))=
+c(t)$ for all $t$, differentiating at $t=0$ gives $D\varrho(x)v=v$.
+By the chain rule, the velocity of $t\mapsto\varrho(x+tv)$ at $0$ is
+$D\varrho(x)v$, which is $v$.
 \end{proof}
 
 \begin{example}[Projection retractions]
@@ -141,14 +188,35 @@ satisfy
 \norm s^2=\frac1{2L}\norm{\grad f(x_k)}^2$. Insert them in
 \eqref{optimisation:eq:descent}.
 
-\emph{Step 2: sum.} Adding the inequalities of Step~1 for $k=0,\dots,
-K-1$, the values of $f$ telescope:
+The result is
+$f(x_{k+1})\le f(x_k)-\frac1L\norm{\grad f(x_k)}^2+\frac1{2L}
+\norm{\grad f(x_k)}^2=f(x_k)-\frac1{2L}\norm{\grad f(x_k)}^2$.
+
+\emph{Step 2: sum.} Write Step~1 as $\frac1{2L}\norm{\grad f(x_k)}^2\le
+f(x_k)-f(x_{k+1})$ and add for $k=0,\dots,K-1$; the values of $f$
+telescope:
 \[
   \frac1{2L}\sum_{k<K}\norm{\grad f(x_k)}^2\le f(x_0)-f(x_K)\le f(x_0)
   -f_* .
 \]
-The smallest of $K$ numbers is at most their mean.
+The smallest of $K$ numbers is at most their mean, so
+\[
+  \min_{0\le k<K}\norm{\grad f(x_k)}^2\le\frac1K\sum_{k<K}
+  \norm{\grad f(x_k)}^2\le\frac{2L\bigl(f(x_0)-f_*\bigr)}K .
+  \qedhere
+\]
 \end{proof}
+
+\begin{pitfall}[What the theorem does not say]
+The theorem controls the gradient, not the points. It does not say that
+the sequence $(x_k)$ converges, nor that a limit point is a minimiser:
+a limit point is a critical point (the gradient is continuous), which
+may be a saddle. And the step $1/L$ matters. For $f(x)=\frac L2x^2$ on
+$\R$, with $R_x(v)=x+v$, \eqref{optimisation:eq:descent} holds with
+equality, and a step $\eta$ gives $x_{k+1}=(1-\eta L)x_k$: the values
+decrease for $0<\eta<2/L$, but for $\eta>2/L$ the factor has absolute
+value larger than $1$ and the iterates diverge.
+\end{pitfall}
 
 The hypothesis \eqref{optimisation:eq:descent} is the Riemannian form
 of an $L$-Lipschitz gradient: it bounds the second derivative of the
@@ -179,10 +247,17 @@ $P_x\bar G(x)$ is tangent, so it is the gradient.
 
 \begin{example}[The Rayleigh quotient]
 \label{optimisation:ex:rayleigh}
-On the unit sphere $S^{n-1}$, $P_x=I-xx\tp$. For $f(x)=x\tp Ax$ with
-$A$ symmetric, $\bar G=2Ax$ and $\grad f(x)=2(Ax-\rho(x)x)$ with
-$\rho(x)=x\tp Ax$. The critical points are the unit eigenvectors, and
-$f$ is the eigenvalue there.
+On the unit sphere $S^{n-1}$, $T_xS^{n-1}=\{v:x\dotp v=0\}$ and
+$P_x=I-xx\tp$. For $f(x)=x\tp Ax$ with $A$ symmetric, the Euclidean
+gradient of $\bar f(y)=y\tp Ay$ is $\bar G(y)=2Ay$, so
+\[
+  \grad f(x)=(I-xx\tp)\,2Ax=2\bigl(Ax-(x\tp Ax)x\bigr)
+  =2\bigl(Ax-\rho(x)x\bigr),\qquad\rho(x)=x\tp Ax .
+\]
+A point $x$ is critical iff $Ax=\rho(x)x$, that is, iff $x$ is a unit
+eigenvector of $A$; the eigenvalue is then $\rho(x)=f(x)$. So the
+minimum of $f$ on the sphere is the smallest eigenvalue of $A$, and the
+maximum the largest.
 \end{example}
 
 % =====================================================================
@@ -231,23 +306,53 @@ the product rule along curves (\cref{riemannian:prop:product-along}),
 and $D_t(\grad f\circ c)(0)=\nabla_{c'(0)}\grad f=\Hess f(x)[v]$
 (\cref{riemannian:prop:along}). A geodesic has $D_t\gamma'=0$.
 
-\emph{(iii).} With $\grad f=g^{kl}\partial_lf\,\partial_k$,
-$\inner{\nabla_{\partial_i}\grad f}{\partial_j}=\partial_i\inner
-{\grad f}{\partial_j}-\inner{\grad f}{\nabla_{\partial_i}\partial_j}
-=\partial_i\partial_jf-\Gamma^k_{ij}\partial_kf$, using
-compatibility and $\inner{\grad f}{\partial_k}=\partial_kf$.
+\emph{(iii).} By the definition of the gradient, $\inner{\grad f}
+{\partial_k}=\de f(\partial_k)=\partial_kf$. Compatibility of the
+connection with the metric, applied to the function $\inner{\grad f}
+{\partial_j}=\partial_jf$, gives
+\[
+  \partial_i\partial_jf=\partial_i\inner{\grad f}{\partial_j}
+  =\inner{\nabla_{\partial_i}\grad f}{\partial_j}
+  +\inner{\grad f}{\nabla_{\partial_i}\partial_j} ,
+\]
+and the last term is $\inner{\grad f}{\Gamma^k_{ij}\partial_k}
+=\Gamma^k_{ij}\partial_kf$. Hence $\inner{\Hess f[\partial_i]}
+{\partial_j}=\inner{\nabla_{\partial_i}\grad f}{\partial_j}
+=\partial_i\partial_jf-\Gamma^k_{ij}\partial_kf$.
 
 \emph{(i).} The expression in (iii) is symmetric in $i,j$, because
-$\Gamma^k_{ij}=\Gamma^k_{ji}$ (the connection is symmetric).
+partial derivatives commute and $\Gamma^k_{ij}=\Gamma^k_{ji}$ (the
+connection is symmetric). So $\inner{\Hess f[u]}v=\inner u{\Hess f[v]}$
+for coordinate vectors, hence for all $u,v$ by bilinearity.
 
-\emph{(iv).} If $\grad f(x)=0$, the term with the Christoffel symbols in
-$\nabla_v\grad f=(v^i\partial_iX^k+\Gamma^k_{ij}v^iX^j)\partial_k$
-($X=\grad f$) vanishes at $x$, and the second term of (ii) vanishes for
-every curve.
+\emph{(iv).} Write $X=\grad f=X^k\partial_k$ in a chart. Then
+$\nabla_vX=(v^i\partial_iX^k+\Gamma^k_{ij}v^iX^j)\partial_k$. If
+$\grad f(x)=0$, then $X^j(x)=0$ and the term with the Christoffel
+symbols vanishes at $x$: $\Hess f(x)[v]=v^i\partial_iX^k(x)\,
+\partial_k$, the derivative of the components of $\grad f$, in which no
+connection appears. In (ii), the second term $\inner{\grad f(x)}{D_tc'
+(0)}$ vanishes for every curve, so $(f\circ c)''(0)=\inner{\Hess f(x)
+[v]}v$.
 \end{proof}
 
-So a local minimiser $x$ has $\Hess f(x)\succeq0$ (apply (ii) along
-geodesics).
+\begin{pitfall}[Away from critical points, a second derivative along a
+curve is not the Hessian]
+On the unit sphere $S^2$ take the height $f(x)=x_3$, the point $x=e_1$
+of the equator and $v=e_2$. Along the equator $c(t)=\cos t\,e_1+\sin
+t\,e_2$, a geodesic, $f(c(t))=0$ and $(f\circ c)''(0)=0$: so
+$\inner{\Hess f(x)[v]}v=0$ by (ii). Now take another curve with the
+same velocity, $\tilde c(t)=(e_1+te_2+t^2e_3)/\norm{e_1+te_2+t^2e_3}$.
+Then $f(\tilde c(t))=t^2(1+t^2+t^4)^{-1/2}=t^2+O(t^4)$ and
+$(f\circ\tilde c)''(0)=2\neq0$. The difference is the second term of
+(ii): $\grad f(e_1)=e_3$, and $\tilde c$ leaves the equator with the
+covariant acceleration $D_t\tilde c'(0)=2e_3$, so $\inner{\grad f(x)}
+{D_t\tilde c'(0)}=2$.
+\end{pitfall}
+
+A local minimiser $x$ has $\Hess f(x)\succeq0$, that is,
+$\inner{\Hess f(x)[v]}v\ge0$ for all $v$: the function $t\mapsto f(
+\gamma_v(t))$ has a local minimum at $0$, so its second derivative
+$\inner{\Hess f(x)[v]}v$ (by (ii)) is $\ge0$.
 Conversely, a critical point with $\Hess f(x)\succ0$ is a strict local
 minimiser. Indeed, in normal coordinates centred at $x$, $g_{ij}(x)=
 \delta_{ij}$ and $\Gamma^k_{ij}(x)=0$ (\cref{geodesics:prop:normal}),
@@ -278,14 +383,20 @@ where $\bar H$ is the Euclidean Hessian of $\bar f$.
 Levi-Civita connection of $M$ is the projection of the ambient
 derivative: $\nabla_v\grad f=P_x(\de G_x(v))$.
 
-\emph{The sphere.} Here $G(y)=\bar G(y)-(y\dotp\bar G(y))y$.
-Differentiating at $x$ in the direction $v$ (with $x\dotp v=0$),
+\emph{The sphere.} Here $P_y=I-yy\tp$ and $G(y)=\bar G(y)-(y\dotp\bar
+G(y))y$. This formula defines a smooth map on a neighbourhood of the
+sphere, which we differentiate at $x$ in the direction $v$ (with
+$x\dotp v=0$). The derivative of $\bar G$ is $\bar H(x)v$; the
+derivative of the scalar $y\dotp\bar G(y)$ is $v\dotp\bar G(x)+x\dotp
+\bar H(x)v$; and the derivative of the last factor $y$ is $v$. By the
+product rule,
 \[
   \de G_x(v)=\bar H(x)v-\bigl(v\dotp\bar G(x)+x\dotp\bar H(x)v\bigr)x
   -\bigl(x\dotp\bar G(x)\bigr)v .
 \]
-The middle term is normal and disappears under $P_x$; the last is
-tangent and stays.
+Apply $P_x$. The first term gives $P_x(\bar H(x)v)$. The middle term is
+a multiple of $x$, normal to the sphere, and $P_xx=0$. The last term is
+a multiple of $v$, tangent, and $P_xv=v$. The sum is the formula.
 \end{proof}
 
 \begin{intuition}
@@ -298,11 +409,15 @@ accordingly.
 
 For a general submanifold the extra term involves the second
 fundamental form of \cref{curvature:def:second}; we do not use it
-below. Write $\bar G=G+\bar G^\perp$, with $\bar G^\perp$ normal. For
-$w\in T_xM$, $\inner{\de G_x(v)}w=\inner{\bar H(x)v}w-\inner{\de(\bar
-G^\perp)_x(v)}w$, and for a normal field the last term is
-$\inner{\bar G^\perp}{\mathrm{II}(v,w)}$ (Step~3 of the proof of
-\cref{curvature:thm:gauss}). So
+below. Write $\bar G=G+\bar G^\perp$ on $M$, with $\bar G^\perp$
+normal. Differentiating $G=\bar G-\bar G^\perp$ along $v$ and taking
+the inner product with $w\in T_xM$,
+$\inner{\de G_x(v)}w=\inner{\bar H(x)v}w-\inner{\de(\bar
+G^\perp)_x(v)}w$. For a normal field $\nu$, Step~3 of the proof of
+\cref{curvature:thm:gauss} gives $\inner{\de\nu_x(v)}w=-\inner\nu
+{\mathrm{II}(v,w)}$, so the last term, with its sign, is
+$+\inner{\bar G^\perp}{\mathrm{II}(v,w)}$. Since $w=P_xw$, the left side
+is $\inner{P_x\de G_x(v)}w=\inner{\Hess f(x)[v]}w$. So
 \[
   \inner{\Hess f(x)[v]}w=\inner{\bar H(x)v}w+\inner{\bar G^\perp(x)}
   {\mathrm{II}(v,w)} .
@@ -319,7 +434,11 @@ Let $u_1,\dots,u_n$ be an orthonormal basis of eigenvectors of $A$,
 with eigenvalues $\lambda_1,\dots,\lambda_n$. At the critical point
 $x=u_i$, $\rho(x)=\lambda_i$, and for $j\neq i$, $Au_j=\lambda_ju_j$ is
 tangent, so $\Hess f(u_i)[u_j]=2(\lambda_j-\lambda_i)u_j$: the Hessian
-has the eigenvalues $2(\lambda_j-\lambda_i)$, $j\neq i$. If some
+has the eigenvalues $2(\lambda_j-\lambda_i)$, $j\neq i$. For
+$A=\diag(1,2,3)$, for instance: at $u_1$ the eigenvalues of the Hessian
+are $2(2-1)=2$ and $2(3-1)=4$, both positive, a minimum; at $u_2$ they
+are $2(1-2)=-2$ and $2(3-2)=2$, a saddle; at $u_3$ they are $-4$ and
+$-2$, a maximum. In general, if some
 $\lambda_j<\lambda_i$, then along the geodesic $t\mapsto\cos t\,u_i+
 \sin t\,u_j$, $f$ has second derivative $2(\lambda_j-\lambda_i)<0$ at
 $t=0$ (\cref{optimisation:prop:hessian}(ii)), so $u_i$ is not a local
@@ -377,9 +496,12 @@ $\Hess f(x)$.
 
 \emph{Step 3: $\de N(0)=0$.} By the chain rule,
 $\de N(0)[u]=\partial_xR(0,0)[u]+\partial_vR(0,0)\bigl[\de s(0)[u]
-\bigr]$. Since $R(x,0)=x$ for all $x$, $\partial_xR(0,0)=I$. Since the
-curve $t\mapsto R(0,tv)$ has velocity $v$, $\partial_vR(0,0)=I$. Since
-$\gamma(0)=0$,
+\bigr]$, where $\partial_xR$ and $\partial_vR$ are the partial
+differentials of $R$ with respect to its two arguments. Since
+$R(x,0)=x$ for all $x$, $\partial_xR(0,0)=I$. Since the curve
+$t\mapsto R(0,tv)$ has velocity $v$ at $t=0$, $\partial_vR(0,0)[v]=v$
+for all $v$: $\partial_vR(0,0)=I$. Differentiate $s=-H^{-1}\gamma$ by
+the product rule; since $\gamma(0)=0$,
 \[
   \de s(0)[u]=-H(0)^{-1}\de\gamma(0)[u]-\bigl(\de(H^{-1})(0)[u]\bigr)
   \gamma(0)=-H(0)^{-1}\de\gamma(0)[u] ,
@@ -389,10 +511,16 @@ So $\de s(0)[u]=-u$ and $\de N(0)[u]=u-u=0$.
 
 \emph{Step 4: quadratic contraction.} $N$ is smooth with $N(0)=0$ and
 $\de N(0)=0$, so by Taylor's theorem there are $r>0$ and $C$ with
-$\abs{N(x)}\le C\abs x^2$ for $\abs x\le r$. Shrink $r$ so that
-$Cr\le\frac12$. Then $\abs x\le r$ implies $\abs{N(x)}\le\frac12
-\abs x\le r$: the ball is mapped into itself, the iterates stay in it,
-$\abs{x_k}\le2^{-k}\abs{x_0}\to0$, and $\abs{x_{k+1}}\le C\abs{x_k}^2$.
+$\abs{N(x)}\le C\abs x^2$ for $\abs x\le r$ ($C$ is half a bound of the
+second derivatives of $N$ on the ball). Shrink $r$ so that
+$Cr\le\frac12$. Then $\abs x\le r$ implies
+\[
+  \abs{N(x)}\le C\abs x\cdot\abs x\le Cr\abs x\le\tfrac12\abs x\le r :
+\]
+the ball is mapped into itself. So for $\abs{x_0}\le r$ all the
+iterates $x_{k+1}=N(x_k)$ stay in the ball, $\abs{x_k}\le2^{-k}\abs{x_0}
+\to0$, and $\abs{x_{k+1}}\le C\abs{x_k}^2$. The neighbourhood $U$ of
+the statement is the set of points with coordinates in this ball.
 
 \emph{Step 5: any chart.} Let $\psi$ be the transition map to another
 chart around $x^*$. Take closed balls $\bar B$ around $x^*$ and $\bar
@@ -424,7 +552,14 @@ system
   \begin{pmatrix}s\\ \mu\end{pmatrix}
   =\begin{pmatrix}-(Ax-\rho x)\\ 0\end{pmatrix} ,
 \]
-whose first row, projected by $P_x$, is $P_x(As)-\rho s=-(Ax-\rho x)$
+with $\rho=\rho(x)$. Here is where it comes from. By the formulas
+above, $\Hess f(x)[s]=2(P_x(As)-\rho s)$ and $\grad f(x)=2(Ax-\rho x)$,
+so, after division by $2$, the Newton equation is
+$P_x(As)-\rho s=-(Ax-\rho x)$ with $x\dotp s=0$. A vector $w$ has
+$P_xw=0$ exactly when it is a multiple of $x$; so the equation says
+that $(A-\rho I)s+(Ax-\rho x)$ is a multiple $-\mu x$ of $x$, which is
+the first row of the system, and the second row is the constraint
+$x\dotp s=0$. The unknown $\mu$ is a Lagrange multiplier
 (\cref{optimisation:exr:newton-sphere}).
 
 \input{figures/opt}
@@ -498,12 +633,22 @@ Hessian at $0$ as $f$ at $x$, so the Euclidean theory applied to
 $f\circ R_x$ on the vector space $T_xM$ sees the Riemannian Hessian. The
 exponential map is second order by definition of geodesics. On a
 submanifold of $\R^N$, $D_tc'=P(c'')$, so a retraction is second order
-iff $c''(0)$ is normal (\cref{geodesics:prop:submanifold}).
+iff $c''(0)$ is normal (\cref{geodesics:prop:submanifold}). Not every
+retraction is second order: on the line $M=\R$ with its usual metric,
+$R_x(v)=x+v+v^2$ is a retraction ($R_x(0)=x$, and $t\mapsto x+tv+t^2v^2$
+has velocity $v$ at $0$), but this curve has acceleration $2v^2\neq0$
+at $0$ for $v\neq0$.
 
 \begin{example}[The sphere]
 \label{optimisation:ex:second-order}
-For $R_x(v)=(x+v)/\norm{x+v}$ and $x\dotp v=0$,
-$c(t)=(x+tv)(1+t^2\norm v^2)^{-1/2}=x+tv-\frac{t^2}2\norm v^2x+O(t^3)$.
+For $R_x(v)=(x+v)/\norm{x+v}$ and $x\dotp v=0$, Pythagoras gives
+$\norm{x+tv}^2=1+t^2\norm v^2$, and $(1+u)^{-1/2}=1-\frac u2+O(u^2)$,
+so
+\begin{align*}
+  c(t)=(x+tv)\bigl(1+t^2\norm v^2\bigr)^{-1/2}
+  &=(x+tv)\bigl(1-\tfrac{t^2}2\norm v^2+O(t^4)\bigr)\\
+  &=x+tv-\tfrac{t^2}2\norm v^2x+O(t^3) .
+\end{align*}
 So $c''(0)=-\norm v^2x$ is normal: the projection retraction is second
 order. More generally, the metric projection retraction is second order
 on every submanifold of $\R^N$, a result we quote (Boumal,
@@ -559,11 +704,19 @@ $\delta$ of $T_xM$, so $w$ is the unique vector of that ball with
 $\Exp_x(w)=p$, which is the definition of $\Log_x(p)$.
 \end{proof}
 
-On the unit sphere every ball of radius $\eps\le\pi$ is normal, so
-for $\dist(x,p)<\pi$ the gradient of $\frac12\dist(\cdot,p)^2$ at $x$ is
-$-\Log_x(p)$, with the formula of \cref{geodesics:prop:sphere-distance}. In
-$\R^n$ this
-is the familiar $\grad\frac12\norm{x-p}^2=x-p$.
+The sign is the one to expect: $\Log_x(p)$ points from $x$ towards $p$,
+the direction in which the distance to $p$ decreases, and the gradient
+points the other way. In $\R^n$, $\Log_x(p)=p-x$ and the formula is the
+familiar $\grad\frac12\norm{x-p}^2=x-p$. On the unit sphere every ball
+of radius $\eps\le\pi$ is normal, so for $\dist(x,p)<\pi$ the gradient
+of $\frac12\dist(\cdot,p)^2$ at $x$ is $-\Log_x(p)$, with the formula
+of \cref{geodesics:prop:sphere-distance}: for $p\neq x$,
+\[
+  \Log_x(p)=\theta\,\frac{p-(x\dotp p)x}{\norm{p-(x\dotp p)x}},
+  \qquad\theta=\arccos(x\dotp p)=\dist(x,p) ,
+\]
+the unit tangent vector at $x$ pointing towards $p$, times the
+distance.
 
 \begin{definition}[Fr\'echet mean]
 \label{optimisation:def:frechet}
@@ -584,8 +737,12 @@ exponential retraction and step $\eta$ is
 \]
 the iteration announced in \cref{ch:geodesics}. With $\eta=1$ it is the
 Euclidean average computed in the tangent space at the current point,
-mapped back to the manifold. In $\R^n$ it reaches the average in one
-step. On a curved manifold we observe a linear rate, fast when the data
+mapped back to the manifold. In $\R^n$, where $\Log_x(x_i)=x_i-x$ and
+$\Exp_x(v)=x+v$, it reaches the average in one step from any $x$:
+\[
+  x+\frac1N\sum_i(x_i-x)=\frac1N\sum_ix_i .
+\]
+On a curved manifold we observe a linear rate, fast when the data
 are concentrated (\cref{optimisation:fig:frechet}); Afsari, Tron and
 Vidal (\emph{On the convergence of gradient descent for finding the
 Riemannian center of mass}, 2013) prove convergence, and give rates,
@@ -619,18 +776,30 @@ below $10^{-12}$ after \optfrechetits\ iterations. Computed by
 \end{figure}
 
 \paragraph{Existence and uniqueness.} On a compact manifold $F$ is
-continuous and has a minimiser, but the minimiser need not be unique: two
-antipodal points of the sphere have the whole equator as Fr\'echet
-means: since $\dist(x,-p)=\pi-\dist(x,p)$ on the unit sphere, $F(x)=
-\frac14\bigl(t^2+(\pi-t)^2\bigr)$ with $t=\dist(x,p)$, smallest exactly
-for $t=\pi/2$. If the data lie in a ball of
-small enough radius, the mean is unique; we quote this result. On the
-unit sphere, for instance, data in an open ball of radius $\pi/4$ have a
-unique Fr\'echet mean, which lies in the ball (this goes back to
-Karcher, 1977; for sharper
-radii, in terms of an upper bound of the sectional curvature and the
-injectivity radius, see Afsari, \emph{Riemannian $L^p$ center of mass},
-2011). The reason is \emph{geodesic convexity}: a function $f$ is
+continuous and has a minimiser, but the minimiser need not be unique.
+
+\begin{pitfall}[A Fr\'echet mean need not be unique]
+Two antipodal points $p$ and $-p$ of the unit sphere have the whole
+equator between them as Fr\'echet means. Indeed
+$\dist(x,-p)=\pi-\dist(x,p)$ on the unit sphere, so with
+$t=\dist(x,p)\in[0,\pi]$,
+\[
+  F(x)=\tfrac14\bigl(t^2+(\pi-t)^2\bigr),\qquad
+  \frac{\de}{\de t}\,\tfrac14\bigl(t^2+(\pi-t)^2\bigr)=t-\tfrac\pi2 ,
+\]
+which is negative for $t<\frac\pi2$ and positive for $t>\frac\pi2$: $F$
+is smallest exactly for $t=\frac\pi2$, on the equator. In $\R^n$, by
+contrast, the mean is always unique (\cref{optimisation:exr:frechet}).
+\end{pitfall}
+
+If the data lie in a ball of small enough radius, the mean is unique;
+we quote this result. On the unit sphere, for instance, data in an open
+ball of radius $\pi/4$ have a unique Fr\'echet mean, which lies in the
+ball (this goes back to Karcher, 1977; for sharper radii, in terms of
+an upper bound of the sectional curvature and the injectivity radius,
+see Afsari, \emph{Riemannian $L^p$ center of mass}, 2011).
+
+The reason is \emph{geodesic convexity}: a function $f$ is
 geodesically convex on an open set $S$ if $t\mapsto f(\gamma(t))$ is
 convex for every geodesic segment $\gamma$ in $S$. For smooth $f$ this
 means $\Hess f\succeq0$ on $S$: along a geodesic, $(f\circ\gamma)''=
@@ -667,7 +836,12 @@ isometry for every $\bar x$.
 The fibre $\pi^{-1}(x)$ is an embedded submanifold with tangent space
 $\mathcal V_{\bar x}$ at $\bar x$ (\cref{tangent:thm:embedded}(ii), every
 value of a submersion being regular): the vertical vectors are those
-along the fibre.
+along the fibre, the directions in which the point $\pi(\bar x)$ of $M$
+does not move. The horizontal vectors are the directions orthogonal to
+the fibre; they represent the tangent vectors of $M$, as the next lemma
+says.
+
+\Needspace{5cm}
 
 \begin{lemma}[Horizontal lifts]
 \label{optimisation:lem:lift}
@@ -685,6 +859,54 @@ and $u=u_V+u_H$; then $w=\de\pi(u_H)$, and if $\de\pi(u_H)=0$ with
 $u_H\in\mathcal H_{\bar x}$, then $u_H\in\mathcal V_{\bar x}\cap
 \mathcal H_{\bar x}=\{0\}$.
 \end{proof}
+
+\Cref{optimisation:fig:submersion} shows the fibres, the two spaces and
+a horizontal lift.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.1]
+  % total space with three fibres
+  \draw[gray!60,thick] (0,0) rectangle (7,3.6);
+  \node[gray!70!black] at (6.55,3.3) {$\bar M$};
+  \draw[thick,blue!70!black] (1.2,0) -- (1.2,3.6);
+  \draw[thick,blue!70!black] (3.5,0) -- (3.5,3.6);
+  \draw[thick,blue!70!black] (5.6,0) -- (5.6,3.6);
+  \node[blue!70!black,above] at (3.5,3.6) {\small fibre $\pi^{-1}(x)$};
+  \fill (3.5,1.5) circle (1.6pt);
+  \node[below left] at (3.5,1.5) {$\bar x$};
+  % vertical and horizontal spaces at \bar x
+  \draw[->,very thick,violet] (3.5,1.5) -- (3.5,2.7);
+  \node[violet,left] at (3.5,2.5) {$\mathcal V_{\bar x}$};
+  \draw[->,very thick,red!70!black] (3.5,1.5) -- (5.0,1.5);
+  \node[red!70!black,below] at (4.4,1.5) {$\bar v\in\mathcal H_{\bar x}$};
+  \draw[->,thick,dashed] (3.5,1.5) -- (5.0,2.5);
+  \node[right] at (5.0,2.55) {\small$u$};
+  \draw[dotted] (5.0,2.5) -- (5.0,1.5);
+  % projection
+  \draw[->,thick] (3.5,-0.25) -- (3.5,-1.15);
+  \node[right] at (3.5,-0.7) {$\pi$};
+  % base
+  \draw[very thick,gray!60] (0,-1.6) -- (7,-1.6);
+  \node[gray!70!black] at (6.75,-1.9) {$M$};
+  \fill (3.5,-1.6) circle (1.6pt) node[below] {$x$};
+  \fill[blue!70!black] (1.2,-1.6) circle (1.2pt);
+  \fill[blue!70!black] (5.6,-1.6) circle (1.2pt);
+  \draw[->,very thick,red!70!black] (3.5,-1.6) -- (5.0,-1.6);
+  \node[red!70!black,above] at (4.45,-1.6) {$v$};
+\end{tikzpicture}
+\caption{A Riemannian submersion $\pi:\bar M\to M$. The fibres (blue
+lines) are the sets of points of $\bar M$ over one point of $M$. At
+$\bar x$, the vertical space $\mathcal V_{\bar x}$ (violet) is tangent
+to the fibre, and the horizontal space $\mathcal H_{\bar x}$ is
+orthogonal to it. A tangent vector $v$ of $M$ at $x$ (red, below) has
+many preimages under $\de\pi$, such as the dashed vector $u$; the
+horizontal one, $\bar v$ (red, above), is its horizontal lift, and
+$u-\bar v$ is vertical (dotted). For $\St(n,k)\to\Gr(k,n)$ the fibre
+through $Y$ is the set of all orthonormal bases $YQ$, $Q\in\Orth(k)$,
+of the same subspace.}
+\label{optimisation:fig:submersion}
+\end{figure}
 
 \begin{proposition}[Quotient metrics]
 \label{optimisation:prop:quotient-metric}
@@ -744,15 +966,46 @@ $\mathcal H_Y=\{H\in\R^{n\times k}:Y\tp H=0\}$.
 \end{proposition}
 
 \begin{proof}
-The tangent space is the kernel of the derivative of $Y\mapsto Y\tp Y$,
-whose value $I$ is regular (\cref{submanifolds:thm:regular-value}). The
-fibre through $Y$ is $\{YQ:Q\in\Orth(k)\}$, with tangent vectors
-$Y\Omega$, $\Omega$ skew-symmetric (the Lie algebra of $\Orth(k)$).
-Write $\dot Y=Y(Y\tp\dot Y)+(I-YY\tp)\dot Y$; then
-$Y\tp\dot Y$ is skew for a tangent vector, so
-$T_Y\St=\mathcal V_Y\oplus\{H:Y\tp H=0\}$, and the two summands are
-orthogonal: $\tr((Y\Omega)\tp H)=\tr(\Omega\tp Y\tp H)=0$.
+\emph{Step 1: the tangent space.} $\St(n,k)$ is the level set
+$\{Y\tp Y=I\}$, and $I$ is a regular value of $Y\mapsto Y\tp Y$
+(\cref{submanifolds:thm:regular-value}); so the tangent space is the
+kernel of the derivative $\dot Y\mapsto\dot Y\tp Y+Y\tp\dot Y$.
+
+\emph{Step 2: the vertical space.} The fibre through $Y$ is $\{YQ:Q\in
+\Orth(k)\}$. Its tangent vectors at $Y$ are the velocities at $t=0$ of
+the curves $Y\exp(t\Omega)$, that is $Y\Omega$, with $\Omega$
+skew-symmetric (the Lie algebra of $\Orth(k)$).
+
+\emph{Step 3: splitting a tangent vector.} For $\dot Y\in T_Y\St(n,k)$
+write
+\[
+  \dot Y=Y\Omega+H,\qquad\Omega=Y\tp\dot Y,\qquad H=(I-YY\tp)\dot Y .
+\]
+By Step~1, $\Omega\tp=\dot Y\tp Y=-Y\tp\dot Y=-\Omega$, so $Y\Omega\in
+\mathcal V_Y$; and $Y\tp H=Y\tp\dot Y-Y\tp YY\tp\dot Y=0$ because $Y\tp
+Y=I$. Conversely every $H$ with $Y\tp H=0$ is tangent to $\St(n,k)$,
+since $H\tp Y+Y\tp H=0+0$. So $T_Y\St(n,k)=\mathcal V_Y+\{H:Y\tp
+H=0\}$.
+
+\emph{Step 4: the two summands are orthogonal.} For the Frobenius inner
+product,
+\[
+  \inner{Y\Omega}H=\tr\bigl((Y\Omega)\tp H\bigr)=\tr\bigl(\Omega\tp Y\tp
+  H\bigr)=0 .
+\]
+Therefore $\{H:Y\tp H=0\}$ is the orthogonal complement of
+$\mathcal V_Y$ in $T_Y\St(n,k)$, that is, $\mathcal H_Y$.
 \end{proof}
+
+As a check of the dimensions: the condition $Y\tp H=0$ is $k^2$
+independent linear equations on the $nk$ entries of $H$, so
+$\dim\mathcal H_Y=nk-k^2=k(n-k)=\dim\Gr(k,n)$, as
+\cref{optimisation:lem:lift} requires. For $k=1$, $\St(n,1)$ is the
+unit sphere, $\Orth(1)=\{\pm1\}$, the vertical space is $\{0\}$ (the
+only skew $1\times1$ matrix is $0$), and $\mathcal H_y=\{h:y\dotp
+h=0\}$ is the whole tangent space of the sphere: a tangent vector of
+the projective space $\Gr(1,n)$ at the line $\R y$ is represented by a
+vector orthogonal to $y$.
 
 \begin{proposition}[Gradients through a Riemannian submersion]
 \label{optimisation:prop:lift}
@@ -776,8 +1029,13 @@ Let $A$ be symmetric and $f([Y])=-\tr(Y\tp AY)$ on $\Gr(k,n)$; it
 depends only on the subspace, since $\tr(Q\tp Y\tp AYQ)=\tr(Y\tp AY)$.
 On $\St(n,k)$ its gradient is the projection onto $T_Y\St$ of the
 Euclidean gradient $-2AY$ (\cref{optimisation:prop:gradient}); by
-\cref{optimisation:prop:lift} it is horizontal, so it is also the
-projection $-2(I-YY\tp)AY$ onto $\mathcal H_Y$. Gradient descent on
+\cref{optimisation:prop:lift} it is horizontal. Now $\mathcal H_Y
+\subset T_Y\St(n,k)$, and a vector of $\mathcal H_Y$ that differs from
+$-2AY$ by a vector orthogonal to $T_Y\St(n,k)$, hence to $\mathcal H_Y$,
+is the orthogonal projection of $-2AY$ onto $\mathcal H_Y$. The
+projection onto $\mathcal H_Y=\{H:Y\tp H=0\}$ is $Z\mapsto(I-YY\tp)Z$
+(it removes the part of each column in the span of $Y$), so the
+gradient is $-2(I-YY\tp)AY$. Gradient descent on
 $\Gr(k,n)$ thus reads, on representatives,
 \[
   Y\leftarrow\operatorname{orth}\bigl(Y+2\eta(I-YY\tp)AY\bigr),
@@ -855,13 +1113,60 @@ gives $U_p=0$, and then $UV_p\tp=0$ gives $V_p=0$. So the listed space
 has dimension $r(m+n-r)=\dim T_X\mathcal M_r$, and it is the whole
 tangent space.
 
-\emph{Step 3: the normal space.} $Z$ is orthogonal to all three spaces
-iff $U\tp ZV=0$, $P_U^\perp ZV=0$ and $U\tp ZP_V^\perp=0$ (take inner
-products with $UMV\tp$, $U_pV\tp$, $UV_p\tp$ for all $M,U_p,V_p$). The
-first two say $ZV=0$, and then the third says $U\tp Z=0$. So the normal
-space is $\{Z:ZV=0,U\tp Z=0\}=\{P_U^\perp ZP_V^\perp\}$, and
-$P_X(Z)=Z-P_U^\perp ZP_V^\perp$, which expands to the formula.
+\emph{Step 3: the normal space.} For the Frobenius inner product
+$\inner ZW=\tr(Z\tp W)$,
+\[
+  \inner Z{UMV\tp}=\inner{U\tp ZV}M,\qquad
+  \inner Z{U_pV\tp}=\inner{ZV}{U_p},\qquad
+  \inner Z{UV_p\tp}=\inner{Z\tp U}{V_p} .
+\]
+So $Z$ is orthogonal to the three spaces iff $U\tp ZV=0$ (all $M$),
+$P_U^\perp ZV=0$ (all $U_p$ with $U\tp U_p=0$) and $P_V^\perp Z\tp U=0$
+(all $V_p$ with $V\tp V_p=0$). The first two give $ZV=P_UZV+P_U^\perp
+ZV=U(U\tp ZV)+0=0$. Then $Z\tp U=P_VZ\tp U+P_V^\perp Z\tp U=V(ZV)\tp
+U+0=0$, that is, $U\tp Z=0$. Conversely $ZV=0$ and $U\tp Z=0$ imply
+the three conditions. So the normal space is
+\[
+  \{Z:ZV=0,\ U\tp Z=0\}=\{P_U^\perp WP_V^\perp:W\in\R^{m\times n}\} :
+\]
+a matrix $P_U^\perp WP_V^\perp$ satisfies both conditions, and a matrix
+$Z$ satisfying them has $Z=P_U^\perp ZP_V^\perp$.
+
+\emph{Step 4: the projection.} For any $Z$, the matrix
+$P_U^\perp ZP_V^\perp$ is normal, and the difference
+\[
+  Z-P_U^\perp ZP_V^\perp=Z-(I-P_U)Z(I-P_V)=P_UZ+ZP_V-P_UZP_V
+\]
+is tangent: with $M=U\tp ZV$, $U_p=P_U^\perp ZV$ and $V_p=P_V^\perp
+Z\tp U$ it is $UMV\tp+U_pV\tp+UV_p\tp$
+(\cref{optimisation:exr:fixed-rank}). So this difference is the
+orthogonal projection $P_X(Z)$.
 \end{proof}
+
+The smallest example shows the three pieces. For $m=n=2$, $r=1$ and
+$X=\begin{psmallmatrix}1&0\\0&0\end{psmallmatrix}$, with
+$U=V=\begin{psmallmatrix}1\\0\end{psmallmatrix}$ and $\Sigma=(1)$:
+\[
+  T_X\mathcal M_1=\Bigl\{\begin{pmatrix}a&b\\c&0\end{pmatrix}\Bigr\},
+  \qquad
+  P_X\begin{pmatrix}a&b\\c&d\end{pmatrix}
+  =\begin{pmatrix}a&b\\c&0\end{pmatrix} ,
+\]
+where $a$ is the term $UMV\tp$, $c$ the term $U_pV\tp$ and $b$ the term
+$UV_p\tp$; the dimension is $3=r(m+n-r)$. Moving $X$ in the normal
+direction $\begin{psmallmatrix}0&0\\0&d\end{psmallmatrix}$ gives
+$\begin{psmallmatrix}1&0\\0&d\end{psmallmatrix}$, of rank $2$: this is
+the one direction that leaves the manifold to first order.
+
+\begin{pitfall}[$\mathcal M_r$ is not closed]
+A limit of matrices of rank $r$ can have smaller rank:
+$\begin{psmallmatrix}1&0\\0&1/k\end{psmallmatrix}$ has rank $2$ for
+every $k$ and tends to a matrix of rank $1$. So $\mathcal M_r$ is not
+compact, and a minimising sequence for a function on $\mathcal M_r$ may
+converge to a matrix of lower rank, outside the manifold, where the
+factored form degenerates ($\Sigma$ is no longer invertible). Algorithms
+on $\mathcal M_r$ have to watch the smallest singular value.
+\end{pitfall}
 
 The projection formula computes the Riemannian gradient of any
 $f=\bar f|_{\mathcal M_r}$ from the Euclidean one by

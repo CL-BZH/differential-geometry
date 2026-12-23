@@ -57,18 +57,27 @@ the expansion, which is normal, so $D_tc'(0)=P(c''(0))=0$.
 
 % ---------------------------------------------------------------------
 \solution{optimisation:exr:frechet}
-\emph{In $\R^n$.} $F(x)=\frac1{2N}\sum\norm{x-x_i}^2$ has gradient
-$x-\bar x$, $\bar x=\frac1N\sum x_i$, and is strictly convex: its unique
-minimiser is $\bar x$.
+\emph{In $\R^n$.} $F(x)=\frac1{2N}\sum_i\norm{x-x_i}^2$ has gradient
+$\frac1N\sum_i(x-x_i)=x-\bar x$, with $\bar x=\frac1N\sum_ix_i$, and
+Hessian the identity. Expanding the squares around $\bar x$,
+\[
+  F(x)=F(\bar x)+\frac1N\sum_i(x-\bar x)\dotp(\bar x-x_i)
+  +\tfrac12\norm{x-\bar x}^2=F(\bar x)+\tfrac12\norm{x-\bar x}^2 ,
+\]
+because $\sum_i(\bar x-x_i)=0$. So $F(x)>F(\bar x)$ for $x\neq\bar x$:
+the unique minimiser is the average $\bar x$.
 
 \emph{Two points on the circle.} Put the points at angles $0$ and
 $\alpha$, and let $d_1,d_2$ be the distances from $\theta$ to them. By
-the triangle inequality $d_1+d_2\ge\alpha$, so
+the triangle inequality $d_1+d_2\ge\alpha$, and
+$d_1^2+d_2^2=\frac12(d_1+d_2)^2+\frac12(d_1-d_2)^2\ge\frac12(d_1
++d_2)^2$, so
 \[
   F(\theta)=\tfrac14(d_1^2+d_2^2)\ge\tfrac18(d_1+d_2)^2\ge\tfrac18
   \alpha^2 ,
 \]
-with equality iff $d_1=d_2=\alpha/2$. The points at distance $\alpha/2$
+with equality iff $d_1=d_2$ and $d_1+d_2=\alpha$, that is,
+$d_1=d_2=\alpha/2$. The points at distance $\alpha/2$
 from $0$ are $\pm\alpha/2$; the distance from $-\alpha/2$ to $\alpha$ is
 $\min(3\alpha/2,2\pi-3\alpha/2)$, which equals $\alpha/2$ only if
 $\alpha=\pi$. So for $\alpha<\pi$ the unique Fr\'echet mean is the
@@ -76,8 +85,11 @@ midpoint $\alpha/2$ of the short arc.
 
 \emph{Antipodal points.} For the points $0$ and $\pi$, every $\theta$
 lies on a half-circle between them, so $d_1+d_2=\pi$, and
-$F=\frac14(d_1^2+(\pi-d_1)^2)$ is minimal for $d_1=\pi/2$: the two
-means are $\pm\pi/2$.
+$F=\frac14(d_1^2+(\pi-d_1)^2)$, whose derivative in $d_1$ is
+$d_1-\frac\pi2$, is minimal for $d_1=\pi/2$: there are two Fr\'echet
+means, the points $\pm\pi/2$. On the sphere $S^2$ the same computation
+gives a whole circle of means (the pitfall of
+Section~\ref*{book-optimisation:sec:frechet}).
 
 % ---------------------------------------------------------------------
 \solution{optimisation:exr:brockett}
@@ -126,7 +138,8 @@ $U$, and the column space, of dimension $k$, is $U$.
 
 % ---------------------------------------------------------------------
 \solution{optimisation:exr:fixed-rank}
-\emph{Projection.} $P_X(Z)=Z-P_U^\perp ZP_V^\perp$. Then
+\emph{Projection.} Expanding $(I-P_U)Z(I-P_V)=Z-P_UZ-ZP_V+P_UZP_V$
+shows that $P_X(Z)=Z-P_U^\perp ZP_V^\perp$. Then
 $P_U^\perp(P_XZ)P_V^\perp=P_U^\perp ZP_V^\perp-P_U^\perp ZP_V^\perp=0$
 (the projectors are idempotent), so $P_X(P_XZ)=P_XZ$. And
 $\inner{P_U^\perp ZP_V^\perp}W=\tr(P_V^\perp Z\tp P_U^\perp W)=
@@ -140,8 +153,11 @@ matrices supported in $\Omega$, so $\bar f(X)=\frac12\norm{P_\Omega
 By Proposition~\ref*{book-optimisation:prop:gradient},
 $\grad f(X)=P_X(S)$.
 
-\emph{Factored form.} Split $P_X(S)=P_USP_V+P_USP_V^\perp+P_U^\perp
-SP_V$. With $M=U\tp SV$, $U_p=P_U^\perp SV=SV-UM$ and
+\emph{Factored form.} Insert $I=P_V+P_V^\perp$ on the right of
+$P_US$ and regroup: $P_X(S)=P_US+SP_V-P_USP_V=P_USP_V+P_USP_V^\perp
++P_U^\perp SP_V$. Now $P_USP_V=U(U\tp SV)V\tp$, $P_U^\perp SP_V=
+(P_U^\perp SV)V\tp$ and $P_USP_V^\perp=U(P_V^\perp S\tp U)\tp$. With
+$M=U\tp SV$, $U_p=P_U^\perp SV=SV-UM$ and
 $V_p=P_V^\perp S\tp U=S\tp U-VM\tp$,
 \[
   \grad f(X)=UMV\tp+U_pV\tp+UV_p\tp ,
@@ -154,13 +170,17 @@ they cost $O(\abs\Omega r)$.
 \solution{optimisation:exr:convexity}
 \emph{Geodesics.} The map $x\mapsto u=\log x$ is an isometry from
 $((0,\infty),\de x^2/x^2)$ to $(\R,\de u^2)$, since $\de u=\de x/x$.
-The geodesics of $\R$ are $u=u_0+ct$, so those of $(0,\infty)$ are
-$x(t)=x_0e^{ct}$.
+Isometries map geodesics to geodesics
+(Proposition~\ref*{book-geodesics:prop:basic}(iv)), and the geodesics of
+$\R$ are $u=u_0+ct$; so those of $(0,\infty)$ are $x(t)=e^{u_0+ct}
+=x_0e^{ct}$, with $x_0=e^{u_0}$ and $c\in\R$.
 
-\emph{Convexity.} Along a geodesic, $x(t)=x_0e^{ct}$ and
-$x(t)^{-1}=x_0^{-1}e^{-ct}$ are convex functions of $t$, and
-$\log x(t)=\log x_0+ct$ is affine. So $x$ and $x^{-1}$ are geodesically
-convex and $\log x$ is geodesically linear.
+\emph{Convexity.} Along a geodesic, $x(t)=x_0e^{ct}$ has second
+derivative $c^2x_0e^{ct}\ge0$ and $x(t)^{-1}=x_0^{-1}e^{-ct}$ has
+second derivative $c^2x_0^{-1}e^{-ct}\ge0$: both are convex functions
+of $t$. And $\log x(t)=\log x_0+ct$ is affine. So $x$ and $x^{-1}$ are
+geodesically convex and $\log x$ is geodesically linear (both $\log x$
+and $-\log x$ are geodesically convex).
 
 \emph{The square root.} $(\sqrt x)''=-\frac14x^{-3/2}<0$: it is concave,
 not convex, in the Euclidean sense. Along a geodesic,
