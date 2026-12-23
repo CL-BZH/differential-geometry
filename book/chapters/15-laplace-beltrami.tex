@@ -591,11 +591,26 @@ function by its values $f_i$ at the vertices, extended to each triangle
 as the affine function taking these values at the vertices. The
 Dirichlet energy of this piecewise linear function is a quadratic form
 in the values $f_i$, and its matrix is the discrete Laplacian. The
-computation is done triangle by triangle
-(\cref{laplacian:fig:cotangent}, left).
+computation is done triangle by triangle.
 
-\begin{figure}[ht]
-\noindent
+\begin{proposition}[Cotangent formula]
+\label{laplacian:prop:cotangent}
+Let $T$ be a triangle of the plane with vertices $p_1,p_2,p_3$ and
+angles $\alpha_1,\alpha_2,\alpha_3$ at them, and $f$ the affine function
+on $T$ with $f(p_i)=f_i$. Then
+\[
+  \int_T\norm{\grad f}^2\dd A=\frac12\sum_{k=1}^3\cot\alpha_k\,
+  (f_i-f_j)^2 ,
+\]
+where for each $k$, $\{i,j\}$ is the edge opposite to $p_k$: the sum is
+$\cot\alpha_1(f_2-f_3)^2+\cot\alpha_2(f_1-f_3)^2+\cot\alpha_3(f_1-f_2)^2$.
+\end{proposition}
+
+\Needspace{9.5cm}
+\Cref{laplacian:fig:cotangent} shows the notation of the proof.
+
+\begin{figure}[!ht]
+\centering
 \begin{tikzpicture}[>=Stealth,scale=1.5]
   \coordinate (p3) at (0,0);
   \coordinate (p2) at (4,0);
@@ -627,48 +642,14 @@ computation is done triangle by triangle
   \node[below] at (2.0,0) {\small$\ell_{23}$};
   \node[left] at (0.5,1.5) {\small$\ell_{13}$};
 \end{tikzpicture}
-\hfill
-\begin{tikzpicture}[>=Stealth,scale=1.5]
-  \coordinate (i) at (0,0);
-  \coordinate (j) at (0.3,2.7);
-  \coordinate (k) at (-2.1,1.1);
-  \coordinate (l) at (2.2,1.7);
-  \fill[blue!8] (i) -- (j) -- (k) -- cycle;
-  \fill[orange!12] (i) -- (l) -- (j) -- cycle;
-  \draw[thick] (i) -- (k) -- (j) -- (l) -- cycle;
-  \draw[very thick,red!70!black] (i) -- (j);
-  \draw ($(k)+(-27.6:0.6)$) arc (-27.6:33.7:0.6);
-  \node at (-1.25,1.13) {\small$\alpha_{ij}$};
-  \draw ($(l)+(152.2:0.6)$) arc (152.2:217.7:0.6);
-  \node at (1.33,1.63) {\small$\beta_{ij}$};
-  \foreach \p in {i,j,k,l} \fill (\p) circle (1.5pt);
-  \node[below] at (i) {$i$};
-  \node[above] at (j) {$j$};
-\end{tikzpicture}
-\caption{Left: the triangle $T$ of \cref{laplacian:prop:cotangent} and
-the notation of its proof: the angles $\alpha_1,\alpha_2,\alpha_3$ at
-the vertices $p_1,p_2,p_3$, the heights $h_1$ from $p_1$ and $h_2$ from
+\caption{The triangle $T$ of \cref{laplacian:prop:cotangent} and the
+notation of its proof: the angles $\alpha_1,\alpha_2,\alpha_3$ at the
+vertices $p_1,p_2,p_3$, the heights $h_1$ from $p_1$ and $h_2$ from
 $p_2$ (dashed), the lengths $\ell_{23}$ and $\ell_{13}$ of the two
 edges through $p_3$, and the unit normals $n_1$, $n_2$ of these two
-edges (red), which point towards $p_1$ and $p_2$. Right: in a mesh, an
-edge $ij$ (red) belongs to two triangles; $\alpha_{ij}$ and
-$\beta_{ij}$ are the angles opposite to this edge, which give its weight
-$\frac12(\cot\alpha_{ij}+\cot\beta_{ij})$ in the cotangent Laplacian.}
+edges (red), which point towards $p_1$ and $p_2$.}
 \label{laplacian:fig:cotangent}
 \end{figure}
-
-\begin{proposition}[Cotangent formula]
-\label{laplacian:prop:cotangent}
-Let $T$ be a triangle of the plane with vertices $p_1,p_2,p_3$ and
-angles $\alpha_1,\alpha_2,\alpha_3$ at them, and $f$ the affine function
-on $T$ with $f(p_i)=f_i$. Then
-\[
-  \int_T\norm{\grad f}^2\dd A=\frac12\sum_{k=1}^3\cot\alpha_k\,
-  (f_i-f_j)^2 ,
-\]
-where for each $k$, $\{i,j\}$ is the edge opposite to $p_k$: the sum is
-$\cot\alpha_1(f_2-f_3)^2+\cot\alpha_2(f_1-f_3)^2+\cot\alpha_3(f_1-f_2)^2$.
-\end{proposition}
 
 \begin{proof}
 \emph{Step 1: the gradient of a hat function.} Let $\phi_i$ be the
@@ -749,10 +730,37 @@ $\frac12$. With the formula, the angles are $\alpha_1=\alpha_2=\frac
 \]
 \end{example*}
 
+\Needspace{9.5cm}
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.5]
+  \coordinate (i) at (0,0);
+  \coordinate (j) at (0.3,2.7);
+  \coordinate (k) at (-2.1,1.1);
+  \coordinate (l) at (2.2,1.7);
+  \fill[blue!8] (i) -- (j) -- (k) -- cycle;
+  \fill[orange!12] (i) -- (l) -- (j) -- cycle;
+  \draw[thick] (i) -- (k) -- (j) -- (l) -- cycle;
+  \draw[very thick,red!70!black] (i) -- (j);
+  \draw ($(k)+(-27.6:0.6)$) arc (-27.6:33.7:0.6);
+  \node at (-1.25,1.13) {\small$\alpha_{ij}$};
+  \draw ($(l)+(152.2:0.6)$) arc (152.2:217.7:0.6);
+  \node at (1.33,1.63) {\small$\beta_{ij}$};
+  \foreach \p in {i,j,k,l} \fill (\p) circle (1.5pt);
+  \node[below] at (i) {$i$};
+  \node[above] at (j) {$j$};
+\end{tikzpicture}
+\caption{In a mesh, an edge $ij$ (red) belongs to two triangles;
+$\alpha_{ij}$ and $\beta_{ij}$ are the angles opposite to this edge,
+which give its weight $\frac12(\cot\alpha_{ij}+\cot\beta_{ij})$ in the
+cotangent Laplacian.}
+\label{laplacian:fig:mesh-edge}
+\end{figure}
+
 Now sum over the triangles of a mesh. The term $(f_i-f_j)^2$ of an edge
 $ij$ appears once for each triangle containing the edge, with the
 cotangent of the angle opposite to the edge in that triangle
-(\cref{laplacian:fig:cotangent}, right). So the Dirichlet energy of the
+(\cref{laplacian:fig:mesh-edge}). So the Dirichlet energy of the
 piecewise linear function is
 \[
   \sum_{\text{edges }ij}w_{ij}(f_i-f_j)^2=f\tp Lf,\qquad

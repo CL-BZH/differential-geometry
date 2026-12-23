@@ -606,7 +606,35 @@ transitively, pick a base point $p$, and compute who fixes it. A point
 $q$ of $M$ is then ``the set of all group elements that send $p$ to
 $q$'', which is one coset $gG_p$. The check
 $\dim M=\dim G-\dim G_p$ catches most mistakes in the stabiliser.
+\Cref{homogeneous:fig:sphere} shows the recipe for the sphere $M=S^2$,
+with $G=\SO(3)$ and $p=e_3$.
 \end{intuition}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.2]
+  \shade[ball color=blue!10] (0,0) circle (1.3);
+  \draw (0,0) circle (1.3);
+  \draw[dashed,gray] (1.3,0) arc (0:180:1.3 and 0.35);
+  \draw[gray] (-1.3,0) arc (180:360:1.3 and 0.35);
+  \coordinate (N) at (0,1.3);
+  \coordinate (X) at (40:1.3);
+  \fill (N) circle (0.8pt) node[above=2pt] {$e_3$};
+  \fill (X) circle (0.8pt) node[right] {$x=Re_3$};
+  \draw[->,thick,red!70!black] (0.05,1.27) arc (88:43:1.27);
+  \node[red!70!black] at (0.78,1.33) {$R$};
+  \draw[thick,green!50!black,->] (-0.25,1.18) arc (200:520:0.25 and
+    0.08);
+  \node[green!50!black] at (-1.0,1.24) {$\SO(2)$};
+\end{tikzpicture}
+\caption{The sphere as the homogeneous space $\SO(3)/\SO(2)$
+(\cref{homogeneous:ex:homogeneous}(i)). Every point $x$ is $Re_3$ for a
+rotation $R$; the rotations $R$ with the same $Re_3$ differ by a
+rotation about $e_3$ (green), the stabiliser $\SO(2)$. So points of
+$S^2$ are cosets $R\,\SO(2)$, and $\SO(3)$ is a circle's worth of
+rotations over each point of the sphere.}
+\label{homogeneous:fig:sphere}
+\end{figure}
 
 \begin{example}[Homogeneous spaces]
 \label{homogeneous:ex:homogeneous}
@@ -657,32 +685,6 @@ $\dim M=\dim G-\dim G_p$ catches most mistakes in the stabiliser.
         in the plane is $\SE(2)/\R$ (\cref{homogeneous:exr:lines}).
 \end{enumerate}
 \end{example}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[>=Stealth,scale=2]
-  \shade[ball color=blue!10] (0,0) circle (1.3);
-  \draw (0,0) circle (1.3);
-  \draw[dashed,gray] (1.3,0) arc (0:180:1.3 and 0.35);
-  \draw[gray] (-1.3,0) arc (180:360:1.3 and 0.35);
-  \coordinate (N) at (0,1.3);
-  \coordinate (X) at (40:1.3);
-  \fill (N) circle (0.8pt) node[above=2pt] {$e_3$};
-  \fill (X) circle (0.8pt) node[right] {$x=Re_3$};
-  \draw[->,thick,red!70!black] (0.05,1.27) arc (88:43:1.27);
-  \node[red!70!black] at (0.75,1.3) {$R$};
-  \draw[thick,green!50!black,->] (-0.25,1.18) arc (200:520:0.25 and
-    0.08);
-  \node[green!50!black] at (-0.75,1.2) {$\SO(2)$};
-\end{tikzpicture}
-\caption{The sphere as the homogeneous space $\SO(3)/\SO(2)$
-(\cref{homogeneous:ex:homogeneous}(i)). Every point $x$ is $Re_3$ for a
-rotation $R$; the rotations $R$ with the same $Re_3$ differ by a
-rotation about $e_3$ (green), the stabiliser $\SO(2)$. So points of
-$S^2$ are cosets $R\,\SO(2)$, and $\SO(3)$ is a circle's worth of
-rotations over each point of the sphere.}
-\label{homogeneous:fig:sphere}
-\end{figure}
 
 % =====================================================================
 \section{Matrices of fixed rank}

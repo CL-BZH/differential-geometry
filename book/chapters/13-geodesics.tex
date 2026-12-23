@@ -274,8 +274,41 @@ from $(c,0)$ to $z$.}
 \label{geodesics:fig:hyperbolic}
 \end{figure}
 
+% =====================================================================
+\section{The exponential map and normal coordinates}
+\label{geodesics:sec:exp}
+% =====================================================================
+
+\begin{definition}[Exponential map]
+\label{geodesics:def:exp}
+Let $\mathcal E\subset TM$ be the set of $(p,v)$ for which $\gamma_v$
+is defined on $[0,1]$. The \emph{exponential map} is
+$\Exp:\mathcal E\to M$, $\Exp_p(v)=\gamma_v(1)$.
+\end{definition}
+
+By \cref{geodesics:prop:basic}(iii), $\Exp_p(tv)=\gamma_v(t)$: the
+exponential map sends lines through $0$ in $T_pM$ to geodesics through
+$p$. The set $\mathcal E$ is open and $\Exp$ is smooth on it: if
+$\theta$ is the flow of the geodesic vector field $G$, with domain
+$\mathcal D$, then $\mathcal E=\{w\in TM:(1,w)\in\mathcal D\}$ and
+$\Exp=\pi\circ\theta_1$ on it, with $\pi:TM\to M$ the projection, and
+$\mathcal D$ is open and $\theta$ smooth
+(\cref{vector-fields:thm:flow}). And $\mathcal E\cap T_pM$ is
+star-shaped around $0$: if $\gamma_v$ is defined on $[0,1]$ and
+$0\le a\le1$, so is $\gamma_{av}(t)=\gamma_v(at)$. For a Lie group with a
+bi-invariant metric, $\Exp_e=\exp$, which explains the name: the
+geodesic through $e$ with velocity $\xi$ is $t\mapsto\exp(t\xi)$
+(\cref{riemannian:prop:bi-invariant}(iv)).
+
 \input{figures/geo-torus}
-\begin{figure}[ht]
+\Needspace{13.5cm}
+In most metrics the geodesic equation has no solution in closed form, and
+the exponential map is computed by integrating it numerically.
+\Cref{geodesics:fig:torus} shows, on the torus of revolution of
+\cref{surfaces:ex:torus}, the geodesics $t\mapsto\Exp_p(tv)$ from one
+point $p$ in four directions $v$, computed in this way.
+
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
   % orthographic view from azimuth 20 and elevation 50 degrees, with
@@ -307,32 +340,7 @@ within $\pgfmathprintnumber[sci,precision=1]{\geodrift}$.}
 \label{geodesics:fig:torus}
 \end{figure}
 
-% =====================================================================
-\section{The exponential map and normal coordinates}
-\label{geodesics:sec:exp}
-% =====================================================================
-
-\begin{definition}[Exponential map]
-\label{geodesics:def:exp}
-Let $\mathcal E\subset TM$ be the set of $(p,v)$ for which $\gamma_v$
-is defined on $[0,1]$. The \emph{exponential map} is
-$\Exp:\mathcal E\to M$, $\Exp_p(v)=\gamma_v(1)$.
-\end{definition}
-
-By \cref{geodesics:prop:basic}(iii), $\Exp_p(tv)=\gamma_v(t)$: the
-exponential map sends lines through $0$ in $T_pM$ to geodesics through
-$p$. The set $\mathcal E$ is open and $\Exp$ is smooth on it: if
-$\theta$ is the flow of the geodesic vector field $G$, with domain
-$\mathcal D$, then $\mathcal E=\{w\in TM:(1,w)\in\mathcal D\}$ and
-$\Exp=\pi\circ\theta_1$ on it, with $\pi:TM\to M$ the projection, and
-$\mathcal D$ is open and $\theta$ smooth
-(\cref{vector-fields:thm:flow}). And $\mathcal E\cap T_pM$ is
-star-shaped around $0$: if $\gamma_v$ is defined on $[0,1]$ and
-$0\le a\le1$, so is $\gamma_{av}(t)=\gamma_v(at)$. For a Lie group with a
-bi-invariant metric, $\Exp_e=\exp$, which explains the name: the
-geodesic through $e$ with velocity $\xi$ is $t\mapsto\exp(t\xi)$
-(\cref{riemannian:prop:bi-invariant}(iv)).
-
+\Needspace{9.5cm}
 On the unit sphere, the geodesic from $p$ with unit velocity $u$ is
 $\cos t\,p+\sin t\,u$ (\cref{geodesics:ex:models}(ii)); so, for $v\neq0$
 in $T_pS^{n-1}$, with $u=v/\norm v$ and $t=\norm v$,

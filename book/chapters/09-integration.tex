@@ -667,7 +667,27 @@ the area of the sphere.
 \label{integration:sec:stokes}
 % =====================================================================
 
-\begin{figure}[t]
+\begin{theorem}[Stokes' theorem]
+\label{integration:thm:stokes}
+Let $M$ be an oriented manifold of dimension $n$ with boundary, with
+$\partial M$ given the boundary orientation, and $\omega$ an
+$(n-1)$-form with compact support on $M$. Then
+\[
+  \int_M\de\omega=\int_{\partial M}\iota^*\omega ,
+\]
+where $\iota:\partial M\to M$ is the inclusion. If $\partial M=
+\emptyset$, the right-hand side is $0$.
+\end{theorem}
+
+\begin{proof}
+The idea: both sides are linear in $\omega$, so a partition of unity
+reduces the theorem to forms supported in one chart; in a chart the
+theorem is the fundamental theorem of calculus, one coordinate at a
+time.
+\Cref{integration:fig:stokes} shows this mechanism in the half-plane
+$\mathbb H^2$, the case $n=2$ of Steps~2 to~4 below.
+
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[>=Stealth,scale=1.05]
   \fill[gray!10] (-2.6,0) rectangle (2.9,3.0);
@@ -693,24 +713,6 @@ but starts on the boundary. Only the values of $\omega$ on the boundary
 remain.}
 \label{integration:fig:stokes}
 \end{figure}
-
-\begin{theorem}[Stokes' theorem]
-\label{integration:thm:stokes}
-Let $M$ be an oriented manifold of dimension $n$ with boundary, with
-$\partial M$ given the boundary orientation, and $\omega$ an
-$(n-1)$-form with compact support on $M$. Then
-\[
-  \int_M\de\omega=\int_{\partial M}\iota^*\omega ,
-\]
-where $\iota:\partial M\to M$ is the inclusion. If $\partial M=
-\emptyset$, the right-hand side is $0$.
-\end{theorem}
-
-\begin{proof}
-The idea: both sides are linear in $\omega$, so a partition of unity
-reduces the theorem to forms supported in one chart; in a chart the
-theorem is the fundamental theorem of calculus, one coordinate at a
-time.
 
 \emph{Step 1: reduction to one chart.} Take positive charts covering
 $M$ and a subordinate partition of unity $(\psi_\alpha)$. Then
@@ -752,7 +754,6 @@ $\R$). For $i=n$, $x^n$ ranges over $[0,R]$, and
 \]
 So $\int_{\mathbb H^n}\de\omega=(-1)^{n-1}\cdot\bigl(-\int_{\R^{n-1}}
 \omega_n(x',0)\dd x'\bigr)=(-1)^n\int_{\R^{n-1}}\omega_n(x',0)\dd x'$.
-\Cref{integration:fig:stokes} shows the two cases for $n=2$.
 
 \emph{Step 4: the right side.} On $\partial\mathbb H^n$, $x^n=0$, so
 $\iota^*\de x^n=0$ and only the term $i=n$ survives:
@@ -918,55 +919,6 @@ difference of the two integrals over $M$. By Stokes' theorem,
 \]
 \end{proof}
 
-\begin{figure}[t]
-\noindent
-\begin{tikzpicture}[>=Stealth,scale=1.25]
-  \fill[blue!8] (0,0) circle (1.6);
-  \draw[very thick,blue!70!black] (0,0) circle (1.6);
-  \coordinate (f) at (-0.7,-0.45);
-  \coordinate (x) at (0.25,0.15);
-  \coordinate (r) at (1.3563,0.8487);
-  \draw[thick,gray] (f) -- (r);
-  \draw[->,very thick,red!70!black] (x) -- (r);
-  \fill (f) circle (1.4pt);
-  \fill (x) circle (1.4pt);
-  \fill[red!70!black] (r) circle (1.6pt);
-  \node[below] at (-0.72,-0.5) {\small$f(x)$};
-  \node[above left] at (0.3,0.15) {\small$x$};
-  \node[red!70!black,right] at (1.42,0.9) {\small$r(x)$};
-  \node at (-0.75,0.9) {$\bar B$};
-  \node[blue!70!black] at (1.55,-1.25) {\small$S^{n-1}$};
-  \node at (0,-2.0) {\small(a)};
-\end{tikzpicture}\hfill
-\begin{tikzpicture}[>=Stealth,scale=1.25]
-  \draw[thick,gray] (0,0) circle (1.6);
-  \draw[->,very thick,blue!70!black] (0,0) -- (1.6,0);
-  \draw[->,very thick,green!50!black] (1.6,0) -- (1.6,1.3);
-  \draw[->,very thick,red!70!black] (0,0) -- ({1.6*cos(55)},{1.6*sin(55)});
-  \draw[->,thick,blue!70!black,dashed] (0,0) -- (-1.6,0);
-  \draw[->,thick] (0.55,0) arc (0:55:0.55);
-  \node at (0.82,0.35) {\small$\pi t$};
-  \node[blue!70!black,below] at (1.25,-0.03) {\small$p$};
-  \node[green!50!black,right] at (1.62,0.75) {\small$X_p$};
-  \node[red!70!black,above] at ({1.6*cos(55)+0.25},{1.6*sin(55)+0.02})
-    {\small$H(t,p)$};
-  \node[blue!70!black,left] at (-1.65,0) {\small$-p=H(1,p)$};
-  \fill (0,0) circle (1.3pt);
-  \node at (0,-2.0) {\small(b)};
-\end{tikzpicture}
-\caption{(a) The retraction in the proof of
-\cref{integration:thm:brouwer}: if $f(x)\neq x$, the half-line from
-$f(x)$ through $x$ (grey, then red) leaves the ball $\bar B$ at one
-point $r(x)$ of the sphere (blue); if $x$ is already on the sphere,
-$r(x)=x$. (b) The homotopy in the proof of
-\cref{integration:thm:hairy-ball}, drawn in the plane spanned by $p$
-(blue) and the unit tangent vector $X_p$ (green): the point
-$H(t,p)=\cos(\pi t)\,p+\sin(\pi t)\,X_p$ (red) moves along the great
-circle (grey) from $p$ at $t=0$ to $-p$ at $t=1$ (dashed blue). A field
-without zeros tells every point in which direction to start.}
-\label{integration:fig:brouwer}
-\end{figure}
-
 \begin{theorem}[No smooth retraction; Brouwer]
 \label{integration:thm:brouwer}
 There is no smooth map $r:\bar B\to S^{n-1}$ from the closed unit ball
@@ -996,9 +948,10 @@ $r\circ\iota=\id$ on $S^{n-1}=\partial\bar B$, and by Stokes,
 since $\de\mu$ is an $n$-form on the $(n-1)$-manifold $S^{n-1}$, hence
 zero. Contradiction.
 
+\Needspace{9cm}
 \emph{Fixed points.} If $f(x)\neq x$ for all $x$, send $x$ to the point
 $r(x)$ where the ray from $f(x)$ through $x$ leaves the ball
-(\cref{integration:fig:brouwer}(a)):
+(\cref{integration:fig:brouwer}):
 $r(x)=x+t\,u$ with $u=x-f(x)\neq0$ and $t\ge0$ the larger root of
 $\norm{x+tu}^2=1$, that is $\norm u^2t^2+2(x\dotp u)t+\norm x^2-1=0$:
 \[
@@ -1012,6 +965,33 @@ $r(x)=x$. So $r$ is given by a smooth expression in $x$ and $f(x)$ where
 $\Delta>0$; local smooth extensions of $f$ give local smooth extensions
 of $r$, so $r$ is smooth, and it is a retraction: contradiction.
 \end{proof}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.25]
+  \fill[blue!8] (0,0) circle (1.6);
+  \draw[very thick,blue!70!black] (0,0) circle (1.6);
+  \coordinate (f) at (-0.7,-0.45);
+  \coordinate (x) at (0.25,0.15);
+  \coordinate (r) at (1.3563,0.8487);
+  \draw[thick,gray] (f) -- (r);
+  \draw[->,very thick,red!70!black] (x) -- (r);
+  \fill (f) circle (1.4pt);
+  \fill (x) circle (1.4pt);
+  \fill[red!70!black] (r) circle (1.6pt);
+  \node[below] at (-0.72,-0.5) {\small$f(x)$};
+  \node[above left] at (0.3,0.15) {\small$x$};
+  \node[red!70!black,right] at (1.42,0.9) {\small$r(x)$};
+  \node at (-0.75,0.9) {$\bar B$};
+  \node[blue!70!black] at (1.55,-1.25) {\small$S^{n-1}$};
+\end{tikzpicture}
+\caption{The retraction in the proof of
+\cref{integration:thm:brouwer}: if $f(x)\neq x$, the half-line from
+$f(x)$ through $x$ (grey, then red) leaves the ball $\bar B$ at one
+point $r(x)$ of the sphere (blue); if $x$ is already on the sphere,
+$r(x)=x$.}
+\label{integration:fig:brouwer}
+\end{figure}
 
 (The theorem holds for continuous maps too, by approximating them by
 smooth ones; we do not need it.)
@@ -1032,11 +1012,37 @@ $X/\norm X$, we may assume $\norm{X_p}=1$, with $X_p\perp p$.
 
 \emph{Step 2: a homotopy from the identity to the antipodal map.} Let
 $H(t,p)=\cos(\pi t)\,p+\sin(\pi t)\,X_p$
-(\cref{integration:fig:brouwer}(b)). Since $p$ and $X_p$ are
+(\cref{integration:fig:hairy-homotopy}). Since $p$ and $X_p$ are
 orthonormal, $\norm{H(t,p)}^2=\cos^2(\pi t)+\sin^2(\pi t)=1$: $H$ is a
 smooth map
 $[0,1]\times S^n\to S^n$ with $H_0=\id$ and $H_1=A$, the antipodal map
 $A(p)=-p$.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.25]
+  \draw[thick,gray] (0,0) circle (1.6);
+  \draw[->,very thick,blue!70!black] (0,0) -- (1.6,0);
+  \draw[->,very thick,green!50!black] (1.6,0) -- (1.6,1.3);
+  \draw[->,very thick,red!70!black] (0,0) -- ({1.6*cos(55)},{1.6*sin(55)});
+  \draw[->,thick,blue!70!black,dashed] (0,0) -- (-1.6,0);
+  \draw[->,thick] (0.55,0) arc (0:55:0.55);
+  \node at (0.82,0.35) {\small$\pi t$};
+  \node[blue!70!black,below] at (1.25,-0.03) {\small$p$};
+  \node[green!50!black,right] at (1.62,0.75) {\small$X_p$};
+  \node[red!70!black,above] at ({1.6*cos(55)+0.25},{1.6*sin(55)+0.02})
+    {\small$H(t,p)$};
+  \node[blue!70!black,left] at (-1.65,0) {\small$-p=H(1,p)$};
+  \fill (0,0) circle (1.3pt);
+\end{tikzpicture}
+\caption{The homotopy in the proof of
+\cref{integration:thm:hairy-ball}, drawn in the plane spanned by $p$
+(blue) and the unit tangent vector $X_p$ (green): the point
+$H(t,p)=\cos(\pi t)\,p+\sin(\pi t)\,X_p$ (red) moves along the great
+circle (grey) from $p$ at $t=0$ to $-p$ at $t=1$ (dashed blue). A field
+without zeros tells every point in which direction to start.}
+\label{integration:fig:hairy-homotopy}
+\end{figure}
 
 \emph{Step 3: the antipodal map reverses the orientation when $n$ is
 even.} Take the volume form $\mu=\iota^*\intp x(\de x^0\wedge\dots

@@ -350,7 +350,6 @@ direction of steepest ascent \emph{for this metric}. Changing the metric
 changes the direction of steepest ascent, which is the whole point of
 the natural gradient (\cref{ch:information}).
 
-\Needspace{11cm}
 For instance, let $f(x,y)=x+y$ on $\R^2$, so $\de f=\de x+\de y$ and
 $\partial_xf=\partial_yf=1$. For the Euclidean metric, $g^{ij}=
 \delta^{ij}$ and $\grad f=\partial_x+\partial_y$. For the metric
@@ -360,7 +359,9 @@ $(g^{ij})=\diag(1,\frac14)$, and
   \grad f=g^{xx}\partial_xf\,\partial_x+g^{yy}\partial_yf\,\partial_y
   =\partial_x+\tfrac14\partial_y .
 \]
-A step in the direction $y$ costs twice as much length for $g$, so the
+
+\Needspace{8.5cm}
+\noindent A step in the direction $y$ costs twice as much length for $g$, so the
 steepest ascent leans towards the direction $x$
 (\cref{riemannian:fig:gradient}). On the hyperbolic plane, $(g^{ij})
 =\diag(y^2,y^2)$ and $\grad f=y^2(\partial_xf\,\partial_x+\partial_yf\,
@@ -953,6 +954,38 @@ Levi-Civita connection is the tangential connection
 $\nabla_XY=P(\bar\nabla_X\tilde Y)$.
 \end{theorem}
 
+\Needspace{8cm}
+\Cref{riemannian:fig:projection} shows the projection $P$ at work on a
+field along a curve, the case made explicit in
+\cref{riemannian:cor:along-submanifold} below.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.5]
+  \draw[thick,blue!70!black] (25:2.2) arc[start angle=25,end angle=155,
+    radius=2.2];
+  \node[blue!70!black] at (150:2.42) {$M$};
+  \coordinate (P) at (70:2.2);
+  % tangent line at P: direction (-sin70, cos70)
+  \draw[gray] ($(P)+(160:1.5)$) -- ($(P)+(-20:2.0)$);
+  \node[gray] at ($(P)+(160:1.5)+(0.05,0.2)$) {\small$T_{\gamma(t)}M$};
+  % V'(t)
+  \coordinate (Q) at ($(P)+(-20:1.3)+(250:0.8)$);
+  \draw[->,very thick] (P) -- (Q) node[below right=-2pt] {$V'(t)$};
+  \draw[->,very thick,green!50!black] (P) -- ++(-20:1.3)
+    node[above right=-1pt] {$D_tV=P\bigl(V'(t)\bigr)$};
+  \draw[dashed,thick,orange!80!black] ($(P)+(-20:1.3)$) -- (Q);
+  \fill (P) circle (1.3pt) node[above=2pt] {$\gamma(t)$};
+\end{tikzpicture}
+\caption{The covariant derivative on a submanifold $M$ of $\R^N$ (blue;
+\cref{riemannian:cor:along-submanifold}). The ordinary derivative
+$V'(t)$ of the vector field $V$ along $\gamma$ (black) is a vector of
+$\R^N$ that need not be tangent to $M$. Its orthogonal projection onto
+the tangent space $T_{\gamma(t)}M$ (grey line) is $D_tV$ (green); the
+normal part (dashed, orange) is discarded.}
+\label{riemannian:fig:projection}
+\end{figure}
+
 \begin{proof}
 \emph{Step 0: a connection.} A vector field $Y$ on $M$, viewed as a map
 $M\to\R^N$ (with $Y(p)\in T_pM\subset\R^N$), is smooth, so near each
@@ -1004,33 +1037,6 @@ $V=Y\circ\gamma$ and $\tilde Y$ extends $Y$, then $V'=D\tilde Y
 $\nabla_{\gamma'}Y$ by \cref{riemannian:thm:tangential}.
 \end{proof}
 
-\begin{figure}[!ht]
-\centering
-\begin{tikzpicture}[>=Stealth,scale=1.5]
-  \draw[thick,blue!70!black] (25:2.2) arc[start angle=25,end angle=155,
-    radius=2.2];
-  \node[blue!70!black] at (150:2.42) {$M$};
-  \coordinate (P) at (70:2.2);
-  % tangent line at P: direction (-sin70, cos70)
-  \draw[gray] ($(P)+(160:1.5)$) -- ($(P)+(-20:2.0)$);
-  \node[gray] at ($(P)+(160:1.5)+(0.05,0.2)$) {\small$T_{\gamma(t)}M$};
-  % V'(t)
-  \coordinate (Q) at ($(P)+(-20:1.3)+(250:0.8)$);
-  \draw[->,very thick] (P) -- (Q) node[below right=-2pt] {$V'(t)$};
-  \draw[->,very thick,green!50!black] (P) -- ++(-20:1.3)
-    node[above right=-1pt] {$D_tV=P\bigl(V'(t)\bigr)$};
-  \draw[dashed,thick,orange!80!black] ($(P)+(-20:1.3)$) -- (Q);
-  \fill (P) circle (1.3pt) node[above=2pt] {$\gamma(t)$};
-\end{tikzpicture}
-\caption{The covariant derivative on a submanifold $M$ of $\R^N$ (blue;
-\cref{riemannian:cor:along-submanifold}). The ordinary derivative
-$V'(t)$ of the vector field $V$ along $\gamma$ (black) is a vector of
-$\R^N$ that need not be tangent to $M$. Its orthogonal projection onto
-the tangent space $T_{\gamma(t)}M$ (grey line) is $D_tV$ (green); the
-normal part (dashed, orange) is discarded.}
-\label{riemannian:fig:projection}
-\end{figure}
-
 \begin{intuition}
 An ant on a surface that wants to carry a vector ``without turning
 it'' can only remove the part of the change that it perceives: the
@@ -1067,9 +1073,10 @@ by the ant, because a parallel (other than the equator) is not a
 \end{example}
 
 \input{figures/rm-transport}
-\begin{figure}[ht]
+\Needspace{12cm}
+\begin{figure}[!ht]
 \centering
-\resizebox{7.5cm}{!}{%
+\resizebox{6.2cm}{!}{%
 \begin{tikzpicture}
   \begin{axis}[width=9cm,height=9cm,view={30}{40},axis lines=none,
       xmin=-1.1,xmax=1.1,ymin=-1.1,ymax=1.1,zmin=-1.1,zmax=1.1,
@@ -1100,7 +1107,7 @@ $2\pi\sin\theta_0$ reduced to $\left]-\pi,\pi\right]$
 \begin{example}[Holonomy on the sphere]
 \label{riemannian:ex:holonomy}
 Transport a vector around the circle of latitude $\theta_0$ on the unit
-sphere. Use the orthonormal frame $e_1=\partial_\theta$ (north),
+sphere (\cref{riemannian:fig:holonomy}). Use the orthonormal frame $e_1=\partial_\theta$ (north),
 $e_2=\partial_\varphi/\cos\theta$ (east). Its connection form, from
 \cref{forms:ex:sphere-frame}, is $\omega=-\sin\theta\,\de\varphi$,
 meaning $\nabla e_1=\omega\,e_2$ and $\nabla e_2=-\omega\,e_1$ (the
@@ -1120,7 +1127,7 @@ solution is
 $(a,b)$ rotates at angular speed $\sin\theta_0$ from $e_1$ towards
 $e_2$. After one turn ($t=2\pi$) the frame is back to its
 initial position, but $V$ has turned by $2\pi\sin\theta_0$ with respect
-to it (\cref{riemannian:fig:holonomy}). For $\theta_0=35^\circ$,
+to it (compare the first and the last red vector of the figure). For $\theta_0=35^\circ$,
 $2\pi\sin\theta_0$ is $360^\circ\times0.5736=206.5^\circ$, the same
 rotation as $206.5^\circ-360^\circ=-153.5^\circ$. Only on the equator
 ($\theta_0=0$), a great circle, does the vector come back unchanged. The
