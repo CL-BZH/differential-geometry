@@ -736,7 +736,9 @@ By Step~2, $-c_{ij}=\frac12\cot\alpha_k$ for the vertex $p_k$ opposite
 to the edge $ij$.
 \end{proof}
 
-As a check, take the triangle with vertices $p_1=(1,0)$, $p_2=(0,1)$,
+\begin{example*}[The cotangent formula on a right triangle]
+\phantomsection\label{laplacian:ex:right-triangle}
+Take the triangle with vertices $p_1=(1,0)$, $p_2=(0,1)$,
 $p_3=(0,0)$ and $f(x,y)=x$, so that $(f_1,f_2,f_3)=(1,0,0)$. Directly,
 $\norm{\grad f}^2=1$ and the area is $\frac12$, so the energy is
 $\frac12$. With the formula, the angles are $\alpha_1=\alpha_2=\frac
@@ -745,6 +747,7 @@ $\frac12$. With the formula, the angles are $\alpha_1=\alpha_2=\frac
   \tfrac12\bigl(1\cdot(f_2-f_3)^2+1\cdot(f_1-f_3)^2+0\cdot(f_1-f_2)^2
   \bigr)=\tfrac12(0+1+0)=\tfrac12 .
 \]
+\end{example*}
 
 Now sum over the triangles of a mesh. The term $(f_i-f_j)^2$ of an edge
 $ij$ appears once for each triangle containing the edge, with the

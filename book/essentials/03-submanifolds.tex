@@ -86,11 +86,11 @@ The sphere $S^{n-1}=\{x\in\R^n:\norm x^2=1\}$ is a submanifold of dimension
 $n-1$, since $D(\norm x^2)=2x\tp\ne0$ on it. For $g(x,y)=x^2-y^2$ on $\R^2$,
 every $c\ne0$ is a regular value (a hyperbola), but $g^{-1}(0)$, the two
 diagonals, is not a submanifold. Of dimension $0$ it would be discrete, of
-dimension $2$ open in $\R^2$, which it is not; of dimension $1$, the origin
-would have a neighbourhood in it homeomorphic to an interval, but removing
-the origin from such a neighbourhood leaves at least four components, and an
-interval
-minus a point has two.
+dimension $2$ open in $\R^2$, which it is not; of dimension $1$, it would
+be, near the origin, the graph of a smooth function over one of the two axes
+(description (c) of \bk{submanifolds:thm:four}), but for every small
+$x\ne0$ the points $(x,x)$ and $(x,-x)$ of the cross have the same first
+coordinate (and $(x,x)$, $(-x,x)$ the same second coordinate).
 \end{essex}
 
 \begin{essex}[3]{Orthogonal group and Stiefel manifolds}{submanifolds:ex:orthogonal}
@@ -175,6 +175,15 @@ The set is a subset $M$ of $\R^n$.
         cone minus the origin is one (\exr{submanifolds:exr:cone}).
   \item The regular value theorem is sufficient, not necessary: $g(x,y)=
         y^2$ has the critical value $0$, but $g^{-1}(0)$ is the $x$-axis.
+  \item Description (d) needs the immersion: the cusp $\psi(t)=(t^2,t^3)$
+        is smooth and a homeomorphism from $\R$ onto $\{y^2=x^3\}$, but
+        $D\psi(0)=0$, and $\{y^2=x^3\}$ is not a submanifold near the
+        origin.
+  \item A smooth function $f$ on a submanifold $M$ has no partial
+        derivatives $\partial f/\partial x_i$: two local extensions $F_1$,
+        $F_2$ of $f$ can have $DF_1(p)\ne DF_2(p)$; only the restriction
+        $DF(p)|_{T_pM}=\de f_p$ is the same for all of them. On $S^1$,
+        $F_1(x,y)=x$ and $F_2(x,y)=x+(x^2+y^2-1)$ extend the same function.
   \item Description (d) needs the homeomorphism: an injective immersion
         need not be a homeomorphism onto its image, since it may come
         back close to itself, like the figure eight of

@@ -47,7 +47,9 @@ a smooth map $X:M\to TM$ with $X(p)\in T_pM$ for every $p$. We write
 $X_p$ for $X(p)$, and $\VF M$ for the set of vector fields.
 \end{definition}
 
-In a chart $(U,\varphi)$, $X_p=\sum_iX^i(p)\,\partial_i|_p$ for
+\phantomsection\label{vector-fields:components}%
+\emph{Smoothness in components.} In a chart $(U,\varphi)$,
+$X_p=\sum_iX^i(p)\,\partial_i|_p$ for
 $p\in U$, with \emph{component functions} $X^i:U\to\R$. The field $X$ is
 smooth on $U$ if and only if the functions $X^i$ are smooth: in the
 chart $\varphi$ of $M$ and the chart $\tilde\varphi$ of $TM$
@@ -143,7 +145,8 @@ We shall use both points of view.
         $X=y\,\partial_x-\sin x\,\partial_y$: the state $(x,y)$ is an
         angle and an angular velocity, and $X$ is Newton's law
         $x''=-\sin x$ written as a first-order system
-        (\cref{vector-fields:fig:pendulum}).
+        (drawn in \cref{vector-fields:fig:pendulum},
+        p.~\pageref{vector-fields:fig:pendulum}).
 \end{enumerate}
 \end{example}
 
@@ -419,6 +422,7 @@ as restrictions of $\theta$ to slices; therefore $\theta_t$ is a
 diffeomorphism.
 \end{proof}
 
+\Needspace{10cm}
 \Cref{vector-fields:fig:pendulum} shows the three objects of this
 section for the pendulum field of \cref{vector-fields:ex:fields}(v): the
 field (arrows), some integral curves, and the maps $\theta_t$, which
@@ -512,7 +516,8 @@ $J_1=\left]-\infty,1\right[$.}
         $\theta_t(x)=e^{tA}x$ (\cref{analysis:thm:exp}). For the rotation
         field of \cref{vector-fields:ex:fields}(ii), $e^{tA}$ is the
         rotation by the angle $t$.
-  \item On $\R$, let $X=x^2\partial_x$. The integral curve through $p$
+  \item On $\R$, let $X=x^2\partial_x$
+        (\cref{vector-fields:fig:blow-up}). The integral curve through $p$
         solves $\dot x=x^2$, $x(0)=p$. For $p=0$ it is the constant
         curve $0$, with $J_0=\R$. For $p\neq0$, as long as $x\neq0$,
         $\frac{\de}{\de t}\bigl(-\frac1x\bigr)=\frac{\dot x}{x^2}=1$, so
@@ -528,7 +533,7 @@ $J_1=\left]-\infty,1\right[$.}
         infinity in finite time, so it cannot be extended. In all cases
         $J_p=\{t:pt<1\}$: the flow is $\theta_t(p)=p/(1-pt)$ on the flow
         domain $\mathcal D=\{(t,p):pt<1\}$, an open set that is not all
-        of $\R\times\R$ (\cref{vector-fields:fig:blow-up}). The field
+        of $\R\times\R$ (the grey region of the figure). The field
         is not complete.
   \item On $\R\setminus\{0\}$, the field $\partial_x$ is not complete:
         the integral curve from $-1$ stops at time $1$, because the
@@ -741,8 +746,9 @@ $\partial_j\partial_if=\partial_i\partial_jf$. Subtracting,
 which is the action on $f$ of the field with the components stated.
 \end{proof}
 
-In $\R^n$, with $X$ and $Y$ seen as maps $\R^n\to\R^n$, the formula
-reads $[X,Y]=DY\cdot X-DX\cdot Y$: the derivative of $Y$ along $X$ minus
+\phantomsection\label{vector-fields:bracket-Rn}%
+\emph{The bracket in $\R^n$.} In $\R^n$, with $X$ and $Y$ seen as maps
+$\R^n\to\R^n$, the formula reads $[X,Y]=DY\cdot X-DX\cdot Y$: the derivative of $Y$ along $X$ minus
 the derivative of $X$ along $Y$. Indeed the $j$-th component of the
 vector $DY\cdot X$ is $\sum_i\partial_iY^j\,X^i$.
 
@@ -957,14 +963,46 @@ Since $x_3=p+tY+O(t^2)$, $Y(x_3)=Y+t\,DY\,Y+O(t^2)$. So
   &\qquad-tY-t^2DY\,Y+\tfrac{t^2}2DY\,Y+O(t^3)\\
   &=p+t^2(DY\,X-DX\,Y)+O(t^3)=p+t^2[X,Y]_p+O(t^3),
 \end{align*}
-by the formula $[X,Y]=DY\cdot X-DX\cdot Y$ after
-\cref{vector-fields:prop:bracket}. Comparing with the Taylor expansion
+by the formula $[X,Y]=DY\cdot X-DX\cdot Y$ (the bracket in $\R^n$,
+p.~\pageref{vector-fields:bracket-Rn}). Comparing with the Taylor expansion
 $c(t)=c(0)+tc'(0)+\frac{t^2}2c''(0)+O(t^3)$ gives $c'(0)=0$ and
 $c''(0)=2[X,Y]_p$.
 \end{proof}
 
+The same four steps, with the time $t$ for $\theta$ and $s$ for $\eta$,
+give $\eta_{-s}\circ\theta_{-t}\circ\eta_s\circ\theta_t(p)=p+ts\,[X,Y]_p
++O((\abs t+\abs s)^3)$: the terms in $t^2$ and in $s^2$ cancel as above,
+and the mixed terms are $ts(DY\,X-DX\,Y)$. In
+\cref{vector-fields:ex:brackets}(ii) and
+\cref{vector-fields:fig:commutator} this formula is exact, with no
+remainder.
+
+
+\begin{example}[Parallel parking]
+\label{vector-fields:ex:parking}
+The configuration of a robot on the floor is $(x,y,\vartheta)\in\R^2
+\times S^1$: position and heading. It can drive forward,
+$X=\cos\vartheta\,\partial_x+\sin\vartheta\,\partial_y$, and turn on the
+spot, $Y=\partial_\vartheta$. It cannot move sideways. In the
+coordinates $(x,y,\vartheta)$ the components are
+$X=(\cos\vartheta,\sin\vartheta,0)$ and $Y=(0,0,1)$. By the coordinate
+formula of \cref{vector-fields:prop:bracket}, the $j$-th component of
+$[X,Y]$ is $X(Y^j)-Y(X^j)$; the components $Y^j$ are constant, so
+$X(Y^j)=0$, and $Y(X^j)=\partial X^j/\partial\vartheta$:
+\[
+  [X,Y]=-\pd{\cos\vartheta}{\vartheta}\,\partial_x
+  -\pd{\sin\vartheta}{\vartheta}\,\partial_y
+  =\sin\vartheta\,\partial_x-\cos\vartheta\,\partial_y ,
+\]
+the sideways direction (to the right of the heading). Alternating
+driving and turning, as in \cref{vector-fields:prop:commutator}, the
+robot moves sideways (\cref{vector-fields:fig:parking}). This is why a
+car can park in a space parallel to the kerb although it cannot move
+sideways: the bracket of two allowed motions is a new allowed motion.
+\end{example}
+
 \input{figures/vf-parking}
-\begin{figure}[!b]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
   \begin{axis}[width=8.4cm,height=7cm,axis equal image,axis lines=middle,
@@ -1000,39 +1038,8 @@ in \texttt{tools/vector\_fields\_data.py}.)}
 \label{vector-fields:fig:parking}
 \end{figure}
 
-The same four steps, with the time $t$ for $\theta$ and $s$ for $\eta$,
-give $\eta_{-s}\circ\theta_{-t}\circ\eta_s\circ\theta_t(p)=p+ts\,[X,Y]_p
-+O((\abs t+\abs s)^3)$: the terms in $t^2$ and in $s^2$ cancel as above,
-and the mixed terms are $ts(DY\,X-DX\,Y)$. In
-\cref{vector-fields:ex:brackets}(ii) and
-\cref{vector-fields:fig:commutator} this formula is exact, with no
-remainder.
 
-
-\begin{example}[Parallel parking]
-\label{vector-fields:ex:parking}
-The configuration of a robot on the floor is $(x,y,\vartheta)\in\R^2
-\times S^1$: position and heading. It can drive forward,
-$X=\cos\vartheta\,\partial_x+\sin\vartheta\,\partial_y$, and turn on the
-spot, $Y=\partial_\vartheta$. It cannot move sideways. In the
-coordinates $(x,y,\vartheta)$ the components are
-$X=(\cos\vartheta,\sin\vartheta,0)$ and $Y=(0,0,1)$. By the coordinate
-formula of \cref{vector-fields:prop:bracket}, the $j$-th component of
-$[X,Y]$ is $X(Y^j)-Y(X^j)$; the components $Y^j$ are constant, so
-$X(Y^j)=0$, and $Y(X^j)=\partial X^j/\partial\vartheta$:
-\[
-  [X,Y]=-\pd{\cos\vartheta}{\vartheta}\,\partial_x
-  -\pd{\sin\vartheta}{\vartheta}\,\partial_y
-  =\sin\vartheta\,\partial_x-\cos\vartheta\,\partial_y ,
-\]
-the sideways direction (to the right of the heading). Alternating
-driving and turning, as in \cref{vector-fields:prop:commutator}, the
-robot moves sideways (\cref{vector-fields:fig:parking}). This is why a
-car can park in a space parallel to the kerb although it cannot move
-sideways: the bracket of two allowed motions is a new allowed motion.
-\end{example}
-
-
+\Needspace{8.5cm}
 The infinitesimal version of this comparison is the Lie derivative: how
 a field $Y$ changes along the flow of $X$. The naive rate of change
 ``$(Y_{\theta_t(p)}-Y_p)/t$'' makes no sense on a manifold: the two
@@ -1041,18 +1048,7 @@ $T_pM$, and cannot be subtracted. The flow itself provides the remedy:
 the differential of $\theta_{-t}$ carries $T_{\theta_t(p)}M$ back to
 $T_pM$ (\cref{vector-fields:fig:lie-derivative}).
 
-\begin{definition}[Lie derivative]
-\label{vector-fields:def:lie-derivative}
-Let $\theta$ be the flow of $X$ and $Y\in\VF M$. The \emph{Lie
-derivative} of $Y$ along $X$ is the family of tangent vectors
-\[
-  (\Lie_XY)_p=\frac{\de}{\de t}\Big|_{t=0}\de(\theta_{-t})_{\theta_t(p)}
-  \bigl(Y_{\theta_t(p)}\bigr) .
-\]
-For a function, $\Lie_Xf=\frac{\de}{\de t}|_{t=0}f\circ\theta_t$.
-\end{definition}
-
-\begin{figure}[ht]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[>=Stealth]
   \draw[thick,gray] plot[smooth] coordinates
@@ -1082,6 +1078,17 @@ which can be compared with $Y_p$ (blue, on the left). The difference
 (green) divided by $t$ tends to $(\Lie_XY)_p$ as $t\to0$.}
 \label{vector-fields:fig:lie-derivative}
 \end{figure}
+
+\begin{definition}[Lie derivative]
+\label{vector-fields:def:lie-derivative}
+Let $\theta$ be the flow of $X$ and $Y\in\VF M$. The \emph{Lie
+derivative} of $Y$ along $X$ is the family of tangent vectors
+\[
+  (\Lie_XY)_p=\frac{\de}{\de t}\Big|_{t=0}\de(\theta_{-t})_{\theta_t(p)}
+  \bigl(Y_{\theta_t(p)}\bigr) .
+\]
+For a function, $\Lie_Xf=\frac{\de}{\de t}|_{t=0}f\circ\theta_t$.
+\end{definition}
 
 The expression differentiated, $v(t)=\de(\theta_{-t})_{\theta_t(p)}
 (Y_{\theta_t(p)})$, is a curve in the single vector space $T_pM$: the

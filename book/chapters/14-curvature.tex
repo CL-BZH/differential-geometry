@@ -180,6 +180,7 @@ torus is flat; the round sphere is not
 
 \begin{pitfall}[Flat does not mean ``not bent'', and local is not
 global]
+\phantomsection\label{curvature:pit:cylinder}
 The cylinder $C=\{x^2+y^2=1\}\subset\R^3$ with the induced metric is
 flat. The map $F(u,v)=(\cos u,\sin u,v)$ from $\R^2$ to $C$ has
 $F_u=(-\sin u,\cos u,0)$ and $F_v=(0,0,1)$, so $F_u\dotp F_u=1$,
@@ -549,7 +550,9 @@ imposed by the shape of $M$ in $\R^N$ and is the same for all curves
 through the point with the same velocity
 (\cref{curvature:fig:gauss-formula}).
 
-For example, on the unit sphere $\mathrm{II}(v,w)=-\inner vwx$ at the
+\begin{example*}[The acceleration of a parallel of the sphere]
+\phantomsection\label{curvature:ex:parallel-acceleration}
+On the unit sphere $\mathrm{II}(v,w)=-\inner vwx$ at the
 point $x$ (\cref{curvature:ex:sphere} below). For the parallel at
 latitude $\theta_0$, a circle of radius $\cos\theta_0$ run at unit
 speed, $\gamma''=h/\cos\theta_0$ with $h$ the horizontal unit vector
@@ -559,6 +562,7 @@ $\inner hx=-\cos\theta_0$; this is $\mathrm{II}(\gamma',\gamma')$, as it
 must be. What is left, $D_t\gamma'=\gamma''+x$, is tangent to the
 sphere, and by Pythagoras its length is
 $\sqrt{1/\cos^2\theta_0-1}=\tan\theta_0$ for $0\le\theta_0<\frac\pi2$.
+\end{example*}
 
 For a surface in $\R^3$ with unit normal $\Nsurf$, the normal space is
 the line $\R\Nsurf$ and
@@ -679,7 +683,8 @@ cylinder, so $\mathrm{II}(u,u)\neq0$ by
 $\mathrm{II}(v,v)=0$; and $\mathrm{II}(u,v)=0$ (the field $v$ is
 constant, so $\bar\nabla_uv=0$). The Gauss equation gives
 $K=\inner{\mathrm{II}(u,u)}{0}-0=0$, in agreement with the flatness of
-the cylinder found after \cref{curvature:thm:flat}. To be curved, a
+the cylinder found in the pitfall ``Flat does not mean `not bent'\,''
+(p.~\pageref{curvature:pit:cylinder}). To be curved, a
 surface has to bend in two independent directions at once.
 \end{pitfall}
 
@@ -790,7 +795,9 @@ equation of (ii), $\de\vartheta^1=\omega\wedge\vartheta^2=(a/y)\,\de x
 so (iii) gives $K=-1$ at every point.
 \end{example}
 
-\paragraph{The same method on the sphere.} As a check of the signs,
+\begin{example*}[The same method on the sphere]
+\phantomsection\label{curvature:ex:sphere-frame}
+As a check of the signs,
 take the unit sphere with $g=\de\theta^2+\cos^2\theta\,\de\varphi^2$
 (latitude $\theta$, longitude $\varphi$,
 \cref{riemannian:ex:sphere-christoffel}) and the orthonormal frame
@@ -815,6 +822,7 @@ and (iii) gives $K=+1$, as in \cref{curvature:ex:sphere}. (In
 north then east, which changes $\omega$ into $-\omega=-\sin\theta\,
 \de\varphi$.) We use this $\omega$ again in
 \cref{curvature:sec:gauss-bonnet}.
+\end{example*}
 
 % =====================================================================
 \section{Curvature and geodesics}
@@ -840,7 +848,9 @@ small angle $s$ with $u$ is, at time $t$, displaced from $\gamma(t)$ by
 about $s\,V(t)$, so $\norm{V(t)}$ is the separation between
 neighbouring geodesics of the fan, per unit of angle.
 
-\paragraph{Two direct computations.} In $\R^n$,
+\begin{example*}[Spreading of geodesics in $\R^n$ and on the sphere]
+\phantomsection\label{curvature:ex:spreading}
+In $\R^n$,
 $\gamma_s(t)=p+t(\cos s\,u+\sin s\,w)$, so $V(t)=t\,w$ and
 $\norm{V(t)}=t$: the rays spread linearly. On the unit sphere, by
 \cref{geodesics:ex:models}(ii),
@@ -852,6 +862,7 @@ The great circles from $p$ first spread, more slowly than rays in a
 plane since $\sin t<t$, then come together again and all pass through
 the antipodal point $-p$ at $t=\pi$, where $V(\pi)=0$
 (\cref{curvature:fig:jacobi}).
+\end{example*}
 
 \begin{figure}[!ht]
 \centering

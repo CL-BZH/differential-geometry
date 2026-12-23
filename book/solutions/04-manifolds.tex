@@ -58,10 +58,16 @@ $((s^2-1)/(s^2+1),2s/(s^2+1))$, also smooth.
 \emph{Smoothness of the inverse.} The half-angle formula
 $(1+\cos2\theta,\sin2\theta)=2\cos\theta(\cos\theta,\sin\theta)$ shows
 $F^{-1}(a,b)=[1+a:b]$ when $(a,b)\neq(-1,0)$; in the chart $\varphi_0$
-this is $b/(1+a)$, the restriction to $S^1$ of a smooth function on the
-open set $\{a>-1\}$ of $\R^2$. Likewise $F^{-1}(a,b)=[b:1-a]$ when
+this is $b/(1+a)$, the restriction to $S^1\setminus\{(-1,0)\}$ of a
+smooth function on the open set $\{a>-1\}$ of $\R^2$. Likewise $F^{-1}(a,b)=[b:1-a]$ when
 $(a,b)\neq(1,0)$, which reads $b/(1-a)$ in the chart $\varphi_1$. By
-Example~\ref*{book-manifolds:ex:maps}(ii)(a), $F^{-1}$ is smooth.
+Example~\ref*{book-manifolds:ex:maps}(ii)(a), the functions
+$\varphi_0\circ F^{-1}$ and $\varphi_1\circ F^{-1}$ are smooth on the
+open subsets $S^1\setminus\{(-1,0)\}$ and $S^1\setminus\{(1,0)\}$ of
+$S^1$, which cover $S^1$ and are mapped by $F^{-1}$ into $U_0$ and
+$U_1$ respectively. Composing with the inverse of a chart of $S^1$
+gives smooth local representatives of $F^{-1}$ around every point;
+therefore $F^{-1}$ is smooth, and $F$ is a diffeomorphism.
 
 % ---------------------------------------------------------------------
 \solution{manifolds:exr:graph}

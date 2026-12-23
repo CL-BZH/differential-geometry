@@ -112,6 +112,7 @@ one `esspitfall` box and one `essexercises` box per chapter. Rules:
 | `theorem`, `proposition`, `lemma`, `corollary` | results that are proved, or quoted with an attribution |
 | `definition` | definitions |
 | `example` | worked examples |
+| `example*` | unnumbered worked example added after the numbering was fixed: `\begin{example*}[Title]\phantomsection\label{prefix:ex:name}`, cited by title and page (`p.~\pageref{...}`) |
 | `remark` | side comments |
 | `intuition` | what a definition or result says, in words |
 | `pitfall` | common mistakes |

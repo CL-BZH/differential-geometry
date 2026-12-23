@@ -204,7 +204,8 @@ has no convergent subsequence in $\R$.
   \draw[->,red!70!black,thick] (0.24,0.72) to[bend right=25] (0.72,0.24);
 \end{tikzpicture}
 \caption{The action $t\cdot(x,y)=(e^tx,e^{-t}y)$ of $\R$ on
-$\R^2\setminus\{0\}$ (pitfall below). The orbits (blue) are the four
+$\R^2\setminus\{0\}$ (pitfall ``Free with closed orbits is not
+enough'', p.~\pageref{homogeneous:pit:hyperbolic}). The orbits (blue) are the four
 open half-axes (thick) and the branches of the hyperbolas $xy=c$,
 $c\neq0$. The red points $p_i=(\frac1i,1)$ tend to $(0,1)$ and are
 moved by $t_i=\log i$ along their orbit (red arrow) to
@@ -214,6 +215,7 @@ orbit, while $t_i\to\infty$.}
 \end{figure}
 
 \begin{pitfall}[Free with closed orbits is not enough]
+\phantomsection\label{homogeneous:pit:hyperbolic}
 Properness is more than ``the orbits are closed''. Let $\R$ act on
 $M=\R^2\setminus\{0\}$ by $t\cdot(x,y)=(e^tx,e^{-t}y)$
 (\cref{homogeneous:fig:hyperbolic}). The action is free: $e^tx=x$ and
@@ -362,8 +364,7 @@ point of $S_1$ on the orbit of $s$; this point is the $S_1$-component
 of $\Phi_1^{-1}(s)\in G\times S_1$, a smooth function of $s$ by Step~4
 applied to $\Phi_1$. So the charts form a smooth atlas.
 
-\emph{Step 6: topology.} The relation ``same orbit'' is open (orbits of
-a group acting by homeomorphisms, after \cref{quotients:def:open}), so
+\emph{Step 6: topology.} The relation ``same orbit'' is open (orbit relations are open, p.~\pageref{quotients:orbits-open}), so
 $M/G$ is second countable (\cref{quotients:prop:hausdorff}(ii)). The
 graph $R=\{(g\cdot p,p):g\in G,\ p\in M\}$ of the relation is closed in
 $M\times M$: if $(g_i\cdot p_i,p_i)\to(q,p)$, properness gives $g_i\to
@@ -420,9 +421,22 @@ composite of smooth maps; the sets $V$ cover $M/G$, so $F$ is smooth.
 A local section chooses, smoothly, one point in each orbit near a given
 one. A \emph{global} smooth section $M/G\to M$ need not exist: for the
 action of $\{\pm1\}$ on $S^1$ by $x\mapsto\pm x$, the quotient is again
-a circle (the map $z\mapsto z^2$ identifies $S^1/\{\pm1\}$ with $S^1$),
-and a continuous section would be a continuous square root on the
-whole circle, which does not exist: following $\sqrt z$ once around the
+a circle: with $S^1$ the unit circle of $\C$, the map $[z]\mapsto z^2$
+identifies $S^1/\{\pm1\}$ with $S^1$, and the projection becomes
+$\pi(z)=z^2$. A continuous section would be a continuous map
+$\sigma:S^1\to S^1$ with $\sigma(w)^2=w$ for every $w$: a continuous
+square root on the whole circle. There is none. Suppose $\sigma$ is
+one, and let
+\[
+  c(t)=\sigma(e^{it})\,e^{-it/2},\qquad 0\le t\le2\pi .
+\]
+The function $c$ is continuous, and $c(t)^2=\sigma(e^{it})^2e^{-it}
+=e^{it}e^{-it}=1$, so $c(t)\in\{1,-1\}$ for every $t$. A continuous
+function on an interval with values in $\{1,-1\}$ is constant (by the
+intermediate value theorem applied to its real part); hence
+$c(2\pi)=c(0)$. But $c(0)=\sigma(1)$ and $c(2\pi)=\sigma(1)e^{-i\pi}
+=-\sigma(1)$, so $\sigma(1)=-\sigma(1)$, which is impossible because
+$\abs{\sigma(1)}=1$. In words: following $\sqrt z$ once around the
 circle changes its sign.
 
 \begin{example}[Projective space and Grassmannians again]
@@ -726,8 +740,8 @@ dimension $mr+nr-r^2$; the bijection carries this structure to
 $\mathcal M_r$.
 \end{proof}
 
-\begin{example}[Rank one]
-\label{homogeneous:ex:rank-one}
+\begin{example*}[Rank one]
+\phantomsection\label{homogeneous:ex:rank-one}
 For $r=1$, a matrix of rank $1$ is $X=uv\tp$ with $u\in\R^m\setminus
 \{0\}$, $v\in\R^n\setminus\{0\}$, and the only freedom is
 $(u,v)\mapsto(u/c,cv)$, $c\neq0$: the dimension is $m+n-1$. For
@@ -741,7 +755,7 @@ $t\mapsto tE_{ij}$ ($E_{ij}$ the matrix with a single entry $1$), whose
 velocities at $0$ span $\R^4$, whereas the tangent space of a
 submanifold of dimension $3$ has dimension $3$. This is general: the
 theorem needs the rank to be exactly $r$.
-\end{example}
+\end{example*}
 
 The bijection is in fact a diffeomorphism onto $\mathcal M_r$ with the
 submanifold structure of \cref{submanifolds:prop:fixed-rank}, which has the same

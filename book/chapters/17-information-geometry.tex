@@ -108,7 +108,9 @@ and only if $\de\ell_y(u)=0$ for every outcome $y$: a regular model is
 one in which no direction leaves all the log-likelihoods unchanged to
 first order, and its Fisher metric is a Riemannian metric.
 
-\paragraph{Running example: a coin.} Let $\mathcal Y=\{0,1\}$ (tails,
+\begin{example*}[Running example: a coin]
+\phantomsection\label{information:ex:coin}
+Let $\mathcal Y=\{0,1\}$ (tails,
 heads) and $M=\left]0,1\right[$, with the coordinate $\eta$, the
 probability of heads: $\rho(1;\eta)=\eta$ and $\rho(0;\eta)=1-\eta$.
 The log-likelihoods are $\ell_1=\ln\eta$ and $\ell_0=\ln(1-\eta)$, and
@@ -134,6 +136,7 @@ $\eta$ from $0.01$ to $0.02$ doubles the frequency of heads and is easy
 to detect from data; a change from $0.50$ to $0.51$ is not. The Fisher
 metric measures displacements in the model by how distinguishable the
 distributions are. We come back to this example throughout the chapter.
+\end{example*}
 
 \begin{definition}[Kullback--Leibler divergence, natural gradient]
 \label{information:def:kl}
@@ -183,7 +186,9 @@ to second order, $D(p\,\|\,q)$ is half the squared Fisher length of
 the displacement from $p$ to $q$. The Fisher metric is the
 infinitesimal form of the divergence.
 
-\paragraph{The coin.} For two coins, with probabilities of heads
+\begin{example*}[The coin: divergence and natural gradient]
+\phantomsection\label{information:ex:coin-divergence}
+For two coins, with probabilities of heads
 $\eta_1$ and $\eta_2$,
 \[
   D(\eta_1\,\|\,\eta_2)=\eta_1\ln\frac{\eta_1}{\eta_2}+(1-\eta_1)\ln
@@ -196,6 +201,7 @@ the second-order term is $\frac12g_{\eta\eta}(0.5)\,(0.01)^2=\frac12
 component $g_{\eta\eta}^{-1}L'(\eta)=\eta(1-\eta)L'(\eta)$: steps are
 shortened near the ends of the interval, where a small change of
 $\eta$ is a large change of the distribution.
+\end{example*}
 
 \begin{pitfall}[The divergence is not a distance]
 $D$ is not symmetric and does not satisfy the triangle inequality. For
@@ -208,8 +214,8 @@ the coin,
 \end{align*}
 Only its second-order part is symmetric, and that part is the Fisher
 metric. The Riemannian distance of the Fisher metric is a true
-distance; it is a different function, computed for the coin after
-\cref{information:prop:simplex}.
+distance; it is a different function, computed for the coin on
+p.~\pageref{information:fisher-distance} (``The Fisher distance'').
 \end{pitfall}
 
 \begin{definition}[Exponential family]
@@ -255,7 +261,9 @@ A(\theta_1)$ from (i),
 which is the formula.
 \end{proof}
 
-\paragraph{The coin as an exponential family.} Take $\theta=\ln\frac
+\begin{example*}[The coin as an exponential family]
+\phantomsection\label{information:ex:coin-exponential}
+Take $\theta=\ln\frac
 \eta{1-\eta}$ (the \emph{log-odds}), $T(y)=y$ and $h=1$. Then
 $e^\theta=\eta/(1-\eta)$, $A(\theta)=\ln(e^{\theta\cdot0}+e^{\theta
 \cdot1})=\ln(1+e^\theta)=-\ln(1-\eta)$, and indeed
@@ -273,6 +281,7 @@ a metric transforms as $g_{\theta\theta}=g_{\eta\eta}\,(\de\eta/
 $g_{\theta\theta}=\frac{(\eta(1-\eta))^2}{\eta(1-\eta)}=\eta(1-\eta)$.
 The coefficient of the metric depends on the chart; the metric does
 not.
+\end{example*}
 
 \begin{proposition}[The simplex is a piece of sphere]
 \label{information:prop:simplex}
@@ -294,7 +303,9 @@ product of $\de\Phi_p(u)$ and $\de\Phi_p(v)$ is $\sum_yu_yv_y/p_y
 =g_p(u,v)$.
 \end{proof}
 
-The most useful consequence is a formula for the Fisher distance. On a
+\phantomsection\label{information:fisher-distance}%
+\emph{The Fisher distance.} The most useful consequence is a formula
+for the Fisher distance. On a
 sphere of radius $2$ the distance between two points $z,z'$ is $2$
 times the angle between them, and the great circle arc between two
 points with positive coordinates stays in the positive part. So the
@@ -495,7 +506,9 @@ constant. One may picture $\nabla$ stretching vectors in some
 directions while $\nabla^*$ shrinks them in the same proportion.
 \end{intuition}
 
-\paragraph{The coin.} The coin model has two natural charts, the
+\begin{example*}[The coin: two dual connections]
+\phantomsection\label{information:ex:coin-dual}
+The coin model has two natural charts, the
 probability $\eta$ and the log-odds $\theta=\ln\frac\eta{1-\eta}$, with
 $\de\eta/\de\theta=\eta(1-\eta)$. Let $\nabla$ be the connection whose
 Christoffel symbol vanishes in the chart $\theta$, so that
@@ -521,6 +534,7 @@ length $g_{\eta\eta}=1/(\eta(1-\eta))$, which grows in the same
 proportion; and their inner product stays equal to $1$. We shall see
 that $\nabla$ and $\nabla^*$ are the exponential and the mixture
 connections of the model.
+\end{example*}
 
 % =====================================================================
 \section{The \texorpdfstring{$\alpha$}{alpha}-connections}
@@ -880,11 +894,13 @@ follows from \cref{information:prop:alpha}(ii) and the uniqueness of
 the dual connection (\cref{information:prop:dual}(o)). For the simplex,
 $\eta_i=\rho(i)$: the mixture coordinates.
 
-\paragraph{The coin.} Here $\psi(\theta)=A(\theta)=\ln(1+e^\theta)$ and
+\begin{example*}[The coin: dual coordinates and potentials]
+\phantomsection\label{information:ex:coin-potentials}
+Here $\psi(\theta)=A(\theta)=\ln(1+e^\theta)$ and
 $\eta=\psi'(\theta)=e^\theta/(1+e^\theta)$, the probability of heads:
 the two charts of the running example are dual coordinates, and the
-connections $\nabla,\nabla^*$ considered after
-\cref{information:prop:dual} are $\nabla^{(1)}$ and $\nabla^{(-1)}$.
+connections $\nabla,\nabla^*$ of the example ``The coin: two dual
+connections'' (p.~\pageref{information:ex:coin-dual}) are $\nabla^{(1)}$ and $\nabla^{(-1)}$.
 With $\theta=\ln\frac\eta{1-\eta}$ and $A(\theta)=-\ln(1-\eta)$, the
 dual potential is
 \[
@@ -895,6 +911,7 @@ the negative entropy of the coin. One checks the theorem directly:
 $\varphi'(\eta)=\ln\eta-\ln(1-\eta)=\theta$ and
 $\varphi''(\eta)=\frac1\eta+\frac1{1-\eta}=\frac1{\eta(1-\eta)}
 =g^{\theta\theta}$, the inverse of $g_{\theta\theta}=\eta(1-\eta)$.
+\end{example*}
 
 \begin{definition}[Dually flat manifold, canonical divergence]
 \label{information:def:canonical}
@@ -1171,7 +1188,9 @@ $\hat p(y)-q^*(y)$ in the chart $\eta_M$. By
 where the sum may include $y_0$ (its term is $0$) and the terms in
 $T_a(y_0)$ cancel because $\hat p$ and $q^*$ both have total mass $1$.
 
-For example, let $\mathcal Y=\{0,1\}^2$ be the results of two tosses,
+\begin{example*}[Two tosses of one coin]
+\phantomsection\label{information:ex:two-tosses}
+Let $\mathcal Y=\{0,1\}^2$ be the results of two tosses,
 $M$ the simplex of positive distributions on these four outcomes (of
 dimension $3$), and $S$ the family of two independent tosses of the
 same coin, $\rho(y;\theta)=\exp(\theta(y_1+y_2)-2\ln(1+e^\theta))$: an
@@ -1182,7 +1201,8 @@ probability of heads is the observed frequency of heads among all the
 tosses, as expected. The projection forgets everything else about
 $\hat p$, for instance whether the two tosses looked correlated in the
 data.
-\Cref{information:fig:projection} shows a projection on a
+
+\end{example*}\Cref{information:fig:projection} shows a projection on a
 one-dimensional exponential family of the simplex and checks the
 Pythagorean theorem numerically.
 

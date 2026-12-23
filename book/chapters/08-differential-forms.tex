@@ -227,8 +227,15 @@ $(\de x^1\wedge\dots\wedge\de x^n)(e_1,\dots,e_n)=1$: the form
 $\de x^1\wedge\dots\wedge\de x^n$ gives the volume $1$ to the unit cube.
 Some textbooks put a factor $1/k!$ in front of the determinant; their
 formulas for $\de\omega(X,Y)$ and for the wedge product then differ from
-ours by such factors. When comparing with another book, check its value
-of $(\de x\wedge\de y)(e_1,e_2)$.
+ours by such factors. Lee (\emph{Introduction to Riemannian Manifolds},
+Appendix~B, p.~401) calls our convention the \emph{determinant
+convention} and the other one the \emph{Alt convention}; according to
+him the determinant convention is the usual one in introductory texts
+(Tu and Spivak use it), while the Alt convention is that of S.~Kobayashi
+and K.~Nomizu, \emph{Foundations of Differential Geometry}, and is more
+common in complex differential geometry. When comparing with another
+book, check its value of $(\de x\wedge\de y)(e_1,e_2)$: it is $1$ here,
+and $\frac12$ with the Alt convention.
 \end{pitfall}
 
 We identify $\Ext^kT_p^*M$ with $\mathrm{Alt}^kT_pM$ in this way, and
@@ -691,7 +698,8 @@ and indeed $1-0-1=0=\de\alpha(X,Y)$. Without the bracket term the
 right-hand side would be $1$.
 \end{pitfall}
 
-\begin{intuition}
+\begin{intuition}[In words: circulation around a small square]
+\phantomsection\label{forms:int:circulation}
 For coordinate fields the bracket term vanishes, and
 $\de\alpha(\partial_x,\partial_y)=\partial_x\alpha_y-\partial_y\alpha_x$:
 the infinitesimal circulation of $\alpha$ around a small square,
@@ -1001,8 +1009,9 @@ the coefficients $t^k\omega_I(tx)$ of $\rho_t^*\omega$ being $\omega_I$
 at $t=1$ and $0$ at $t=0$.
 \end{proof}
 
-\begin{pitfall}[The formula at work, and the role of the hypothesis]
-\emph{An example.} On $U=\R^2$ take $\omega=\de x\wedge\de y$, closed,
+\begin{example*}[The formula of the Poincar\'e lemma at work]
+\phantomsection\label{forms:ex:poincare-at-work}
+On $U=\R^2$ take $\omega=\de x\wedge\de y$, closed,
 with $k=2$, one index set $I=(1,2)$ and $\omega_I=1$. Then
 $\int_0^1t^{k-1}\omega_I(tx)\dd t=\int_0^1t\dd t=\frac12$, and the two
 terms $r=1$ and $r=2$ of the formula give
@@ -1012,8 +1021,10 @@ terms $r=1$ and $r=2$ of the formula give
 \]
 \emph{The potential is not unique:} $x\,\de y$ is another one, and
 $\eta+\de g$ is one for every function $g$.
+\end{example*}
 
-\emph{The domain matters.} On $\R^2\setminus\{0\}$, which is not
+\begin{pitfall}[The domain matters]
+On $\R^2\setminus\{0\}$, which is not
 star-shaped with respect to any point, the angle form of
 \cref{forms:ex:angle} is closed and not exact. The proof breaks at its
 first step: the segment from the centre to $x$ must stay in $U$ for

@@ -169,8 +169,8 @@ So if $\gamma$ is a geodesic, $F\circ\gamma$ is a geodesic.
 
 \emph{Step 3: local isometries.} Being a geodesic is a local
 property, and a local isometry restricts, near each point, to an
-isometry between open sets (the remark after
-\cref{riemannian:def:isometry}), whose Levi-Civita connections are the
+isometry between open sets (``A local isometry is a local
+diffeomorphism'', p.~\pageref{riemannian:local-isometry}), whose Levi-Civita connections are the
 restrictions (\cref{riemannian:lem:local}); apply Steps~1 and~2 to
 these restrictions.
 \end{proof}
@@ -590,8 +590,8 @@ $x$ to $-x$ have the same length $\pi$. And in the other direction,
 two points need not be joined by any minimising geodesic: in
 $\R^2\setminus\{0\}$, the points $(-1,0)$ and $(1,0)$ are joined by no
 geodesic at all, since the only candidate, the straight segment, passes
-through the missing point (compare the pitfall after
-\cref{riemannian:thm:distance}).
+through the missing point (compare the pitfall ``The infimum need not be attained'',
+p.~\pageref{riemannian:pit:infimum}).
 \end{pitfall}
 
 % =====================================================================
@@ -818,7 +818,9 @@ and \cref{geodesics:thm:minimising} gives $\dist(x,y)=\norm{\Log_x(y)}
 $\pi$, so $\dist(x,-x)=\pi$.
 \end{proof}
 
-For instance, for $x=e_1$ and $y=\frac1{\sqrt2}(e_1+e_2)$ on $S^2$:
+\begin{example*}[A distance and a logarithm on $S^2$]
+\phantomsection\label{geodesics:ex:sphere-log}
+Take $x=e_1$ and $y=\frac1{\sqrt2}(e_1+e_2)$ on $S^2$:
 $x\dotp y=\frac1{\sqrt2}$, so $\dist(x,y)=\arccos\frac1{\sqrt2}=
 \frac\pi4$; and $y-(x\dotp y)x=\frac1{\sqrt2}e_2$, of norm
 $\frac1{\sqrt2}$, so $\Log_x(y)=\frac\pi4e_2$: to reach $y$ from $x$,
@@ -826,6 +828,7 @@ walk in the direction $e_2$ for a length $\frac\pi4\approx0.785$. The
 straight-line distance in $\R^3$ is shorter,
 $\norm{y-x}=\sqrt{2-\sqrt2}\approx0.765$, but the chord leaves the
 sphere.
+\end{example*}
 
 For the real projective space $\RP^{n-1}=S^{n-1}/\{\pm1\}$, give it the
 metric for which the projection $\pi:S^{n-1}\to\RP^{n-1}$ is a local

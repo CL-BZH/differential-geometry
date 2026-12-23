@@ -76,6 +76,13 @@
 \tcolorboxenvironment{definition}{bookthm=bookdef}
 \tcolorboxenvironment{axiom}{bookthm=bookdef}
 \tcolorboxenvironment{example}{bookthm=bookexample}
+% unnumbered worked example (same look as example): \begin{example*}[Title],
+% labelled with \phantomsection\label{...} and cited by title and page
+\ifcsname example*\endcsname\else
+  \theoremstyle{definition}
+  \newtheorem*{example*}{Example}
+  \tcolorboxenvironment{example*}{bookthm=bookexample}
+\fi
 
 % ---------- pedagogical boxes ---------------------------------------------
 \newtcolorbox{intuition}[1][In words]{bookbox=bookintuition, title={#1}}

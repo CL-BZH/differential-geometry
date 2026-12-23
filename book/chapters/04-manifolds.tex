@@ -39,6 +39,9 @@ and~21}).}
 \label{manifolds:sec:topological}
 % =====================================================================
 
+A manifold is, first of all, a topological space that looks like $\R^n$
+near each of its points, and that is not too wild globally.
+
 \begin{definition}[Topological manifold]
 \label{manifolds:def:topological}
 A \emph{topological manifold of dimension $n$} is a topological space
@@ -263,6 +266,38 @@ smooth structure.
 \end{enumerate}
 \end{example}
 
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.5]
+  \draw[->,gray] (-2.6,0) -- (4.4,0) node[right] {$\R^n$};
+  \draw[very thick,blue!70!black] (0,0) circle (1);
+  \coordinate (N) at (0,1);
+  \fill (N) circle (1.2pt) node[above] {$N$};
+  \fill (0,-1) circle (1.2pt) node[below] {$S$};
+  % p at angle -30 degrees: (cos, sin) = (0.866, -0.5)
+  \coordinate (p) at ({cos(-30)},{sin(-30)});
+  \coordinate (q) at ({cos(-30)/(1-sin(-30))},0);
+  \draw[red!70!black,thick] (N) -- ($(N)!1.35!(p)$);
+  \fill (p) circle (1.2pt) node[left] {$p$};
+  \fill[red!70!black] (q) circle (1.2pt);
+  \node[red!70!black,above right] at (q) {$\sigma_N(p)$};
+  % p' at angle 60 degrees, outside the unit disc after projection
+  \coordinate (p2) at ({cos(60)},{sin(60)});
+  \coordinate (q2) at ({cos(60)/(1-sin(60))},0);
+  \draw[green!50!black,thick] (N) -- (q2);
+  \fill (p2) circle (1.2pt) node[above right] {$p'$};
+  \fill[green!50!black] (q2) circle (1.2pt);
+  \node[green!50!black,below] at (q2) {$\sigma_N(p')$};
+\end{tikzpicture}
+\caption{Stereographic projection from the north pole $N$
+(\cref{manifolds:ex:stereographic}): $\sigma_N(p)$ is where the line
+from $N$ through $p$ meets the equatorial plane. The southern
+hemisphere goes inside the unit ball, the northern one outside, and
+$\sigma_N(p)\to\infty$ as $p\to N$: the chart misses exactly one
+point.}
+\label{manifolds:fig:stereographic}
+\end{figure}
+
 \begin{example}[Spheres by stereographic projection]
 \label{manifolds:ex:stereographic}
 Let $S^n\subset\R^{n+1}$ be the unit sphere, $N=(0,\dots,0,1)$ the
@@ -314,38 +349,6 @@ subset of $\R^n$, which would be compact, hence closed and bounded, and
 open; a non-empty subset of the connected space $\R^n$ that is open and
 closed is $\R^n$, which is not bounded.
 \end{example}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[>=Stealth,scale=1.5]
-  \draw[->,gray] (-2.6,0) -- (4.4,0) node[right] {$\R^n$};
-  \draw[very thick,blue!70!black] (0,0) circle (1);
-  \coordinate (N) at (0,1);
-  \fill (N) circle (1.2pt) node[above] {$N$};
-  \fill (0,-1) circle (1.2pt) node[below] {$S$};
-  % p at angle -30 degrees: (cos, sin) = (0.866, -0.5)
-  \coordinate (p) at ({cos(-30)},{sin(-30)});
-  \coordinate (q) at ({cos(-30)/(1-sin(-30))},0);
-  \draw[red!70!black,thick] (N) -- ($(N)!1.35!(p)$);
-  \fill (p) circle (1.2pt) node[left] {$p$};
-  \fill[red!70!black] (q) circle (1.2pt);
-  \node[red!70!black,above right] at (q) {$\sigma_N(p)$};
-  % p' at angle 60 degrees, outside the unit disc after projection
-  \coordinate (p2) at ({cos(60)},{sin(60)});
-  \coordinate (q2) at ({cos(60)/(1-sin(60))},0);
-  \draw[green!50!black,thick] (N) -- (q2);
-  \fill (p2) circle (1.2pt) node[above right] {$p'$};
-  \fill[green!50!black] (q2) circle (1.2pt);
-  \node[green!50!black,below] at (q2) {$\sigma_N(p')$};
-\end{tikzpicture}
-\caption{Stereographic projection from the north pole $N$
-(\cref{manifolds:ex:stereographic}): $\sigma_N(p)$ is where the line
-from $N$ through $p$ meets the equatorial plane. The southern
-hemisphere goes inside the unit ball, the northern one outside, and
-$\sigma_N(p)\to\infty$ as $p\to N$: the chart misses exactly one
-point.}
-\label{manifolds:fig:stereographic}
-\end{figure}
 
 \begin{example}[Different structures, same manifold]
 \label{manifolds:ex:cube}
@@ -406,10 +409,15 @@ $\varphi_\alpha(W\cap U_\alpha)$ is open in $\R^n$ for every $\alpha$.
 The empty set and $M$ are open (by (i)), and unions and finite
 intersections of open sets are open, because $\varphi_\alpha$ is
 injective, so it commutes with unions and intersections. This is the
-only topology that can work: if the $\varphi_\alpha$ are to be
-homeomorphisms onto open sets, an open $W$ must have
-$\varphi_\alpha(W\cap U_\alpha)$ open, and conversely such a $W$ is the
-union of the $W\cap U_\alpha$, each open.
+only topology that can work. Suppose that $M$ has a topology for which
+every $U_\alpha$ is open and every $\varphi_\alpha$ is a homeomorphism
+onto the open set $\varphi_\alpha(U_\alpha)$. If $W$ is open, then
+$W\cap U_\alpha$ is open in $U_\alpha$, so its image
+$\varphi_\alpha(W\cap U_\alpha)$ is open in $\varphi_\alpha(U_\alpha)$,
+hence in $\R^n$. Conversely, if every $\varphi_\alpha(W\cap U_\alpha)$
+is open, then $W\cap U_\alpha=\varphi_\alpha^{-1}\bigl(\varphi_\alpha(W
+\cap U_\alpha)\bigr)$ is open in $U_\alpha$, hence in $M$ (as $U_\alpha$
+is open in $M$); therefore $W=\bigcup_\alpha(W\cap U_\alpha)$ is open.
 
 \emph{Step 2: each $U_\alpha$ is open and $\varphi_\alpha$ is a
 homeomorphism onto $\varphi_\alpha(U_\alpha)$.} For each $\beta$,
@@ -440,9 +448,13 @@ $U_\alpha\ni p$, $U_\beta\ni q$.
 
 \emph{Step 4: second countable.} Each $\varphi_\alpha(U_\alpha)$ has a
 countable base (the balls with rational centres and radii contained in
-it), whose preimages form a countable base of $U_\alpha$. The union of
-these bases over the countably many $U_\alpha$ of (iii) is a countable
-base of $M$.
+it), whose preimages under the homeomorphism $\varphi_\alpha$ form a
+countable base of $U_\alpha$. Let $U_{\alpha_1},U_{\alpha_2},\dots$ be
+countably many of the $U_\alpha$ that cover $M$, as in (iii). The union
+of their bases is countable, and it is a base of $M$: an open set $W$
+is the union of the open sets $W\cap U_{\alpha_k}$, and each
+$W\cap U_{\alpha_k}$ is a union of members of the base of
+$U_{\alpha_k}$.
 
 \emph{Step 5: the smooth structure.} By (ii) the charts are pairwise
 compatible (each transition is smooth, and its inverse is another
@@ -596,6 +608,16 @@ is smooth. The set of smooth functions $M\to\R$ is written $\Cinf M$.
 A \emph{diffeomorphism} is a smooth bijection with smooth inverse.
 \end{definition}
 
+The condition $F(U)\subset V$ is what makes $\hat F$ defined on the
+whole open set $\varphi(U)$, and it forces a smooth map to be
+continuous (\cref{manifolds:prop:smooth-map}). It cannot be omitted.
+The step function $F:\R\to\R$, $F(x)=0$ for $x<0$ and $F(x)=1$ for
+$x\ge0$, is constant, hence smooth, on each of the sets $\{x<0\}$ and
+$\{x\ge0\}$, but it is not smooth at $p=0$: the chart
+$V=\left]\frac12,\frac32\right[$ around $F(0)=1$ contains $F(U)$ for no
+open interval $U$ around $0$, since $F(U)$ contains both values $0$
+and $1$.
+
 \begin{proposition}[Independence of the charts]
 \label{manifolds:prop:smooth-map}
 If $F$ is smooth, it is continuous, and its local representative is
@@ -743,6 +765,7 @@ Let $H(x)=g(\norm x)$. It is smooth away from $0$ (where $\norm x$ is
 smooth) and equal to $1$ on the ball $B(0,r)$, hence smooth there too.
 \end{proof}
 
+\Needspace{8.5cm}
 \Cref{manifolds:fig:bump} shows the two functions of one variable from
 which the bump is built: the flat start $h$ and the smooth step $g$.
 
@@ -896,12 +919,19 @@ O_j$. (It is smooth on $M$ because it is smooth on the chart domain and
 vanishes on the open complement of its compact support.) By
 compactness, finitely many of these neighbourhoods cover
 $K_j\setminus\operatorname{int}K_{j-1}$. Collect the corresponding
-finitely many bumps for each $j$: a countable family $(f_k)$.
+finitely many bumps for each $j$: a countable family $(f_k)$. For
+each $k$, write $\alpha(k)$ for the index $\alpha(p)$ of the point $p$
+whose bump is $f_k=f_p$; so $\supp f_k\subset U_{\alpha(k)}$, and
+$\supp f_k\subset O_j$ if $f_k$ was chosen at stage $j$.
 
-\emph{Local finiteness.} A point of $\operatorname{int}K_j$ has the
-neighbourhood $\operatorname{int}K_j$, which misses $O_i$ for $i\ge
-j+2$ (since $O_i$ avoids $K_{i-2}\supset K_j$). So it meets only the
-supports of the bumps of stages $i\le j+1$: finitely many.
+\emph{Local finiteness.} Every point of $M$ lies in some $K_{j-1}$,
+hence in $\operatorname{int}K_j$ (Step~2). The open set
+$\operatorname{int}K_j$ is a neighbourhood of the point, and it misses
+$O_i$ for every $i\ge j+2$: indeed $O_i$ is disjoint from $K_{i-2}$,
+and $K_{i-2}\supset K_j\supset\operatorname{int}K_j$ because $i-2\ge j$
+and the $K_j$ increase. So $\operatorname{int}K_j$ meets only supports
+of bumps of the stages $i\le j+1$, and there are finitely many bumps at
+each stage: the family $(\supp f_k)$ is locally finite.
 
 \emph{Step 4: normalise.} Let $f=\sum_kf_k$: near each point a finite
 sum of smooth functions, so smooth. It is positive everywhere. Indeed,
@@ -1001,7 +1031,8 @@ A partition of unity is a way to take a weighted average of local
 choices. If in each chart we can choose something (an inner product, a
 vector field, a function) and the possible choices form a convex set,
 then $\sum_\alpha\psi_\alpha\cdot(\text{choice in }U_\alpha)$ is a global
-choice. This is how we shall prove that every manifold has a Riemannian
+choice: at each point the sum is a finite combination, with weights
+$\psi_\alpha\ge0$ of sum $1$, of the local choices. This is how we shall prove that every manifold has a Riemannian
 metric (\cref{ch:riemannian}): an average of inner products is an inner
 product.
 \end{intuition}

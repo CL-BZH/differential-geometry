@@ -67,7 +67,8 @@ $\de\sigma_{(u,v)}:(a,b)\mapsto a\sigma_u+b\sigma_v$ is injective: no
 direction of the parameter plane is crushed. It plays the role of
 regularity for curves. The images of the lines $v=\text{const}$ and
 $u=\text{const}$ are the \emph{coordinate curves}; their velocities are
-$\sigma_u$ and $\sigma_v$ (\cref{surfaces:fig:patch}).
+$\sigma_u$ and $\sigma_v$ (they are drawn for a parametrisation of the
+sphere in \cref{surfaces:ex:graphs}(iii)).
 
 \begin{definition}[Surface]
 \label{surfaces:def:surface}
@@ -148,7 +149,9 @@ origin. The map $\sigma(t,v)=(c(t),v)$ of
         =-\cos\theta\,\sigma$, which is non-zero because
         $\cos\theta>0$. (So the unit normal of this parametrisation
         points inward; the order $(\varphi,\theta)$ gives the outward
-        normal.)
+        normal.) \Cref{surfaces:fig:patch} shows the restriction of
+        this $\sigma$ to a small rectangle, with its coordinate curves
+        and their velocities.
 \end{enumerate}
 \end{example}
 
@@ -656,20 +659,6 @@ $\gamma''\dotp\Nsurf=\gamma'\dotp W(\gamma')=\mathrm{II}(\gamma',
 $\Nc\dotp\Nsurf=\cos\phi$.
 \end{proof}
 
-For example, on the unit sphere with the inward normal
-$\Nsurf(p)=-p$, \cref{surfaces:ex:sphere}(ii) gives $W=\id$, so every
-unit-speed curve on the sphere has $\kappa_n=\mathrm{II}(\gamma',
-\gamma')=\gamma'\dotp\gamma'=1$. Meusnier's formula $\kappa\cos\phi=1$
-gives back $\kappa\ge1$ (\cref{curves:exr:sphere}), and it says how
-$\kappa$ exceeds $1$. Take the parallel at latitude $\theta_0$, a circle
-of radius $\cos\theta_0$: its curvature is $\kappa=1/\cos\theta_0$, and
-its principal normal $\Nc$ points horizontally to the axis, at the
-angle $\phi=\theta_0$ from $\Nsurf$ (\cref{surfaces:fig:meusnier}).
-Indeed $\kappa\cos\phi=\cos\theta_0/\cos\theta_0=1$. Only the great
-circles, for which $\Nc=\Nsurf$, have $\kappa=\kappa_n=1$: the more a
-curve on the sphere tilts its plane away from the normal, the more it
-has to bend.
-
 \begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[>=Stealth,scale=2.4]
@@ -702,6 +691,24 @@ points to $C$, and the angle between them is $\phi=\theta_0$. So
 $\kappa_n=\kappa\cos\phi=\frac1{\cos\theta_0}\cos\theta_0=1$.}
 \label{surfaces:fig:meusnier}
 \end{figure}
+
+\begin{example*}[Meusnier's formula on the sphere]
+\phantomsection\label{surfaces:ex:meusnier-sphere}
+\Cref{surfaces:fig:meusnier} shows the objects of this example. On the
+unit sphere with the inward normal
+$\Nsurf(p)=-p$, \cref{surfaces:ex:sphere}(ii) gives $W=\id$, so every
+unit-speed curve on the sphere has $\kappa_n=\mathrm{II}(\gamma',
+\gamma')=\gamma'\dotp\gamma'=1$. Meusnier's formula $\kappa\cos\phi=1$
+gives back $\kappa\ge1$ (\cref{curves:exr:sphere}), and it says how
+$\kappa$ exceeds $1$. Take the parallel at latitude $\theta_0$, a circle
+of radius $\cos\theta_0$: its curvature is $\kappa=1/\cos\theta_0$, and
+its principal normal $\Nc$ points horizontally to the axis, at the
+angle $\phi=\theta_0$ from $\Nsurf$.
+Indeed $\kappa\cos\phi=\cos\theta_0/\cos\theta_0=1$. Only the great
+circles, for which $\Nc=\Nsurf$, have $\kappa=\kappa_n=1$: the more a
+curve on the sphere tilts its plane away from the normal, the more it
+has to bend.
+\end{example*}
 
 Up to sign, the normal curvature in the direction $w$ is the curvature
 of the \emph{normal section}, the curve cut on $S$ by the plane $P$
@@ -927,7 +934,7 @@ the innermost circle), and $K=0$ on the top and bottom circles.}
 \begin{example}[The torus]
 \label{surfaces:ex:torus}
 Rotate the circle of radius $r$ centred at $(R,0,0)$ in the $xz$-plane,
-with $R>r>0$, about the $z$-axis:
+with $R>r>0$, about the $z$-axis (\cref{surfaces:fig:torus}):
 \[
   \sigma(u,v)=\bigl((R+r\cos v)\cos u,(R+r\cos v)\sin u,r\sin v\bigr)
 \]
@@ -947,7 +954,8 @@ same for any surface of revolution). Hence
 \]
 The outer half ($\cos v>0$) is elliptic, the inner half, facing the
 hole, is hyperbolic, and the top and bottom circles $v=\pm\pi/2$ have
-$K=0$ (\cref{surfaces:fig:torus}).
+$K=0$: these are the red part, the blue part and the pale circles of
+the figure.
 \end{example}
 
 % =====================================================================

@@ -106,7 +106,9 @@ $k=1$.}
 \label{submanifolds:fig:straightening}
 \end{figure}
 
-For instance, the parabola $M=\{(x,y)\in\R^2:y=x^2\}$ is a submanifold
+\begin{example*}[Straightening a parabola]
+\phantomsection\label{submanifolds:ex:parabola}
+The parabola $M=\{(x,y)\in\R^2:y=x^2\}$ is a submanifold
 of dimension $1$ of $\R^2$. Take $V=\R^2$ and $\Phi(x,y)=(x,y-x^2)$, a
 diffeomorphism of $\R^2$ with inverse $(x,y)\mapsto(x,y+x^2)$. A point
 $(x,y)$ is on $M$ exactly when the second component $y-x^2$ of
@@ -114,6 +116,7 @@ $\Phi(x,y)$ vanishes, so $\Phi(M)=\R\times\{0\}$: one map $\Phi$
 straightens the whole parabola. For a circle no single $\Phi$ can do
 this, and one needs a different $\Phi$ near different points
 (\cref{submanifolds:exr:circle}).
+\end{example*}
 
 The definition is easy to state and to prove things with, but hard to
 check directly: finding $\Phi$ is usually the difficult part. The next

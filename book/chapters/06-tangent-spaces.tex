@@ -605,7 +605,8 @@ curve $\gamma$:
 \]
 \end{proof}
 
-\begin{intuition}[In practice: computing a differential]
+\begin{example*}[Computing a differential in practice]
+\phantomsection\label{tangent:ex:computing-differential}
 The definition is also the method. To compute $\de F_p(v)$, choose any
 curve $\gamma$ with $\gamma(0)=p$ and $\gamma'(0)=v$, and differentiate
 $F\circ\gamma$ at $t=0$. All the curves of the class give the same
@@ -634,7 +635,7 @@ result, so take the simplest one.
         $p^\perp$, that is when $p=\pm a/\norm a$ (for $a\neq0$): the
         two points of the sphere where $f$ is largest and smallest.
 \end{itemize}
-\end{intuition}
+\end{example*}
 
 \paragraph{Velocity at any time.} For a smooth curve $\gamma:J\to M$ on
 an open interval and $t\in J$, the \emph{velocity} at $t$ is
@@ -1004,7 +1005,7 @@ smooth map with continuous inverse need not be an immersion.
 
 Near a point, immersions and submersions look like the simplest linear
 models: the inclusion $\R^m\to\R^m\times\R^{n-m}$ and the projection
-$\R^m\times\R^{n-m}\to\R^m$ (\cref{tangent:fig:local-forms}).
+$\R^m\times\R^{n-m}\to\R^m$.
 
 \begin{theorem}[Local forms]
 \label{tangent:thm:local-forms}
@@ -1018,7 +1019,11 @@ Let $F:M\to N$ be smooth, $\dim M=m$, $\dim N=n$, $p\in M$.
 \end{enumerate}
 \end{theorem}
 
-\begin{figure}[ht]
+\Needspace{8cm}
+\Cref{tangent:fig:local-forms} shows the two statements, in the lowest
+dimensions where they say something.
+
+\begin{figure}[!ht]
 \noindent
 \begin{tikzpicture}[>=Stealth]
   \draw[gray] (0,0) rectangle (2.6,2.6);

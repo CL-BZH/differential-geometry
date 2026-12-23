@@ -48,11 +48,16 @@ if $g\circ\pi$ is (\topo{Theorem~18.3}).
 
 \begin{example}[A quotient that is not Hausdorff]
 \label{quotients:ex:non-hausdorff}
-On $\R$, let $x\sim y$ if $x-y\in\Q$. Every class is dense (it is
-$x+\Q$), so a non-empty open set of $\R/{\sim}$ pulls back to a
-non-empty open set of $\R$ that is a union of classes, hence dense and
-containing points of every class: it is all of $\R$. The only open sets
-of the quotient are $\emptyset$ and the whole space. The quotient is
+On $\R$, let $x\sim y$ if $x-y\in\Q$. The class of $x$ is $x+\Q$,
+which is dense in $\R$. Let $V$ be a non-empty open set of $\R/{\sim}$.
+Then $\pi^{-1}(V)$ is a non-empty open set of $\R$ and a union of
+classes. Every class is dense, so it has a point in the open set
+$\pi^{-1}(V)$; and a union of classes that contains one point of a
+class contains the whole class. Therefore $\pi^{-1}(V)$ contains every
+class: $\pi^{-1}(V)=\R$ and $V$ is the whole quotient. The only open
+sets of the quotient are $\emptyset$ and the whole space, and two
+distinct classes (there are several: $0$ and $\sqrt2$ are not
+equivalent) have no disjoint neighbourhoods. The quotient is
 very far from Hausdorff, although each class is the orbit of a very
 nice group of translations.
 \end{example}
@@ -68,9 +73,12 @@ map: for every open $O\subset X$, the \emph{saturation}
 $\pi^{-1}(\pi(O))$, the union of the classes meeting $O$, is open.
 \end{definition}
 
-For instance, if the classes are the orbits of a group $G$ acting on $X$
-by homeomorphisms, the saturation of $O$ is $\bigcup_{g\in G}gO$, a
-union of open sets: the relation is open.
+\phantomsection\label{quotients:orbits-open}%
+\emph{Orbit relations are open.} If the classes are the orbits of a
+group $G$ acting on $X$ by homeomorphisms, the saturation of an open
+set $O$ is $\bigcup_{g\in G}gO$, and each $gO$ is open, as the image of
+$O$ under the homeomorphism $x\mapsto g\cdot x$; therefore the
+saturation is open, and the relation is open.
 
 \begin{proposition}[Hausdorff and second countable quotients]
 \label{quotients:prop:hausdorff}
@@ -94,7 +102,9 @@ open sets, take $O=\pi^{-1}(V)$ and $O'=\pi^{-1}(V')$.
 point of $O$ is equivalent to a point of $O'$, that is,
 $(O\times O')\cap R=\emptyset$. So the quotient is Hausdorff if and only
 if every $(x,y)\notin R$ has a neighbourhood $O\times O'$ disjoint from
-$R$: if and only if the complement of $R$ is open.
+$R$. The sets $O\times O'$, with $O,O'$ open, form a base of the
+product topology of $X\times X$; so this condition says exactly that
+the complement of $R$ is open, that is, that $R$ is closed.
 
 (ii) If $(B_k)$ is a countable base of $X$, the open sets $\pi(B_k)$
 form a base of $X/{\sim}$: an open $V\ni\pi(x)$ gives the open
@@ -231,11 +241,15 @@ every neighbourhood $U$ of $0$ meets $-U$. The map $[x]\mapsto\abs x$
 is a homeomorphism from the quotient onto $\left[0,\infty\right[$ (it
 is a continuous bijection, and it is open because $x\mapsto\abs x$ maps
 open sets of $\R$ to open sets of $\left[0,\infty\right[$). The
-half-line is not a manifold of dimension $1$: if a connected
-neighbourhood $\left[0,\eps\right[$ of $0$ were homeomorphic to an open
-interval, removing the point $0$ would leave the connected set
-$\left]0,\eps\right[$ on one side and a disconnected set, an interval
-minus a point, on the other.
+half-line is not a manifold of dimension $1$. Suppose that $\varphi$ is
+a chart defined on an open neighbourhood of $0$ in the half-line; this
+neighbourhood contains some $\left[0,\eps\right[$, which is open in the
+half-line and connected, so $\varphi(\left[0,\eps\right[)$ is an open
+connected subset of $\R$: an open interval $J$. Removing the point $0$
+leaves the connected set $\left]0,\eps\right[$ on one side and, on the
+other, the open interval $J$ minus the point $\varphi(0)$, which is
+disconnected. A homeomorphism would send one onto the other: a
+contradiction.
 
 \emph{Condition (i) does not imply condition (ii).} Let $\Z$ act on
 $M=\R^2\setminus\{0\}$ by $k\cdot(x,y)=(2^kx,2^{-k}y)$. Condition (i)
@@ -262,8 +276,9 @@ $\pi|_U:U\to\pi(U)$ is a diffeomorphism.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: topology.} The relation is open (orbits of a group, as
-noted after \cref{quotients:def:open}), so $M/\Gamma$ is Hausdorff by
+\emph{Step 1: topology.} The classes are the orbits of a group acting
+by homeomorphisms, so the relation is open (orbit relations are open,
+p.~\pageref{quotients:orbits-open}). Hence $M/\Gamma$ is Hausdorff by
 condition (ii) and Step~1 of the proof of
 \cref{quotients:prop:hausdorff}, and second countable by
 \cref{quotients:prop:hausdorff}(ii).
@@ -271,9 +286,10 @@ condition (ii) and Step~1 of the proof of
 \emph{Step 2: $\pi$ is a homeomorphism on small sets.} Let $U$ be as
 in condition (i), and shrink it to the domain of a chart. Then
 $\pi|_U$ is injective: if $\pi(x)=\pi(y)$ with $x,y\in U$, then $y=g\cdot
-x\in(g\cdot U)\cap U$, so $g=e$ and $y=x$. It is continuous and open
-(the relation is open), so it is a homeomorphism from $U$ onto the open
-set $\pi(U)$.
+x\in(g\cdot U)\cap U$ for some $g\in\Gamma$, so $g=e$ and $y=x$. The map
+$\pi|_U$ is continuous, and it is open: an open subset of $U$ is open
+in $M$, and $\pi$ is an open map (Step~1). So $\pi|_U$ is a
+homeomorphism from $U$ onto the open set $\pi(U)$.
 
 \emph{Step 3: charts.} For such a $U$ with chart $\varphi$, let
 $\hat\varphi=\varphi\circ(\pi|_U)^{-1}:\pi(U)\to\varphi(U)$, a
@@ -292,8 +308,13 @@ $\varphi(x)$
   \hat\psi\circ\hat\varphi^{-1}=\psi\circ(\pi|_V)^{-1}\circ\pi
   \circ\varphi^{-1}=\psi\circ L_g\circ\varphi^{-1} ,
 \]
-a smooth map, because $L_g$ is a diffeomorphism. So the
-charts $\hat\varphi$ form a smooth atlas.
+a smooth map, because $L_g$ is a diffeomorphism. Every point of the
+domain of $\hat\psi\circ\hat\varphi^{-1}$ has such a neighbourhood, so
+the transition map is smooth. Its inverse $\hat\varphi\circ
+\hat\psi^{-1}$ is a transition map of the same kind, hence smooth too.
+The domains $\pi(U)$ cover $M/\Gamma$; therefore the charts
+$\hat\varphi$ form a smooth atlas of the Hausdorff, second countable
+space $M/\Gamma$.
 
 \emph{Step 4: local diffeomorphism and uniqueness.} In the charts
 $\varphi$ and $\hat\varphi$, $\pi|_U$ is represented by the identity,
@@ -311,11 +332,15 @@ the charts $\hat\varphi$ in common, so they are equal
 \begin{example}[Tori]
 \label{quotients:ex:torus}
 $\Z^n$ acts on $\R^n$ by translations, $k\cdot x=x+k$. Condition (i)
-holds with $U$ any open ball of radius $\frac12$, since translates by
-non-zero integer vectors move it by at least $1$. For (ii), if
+holds with $U$ any open ball of radius $\frac12$: two points of $U$ are
+at distance less than $1$, whereas $x$ and $x+k$ are at distance
+$\norm k\ge1$ for $k\neq0$, so $(k+U)\cap U=\emptyset$. For (ii), if
 $q\notin p+\Z^n$, the distance $\delta$ from $q$ to the closed set
-$p+\Z^n$ is positive, and balls of radius $\delta/3$ around $p$ and $q$
-work. So $\R^n/\Z^n$ is a manifold of dimension $n$. It is compact,
+$p+\Z^n$ is positive. Let $U=B(p,\delta/3)$ and $V=B(q,\delta/3)$. For
+$k\in\Z^n$, a point of $k+U$ is within $\delta/3$ of $p+k$ and a point
+of $V$ within $\delta/3$ of $q$; a common point would give
+$\norm{q-(p+k)}<2\delta/3<\delta$, which contradicts the definition of
+$\delta$. So $(k+U)\cap V=\emptyset$ for every $k$. So $\R^n/\Z^n$ is a manifold of dimension $n$. It is compact,
 as the image of $[0,1]^n$, and it is diffeomorphic to the torus
 $S^1\times\dots\times S^1$ of \cref{manifolds:ex:products} via $[x]
 \mapsto(e^{2\pi ix^1},\dots,e^{2\pi ix^n})$ (\cref{quotients:exr:torus}).
@@ -410,8 +435,11 @@ $\Gamma$. A non-identity element moves every point by at least $1$
 (horizontally if $l=0$, vertically otherwise), which gives (i) with
 balls of radius $\frac12$. Each element is an isometry of $\R^2$, and
 the orbit of $p=(x,y)$ lies in the closed discrete set $(\pm x+\Z)\times
-(y+\Z)$, so it is closed; the argument of \cref{quotients:ex:torus}
-gives (ii). The quotient $K=\R^2/\Gamma$ is the \emph{Klein bottle}. It
+(y+\Z)$, so it is closed. The argument of \cref{quotients:ex:torus}
+then gives (ii): for $q$ outside the orbit of $p$, the distance
+$\delta$ from $q$ to the orbit is positive, and since $g\in\Gamma$ is
+an isometry, $g\cdot B(p,\delta/3)=B(g\cdot p,\delta/3)$, which is
+disjoint from $B(q,\delta/3)$ because $\norm{q-g\cdot p}\ge\delta$. The quotient $K=\R^2/\Gamma$ is the \emph{Klein bottle}. It
 is compact, as the image of $[0,1]^2$: every orbit meets $[0,1]^2$,
 since for $(x,y)\in\R^2$ we may choose $l\in\Z$ with $y+l\in[0,1[$, then
 $k\in\Z$ with $(-1)^lx+k\in[0,1[$, and $g_{k,l}(x,y)\in[0,1[^2$. It is
@@ -426,9 +454,13 @@ is a compact surface that cannot be oriented (\cref{ch:integration}).
 \begin{example}[Projective space again]
 \label{quotients:ex:antipodal}
 The group $\{\pm1\}$ acts on $S^n$ by $x\mapsto\pm x$. Condition (i)
-holds with $U$ the open ball of radius $1$ around $x$ in $S^n$; for
-(ii), if $q\neq\pm p$, small balls around $p$ and $q$ avoid each other
-and each other's antipodes. By \cref{quotients:thm:discrete},
+holds with $U=\{y\in S^n:\norm{y-x}<1\}$: a point $y\in U\cap(-U)$
+would satisfy $\norm{y-x}<1$ and $\norm{y+x}<1$, hence
+$2=\norm{2x}\le\norm{x-y}+\norm{x+y}<2$. For (ii), if $q\neq\pm p$, let
+$r=\frac12\min(\norm{q-p},\norm{q+p})>0$; the sets
+$U=\{y\in S^n:\norm{y-p}<r\}$ and $V=\{y\in S^n:\norm{y-q}<r\}$ satisfy
+$U\cap V=\emptyset$ and $(-U)\cap V=\emptyset$, by the triangle
+inequality as in \cref{quotients:ex:torus}. By \cref{quotients:thm:discrete},
 $S^n/\{\pm1\}$ is a manifold; by \cref{quotients:prop:projective}(ii)
 it is $\RP^n$ as a topological space, and the two smooth structures
 agree, because $\pi:S^n\to\RP^n$ is a local diffeomorphism for the
@@ -460,6 +492,7 @@ data analysis a point of $\Gr(k,n)$ is what
 principal component analysis returns: the subspace spanned by the
 first $k$ principal directions, independently of the basis chosen in it.
 
+\Needspace{9.5cm}
 \paragraph{Charts: subspaces as graphs.} How do we put coordinates on a
 set of subspaces? Fix a decomposition $\R^n=W\oplus W'$ with $\dim
 W=k$. A $k$-dimensional subspace $V$ that is close to $W$ is the graph
@@ -572,10 +605,20 @@ structure, of dimension $\dim\Lin(W,W')=k(n-k)$.
 
 \emph{Step 5: compactness.} The map $\pi$ sending a matrix
 $Y\in\St(n,k)$ (\cref{submanifolds:ex:stiefel}) to its column space is
-surjective (every subspace has an orthonormal basis), and continuous:
-in the chart $U_{W_I,W_I'}$ it reads $Y\mapsto Y_{I^c}Y_I^{-1}$ (the
-graph map $A$ in coordinates, where $Y_I$ and $Y_{I^c}$ are the rows of
-index in $I$ and not in $I$), on the open set where $\det Y_I\neq0$.
+surjective (every subspace has an orthonormal basis). It is continuous.
+Write $Y_I$ and $Y_{I^c}$ for the rows of $Y$ of index in $I$ and not
+in $I$. The column space $V$ of $Y$ lies in $U_{W_I,W_I'}$ exactly when
+$Y_I$ is invertible: if $Y_I$ is invertible, $V\cap W_I'=\{0\}$ by
+Step~3; if $Y_Ic=0$ with $c\neq0$, then $Yc$ is a non-zero vector of
+$V\cap W_I'$. When $Y_I$ is invertible, the matrix $YY_I^{-1}$ has the
+same column space $V$, its rows of index in $I$ form the identity
+matrix and its other rows form $Y_{I^c}Y_I^{-1}$; so its columns are
+the vectors $e_i+Ae_i$, $i\in I$, with $A=Y_{I^c}Y_I^{-1}$ (in the
+bases $(e_i)_{i\in I}$ of $W_I$ and $(e_j)_{j\notin I}$ of $W_I'$), and
+$V$ is the graph of $A$. Thus in the chart $U_{W_I,W_I'}$ the map $\pi$
+reads $Y\mapsto Y_{I^c}Y_I^{-1}$, a continuous map on the open set
+$\{\det Y_I\neq0\}$ of $\St(n,k)$; \cref{quotients:ex:gr24} below
+computes one case.
 $\St(n,k)$ is closed and bounded in $\R^{n\times k}$, hence compact,
 and $\Gr(k,n)=\pi(\St(n,k))$ is compact.
 \end{proof}

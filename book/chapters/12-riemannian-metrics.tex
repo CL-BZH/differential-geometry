@@ -155,10 +155,23 @@ Averaging works because a combination with non-negative coefficients,
 not all zero, of positive definite forms is positive definite. It
 fails for forms that are only non-degenerate: $\de x^2-\de y^2$ and
 $\de y^2-\de x^2$ are non-degenerate on $\R^2$, and their average is
-$0$. In fact the sphere $S^2$ has no smooth field of non-degenerate
-symmetric forms of signature $(1,1)$ (such a field would single out a
-continuous field of lines, the negative directions, and the hairy ball
-theorem forbids it; we do not prove this). The theorem is special to
+$0$. The failure is not only a failure of this proof: the sphere $S^2$
+has no smooth field of non-degenerate symmetric forms of signature
+$(1,1)$ at all. We quote this fact and do not use it (Lee,
+\emph{Introduction to Riemannian Manifolds}, Theorem~2.69 and the
+remark that follows it: a compact connected manifold carries a metric
+of signature $(n-1,1)$ if and only if its Euler characteristic is
+zero, and that of $S^2$ is $2$; the proof is in B.~O'Neill,
+\emph{Semi-Riemannian Geometry}, Academic Press, 1983, p.~149). Here is
+the idea, and the step that is beyond this book. Such a field would
+single out at each point $p$ a line of $T_pS^2$, the direction on which
+the form is most negative, compared with the round metric; these lines
+depend smoothly on $p$. Choosing continuously one of the two unit
+vectors of each line would give a vector field on $S^2$ without zeros,
+against the hairy ball theorem (\cref{integration:thm:hairy-ball}).
+That such a continuous choice exists on the whole sphere uses the fact
+that $S^2$ is simply connected, and the theory of covering spaces,
+which we have not developed. So the existence theorem is special to
 positive definite metrics.
 
 \begin{definition}[Isometry]
@@ -169,8 +182,10 @@ manifolds of the same dimension with $F^*h=g$ is a \emph{local
 isometry}.
 \end{definition}
 
-If $F^*h=g$, then $\de F_p(v)=0$ forces $g(v,v)=0$, so $\de F_p$ is
-injective, hence bijective when the dimensions agree: by the inverse
+\phantomsection\label{riemannian:local-isometry}%
+\emph{A local isometry is a local diffeomorphism.} If $F^*h=g$, then
+$\de F_p(v)=0$ forces $g(v,v)=h(\de F_p(v),\de F_p(v))=0$, hence $v=0$;
+so $\de F_p$ is injective, hence bijective when the dimensions agree: by the inverse
 function theorem (\cref{tangent:thm:inverse}) a local isometry is a
 local diffeomorphism, and each point has an open neighbourhood $U$
 that it maps isometrically onto an open set $F(U)$.
@@ -191,7 +206,9 @@ smooth curve $\gamma:[a,b]\to M$ is $L(\gamma)=\int_a^b\norm{\gamma'(t)}
   \text{ to }q\} .
 \]
 
-For instance, in the hyperbolic plane
+\begin{example*}[Lengths in the hyperbolic plane]
+\phantomsection\label{riemannian:ex:hyperbolic-lengths}
+In the hyperbolic plane
 (\cref{riemannian:ex:metrics}(vi)), a vector $v=(v^x,v^y)$ at the point
 $(x,y)$ has length $\norm v=\sqrt{(v^x)^2+(v^y)^2}/y$: its Euclidean
 length divided by the height $y$. So:
@@ -207,6 +224,7 @@ length divided by the height $y$. So:
         $a$ the length is $\log\frac1a$, which tends to $+\infty$ as
         $a\to0$: the $x$-axis is infinitely far away.
 \end{itemize}
+\end{example*}
 
 \begin{figure}[!ht]
 \centering
@@ -301,6 +319,7 @@ the two topologies have the same neighbourhoods of each point.
 \end{proof}
 
 \begin{pitfall}[The infimum need not be attained]
+\phantomsection\label{riemannian:pit:infimum}
 The distance is an infimum of lengths, and there may be no shortest
 curve. In $M=\R^2\setminus\{0\}$ with the Euclidean metric, let
 $p=(-1,0)$ and $q=(1,0)$. Then $\dist(p,q)=2$: every curve from $p$ to

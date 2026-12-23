@@ -430,7 +430,8 @@ outward, and
   (\de x^1\wedge\dots\wedge\de x^n)(-\partial_n,\partial_1,\dots,
   \partial_{n-1})=\det(-e_n,e_1,\dots,e_{n-1})=(-1)^n
 \]
-(computed after \cref{integration:fig:boundary}). So the coordinate basis
+(the sign for $\mathbb H^n$, computed on
+p.~\pageref{integration:sign-Hn}). So the coordinate basis
 $(\partial_1,\dots,\partial_{n-1})$ of $\partial M$ is positive at every
 point of the chart for $n$ even; for $n$ odd it is negative, and becomes
 positive after replacing $x^1$ by $-x^1$. These charts cover
@@ -486,7 +487,9 @@ standard orientation of $\R^{n-1}$.}
 \label{integration:fig:boundary}
 \end{figure}
 
-For $\mathbb H^n$: $\det(-e_n,e_1,\dots,e_{n-1})=-(-1)^{n-1}=(-1)^n$
+\phantomsection\label{integration:sign-Hn}%
+\emph{The sign for $\mathbb H^n$.}
+$\det(-e_n,e_1,\dots,e_{n-1})=-(-1)^{n-1}=(-1)^n$
 (moving $e_n$ to the last position takes $n-1$ transpositions), so the
 standard basis $(e_1,\dots,e_{n-1})$ of $\partial\mathbb H^n$ is
 positive exactly when $n$ is even. This sign will appear in the proof of
@@ -775,7 +778,8 @@ same form gives $1=\omega(1)-\omega(0)$, as it should.
 Why should the integral of $\de\omega$ over $M$ only depend on $\omega$
 at the boundary? Cut $M$ into many small cells. On each cell, $\de\omega$
 is approximately the flux of $\omega$ through the cell's boundary (the
-intuition after \cref{forms:prop:invariant}). Adding up, each interior
+box ``In words: circulation around a small square'',
+p.~\pageref{forms:int:circulation}, for a $1$-form in the plane). Adding up, each interior
 wall is crossed twice with opposite orientations and cancels; only the
 outer walls remain (\cref{integration:fig:telescoping}). Stokes'
 theorem is this telescoping, made exact.

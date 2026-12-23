@@ -869,6 +869,7 @@ $\ell=L$, so this is \cref{curves:def:rotation-index}. In the example
 above, $\theta(s)=s+\pi/2$ and $I_\gamma=4\pi/2\pi=2$: the unit circle
 traced twice.
 
+\phantomsection\label{curves:rotation-compute}%
 \emph{How to compute it.} Since
 $\tilde\T(\sigma(t))=\gamma'(t)/\norm{\gamma'(t)}$, the function
 $\psi=\theta\circ\sigma$ is a continuous angle of the unit vector
@@ -908,15 +909,20 @@ for a constant integer $m$ (Step~5 of the proof of
 $\int_0^L\kappa_s=\int_0^L\theta'=\theta(L)-\theta(0)$.
 \end{proof}
 
-For example, the \emph{lima\c{c}on}
+\begin{example*}[The lima\c{c}on has rotation index $2$]
+\phantomsection\label{curves:ex:limacon}
+The \emph{lima\c{c}on}
 $\gamma(t)=\bigl((\tfrac12+\cos t)\cos t,(\tfrac12+\cos t)\sin t\bigr)$,
 the curve with polar equation $r=\tfrac12+\cos t$, is closed of period
 $2\pi$. It is not simple: it passes through the origin at $t=2\pi/3$ and
 at $t=4\pi/3$, where $\cos t=-\tfrac12$, and between these two
 parameters it traces an inner loop. \Cref{curves:fig:limacon} follows a
-continuous angle of $\gamma'/\norm{\gamma'}$ over one period, as
-explained before \cref{curves:prop:total-curvature}: the angle increases
+continuous angle of $\gamma'/\norm{\gamma'}$ over one period, which is
+how the rotation index is computed without an arc-length parameter
+(``How to compute it'', p.~\pageref{curves:rotation-compute}): the angle
+increases
 by $4\pi$, so the rotation index is $2$.
+\end{example*}
 
 \input{figures/curves-limacon}
 \begin{figure}[ht]
