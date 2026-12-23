@@ -34,7 +34,8 @@ acts transitively on $\R^3$ with stabiliser of $0$ the rotations $\SO(3)$.
 \begin{essthm}[2]{Orbit maps}{homogeneous:lem:orbit}
 Let a Lie group $G$, with Lie algebra $\lie g$, act smoothly on a
 smooth manifold $M$, and let $p\in M$, with stabiliser $G_p$ and orbit
-map $\theta_p(g)=g\cdot p$. For $\xi\in\lie g$, $\de(\theta_p)_e(\xi)
+map $\theta_p(g)=g\cdot p$. The rank of $\de(\theta_p)_g$ is the same
+for all $g\in G$. For $\xi\in\lie g$, $\de(\theta_p)_e(\xi)
 =0$ if and only if $\exp(t\xi)\in G_p$ for all $t$; if the action is
 free, $\theta_p$ is an immersion.
 \end{essthm}
@@ -128,6 +129,11 @@ The manifold is a smooth manifold $M$; the result used is
         on $T^2=\R^2/\Z^2$ along an irrational line is free but not proper (an
         orbit comes back arbitrarily close to its starting point at
         arbitrarily large times), and its orbits are dense.
+  \item Closed orbits are not enough for properness: $\R$ acting on
+        $\R^2\setminus\{0\}$ by $t\cdot(x,y)=(e^tx,e^{-t}y)$ is free with
+        closed orbits (half-axes and branches of hyperbolas), but
+        $t_i=\log i$ moves $(\frac1i,1)\to(0,1)$ to $(1,\frac1i)\to(1,0)$,
+        so the action is not proper, and the orbit space is not Hausdorff.
 \end{tight}
 \end{esspitfall}
 

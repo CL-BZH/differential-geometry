@@ -48,18 +48,29 @@ there is only one orbit. A \emph{right} action $M\times G\to M$,
 $(p,g)\mapsto p\cdot g$, satisfies $(p\cdot g)\cdot h=p\cdot(gh)$.
 \end{definition}
 
-For each $g$, the map $p\mapsto g\cdot p$ is a diffeomorphism of $M$
-(its inverse is $p\mapsto g^{-1}\cdot p$). The stabiliser $G_p$ is a
-closed subgroup (the preimage of $p$ by the continuous map
-$\theta_p$).
+For each $g$, the map $\tau_g:p\mapsto g\cdot p$ is a diffeomorphism of
+$M$: it is smooth, and its inverse is $\tau_{g^{-1}}$, because
+$g^{-1}\cdot(g\cdot p)=(g^{-1}g)\cdot p=e\cdot p=p$. The stabiliser
+$G_p$ is a subgroup (if $g\cdot p=p$ and $h\cdot p=p$, then
+$(gh)\cdot p=g\cdot(h\cdot p)=p$ and $g^{-1}\cdot p=g^{-1}\cdot(g\cdot
+p)=p$), and it is closed in $G$: it is the preimage $\theta_p^{-1}(\{p
+\})$ of a closed set by the continuous map $\theta_p$. Points of the
+same orbit have conjugate stabilisers: $G_{g\cdot p}=gG_pg^{-1}$, since
+$h\cdot(g\cdot p)=g\cdot p$ if and only if $(g^{-1}hg)\cdot p=p$. So an
+action is free as soon as one point of each orbit has a trivial
+stabiliser.
 
 \begin{example}[Actions]
 \label{homogeneous:ex:actions}
 \leavevmode
 \begin{enumerate}
-  \item $\SO(n)$ acts on $S^{n-1}$ by $R\cdot x=Rx$: transitively (every
-        unit vector is $Re_n$ for some rotation), with stabiliser of
-        $e_n$ the rotations fixing $e_n$, a copy of $\SO(n-1)$.
+  \item $\SO(n)$ acts on $S^{n-1}$ by $R\cdot x=Rx$: transitively for
+        $n\ge2$ (complete a unit vector $x$ to an orthonormal basis
+        $(b_1,\dots,b_{n-1},x)$, changing $b_1$ into $-b_1$ if needed to
+        get determinant $1$; the matrix $R$ with these columns is a
+        rotation with $Re_n=x$), with stabiliser of $e_n$ the rotations
+        $\begin{psmallmatrix}R'&0\\0&1\end{psmallmatrix}$,
+        $R'\in\SO(n-1)$: a rotation fixing $e_n$ preserves $e_n^\perp$.
   \item $\Orth(n)$ acts on $\St(n,k)$ by $Q\cdot Y=QY$: transitively (any
         orthonormal $k$-frame can be completed to an orthonormal basis);
         the stabiliser of $Y_0=\begin{psmallmatrix}I_k\\0\end{psmallmatrix}$
@@ -82,30 +93,57 @@ because the action carries the situation at $e$ everywhere.
 
 \begin{lemma}[Orbit maps]
 \label{homogeneous:lem:orbit}
-For $\xi\in\lie g$, $\de(\theta_p)_e(\xi)=0$ if and only if
-$\exp(t\xi)\in G_p$ for all $t$. If the action is free, $\theta_p$ is
-an immersion.
+The orbit map $\theta_p:G\to M$ has constant rank: the rank of
+$\de(\theta_p)_g$ is the same for all $g\in G$. For $\xi\in\lie g$,
+$\de(\theta_p)_e(\xi)=0$ if and only if $\exp(t\xi)\in G_p$ for all $t$.
+If the action is free, $\theta_p$ is an immersion.
 \end{lemma}
 
 \begin{proof}
-\emph{Step 1: equivariance.} $\theta_p\circ L_g=\tau_g\circ\theta_p$,
-where $\tau_g(q)=g\cdot q$; differentiating at $e$,
-$\de(\theta_p)_g\circ\de(L_g)_e=\de(\tau_g)_p\circ\de(\theta_p)_e$.
-Since $\de(L_g)_e$ and $\de(\tau_g)_p$ are isomorphisms, $\de(\theta_p)_g$
-has the same rank as $\de(\theta_p)_e$, and $\de(\theta_p)_g(\xi^L_g)=0$
-if and only if $\de(\theta_p)_e(\xi)=0$.
+\emph{Step 1: equivariance and constant rank.} For $g,h\in G$,
+$\theta_p(gh)=(gh)\cdot p=g\cdot(h\cdot p)$, that is, $\theta_p\circ
+L_g=\tau_g\circ\theta_p$ with $\tau_g(q)=g\cdot q$. Differentiating at
+$e$ with the chain rule,
+\[
+  \de(\theta_p)_g\circ\de(L_g)_e=\de(\tau_g)_p\circ\de(\theta_p)_e .
+\]
+Since $L_g$ and $\tau_g$ are diffeomorphisms, $\de(L_g)_e$ and
+$\de(\tau_g)_p$ are isomorphisms; hence $\de(\theta_p)_g$ has the same
+rank as $\de(\theta_p)_e$. Applying both sides to $\xi\in\lie g$, with
+$\de(L_g)_e(\xi)=\xi^L_g$:
+\[
+  \de(\theta_p)_g(\xi^L_g)=\de(\tau_g)_p\bigl(\de(\theta_p)_e(\xi)\bigr),
+  \qquad\text{so}\qquad
+  \de(\theta_p)_g(\xi^L_g)=0\iff\de(\theta_p)_e(\xi)=0 .
+\]
 
-\emph{Step 2: the kernel.} Let $c(t)=\exp(t\xi)\cdot p=\theta_p(\exp
-t\xi)$. Its velocity is $\de(\theta_p)_{\exp t\xi}(\xi^L)$, because
-$t\mapsto\exp(t\xi)$ is the integral curve of $\xi^L$
-(\cref{lie-groups:thm:exp}). By Step~1 it vanishes for all $t$ if and
-only if $\de(\theta_p)_e(\xi)=0$; and it vanishes for all $t$ if and
-only if $c$ is constant, equal to $p$.
+\emph{Step 2: the kernel.} Let $c(t)=\exp(t\xi)\cdot p=\theta_p(\exp(
+t\xi))$, a curve in $M$ with $c(0)=p$. The curve $t\mapsto\exp(t\xi)$ is
+the integral curve of $\xi^L$ through $e$ (\cref{lie-groups:thm:exp}),
+so its velocity at the time $t$ is $\xi^L_{\exp(t\xi)}$, and by the
+chain rule $c'(t)=\de(\theta_p)_{\exp(t\xi)}(\xi^L_{\exp(t\xi)})$. By
+Step~1 with $g=\exp(t\xi)$, $c'(t)=0$ if and only if $\de(\theta_p)_e(
+\xi)=0$. Therefore
+\[
+  \de(\theta_p)_e(\xi)=0
+  \iff c'(t)=0\text{ for all }t
+  \iff c(t)=p\text{ for all }t
+  \iff\exp(t\xi)\in G_p\text{ for all }t .
+\]
 
-\emph{Step 3: free actions.} If $G_p=\{e\}$ and $\de(\theta_p)_e(\xi)
-=0$, then $\exp(t\xi)=e$ for all $t$, so $\xi=\frac{\de}{\de t}|_0
-\exp(t\xi)=0$. With Step~1, $\theta_p$ is an immersion.
+\emph{Step 3: free actions.} Let $G_p=\{e\}$ and $\de(\theta_p)_e(\xi)
+=0$. By Step~2, $\exp(t\xi)=e$ for all $t$, so $\xi=\frac{\de}{\de t}|_0
+\exp(t\xi)=0$: $\de(\theta_p)_e$ is injective, of rank $\dim G$. By
+Step~1, $\de(\theta_p)_g$ has rank $\dim G$ for every $g$: $\theta_p$
+is an immersion.
 \end{proof}
+
+For the rotations of the plane (\cref{homogeneous:ex:actions}(iv)), with
+$\lie{so}(2)=\R J$, $J=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$:
+$\de(\theta_p)_I(J)=\frac{\de}{\de t}|_0e^{tJ}p=Jp$, the vector $p$
+turned by a quarter turn. It is non-zero for $p\neq0$, where $\theta_p$
+is an immersion of the circle $\SO(2)$ onto the circle through $p$; it
+is zero for $p=0$, whose stabiliser is all of $\SO(2)$.
 
 % =====================================================================
 \section{The quotient manifold theorem}
@@ -127,11 +165,72 @@ $G$.
 (This is equivalent to the map $(g,p)\mapsto(g\cdot p,p)$ being proper,
 preimages of compact sets being compact, a fact we quote from Lee,
 \emph{Introduction to Smooth Manifolds}, Chapter~21; we use the
-sequential form.) Every action of a compact group is proper: every
-sequence in a compact manifold has a convergent subsequence. The action of $\R$
-on the
-torus by an irrational line is not: the orbit of a point comes back
-arbitrarily close to it at arbitrarily large times.
+sequential form.) In words: group elements that move a convergent
+sequence of points to a convergent sequence cannot escape to infinity
+in $G$. Every action of a compact group is proper: every sequence in a
+compact manifold has a convergent subsequence
+(\cref{homogeneous:exr:compact}). The action of $\R$ on the torus by an
+irrational line, $t\cdot[x,y]=[x+t,y+\alpha t]$, is not proper: the
+orbit of $p=[0,0]$ is dense (\cref{quotients:exr:irrational}), so
+there are times $t_i$ with $\abs{t_i}\ge i$ and $t_i\cdot p\to p$; with
+$p_i=p$, the sequences $p_i$ and $t_i\cdot p_i$ converge, but $(t_i)$
+has no convergent subsequence in $\R$.
+
+\Needspace{13cm}
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.5]
+  \draw[->,gray] (-2.3,0) -- (2.4,0) node[right] {\small$x$};
+  \draw[->,gray] (0,-1.7) -- (0,1.8) node[above] {\small$y$};
+  \begin{scope}
+    \clip (-2.2,-1.6) rectangle (2.2,1.6);
+    \foreach \c in {0.15,0.5,1.1}
+      \foreach \sx/\sy in {1/1,-1/1,1/-1,-1/-1}
+        \draw[blue!60!black,domain=0.07:2.2,samples=60]
+          plot ({\sx*\x},{\sy*\c/\x});
+  \end{scope}
+  \draw[very thick,blue!60!black] (0.02,0) -- (2.2,0);
+  \draw[very thick,blue!60!black] (-0.02,0) -- (-2.2,0);
+  \draw[very thick,blue!60!black] (0,0.02) -- (0,1.6);
+  \draw[very thick,blue!60!black] (0,-0.02) -- (0,-1.6);
+  \draw[fill=white] (0,0) circle (1.3pt);
+  % the sequences
+  \fill[red!70!black] (0.15,1) circle (1.2pt)
+    node[above right=-2pt] {\small$p_i$};
+  \fill[red!70!black] (1,0.15) circle (1.2pt)
+    node[above right=-2pt] {\small$t_i\cdot p_i$};
+  \fill (0,1) circle (1.2pt) node[left] {\small$(0,1)$};
+  \fill (1,0) circle (1.2pt) node[below] {\small$(1,0)$};
+  \draw[->,red!70!black,thick] (0.24,0.72) to[bend right=25] (0.72,0.24);
+\end{tikzpicture}
+\caption{The action $t\cdot(x,y)=(e^tx,e^{-t}y)$ of $\R$ on
+$\R^2\setminus\{0\}$ (pitfall below). The orbits (blue) are the four
+open half-axes (thick) and the branches of the hyperbolas $xy=c$,
+$c\neq0$. The red points $p_i=(\frac1i,1)$ tend to $(0,1)$ and are
+moved by $t_i=\log i$ along their orbit (red arrow) to
+$t_i\cdot p_i=(1,\frac1i)$, which tend to $(1,0)$, a point of another
+orbit, while $t_i\to\infty$.}
+\label{homogeneous:fig:hyperbolic}
+\end{figure}
+
+\begin{pitfall}[Free with closed orbits is not enough]
+Properness is more than ``the orbits are closed''. Let $\R$ act on
+$M=\R^2\setminus\{0\}$ by $t\cdot(x,y)=(e^tx,e^{-t}y)$
+(\cref{homogeneous:fig:hyperbolic}). The action is free: $e^tx=x$ and
+$e^{-t}y=y$ with $(x,y)\neq(0,0)$ force $t=0$. Every orbit is a closed
+embedded curve of $M$: a half-axis or a branch of a hyperbola $xy=c$.
+But the action is not proper: for $p_i=(\frac1i,1)\to(0,1)$ and
+$t_i=\log i$,
+\[
+  t_i\cdot p_i=\bigl(e^{\log i}\cdot\tfrac1i,\;e^{-\log i}\cdot1\bigr)
+  =\bigl(1,\tfrac1i\bigr)\longrightarrow(1,0) ,
+\]
+and $(t_i)$ has no convergent subsequence. The limits $(0,1)$ and
+$(1,0)$ lie on different orbits, and the quotient is not Hausdorff:
+these two orbits cannot be separated (\cref{quotients:exr:plane}). In
+the proof below, properness is used exactly to forbid this: limits of
+equivalent points must be equivalent (Step~6).
+\end{pitfall}
 
 \begin{theorem}[Quotient manifold theorem]
 \label{homogeneous:thm:quotient}
@@ -142,68 +241,147 @@ structure for which $\pi:M\to M/G$ is a submersion. Every orbit is a
 closed embedded submanifold of $M$ of dimension $k$.
 \end{theorem}
 
+\begin{intuition}
+A free proper action foliates $M$ into copies of $G$, the orbits, and
+near each orbit the picture is a product: $G\times S$, the group
+direction times a transversal slice. The quotient forgets the group
+direction and keeps the slice, which is why its dimension is $m-k$
+(\cref{homogeneous:fig:slice}).
+\end{intuition}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \foreach \r in {0.6,0.9,1.2,1.5,1.8}
+    \draw[blue!60!black] (0,0) circle (\r);
+  \draw[very thick,red!70!black] (0.45,0) -- (1.95,0);
+  \node[red!70!black,below] at (1.65,0) {\small$S$};
+  \fill (0,0) circle (1.4pt);
+  \fill (1.2,0) circle (1.3pt) node[below left=0pt and -2pt] {\small$s$};
+  \fill (60:1.2) circle (1.3pt) node[above right=-2pt] {\small$g\cdot s$};
+  \draw[->,thick] (4:1.2) arc[start angle=4,end angle=56,radius=1.2];
+  \node[blue!60!black] at (135:2.12) {\small$G\cdot s$};
+  \draw[->,thick] (2.5,0) -- node[above] {$\pi$} (3.6,0);
+  \draw[very thick,red!70!black] (4.0,0) -- (5.5,0);
+  \node[red!70!black,below] at (4.75,0) {\small$\left]0.45,1.95\right[$};
+  \node at (4.75,0.45) {\small$M/G$};
+\end{tikzpicture}
+\caption{The quotient manifold theorem for $G=\SO(2)$ acting on the
+annulus $M=\{0.45<\norm x<1.95\}$: the action is free and proper, the
+orbits are the circles (blue), a radial segment $S$ (red) meets each of
+them exactly once, and $M/G$ is identified with $S$, an interval. The
+rotation $g$ moves the point $s$ of $S$ along its orbit $G\cdot s$
+(black arrow): every point of $M$ is $g\cdot s$ for exactly one pair
+$(g,s)$, so that $M\cong G\times S$. On
+the whole plane, the orbit $\{0\}$ has the wrong dimension and the
+quotient $[0,\infty[$ has a boundary point
+(\cref{homogeneous:ex:actions}(iv)).}
+\label{homogeneous:fig:slice}
+\end{figure}
+
 \begin{proof}
+The plan is the one of \cref{homogeneous:fig:slice}: through each
+point we put a small slice $S_0$ transverse to the orbits (Step~2), show
+that every orbit meets it at most once (Step~3), so that a neighbourhood
+of the orbit is a product $G\times S_0$ (Step~4), and use the slices as
+charts of $M/G$ (Step~5). Freeness is used in Steps~1, 3 and~4,
+properness in Steps~1, 3 and~6.
+
 \emph{Step 1: orbits.} By \cref{homogeneous:lem:orbit}, $\theta_p$ is an
-injective immersion (injective because the action is free). It is
-\emph{proper}: if $g_i\cdot p\to q$, properness (with $p_i=p$) gives a
-convergent subsequence $g_i\to g$, and $q=g\cdot p$. So the orbit is
-closed, and $\theta_p$ is a homeomorphism onto it (a sequence
-$g_i\cdot p\to g\cdot p$ has every subsequence with a further
-subsequence $g_{i}\to g'$ with $g'\cdot p=g\cdot p$, so $g'=g$). By
-\cref{tangent:thm:embedded}(i), the orbit is an embedded submanifold of
-dimension $k$, with tangent space $T_p(G\cdot p)=\de(\theta_p)_e(\lie
-g)$.
+immersion; it is injective because the action is free ($g\cdot
+p=g'\cdot p$ gives $g^{-1}g'\in G_p=\{e\}$). \emph{The orbit is closed:}
+if $g_i\cdot p\to q$, properness (with $p_i=p$) gives a subsequence
+$g_{i_j}\to g$, and then $q=\lim g_{i_j}\cdot p=g\cdot p$ is in the
+orbit. \emph{$\theta_p$ is a homeomorphism onto the orbit:} it is a
+continuous bijection onto $G\cdot p$, and we must show that
+$g_i\cdot p\to g\cdot p$ implies $g_i\to g$. By properness, every
+subsequence of $(g_i)$ has a further subsequence converging to some
+$g'\in G$; then $g'\cdot p=\lim g_i\cdot p=g\cdot p$, so $g'=g$ by
+freeness. A sequence all of whose subsequences have a further
+subsequence converging to $g$ converges to $g$. So $\theta_p$ is an
+embedding; therefore, by \cref{tangent:thm:embedded}(i), the orbit
+$G\cdot p$ is an embedded submanifold of dimension $k$, with tangent
+space $T_p(G\cdot p)=\de(\theta_p)_e(\lie g)$.
 
 \emph{Step 2: a slice.} Fix $p$. Choose an embedded submanifold
 $S\ni p$ of dimension $m-k$ with $T_pS\oplus T_p(G\cdot p)=T_pM$ (in a
 chart around $p$, a piece of an affine subspace complementary to the
 tangent space of the orbit). Let $\Phi:G\times S\to M$,
-$\Phi(g,s)=g\cdot s$. At $(e,p)$, $\de\Phi(\xi,v)=\de(\theta_p)_e(\xi)
-+v$, which is an isomorphism (both summands have the right dimensions
-and intersect in $0$). By the inverse function theorem, $\Phi$ is a
-diffeomorphism from a neighbourhood $W\times S_0$ of $(e,p)$ onto an
-open set of $M$.
+$\Phi(g,s)=g\cdot s$. Since $\Phi(g,p)=\theta_p(g)$ and $\Phi(e,s)=s$,
+its differential at $(e,p)$ is
+\[
+  \de\Phi_{(e,p)}(\xi,v)=\de(\theta_p)_e(\xi)+v ,\qquad
+  \xi\in\lie g,\ v\in T_pS .
+\]
+This linear map is injective: if $\de(\theta_p)_e(\xi)+v=0$, then
+$v=-\de(\theta_p)_e(\xi)\in T_pS\cap T_p(G\cdot p)=\{0\}$, so $v=0$ and
+$\de(\theta_p)_e(\xi)=0$, hence $\xi=0$ ($\theta_p$ is an immersion).
+The dimensions $k+(m-k)$ and $m$ agree, so it is an isomorphism. By the
+inverse function theorem (\cref{tangent:thm:inverse}), $\Phi$ is a
+diffeomorphism from a neighbourhood $W\times S_0$ of $(e,p)$, with
+$W\subset G$ and $S_0\subset S$ open, onto an open set of $M$.
 
 \emph{Step 3: each orbit meets a small slice at most once.} We claim
-that, shrinking $S_0$, $g\cdot s=s'$ with $s,s'\in S_0$ forces $g=e$
-and $s=s'$. If not, there are $s_i,s_i'\in S_0$ converging to $p$ and
-$g_i$ with $g_i\cdot s_i=s_i'$ and $(g_i,s_i)\neq(e,s_i')$. By
-properness, a subsequence $g_i\to g$, and $g\cdot p=p$, so $g=e$
-(freeness). For large $i$, $(g_i,s_i)$ and $(e,s_i')$ both lie in
-$W\times S_0$ and have the same image $s_i'$ under $\Phi$, which is
-injective there; so $g_i=e$ and $s_i=s_i'$. Contradiction.
+that, after shrinking $S_0$, $g\cdot s=s'$ with $s,s'\in S_0$ forces
+$g=e$ and $s=s'$. If not, there are $s_i,s_i'\in S_0$ converging to $p$
+and $g_i\in G$ with $g_i\cdot s_i=s_i'$ and $(g_i,s_i)\neq(e,s_i')$.
+Since $s_i\to p$ and $g_i\cdot s_i=s_i'\to p$, properness gives a
+subsequence $g_i\to g$, and in the limit $g\cdot p=p$; so $g=e$
+(freeness). For large $i$ in the subsequence, $(g_i,s_i)$ and
+$(e,s_i')$ both lie in $W\times S_0$ and have the same image under
+$\Phi$: $\Phi(g_i,s_i)=g_i\cdot s_i=s_i'=\Phi(e,s_i')$. But $\Phi$ is
+injective on $W\times S_0$; so $g_i=e$ and $s_i=s_i'$, a contradiction.
 
 \emph{Step 4: $\Phi$ is a diffeomorphism from $G\times S_0$ onto an
-open set.} By Step~3, $\Phi$ is injective on $G\times S_0$. It is
-equivariant, $\Phi(hg,s)=h\cdot\Phi(g,s)$, so its differential at
-$(h,s)$ is invertible as soon as it is at $(e,s)$, which holds for $s$
-in $S_0$ (shrinking $S_0$ so that $S_0\subset$ the region of Step~2).
-An injective local diffeomorphism is a diffeomorphism onto its open
-image $G\cdot S_0$.
+open set.} \emph{Injective:} if $g\cdot s=g'\cdot s'$ with $s,s'\in
+S_0$, then $(g'^{-1}g)\cdot s=s'$, so $g'^{-1}g=e$ and $s=s'$ by
+Step~3. \emph{Local diffeomorphism:} $\Phi$ is equivariant,
+$\Phi(hg,s)=h\cdot\Phi(g,s)$, that is, $\Phi\circ(L_h\times\id)
+=\tau_h\circ\Phi$; differentiating at $(e,s)$,
+\[
+  \de\Phi_{(h,s)}\circ\bigl(\de(L_h)_e\times\id\bigr)
+  =\de(\tau_h)_s\circ\de\Phi_{(e,s)} .
+\]
+For $s\in S_0$, $\de\Phi_{(e,s)}$ is invertible, because $\Phi$ is a
+diffeomorphism on $W\times S_0\ni(e,s)$ (Step~2); as $\de(L_h)_e$ and
+$\de(\tau_h)_s$ are isomorphisms, $\de\Phi_{(h,s)}$ is invertible too.
+An injective local diffeomorphism is a diffeomorphism onto its image,
+which is open: here the image is $G\cdot S_0$, the union of the orbits
+that meet $S_0$.
 
 \emph{Step 5: charts on the quotient.} The map $\pi|_{S_0}:S_0\to
-\pi(S_0)$ is a bijection (Step~3), continuous, and open: an open subset
-$O$ of $S_0$ has $\pi^{-1}(\pi(O))=G\cdot O=\Phi(G\times O)$, open by
-Step~4. So it is a homeomorphism onto the open set $\pi(S_0)$, and
-composing its inverse with a chart of $S_0$ gives a chart of $M/G$. For
-two slices $S_0$, $S_0'$, the transition sends $s\in S_0$ to the unique
-point of $S_0'$ on its orbit, which is the $S_0'$-component of
-$\Phi'^{-1}(s)$: smooth by Step~4.
+\pi(S_0)$ is a bijection (two points of $S_0$ on the same orbit are
+equal, by Step~3) and continuous. It is open: for an open subset $O$ of
+$S_0$, $\pi^{-1}(\pi(O))=G\cdot O=\Phi(G\times O)$ is open in $M$ by
+Step~4, which means that $\pi(O)$ is open in the quotient topology. So
+$\pi|_{S_0}$ is a homeomorphism onto the open set $\pi(S_0)$, and
+composing its inverse with a chart of $S_0$ gives a chart of $M/G$,
+with values in $\R^{m-k}$. For two slices $S_0$ and $S_1$, with maps
+$\Phi_0$ and $\Phi_1$, the transition sends $s\in S_0$ to the unique
+point of $S_1$ on the orbit of $s$; this point is the $S_1$-component
+of $\Phi_1^{-1}(s)\in G\times S_1$, a smooth function of $s$ by Step~4
+applied to $\Phi_1$. So the charts form a smooth atlas.
 
-\emph{Step 6: topology.} The relation is open (orbits of a group,
-\cref{quotients:def:open}), so $M/G$ is second countable
-(\cref{quotients:prop:hausdorff}). The graph $R=\{(g\cdot p,p)\}$ is
-closed: if $g_i\cdot p_i\to q$ and $p_i\to p$, properness gives $g_i\to
-g$ along a subsequence, and $q=g\cdot p$. So $M/G$ is Hausdorff
-(\cref{quotients:prop:hausdorff}).
+\emph{Step 6: topology.} The relation ``same orbit'' is open (orbits of
+a group acting by homeomorphisms, after \cref{quotients:def:open}), so
+$M/G$ is second countable (\cref{quotients:prop:hausdorff}(ii)). The
+graph $R=\{(g\cdot p,p):g\in G,\ p\in M\}$ of the relation is closed in
+$M\times M$: if $(g_i\cdot p_i,p_i)\to(q,p)$, properness gives $g_i\to
+g$ along a subsequence, so $q=\lim g_i\cdot p_i=g\cdot p$ and
+$(q,p)\in R$. Therefore, by \cref{quotients:prop:hausdorff}(i), $M/G$
+is Hausdorff.
 
 \emph{Step 7: $\pi$ is a submersion.} In the coordinates
 $(g,s)\in G\times S_0$ of Step~4 and the chart $\pi(S_0)\cong S_0$,
-$\pi$ reads $(g,s)\mapsto s$, a projection. \emph{Uniqueness of the
-smooth structure.} For another smooth structure on $M/G$ for which
+$\pi$ reads $(g,s)\mapsto s$, a projection.
+
+\emph{Step 8: uniqueness of the smooth structure.} For another smooth
+structure on $M/G$ for which
 $\pi$ is a submersion, $\de\pi_s$ is onto and vanishes on the tangent
 space of the orbit $G\cdot s$ (since $\pi$ is constant on it), which is
-complementary to $T_sS_0$ (Step~4); so $\de(\pi|_{S_0})_s$ is onto.
+complementary to $T_sS_0$ (Step~4: $\de\Phi_{(e,s)}$ is an isomorphism);
+so $\de(\pi|_{S_0})_s$, the restriction of $\de\pi_s$ to $T_sS_0$, is
+onto.
 Let $d$ be the dimension of $M/G$ for this structure; then $d\le m-k$.
 If $d<m-k$, $\pi|_{S_0}$ would be a submersion from a manifold of
 dimension $m-k$, whose non-empty fibres are embedded submanifolds of
@@ -230,56 +408,48 @@ In the setting of \cref{homogeneous:thm:quotient}:
 
 \begin{proof}
 (i) With a slice $S_0$ as in the proof, $\pi|_{S_0}$ is a
-diffeomorphism onto the open set $V=\pi(S_0)$ (Step~7); let $\sigma$
-be its inverse followed by the inclusion of $S_0$ in $M$, smooth by
-\cref{tangent:cor:restriction}(i). (ii) If $F$ is smooth, so is $F\circ
-\pi$. Conversely, on each $V$ as in (i), $F=(F\circ\pi)\circ\sigma$, a
-composite of smooth maps.
+diffeomorphism onto the open set $V=\pi(S_0)$ (in the chart of Step~5
+it reads as the identity); let $\sigma$ be its inverse followed by the
+inclusion of $S_0$ in $M$, a smooth map. Then
+$\pi(\sigma(x))=x$ for $x\in V$. (ii) If $F$ is smooth, so is the
+composite $F\circ\pi$. Conversely, suppose $F\circ\pi$ smooth. On each
+$V$ as in (i), $F=F\circ\pi\circ\sigma=(F\circ\pi)\circ\sigma$, a
+composite of smooth maps; the sets $V$ cover $M/G$, so $F$ is smooth.
 \end{proof}
 
-\begin{intuition}
-A free proper action foliates $M$ into copies of $G$, the orbits, and
-near each orbit the picture is a product: $G\times S$, the group
-direction times a transversal slice. The quotient forgets the group
-direction and keeps the slice, which is why its dimension is $m-k$
-(\cref{homogeneous:fig:slice}).
-\end{intuition}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[>=Stealth]
-  \foreach \r in {0.6,0.9,1.2,1.5,1.8}
-    \draw[blue!60!black] (0,0) circle (\r);
-  \draw[very thick,red!70!black] (0.45,0) -- (1.95,0);
-  \node[red!70!black,below] at (1.2,0) {\small$S$};
-  \fill (0,0) circle (1.4pt);
-  \draw[->,thick] (2.5,0) -- node[above] {$\pi$} (3.6,0);
-  \draw[very thick,red!70!black] (4.0,0) -- (5.5,0);
-  \node[red!70!black,below] at (4.75,0) {\small$\left]0.45,1.95\right[$};
-  \node at (4.75,0.45) {\small$M/G$};
-\end{tikzpicture}
-\caption{The quotient manifold theorem for $G=\SO(2)$ acting on the
-annulus $M=\{0.45<\norm x<1.95\}$: the action is free and proper, the
-orbits are the circles (blue), a radial segment $S$ (red) meets each of
-them exactly once, and $M/G$ is identified with $S$, an interval. On
-the whole plane, the orbit $\{0\}$ has the wrong dimension and the
-quotient $[0,\infty[$ has a boundary point
-(\cref{homogeneous:ex:actions}(iv)).}
-\label{homogeneous:fig:slice}
-\end{figure}
+A local section chooses, smoothly, one point in each orbit near a given
+one. A \emph{global} smooth section $M/G\to M$ need not exist: for the
+action of $\{\pm1\}$ on $S^1$ by $x\mapsto\pm x$, the quotient is again
+a circle (the map $z\mapsto z^2$ identifies $S^1/\{\pm1\}$ with $S^1$),
+and a continuous section would be a continuous square root on the
+whole circle, which does not exist: following $\sqrt z$ once around the
+circle changes its sign.
 
 \begin{example}[Projective space and Grassmannians again]
 \label{homogeneous:ex:grassmann-quotient}
 The group $\R^*=\GL(1)$ acts freely on $\R^{n+1}\setminus\{0\}$ by
-scaling; the action is proper (if $p_i\to p\neq0$ and $\lambda_ip_i\to
-q\neq0$, then $\abs{\lambda_i}\to\norm q/\norm p$, so a subsequence
-converges in $\R^*$). The quotient is $\RP^n$. Similarly $\GL(k)$ acts
-on the right on the full-rank matrices $\R^{n\times k}_*$ by $Y\cdot A=
-YA$: freely ($YA=Y$ gives $A=I$, multiplying by a left inverse of $Y$),
-and properly: if $Y_i\to Y$ and $Y_iA_i\to Z$, all of rank $k$, then
-$A_i=(Y_i\tp Y_i)^{-1}Y_i\tp(Y_iA_i)\to(Y\tp Y)^{-1}Y\tp Z$, which is
-invertible since $Z=YA$ has rank $k$. The quotient is $\Gr(k,n)$, of
-dimension $nk-k^2=k(n-k)$. This structure agrees with that of
+scaling; the action is proper: if $p_i\to p\neq0$ and $\lambda_ip_i\to
+q\neq0$, then $\abs{\lambda_i}=\norm{\lambda_ip_i}/\norm{p_i}\to\norm
+q/\norm p>0$, so the $\lambda_i$ stay in a compact subset of $\R^*$
+and a subsequence converges in $\R^*$, to $\pm\norm q/\norm p$. The
+quotient is $\RP^n$, of dimension $(n+1)-1=n$.
+
+Similarly $\GL(k)$ acts on the right on the full-rank matrices
+$\R^{n\times k}_*$ by $Y\cdot A=YA$. \emph{Freely:} the matrix
+$Y^+=(Y\tp Y)^{-1}Y\tp$ is a left inverse of $Y$ ($Y\tp Y$ is
+invertible because $Y$ has rank $k$), so $YA=Y$ gives $A=Y^+YA=Y^+Y=I$.
+\emph{Properly:} let $Y_i\to Y$ and $Y_iA_i\to Z$, all of rank $k$.
+Then
+\[
+  A_i=(Y_i\tp Y_i)^{-1}Y_i\tp(Y_iA_i)\longrightarrow A=(Y\tp Y)^{-1}Y\tp
+  Z ,
+\]
+and $Z=\lim Y_iA_i=YA$. Since $Z$ has rank $k$ and $\rank(YA)\le\rank
+A$, the $k\times k$ matrix $A$ has rank $k$: the whole sequence $(A_i)$
+converges in $\GL(k)$. The quotient is $\Gr(k,n)$, of
+dimension $nk-k^2=k(n-k)$.
+
+This structure agrees with that of
 \cref{ch:quotients}, by the uniqueness in \cref{homogeneous:thm:quotient},
 once we know that $\pi:Y\mapsto\spn(Y)$ is a submersion for the
 structure of \cref{ch:quotients}. (The topologies agree then too: a
@@ -312,15 +482,36 @@ by $g\cdot(g'H)=gg'H$.
 \end{theorem}
 
 \begin{proof}
+The action of $H$ is smooth: it is the restriction to $G\times H$ of
+the multiplication of $G$ (\cref{tangent:cor:restriction}(i)).
 \emph{Free:} $gh=g$ implies $h=e$. \emph{Proper:} if $g_i\to g$ and
-$g_ih_i\to g'$, then $h_i=g_i^{-1}(g_ih_i)\to g^{-1}g'$, which lies in
-$H$ because $H$ is closed. By \cref{homogeneous:thm:quotient}, $G/H$ is
-a manifold. The action of $G$ is well defined ($gg'hH=gg'H$). It is
-smooth: near a point of $G\times(G/H)$, take a local section $\sigma:V
-\to G$ of $\pi$ (\cref{homogeneous:cor:sections}); on $G\times V$ the
-action is $(g,x)\mapsto\pi(g\,\sigma(x))$, a composite of smooth
-maps.
+$g_ih_i\to g'$ with $h_i\in H$, then $h_i=g_i^{-1}(g_ih_i)\to g^{-1}g'$
+in $G$; the limit lies in $H$ because $H$ is closed, and the
+convergence holds in $H$ because $H$ has the subspace topology. (For
+the left action $h\cdot g=gh^{-1}$ of the definition, the group
+elements are the $h_i^{-1}$, which converge as well.) The orbit of $g$
+is the coset $gH$. Therefore, by \cref{homogeneous:thm:quotient}, $G/H$
+is a manifold of dimension $\dim G-\dim H$, and $\pi:G\to G/H$,
+$g\mapsto gH$, is a submersion.
+
+The action of $G$ on $G/H$ is well defined: if $g'H=g''H$, then
+$g''=g'h$ with $h\in H$ and $gg''H=gg'hH=gg'H$. It is transitive:
+$g'H=(g'g^{-1})\cdot gH$. It is smooth: near a point of $G\times(G/H)$,
+take a local section $\sigma:V\to G$ of $\pi$
+(\cref{homogeneous:cor:sections}); for $x\in V$, $x=\sigma(x)H$, so on
+$G\times V$ the action is $(g,x)\mapsto g\sigma(x)H=\pi(g\,\sigma(x))$,
+a composite of smooth maps.
 \end{proof}
+
+\begin{pitfall}[$G/H$ is a manifold, not a group]
+The cosets $gH$ multiply by $(gH)(g'H)=gg'H$ only when $H$ is a normal
+subgroup. In general $G/H$ carries an action of $G$, not a product: the
+sphere $S^2\cong\SO(3)/\SO(2)$ (\cref{homogeneous:ex:homogeneous}) is
+not a Lie group at all (\cref{lie-groups:sec:groups}). Likewise the
+closedness of $H$ cannot be dropped: for the winding line $H$ in the
+torus $T$ (p.~\pageref{lie-groups:pit:winding}), every coset is dense
+in $T$ and $T/H$ is not Hausdorff.
+\end{pitfall}
 
 The hypothesis on $H$ is in fact automatic: by Cartan's closed subgroup
 theorem, every closed subgroup of a Lie group is an embedded Lie
@@ -358,16 +549,24 @@ p$ if and only if $g^{-1}g'\in G_p$, so $F$ is well defined and
 injective; transitivity gives surjectivity. It is smooth because
 $F\circ\pi=\theta_p$ is smooth (\cref{homogeneous:cor:sections}(ii)).
 
-\emph{Step 2: $F$ is an immersion.} At $[e]=G_p$, the kernel of
-$\de(\theta_p)_e$ is $\{\xi:\exp(t\xi)\in G_p\ \forall t\}$
-(\cref{homogeneous:lem:orbit}), which is $T_eG_p$
-(\cref{homogeneous:lem:subalgebra}), and this is also the kernel of
+\emph{Step 2: $F$ is an immersion.} Write $[g]=gG_p=\pi(g)$. At
+$[e]$, the kernel of $\de(\theta_p)_e$ is $\{\xi:\exp(t\xi)\in G_p\
+\forall t\}$ (\cref{homogeneous:lem:orbit}), which is $T_eG_p$
+(\cref{homogeneous:lem:subalgebra}). This is also the kernel of
 $\de\pi_e$: the fibre of $\pi$ through $e$ is $G_p$, and in the
 coordinates of Step~7 of the proof of \cref{homogeneous:thm:quotient}
-$\pi$ is a projection whose kernel is the tangent space of the fibre. Since
-$\de(\theta_p)_e=\de F_{[e]}\circ\de\pi_e$ and $\de\pi_e$ is onto,
-$\de F_{[e]}$ is injective. By equivariance, $F(g\cdot x)=g\cdot F(x)$,
-$F$ is an immersion everywhere.
+$\pi$ is a projection, whose differential has for kernel the tangent
+space of the fibre. Now $\theta_p=F\circ\pi$ gives
+$\de(\theta_p)_e=\de F_{[e]}\circ\de\pi_e$. Let $w\in T_{[e]}(G/G_p)$
+with $\de F_{[e]}(w)=0$. As $\de\pi_e$ is onto, $w=\de\pi_e(\xi)$ for
+some $\xi\in\lie g$; then $\de(\theta_p)_e(\xi)=\de F_{[e]}(w)=0$, so
+$\xi\in\Ker\de(\theta_p)_e=\Ker\de\pi_e$ and $w=0$: $\de F_{[e]}$ is
+injective. At another point $[g]$, use equivariance: $F(g\cdot
+x)=g\cdot F(x)$, that is, $F\circ\lambda_g=\tau_g\circ F$, where
+$\lambda_g(x)=g\cdot x$ on $G/G_p$ and $\tau_g(q)=g\cdot q$ on $M$ are
+diffeomorphisms. Differentiating at $[e]$, $\de F_{[g]}\circ
+\de(\lambda_g)_{[e]}=\de(\tau_g)_p\circ\de F_{[e]}$ is injective, so
+$\de F_{[g]}$ is injective: $F$ is an immersion.
 
 \emph{Step 3: dimensions.} An injective immersion is a diffeomorphism
 onto its image as soon as the dimensions agree (it is then a local
@@ -380,6 +579,21 @@ agree and $F$ is a bijective local diffeomorphism, hence a
 diffeomorphism.
 \end{proof}
 
+Transitivity is essential in Step~3. For an action that is not
+transitive, the same $F$ is still an injective immersion of $G/G_p$
+onto the orbit $G\cdot p$, but the orbit need not be an embedded
+submanifold: the winding line (p.~\pageref{lie-groups:pit:winding}) is
+the orbit of $I$ under the action of $\R$ on the torus $T$ by
+$t\cdot g=h(t)g$.
+
+\begin{intuition}
+To recognise a manifold $M$ as a homogeneous space: find a group acting
+transitively, pick a base point $p$, and compute who fixes it. A point
+$q$ of $M$ is then ``the set of all group elements that send $p$ to
+$q$'', which is one coset $gG_p$. The check
+$\dim M=\dim G-\dim G_p$ catches most mistakes in the stabiliser.
+\end{intuition}
+
 \begin{example}[Homogeneous spaces]
 \label{homogeneous:ex:homogeneous}
 \leavevmode
@@ -387,11 +601,18 @@ diffeomorphism.
   \item $S^{n-1}\cong\SO(n)/\SO(n-1)$ for $n\ge2$, by
         \cref{homogeneous:ex:actions}(i). Dimension check:
         $\frac{n(n-1)}2-\frac{(n-1)(n-2)}2=n-1$.
-  \item $\St(n,k)\cong\Orth(n)/\Orth(n-k)$.
+  \item $\St(n,k)\cong\Orth(n)/\Orth(n-k)$, by
+        \cref{homogeneous:ex:actions}(ii). Dimension check:
+        $\frac{n(n-1)}2-\frac{(n-k)(n-k-1)}2=nk-\frac{k(k+1)}2$, the
+        dimension of $\St(n,k)$; for $k=1$ this is $n-1$, and
+        $\St(n,1)=S^{n-1}$.
   \item $\Gr(k,n)\cong\Orth(n)/(\Orth(k)\times\Orth(n-k))$: $\Orth(n)$ acts
         transitively on subspaces, and the stabiliser of
         $\spn(e_1,\dots,e_k)$ is the block-diagonal group
-        $K=\Orth(k)\times\Orth(n-k)$. The action is smooth: with a local
+        $K=\Orth(k)\times\Orth(n-k)$ (an orthogonal map preserving a
+        subspace preserves its orthogonal complement). Dimension check:
+        $\frac{n(n-1)}2-\frac{k(k-1)}2-\frac{(n-k)(n-k-1)}2=k(n-k)$.
+        The action is smooth: with a local
         section $\sigma$ of $\pi:\R^{n\times k}_*\to\Gr(k,n)$
         (\cref{homogeneous:ex:grassmann-quotient,homogeneous:cor:sections}),
         it reads $(Q,V)\mapsto\pi(Q\sigma(V))$ locally.
@@ -476,19 +697,51 @@ product is constant on orbits. If $LG^{-1}=L$ with $L$ of full column
 rank, then $G^{-1}=I$ (multiply by a left inverse of $L$).
 
 \emph{Proper.} Let $(L_i,R_i)\to(L,R)$ and $(L_iG_i^{-1},R_iG_i\tp)\to
-(L',R')$, all of full rank. With the left inverses
-$L_i^+=(L_i\tp L_i)^{-1}L_i\tp\to L^+$, $G_i^{-1}=L_i^+(L_iG_i^{-1})\to
-L^+L'$, and similarly $G_i\tp=R_i^+(R_iG_i\tp)\to R^+R'$. So $G_i$
-converges to an invertible matrix (its inverse also converges).
+(L_\infty,R_\infty)$, all of full rank. The left inverses
+$L_i^+=(L_i\tp L_i)^{-1}L_i\tp$ converge to $L^+=(L\tp L)^{-1}L\tp$, and
+likewise $R_i^+\to R^+$. Hence
+\[
+  G_i^{-1}=L_i^+(L_iG_i^{-1})\longrightarrow A=L^+L_\infty ,\qquad
+  G_i\tp=R_i^+(R_iG_i\tp)\longrightarrow B=R^+R_\infty .
+\]
+So $G_i\to B\tp$, and passing to the limit in $G_iG_i^{-1}=I$ gives
+$B\tp A=I$: the limit $B\tp$ is invertible, and $(G_i)$ converges in
+$\GL(r)$.
 
-\emph{Bijection.} Every rank-$r$ matrix factors as $LR\tp$ (take $L$ a
-basis of the column space and $R\tp$ the coordinates of the columns).
-If $LR\tp=L'R'^{\mathsf T}$, then $L$ and $L'$ have the same column
-space, so $L'=LG^{-1}$ for some invertible $G$, and then
-$L(R\tp-G^{-1}R'^{\mathsf T})=0$ forces $R'=RG\tp$. By
-\cref{homogeneous:thm:quotient}, the quotient is a manifold of dimension
-$mr+nr-r^2$.
+\emph{Onto.} Let $X$ be an $m\times n$ matrix of rank $r$. Take for the
+columns of $L$ a basis of the column space of $X$; each column of $X$
+is a combination of the columns of $L$, and writing the coefficients as
+the columns of an $r\times n$ matrix $R\tp$ gives $X=LR\tp$. Here $L$
+has rank $r$, and so has $R$, because $r=\rank(LR\tp)\le\rank R\le r$.
+
+\emph{One-to-one on orbits.} Let $LR\tp=L_1R_1\tp$ with all four
+factors of rank $r$. Since $R\tp:\R^n\to\R^r$ is onto, the column space
+of $LR\tp$ is that of $L$; so $L$ and $L_1$ have the same column
+space, and $L_1=LG^{-1}$ for an invertible $G$ (the change of basis).
+Then $L(R\tp-G^{-1}R_1\tp)=0$, and $L$ is injective, so
+$R\tp=G^{-1}R_1\tp$, that is, $R_1=RG\tp$: $(L_1,R_1)=G\cdot(L,R)$.
+
+By \cref{homogeneous:thm:quotient}, the quotient is a manifold of
+dimension $mr+nr-r^2$; the bijection carries this structure to
+$\mathcal M_r$.
 \end{proof}
+
+\begin{example}[Rank one]
+\label{homogeneous:ex:rank-one}
+For $r=1$, a matrix of rank $1$ is $X=uv\tp$ with $u\in\R^m\setminus
+\{0\}$, $v\in\R^n\setminus\{0\}$, and the only freedom is
+$(u,v)\mapsto(u/c,cv)$, $c\neq0$: the dimension is $m+n-1$. For
+$m=n=2$ this gives $3$: the matrices of rank $1$ are the non-zero
+matrices $\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}$ with
+$ad-bc=0$, a hypersurface of $\R^4$ with the origin removed. The origin
+must be removed: the set $\{ad-bc=0\}$ of matrices of rank
+\emph{at most} $1$ is a cone, and it is not a submanifold of $\R^4$
+near its apex $0$, where the rank drops: it contains the four lines
+$t\mapsto tE_{ij}$ ($E_{ij}$ the matrix with a single entry $1$), whose
+velocities at $0$ span $\R^4$, whereas the tangent space of a
+submanifold of dimension $3$ has dimension $3$. This is general: the
+theorem needs the rank to be exactly $r$.
+\end{example}
 
 The bijection is in fact a diffeomorphism onto $\mathcal M_r$ with the
 submanifold structure of \cref{submanifolds:prop:fixed-rank}, which has the same
@@ -520,14 +773,18 @@ and only if they have the same principal angles.
 \end{proposition}
 
 \begin{proof}
-\emph{Independence.} Other bases are $Y_UQ_1$, $Y_VQ_2$ with
-$Q_i\in\Orth(k)$, and $(Y_UQ_1)\tp Y_VQ_2=Q_1\tp(Y_U\tp Y_V)Q_2$ has the
+\emph{Independence.} Other orthonormal bases of $U$ and $V$ are
+$Y_UQ_1$, $Y_VQ_2$ with $Q_i\in\Orth(k)$
+(\cref{homogeneous:ex:actions}(iii)), and $(Y_UQ_1)\tp Y_VQ_2=Q_1\tp(Y_U\tp Y_V)Q_2$ has the
 same singular values: if $Y_U\tp Y_V=P\Sigma Q\tp$ is an SVD
 (\linalg{Theorem~11.2}), then $Q_1\tp(Y_U\tp Y_V)Q_2=(Q_1\tp P)\Sigma
 (Q_2\tp Q)\tp$ with $Q_1\tp P$, $Q_2\tp Q$ orthogonal, and
 \linalg{Proposition~11.3} reads off the singular values. They are at most $1$
-because $\norm{Y_U\tp Y_Vx}\le\norm{Y_Vx}=\norm x$ ($Y_U\tp$ is a
-projection followed by an isometry).
+because $\norm{Y_U\tp Y_Vx}\le\norm{Y_Vx}=\norm x$ for $x\in\R^k$:
+$Y_V$ preserves norms ($Y_V\tp Y_V=I$), and $\norm{Y_U\tp
+y}=\norm{Y_UY_U\tp y}\le\norm y$, the matrix $Y_UY_U\tp$ being the
+orthogonal projection onto $U$. So the largest singular value, the
+operator norm of $Y_U\tp Y_V$, is at most $1$.
 
 \emph{Invariance.} Replacing $(U,V)$ by $(QU,QV)$ replaces the bases by
 $QY_U,QY_V$ and leaves $Y_U\tp Y_V$ unchanged.
@@ -539,10 +796,14 @@ $V$ satisfy $u_i\dotp v_j=e_i\tp P\tp Y_U\tp Y_VQe_j=e_i\tp\Sigma e_j=
 
 \emph{Step 2: an adapted orthonormal family.} For each $i$ with
 $\theta_i>0$ let $w_i=(v_i-\cos\theta_i\,u_i)/\sin\theta_i$. Then
-$w_i\dotp u_j=(\delta_{ij}\cos\theta_i-\cos\theta_i\,\delta_{ij})/\sin
-\theta_i=0$, $\norm{w_i}^2=(1-2\cos^2\theta_i+\cos^2\theta_i)/\sin^2
-\theta_i=1$, and $w_i\dotp w_j=0$ for $i\neq j$ (the four products of
-$u$'s and $v$'s with different indices vanish). So the $u_i$ and the
+$w_i\dotp u_j=(v_i\dotp u_j-\cos\theta_i\,u_i\dotp u_j)/\sin\theta_i
+=(\delta_{ij}\cos\theta_i-\cos\theta_i\,\delta_{ij})/\sin
+\theta_i=0$, $\norm{w_i}^2=(\norm{v_i}^2-2\cos\theta_i\,v_i\dotp u_i
++\cos^2\theta_i\norm{u_i}^2)/\sin^2\theta_i
+=(1-2\cos^2\theta_i+\cos^2\theta_i)/\sin^2
+\theta_i=1$, and $w_i\dotp w_j=0$ for $i\neq j$ (expanding, the four
+products $v_i\dotp v_j$, $v_i\dotp u_j$, $u_i\dotp v_j$, $u_i\dotp u_j$
+with different indices vanish). So the $u_i$ and the
 $w_i$ form an orthonormal family, and $v_i=\cos\theta_i\,u_i+\sin
 \theta_i\,w_i$ (also when $\theta_i=0$: then $v_i=u_i$).
 
@@ -550,11 +811,59 @@ $w_i$ form an orthonormal family, and $v_i=\cos\theta_i\,u_i+\sin
 build $u_i',w_i'$ in the same way: the two families have the same
 number of elements. Complete both to orthonormal bases of $\R^n$, and
 let $Q$ map one basis to the other, with $u_i\mapsto u_i'$, $w_i\mapsto
-w_i'$. Then $Qv_i=v_i'$, so $QU=U'$ and $QV=V'$.
+w_i'$. Then $Qv_i=\cos\theta_i\,Qu_i+\sin\theta_i\,Qw_i=\cos\theta_i\,
+u_i'+\sin\theta_i\,w_i'=v_i'$; so $Q$ maps the basis $(u_i)$ of $U$ to
+the basis $(u_i')$ of $U'$ and the basis $(v_i)$ of $V$ to the basis
+$(v_i')$ of $V'$: $QU=U'$ and $QV=V'$.
 \end{proof}
 
-For two lines ($k=1$) the principal angle is the angle between them, in
-$[0,\pi/2]$. Natural distances on $\Gr(k,n)$ are functions of the
+For two lines ($k=1$) spanned by unit vectors $u$ and $v$ with $u\dotp
+v=\cos\alpha$, $Y_U\tp Y_V$ is the number $\cos\alpha$, its singular
+value is $\abs{\cos\alpha}$, and the principal angle is
+$\arccos\abs{\cos\alpha}$: the angle between the lines, in $[0,\pi/2]$
+(replacing $v$ by $-v$ does not change the line, and turns an obtuse
+angle $\alpha$ into the acute angle $\pi-\alpha$). For two planes of
+$\R^3$ that meet along a line, the angles are $0$, along the common
+line, and the dihedral angle (\cref{homogeneous:fig:angles} and
+\cref{homogeneous:exr:principal}).
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.25]
+  % hinge direction h=(1,-0.25); U along (0.9,0.45); V along (0.25,1)
+  \coordinate (A) at (-1.6,0.4);
+  \coordinate (B) at (1.6,-0.4);
+  \fill[blue!12] (A) -- (B) -- ++(1.98,0.99) -- ++(-3.2,0.8) -- cycle;
+  \draw[blue!60!black] (A) -- (B) -- ++(1.98,0.99) -- ++(-3.2,0.8)
+    -- cycle;
+  \fill[red!25,opacity=0.4] (A) -- (B) -- ++(0.55,2.2) -- ++(-3.2,0.8)
+    -- cycle;
+  \draw[red!70!black] (A) -- (B) -- ++(0.55,2.2) -- ++(-3.2,0.8)
+    -- cycle;
+  \draw[thick] (A) -- (B);
+  \draw[->,very thick] (0,0) -- (1,-0.25)
+    node[below=2pt] {$u_1=v_1$};
+  \draw[->,very thick,blue!60!black] (0,0) -- (1.17,0.585)
+    node[right=1pt] {$u_2$};
+  \draw[->,very thick,red!70!black] (0,0) -- (0.325,1.3)
+    node[above left=-1pt] {$v_2$};
+  \draw[violet,thick] (26.6:0.55) arc[start angle=26.6,end angle=76,
+    radius=0.55];
+  \node[violet] at (50:0.85) {$\theta_2$};
+  \node[blue!60!black] at (2.75,0.45) {$U$};
+  \node[red!70!black] at (-0.9,2.3) {$V$};
+\end{tikzpicture}
+\caption{Principal angles between two planes $U$ (blue) and $V$ (red)
+of $\R^3$. The planes share the line spanned by $u_1=v_1$ (black), so
+$\theta_1=0$. The unit vectors $u_2\in U$ (blue) and $v_2\in V$ (red),
+orthogonal to this line, make the angle $\theta_2$ (violet), the
+dihedral angle of the planes. These are the bases $(u_i)$, $(v_i)$ of
+Step~1 of the proof of \cref{homogeneous:prop:principal-angles}:
+$u_i\dotp v_j=\delta_{ij}\cos\theta_i$.}
+\label{homogeneous:fig:angles}
+\end{figure}
+
+Natural distances on $\Gr(k,n)$ are functions of the
 principal angles; the Riemannian one, $\bigl(\sum_i\theta_i^2
 \bigr)^{1/2}$, is stated (and quoted) in \cref{ch:geodesics}.
 
