@@ -83,7 +83,43 @@ Why ask for a homeomorphism, and not just an injective map? Because
 otherwise points that are far apart on the surface could come from
 nearby parameters, or the reverse, and the parameters would not
 describe the shape near $p$. \Cref{surfaces:exr:figure-eight} gives an
-injective regular map that is not a homeomorphism onto its image.
+injective regular map that is not a homeomorphism onto its image:
+$\sigma(t,v)=(\sin2t,\sin t,v)$ on $\left]-\pi,\pi\right[\times\R$,
+the vertical cylinder over the plane curve $c(t)=(\sin2t,\sin t)$ of
+\cref{surfaces:fig:eight}. Near a point of the $z$-axis its image looks
+like two sheets crossing, not like a piece of plane.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.9]
+  \draw[->,gray] (-1.5,0) -- (1.5,0) node[right] {$x$};
+  \draw[->,gray] (0,-1.25) -- (0,1.3) node[above] {$y$};
+  \draw[very thick,blue!70!black,domain=-3.14159:3.14159,samples=240,
+    smooth,variable=\t] plot ({sin(2*\t r)},{sin(\t r)});
+  \draw[dashed] (0,0) circle (0.42);
+  \fill (0,0) circle (1.1pt);
+  % direction of increasing t
+  \draw[->,very thick,red!70!black] (0.479,0.247) -- ++(0.21,0.117);
+  \draw[->,very thick,red!70!black] (-0.631,0.335) -- ++(0.205,-0.125);
+  \draw[->,very thick,red!70!black] (0.631,-0.335) -- ++(0.205,-0.125);
+  \draw[->,very thick,red!70!black] (-0.479,-0.247) -- ++(0.21,0.117);
+  \node[right] at (0.2,0.68) {\small$c(0)$};
+  \draw[thin] (0.22,0.64) -- (0.02,0.05);
+  \node[left] at (-0.72,0.2) {\small$t\to\pi$};
+  \node[right] at (0.72,-0.2) {\small$t\to-\pi$};
+  \node[right] at (0.72,0.2) {\small$t>0$ small};
+  \node[left] at (-0.72,-0.2) {\small$t<0$ small};
+\end{tikzpicture}
+\caption{The curve $c(t)=(\sin2t,\sin t)$, $-\pi<t<\pi$ (blue), with
+the direction of increasing $t$ (red arrows). The point $c(0)$ is the
+origin, and $c(t)$ also tends to the origin as $t\to\pi$ and as
+$t\to-\pi$. So every disc around the origin (dashed) contains points
+$c(t)$ with $t$ near $0$, with $t$ near $\pi$ and with $t$ near $-\pi$:
+the map $c$ is injective, but its inverse is not continuous at the
+origin. The map $\sigma(t,v)=(c(t),v)$ of
+\cref{surfaces:exr:figure-eight} is the cylinder over this curve.}
+\label{surfaces:fig:eight}
+\end{figure}
 
 \begin{example}[Graphs and the sphere]
 \label{surfaces:ex:graphs}
@@ -274,8 +310,11 @@ Classically one writes $\mathrm I=E\,\de u^2+2F\,\de u\,\de v
 \end{definition}
 
 The matrix $\begin{psmallmatrix}E&F\\F&G\end{psmallmatrix}$ is the Gram
-matrix of $(\sigma_u,\sigma_v)$. It is positive definite because the two
-vectors are independent; in particular $EG-F^2>0$, and Lagrange's
+matrix of $(\sigma_u,\sigma_v)$. It is positive definite: for
+$(a,b)\neq(0,0)$,
+$Ea^2+2Fab+Gb^2=\norm{a\sigma_u+b\sigma_v}^2>0$, because
+$\sigma_u,\sigma_v$ are independent and so $a\sigma_u+b\sigma_v\neq0$.
+In particular its determinant is positive, $EG-F^2>0$, and Lagrange's
 identity $\norm{a\cross b}^2=\norm a^2\norm b^2-(a\dotp b)^2$ gives
 $EG-F^2=\norm{\sigma_u\cross\sigma_v}^2$.
 
@@ -316,12 +355,18 @@ $\norm{\gamma'}^2=\mathrm I(\gamma',\gamma')=Eu'^2+2Fu'v'+Gv'^2$.
 (iii) \emph{Step 1: the cross product of the new
 parametrisation.} Write $\Phi(\tilde u,\tilde v)=(u,v)$. By the chain
 rule $\tilde\sigma_{\tilde u}=\sigma_u\partial_{\tilde u}u
-+\sigma_v\partial_{\tilde u}v$ and similarly for $\tilde v$; expanding
-the cross product, with $\sigma_u\cross\sigma_u=0$,
-\[
++\sigma_v\partial_{\tilde u}v$ and $\tilde\sigma_{\tilde v}
+=\sigma_u\partial_{\tilde v}u+\sigma_v\partial_{\tilde v}v$, with
+$\sigma_u,\sigma_v$ evaluated at $\Phi(\tilde u,\tilde v)$. Expand the
+cross product, using $\sigma_u\cross\sigma_u=0$,
+$\sigma_v\cross\sigma_v=0$ and
+$\sigma_v\cross\sigma_u=-\sigma_u\cross\sigma_v$:
+\begin{align*}
   \tilde\sigma_{\tilde u}\cross\tilde\sigma_{\tilde v}
-  =\det(\de\Phi)\,\sigma_u\cross\sigma_v ,
-\]
+  &=\partial_{\tilde u}u\,\partial_{\tilde v}v\;\sigma_u\cross\sigma_v
+   +\partial_{\tilde u}v\,\partial_{\tilde v}u\;\sigma_v\cross\sigma_u\\
+  &=\det(\de\Phi)\,\sigma_u\cross\sigma_v ,
+\end{align*}
 where $\det(\de\Phi)=\partial_{\tilde u}u\,\partial_{\tilde v}v
 -\partial_{\tilde v}u\,\partial_{\tilde u}v$ is the Jacobian
 determinant.
@@ -611,9 +656,52 @@ $\gamma''\dotp\Nsurf=\gamma'\dotp W(\gamma')=\mathrm{II}(\gamma',
 $\Nc\dotp\Nsurf=\cos\phi$.
 \end{proof}
 
-For example, every curve on the unit sphere with the inward normal has
-$\kappa_n=1$; Meusnier's formula $\kappa\cos\phi=1$ gives back
-$\kappa\ge1$ (\cref{curves:exr:sphere}).
+For example, on the unit sphere with the inward normal
+$\Nsurf(p)=-p$, \cref{surfaces:ex:sphere}(ii) gives $W=\id$, so every
+unit-speed curve on the sphere has $\kappa_n=\mathrm{II}(\gamma',
+\gamma')=\gamma'\dotp\gamma'=1$. Meusnier's formula $\kappa\cos\phi=1$
+gives back $\kappa\ge1$ (\cref{curves:exr:sphere}), and it says how
+$\kappa$ exceeds $1$. Take the parallel at latitude $\theta_0$, a circle
+of radius $\cos\theta_0$: its curvature is $\kappa=1/\cos\theta_0$, and
+its principal normal $\Nc$ points horizontally to the axis, at the
+angle $\phi=\theta_0$ from $\Nsurf$ (\cref{surfaces:fig:meusnier}).
+Indeed $\kappa\cos\phi=\cos\theta_0/\cos\theta_0=1$. Only the great
+circles, for which $\Nc=\Nsurf$, have $\kappa=\kappa_n=1$: the more a
+curve on the sphere tilts its plane away from the normal, the more it
+has to bend.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=2.4]
+  \draw[thick,blue!70!black] (0,0) circle (1);
+  \draw[dashed,gray] (0,-1.1) -- (0,1.12) node[above,black] {\small axis};
+  \draw[very thick,green!50!black] (-0.766,0.643) -- (0.766,0.643);
+  \fill (0,0) circle (0.7pt) node[below left] {$O$};
+  \fill (0,0.643) circle (0.7pt) node[below left] {$C$};
+  \fill (0.766,0.643) circle (0.8pt) node[above right] {$p$};
+  \draw[->,very thick,red!70!black] (0.766,0.643) -- ++(-0.3447,-0.2893)
+    node[below right=-1pt] {$\Nsurf$};
+  \draw[->,very thick,violet] (0.766,0.643) -- ++(-0.45,0)
+    node[above] {$\Nc$};
+  \draw[thin] (0.766,0.643) -- (0,0);
+  \draw (0.546,0.643) arc (180:220:0.22);
+  \node at (0.474,0.572) {\small$\phi$};
+  \draw[thin] (0,0) -- (1,0);
+  \draw (0.3,0) arc (0:40:0.3);
+  \node at (0.4,0.13) {\small$\theta_0$};
+  \node[green!40!black] at (-0.36,0.73) {\small parallel};
+  \node[right] at (0.95,0.643) {\small$\abs{Cp}=\cos\theta_0$};
+\end{tikzpicture}
+\caption{Meusnier's theorem on the unit sphere, seen in the plane
+through the axis and the point $p$ at latitude $\theta_0$. The sphere
+appears as the blue circle with centre $O$, and the parallel through
+$p$ as the green segment: a circle of centre $C$ and radius
+$\cos\theta_0$ seen from the side. The inward normal $\Nsurf$ (red)
+points to $O$, the principal normal $\Nc$ of the parallel (violet)
+points to $C$, and the angle between them is $\phi=\theta_0$. So
+$\kappa_n=\kappa\cos\phi=\frac1{\cos\theta_0}\cos\theta_0=1$.}
+\label{surfaces:fig:meusnier}
+\end{figure}
 
 Up to sign, the normal curvature in the direction $w$ is the curvature
 of the \emph{normal section}, the curve cut on $S$ by the plane $P$
@@ -668,9 +756,16 @@ $\alpha=0$ and $\alpha=\pi/2$.
 In a parametrisation, the matrix of $W$ in the (non-orthonormal) basis
 $(\sigma_u,\sigma_v)$ is obtained as follows. If
 $W(\sigma_u)=a_{11}\sigma_u+a_{21}\sigma_v$ and
-$W(\sigma_v)=a_{12}\sigma_u+a_{22}\sigma_v$, taking dot products with
-$\sigma_u$ and $\sigma_v$ and using \cref{surfaces:prop:self-adjoint}
-gives
+$W(\sigma_v)=a_{12}\sigma_u+a_{22}\sigma_v$, take the dot products with
+$\sigma_u$ and $\sigma_v$. By \cref{surfaces:prop:self-adjoint} and the
+definitions of $E,F,G$ and $L,M,N$,
+\begin{align*}
+  L&=W(\sigma_u)\dotp\sigma_u=Ea_{11}+Fa_{21}, &
+  M&=W(\sigma_v)\dotp\sigma_u=Ea_{12}+Fa_{22},\\
+  M&=W(\sigma_u)\dotp\sigma_v=Fa_{11}+Ga_{21}, &
+  N&=W(\sigma_v)\dotp\sigma_v=Fa_{12}+Ga_{22}.
+\end{align*}
+In matrix form, these four equations read
 \begin{equation}
 \label{surfaces:eq:weingarten}
   \begin{pmatrix}L&M\\M&N\end{pmatrix}
@@ -682,13 +777,44 @@ gives
 \end{equation}
 where $\mathcal W=(a_{ij})$ is the matrix of $W$ in the basis
 $(\sigma_u,\sigma_v)$.
+Explicitly, with $\Delta=EG-F^2$,
+\[
+  \mathcal W=\frac1\Delta\begin{pmatrix}G&-F\\-F&E\end{pmatrix}
+  \begin{pmatrix}L&M\\M&N\end{pmatrix}
+  =\frac1\Delta\begin{pmatrix}GL-FM&GM-FN\\EM-FL&EN-FM\end{pmatrix}.
+\]
 The determinant and the trace of a linear map can be computed in any
-basis, so
+basis. The determinant of a product is the product of the determinants,
+so $\det\mathcal W=(LN-M^2)/\Delta$, and the trace of $\mathcal W$ is
+$(GL-FM+EN-FM)/\Delta$. Therefore
 \begin{equation}
 \label{surfaces:eq:K-H}
   K=\frac{LN-M^2}{EG-F^2},\qquad
   H=\frac{EN-2FM+GL}{2(EG-F^2)} .
 \end{equation}
+
+\begin{pitfall}[The matrix of $W$ need not be symmetric]
+The shape operator is self-adjoint, but its matrix $\mathcal W$ is
+symmetric only in an \emph{orthonormal} basis, and
+$(\sigma_u,\sigma_v)$ is usually not one. Take the saddle
+$\sigma(u,v)=(u,v,uv)$ at the point $(u,v)=(1,0)$. There
+$\sigma_u=(1,0,0)$, $\sigma_v=(0,1,1)$, so $E=1$, $F=0$, $G=2$;
+$\sigma_u\cross\sigma_v=(0,-1,1)$, so $\Nsurf=(0,-1,1)/\sqrt2$; and
+$\sigma_{uu}=\sigma_{vv}=0$, $\sigma_{uv}=(0,0,1)$, so $L=N=0$,
+$M=1/\sqrt2$. Hence
+\[
+  \mathcal W=\begin{pmatrix}1&0\\0&2\end{pmatrix}^{-1}
+  \begin{pmatrix}0&\frac1{\sqrt2}\\[2pt]\frac1{\sqrt2}&0\end{pmatrix}
+  =\begin{pmatrix}0&\frac1{\sqrt2}\\[2pt]\frac1{2\sqrt2}&0\end{pmatrix},
+\]
+which is not symmetric. Its eigenvalues are still real: they are the
+roots of $\lambda^2-\frac14=0$, so $\kappa_1=\frac12$,
+$\kappa_2=-\frac12$, and $K=-\frac14$, $H=0$. What is symmetric in
+every basis is the matrix
+$\begin{psmallmatrix}L&M\\M&N\end{psmallmatrix}$ of the second
+fundamental form; the two matrices agree only when
+$\begin{psmallmatrix}E&F\\F&G\end{psmallmatrix}$ is the identity.
+\end{pitfall}
 
 \begin{example}[The saddle]
 \label{surfaces:ex:saddle}
@@ -777,6 +903,27 @@ cap), points with $K<0$ \emph{hyperbolic} (it looks like a saddle).
 When $K=0$, the second order does not decide: a plane, a cylinder, and
 the monkey saddle $z=u^3-3uv^2$ at the origin all have $K=0$.
 
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[width=10cm,height=7cm,view={20}{40},axis lines=none,
+      colormap={bwr}{rgb255=(40,70,200) rgb255=(235,235,235)
+        rgb255=(200,40,40)},colorbar,point meta min=-1,point meta max=1,
+      colorbar style={width=0.25cm,ytick={-1,0,1},
+        title={$K$},title style={font=\small}},
+      xmin=-3,xmax=3,ymin=-3,ymax=3,zmin=-1.5,zmax=1.5,z buffer=sort]
+    \addplot3[surf,shader=faceted interp,draw=black!30,line width=0.1pt,
+      point meta=\thisrow{K}] table {figures/surfaces-torus.dat};
+  \end{axis}
+\end{tikzpicture}
+\caption{The torus of \cref{surfaces:ex:torus} with $R=2$, $r=1$,
+coloured by its Gaussian curvature $K=\cos v/(2+\cos v)$ (data computed
+by \texttt{tools/surfaces\_data.py}). The outer half is red
+($K>0$, at most $\frac13$), the inner half blue ($K<0$, down to $-1$ on
+the innermost circle), and $K=0$ on the top and bottom circles.}
+\label{surfaces:fig:torus}
+\end{figure}
+
 \begin{example}[The torus]
 \label{surfaces:ex:torus}
 Rotate the circle of radius $r$ centred at $(R,0,0)$ in the $xz$-plane,
@@ -802,27 +949,6 @@ The outer half ($\cos v>0$) is elliptic, the inner half, facing the
 hole, is hyperbolic, and the top and bottom circles $v=\pm\pi/2$ have
 $K=0$ (\cref{surfaces:fig:torus}).
 \end{example}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}
-  \begin{axis}[width=10cm,height=7cm,view={20}{40},axis lines=none,
-      colormap={bwr}{rgb255=(40,70,200) rgb255=(235,235,235)
-        rgb255=(200,40,40)},colorbar,point meta min=-1,point meta max=1,
-      colorbar style={width=0.25cm,ytick={-1,0,1},
-        title={$K$},title style={font=\small}},
-      xmin=-3,xmax=3,ymin=-3,ymax=3,zmin=-1.5,zmax=1.5,z buffer=sort]
-    \addplot3[surf,shader=faceted interp,draw=black!30,line width=0.1pt,
-      point meta=\thisrow{K}] table {figures/surfaces-torus.dat};
-  \end{axis}
-\end{tikzpicture}
-\caption{The torus of \cref{surfaces:ex:torus} with $R=2$, $r=1$,
-coloured by its Gaussian curvature $K=\cos v/(2+\cos v)$ (data computed
-by \texttt{tools/surfaces\_data.py}). The outer half is red
-($K>0$, at most $\frac13$), the inner half blue ($K<0$, down to $-1$ on
-the innermost circle), and $K=0$ on the top and bottom circles.}
-\label{surfaces:fig:torus}
-\end{figure}
 
 % =====================================================================
 \section{The Theorema Egregium}
@@ -904,11 +1030,36 @@ expressed through $E,F,G$.
 ($\Nsurf$ drops out):
 $E\Gamma^1_{11}+F\Gamma^2_{11}=\sigma_{uu}\dotp\sigma_u$ and
 $F\Gamma^1_{11}+G\Gamma^2_{11}=\sigma_{uu}\dotp\sigma_v$. With Step~1
-this is the first system; the other two are obtained in the same way.
+this is the first system. The second equation of
+\cref{surfaces:def:christoffel} gives in the same way
+\[
+  E\Gamma^1_{12}+F\Gamma^2_{12}=\sigma_{uv}\dotp\sigma_u=\tfrac12E_v,
+  \qquad
+  F\Gamma^1_{12}+G\Gamma^2_{12}=\sigma_{uv}\dotp\sigma_v=\tfrac12G_u,
+\]
+and the third one
+\[
+  E\Gamma^1_{22}+F\Gamma^2_{22}=\sigma_{vv}\dotp\sigma_u
+  =F_v-\tfrac12G_u,\qquad
+  F\Gamma^1_{22}+G\Gamma^2_{22}=\sigma_{vv}\dotp\sigma_v=\tfrac12G_v .
+\]
 The matrix is invertible ($EG-F^2>0$), so the systems determine the
 $\Gamma^k_{ij}$; solving them by Cramer's rule shows that the
 $\Gamma^k_{ij}$ are smooth functions on $U$.
 \end{proof}
+
+The most common case is an \emph{orthogonal} parametrisation, $F=0$
+(the coordinate curves meet at right angles). The three systems are then
+diagonal, and
+\begin{equation}
+\label{surfaces:eq:christoffel-orthogonal}
+  \Gamma^1_{11}=\frac{E_u}{2E},\quad
+  \Gamma^2_{11}=-\frac{E_v}{2G},\quad
+  \Gamma^1_{12}=\frac{E_v}{2E},\quad
+  \Gamma^2_{12}=\frac{G_u}{2G},\quad
+  \Gamma^1_{22}=-\frac{G_u}{2E},\quad
+  \Gamma^2_{22}=\frac{G_v}{2G}.
+\end{equation}
 
 \begin{theorem}[Gauss's equation]
 \label{surfaces:thm:gauss-equation}
@@ -1031,6 +1182,49 @@ and local isometries preserve $K$.
 Every map of the Earth distorts some lengths. Cartographers choose
 which properties to keep: angles (Mercator's projection, conformal) or
 areas (Lambert's projection, equal-area), but never all lengths.
+
+\begin{example}[Computing $K$ from the first fundamental form alone]
+\label{surfaces:ex:intrinsic-K}
+Let us use \cref{surfaces:thm:gauss-equation} as an inhabitant of the
+surface would, knowing only $E,F,G$. Suppose $E=1$ and $F=0$, and write
+$G=g^2$ with $g>0$. In \eqref{surfaces:eq:christoffel-orthogonal},
+$E_u=E_v=0$, so $\Gamma^1_{11}=\Gamma^2_{11}=\Gamma^1_{12}=0$, and
+$\Gamma^2_{12}=G_u/(2G)=2gg_u/(2g^2)=g_u/g$. Gauss's equation reduces to
+\[
+  K=-(\Gamma^2_{12})_u-(\Gamma^2_{12})^2
+  =-\frac{g_{uu}g-g_u^2}{g^2}-\frac{g_u^2}{g^2}=-\frac{g_{uu}}g .
+\]
+\begin{enumerate}
+  \item \emph{The sphere.} In the latitude--longitude parametrisation
+        of \cref{surfaces:ex:sphere-first}, with $(u,v)=(\theta,
+        \varphi)$: $E=1$, $F=0$, $G=\cos^2\theta$, so $g=\cos\theta$,
+        $g_{\theta\theta}=-\cos\theta$ and $K=\cos\theta/\cos\theta=1$,
+        in agreement with $W=\pm\id$ (\cref{surfaces:ex:sphere}).
+  \item \emph{The plane in polar coordinates.} For
+        $\sigma(\rho,\varphi)=(\rho\cos\varphi,\rho\sin\varphi,0)$,
+        $\rho>0$: $\sigma_\rho=(\cos\varphi,\sin\varphi,0)$ and
+        $\sigma_\varphi=(-\rho\sin\varphi,\rho\cos\varphi,0)$, so $E=1$,
+        $F=0$, $G=\rho^2$. Then $g=\rho$, $g_{\rho\rho}=0$ and $K=0$,
+        as it must be for a plane.
+\end{enumerate}
+The two first fundamental forms, $\de\theta^2+\cos^2\theta\,\de
+\varphi^2$ and $\de\rho^2+\rho^2\,\de\varphi^2$, differ only in the
+function $g$, which gives the length $2\pi g$ of the coordinate circles:
+on the plane this length grows linearly with the distance $\rho$ to the
+centre, on the sphere it grows more slowly, like the cosine of the
+latitude, that is, like the sine of the distance to the pole. This
+deficit is what $K=-g_{uu}/g$ measures.
+\end{example}
+
+\begin{pitfall}[The mean curvature is not intrinsic]
+The Theorema Egregium is about $K$ only. The plane and the cylinder of
+\cref{surfaces:ex:cylinder} have the same first fundamental form, but
+the plane has principal curvatures $0,0$ and the cylinder $0,-1$ for
+the outward normal (\cref{surfaces:ex:sphere}): the products agree,
+$K=0$, while the mean curvatures $H=0$ and $H=-\frac12$ do not. An
+inhabitant of the surface can measure $K$, but neither $H$ nor the
+principal curvatures separately.
+\end{pitfall}
 
 \begin{mlthread}[Curvature of meshes]
 Geometry processing and geometric deep learning work with surfaces
