@@ -171,6 +171,11 @@ same argument shows that the Klein bottle of \cref{quotients:ex:klein} is
 not orientable: for the glide reflection $b(x,y)=(-x,y+1)$,
 $b^*(f\,\de x\wedge\de y)=(f\circ b)\,(-\de x)\wedge\de y=-(f\circ b)\,
 \de x\wedge\de y$, so again $f\circ b=-f$ on the connected plane.
+
+\Cref{integration:fig:mobius} shows the same obstruction for a copy of
+the band in $\R^3$: follow the red normal vectors once around the
+central circle and compare the last vector with the first one, drawn at
+the same point; they are opposite.
 \end{example}
 
 \begin{figure}[ht]
@@ -212,7 +217,13 @@ cylinder with its two end circles. They are modelled on the closed
 half-space $\mathbb H^n=\{x\in\R^n:x^n\ge0\}$, whose boundary is
 $\partial\mathbb H^n=\{x^n=0\}=\R^{n-1}\times\{0\}$.
 
-\Needspace{11cm}
+\Needspace{13cm}
+\Cref{integration:fig:boundary-charts} shows the two kinds of charts
+that the definition below allows: look at the image of the chart
+$\varphi$ around the point $p$, a full disc that stays away from the
+hyperplane $\{x^n=0\}$, and at the image of the chart $\psi$ around the
+point $q$, a half-disc that contains its diameter on $\{x^n=0\}$.
+
 \begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[>=Stealth]

@@ -471,6 +471,36 @@ $\inner{\partial_r}W=0$ for every $W$ tangent to a geodesic sphere, and
 $\norm{\partial_r}=1$.
 \end{lemma}
 
+\Cref{geodesics:fig:gauss} draws the two families of the lemma in
+normal coordinates: look at a crossing of a radial geodesic (red) with
+a geodesic sphere (blue), such as the one where the right angle is
+marked; the lemma says that the two curves are orthogonal there for the
+metric $g$, and not only on the page.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.4]
+  \foreach \r in {0.5,1.0,1.5}
+    \draw[blue!60!black] (0,0) circle (\r);
+  \foreach \a in {0,45,...,315}
+    \draw[red!70!black,thick,->] (0,0) -- ({1.75*cos(\a)},{1.75*sin(\a)});
+  \draw[gray] (1.0,0) ++(0,0.12) -- ++(-0.12,0) -- ++(0,-0.12);
+  \fill (0,0) circle (1.2pt);
+  \node at (-22.5:0.25) {$p$};
+  \node[blue!60!black,right] at (0.95,1.65) {\small geodesic spheres};
+  \node[red!70!black,left] at (-0.9,1.7) {\small radial geodesics};
+\end{tikzpicture}
+\caption{Geodesic polar coordinates around $p$ (Gauss lemma,
+\cref{geodesics:lem:gauss}), drawn in normal coordinates. There the
+radial geodesics (red) are straight lines and the geodesic spheres
+(blue), the images under $\Exp_p$ of the spheres of $T_pM$, are round
+circles. The figure shows the Euclidean picture; the content of the
+lemma is that the right angles (marked at one crossing) are also right
+angles for the metric $g$, although $g$ is not Euclidean in these
+coordinates away from $p$.}
+\label{geodesics:fig:gauss}
+\end{figure}
+
 \begin{proof}
 The radial geodesic $t\mapsto\Exp_p(tu)$, for a unit vector $u$, has
 coordinates $x(t)=tu$ and unit speed; its velocity at the point $x=tu$
@@ -508,30 +538,6 @@ for all $s$, so $S(s,0)=0$ and $\inner ST=0$. Hence
 $\inner ST=0$ for all $t$: by Step~1, $\inner W{\partial_r}=0$ for
 every $W$ tangent to a geodesic sphere.
 \end{proof}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[>=Stealth,scale=1.4]
-  \foreach \r in {0.5,1.0,1.5}
-    \draw[blue!60!black] (0,0) circle (\r);
-  \foreach \a in {0,45,...,315}
-    \draw[red!70!black,thick,->] (0,0) -- ({1.75*cos(\a)},{1.75*sin(\a)});
-  \draw[gray] (1.0,0) ++(0,0.12) -- ++(-0.12,0) -- ++(0,-0.12);
-  \fill (0,0) circle (1.2pt);
-  \node at (-22.5:0.25) {$p$};
-  \node[blue!60!black,right] at (0.95,1.65) {\small geodesic spheres};
-  \node[red!70!black,left] at (-0.9,1.7) {\small radial geodesics};
-\end{tikzpicture}
-\caption{Geodesic polar coordinates around $p$ (Gauss lemma,
-\cref{geodesics:lem:gauss}), drawn in normal coordinates. There the
-radial geodesics (red) are straight lines and the geodesic spheres
-(blue), the images under $\Exp_p$ of the spheres of $T_pM$, are round
-circles. The figure shows the Euclidean picture; the content of the
-lemma is that the right angles (marked at one crossing) are also right
-angles for the metric $g$, although $g$ is not Euclidean in these
-coordinates away from $p$.}
-\label{geodesics:fig:gauss}
-\end{figure}
 
 \begin{theorem}[Geodesics are locally minimising]
 \label{geodesics:thm:minimising}
@@ -623,6 +629,11 @@ $\Gamma(0,t)=\gamma(t)$, $\Gamma(s,a)=\gamma(a)$, $\Gamma(s,b)=
 \gamma(b)$; its \emph{variation field} is $V(t)=\partial_s\Gamma(0,t)$,
 which vanishes at $a$ and $b$.
 \end{definition}
+
+\Cref{geodesics:fig:variation} shows a variation: look at the light
+blue curves $\Gamma(s,\cdot)$, which all have the same two end points as
+$\gamma$, and at the red arrows of the variation field $V$, which
+point from $\gamma$ towards the neighbouring curves.
 
 \begin{figure}[!ht]
 \centering

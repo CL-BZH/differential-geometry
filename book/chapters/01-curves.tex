@@ -171,7 +171,12 @@ $\gamma(t_0),\dots,\gamma(t_k)$ along it, join them by segments, and add
 the lengths of the segments. Each segment has length
 $\norm{\gamma(t_j)-\gamma(t_{j-1})}\approx\norm{\gamma'(t_j)}(t_j-t_{j-1})$,
 so the total is a Riemann sum of $\norm{\gamma'}$. As the points get
-denser the sum tends to an integral.
+denser the sum tends to an integral. \Cref{curves:fig:arclength} carries
+this out for one arch of the sine curve: look at the polygon with
+$8$~segments (green), which lies closer to the curve than the polygon
+with $4$~segments (red), and at the three lengths in the legend, which
+increase from the first polygon to the second and from the second to
+the curve.
 
 \input{figures/curves-arclength}
 \begin{figure}[ht]
@@ -485,10 +490,15 @@ circle with this centre and radius in the plane through $\gamma(s)$
 spanned by $\T(s)$ and $\Nc(s)$.
 \end{definition}
 
+\Cref{curves:fig:osculating} draws these objects for a parabola: look at
+the centre of curvature, at distance $1/\kappa$ from the point
+$\gamma(t)$ in the direction of $\Nc$ (dashed segment), and at how
+closely the circle follows the parabola near $\gamma(t)$.
+
 \input{figures/curves-osculating}
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[>=Stealth,scale=1.35]
+\begin{tikzpicture}[>=Stealth,scale=1.2]
   \draw[->,gray] (-1.6,0) -- (2.0,0);
   \draw[->,gray] (0,-0.3) -- (0,2.4);
   \draw[very thick,blue!70!black,domain=-1.6:1.9,samples=100]
@@ -511,8 +521,8 @@ $t=\pgfmathprintnumber[precision=1]{\oscx}$. There
 $\kappa=\pgfmathprintnumber[precision=4]{\osckappa}$, so the radius is
 $1/\kappa=\pgfmathprintnumber[precision=4]{\oscR}$. The centre is
 $\gamma(t)+\Nc/\kappa$, at distance $1/\kappa$ from $\gamma(t)$ along
-the dashed segment; the circle stays close to the parabola near the
-point of contact (values computed by \texttt{tools/curves\_data.py}).}
+the dashed segment (values computed by
+\texttt{tools/curves\_data.py}).}
 \label{curves:fig:osculating}
 \end{figure}
 
