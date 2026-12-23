@@ -42,6 +42,19 @@ bijection $V\to W$ whose inverse is smooth.
 This is \acml{Theorem~10.2}, with \acml{Proposition~10.4} for the
 smoothness of the inverse.
 
+\begin{pitfall}[Two limits of the inverse function theorem]
+\emph{The hypothesis is needed.} The function $f(x)=x^3$ is a smooth
+bijection of $\R$, but $f'(0)=0$, and its inverse $y\mapsto y^{1/3}$ is
+not differentiable at $0$: a smooth bijection need not have a smooth
+inverse.
+
+\emph{The conclusion is local.} The map $f(x,y)=(e^x\cos y,e^x\sin y)$
+of $\R^2$ has $\det Df(x,y)=e^{2x}\neq0$ at every point, so it is
+invertible near every point; but $f(x,y+2\pi)=f(x,y)$, so it is not
+injective on $\R^2$. Invertibility of the derivative everywhere gives a
+local diffeomorphism, not a diffeomorphism.
+\end{pitfall}
+
 \begin{theorem}[Implicit function theorem]
 \label{analysis:thm:implicit}
 Let $\Omega\subset\R^k\times\R^m$ be open, $G:\Omega\to\R^m$ smooth,
@@ -51,7 +64,13 @@ and a smooth map $\varphi:U_0\to W_0$ such that, for $(x,y)\in U_0\times
 W_0$, $G(x,y)=0$ if and only if $y=\varphi(x)$.
 \end{theorem}
 
-\acml{Theorem~10.6} gives $\varphi$ of class $C^1$, with
+Here $D_1G(x,y)$ and $D_2G(x,y)$ are the derivatives of $G$ with
+respect to the first variable $x\in\R^k$ and the second variable
+$y\in\R^m$: an $m\times k$ and an $m\times m$ matrix. The theorem says
+that the $m$ equations $G(x,y)=0$ determine the $m$ unknowns $y$ as a
+smooth function of $x$, near a solution where the square matrix
+$D_2G$ is invertible. \acml{Theorem~10.6} gives $\varphi$ of class
+$C^1$, with
 \[
   D\varphi(x)=-D_2G\bigl(x,\varphi(x)\bigr)^{-1}D_1G\bigl(x,\varphi(x)
   \bigr) .
@@ -59,6 +78,16 @@ W_0$, $G(x,y)=0$ if and only if $y=\varphi(x)$.
 The right-hand side is then
 of class $C^1$, so $\varphi$ is $C^2$; by induction, if $\varphi$ is
 $C^k$ the right-hand side is $C^k$ and $\varphi$ is $C^{k+1}$.
+
+For example, let $G(x,y)=x^2+y^2-1$ on $\R\times\R$, whose zero set is
+the unit circle. At $(a,b)=(0,1)$, $D_2G=2y=2\neq0$, and near this
+point the circle is the graph of $\varphi(x)=\sqrt{1-x^2}$, with
+$\varphi'(x)=-\frac{2x}{2y}=-\frac x{\sqrt{1-x^2}}$, as the formula
+says. At $(a,b)=(1,0)$, $D_2G=0$ and the conclusion fails: near $(1,0)$
+the circle is not the graph of a function of $x$, since each $x<1$
+close to $1$ has two values $y=\pm\sqrt{1-x^2}$ and each $x>1$ has
+none. (There the roles can be exchanged: $D_1G=2x=2\neq0$, and the
+circle is the graph of $x=\sqrt{1-y^2}$.)
 
 \begin{lemma}[Lipschitz on compact sets]
 \label{analysis:lem:lipschitz}
@@ -79,9 +108,18 @@ mean value inequality (\acml{Theorem~9.3}) gives $\abs{F(x)-F(y)}\le
 M\abs{x-y}$.
 
 \emph{Step 3: far points.} If $\abs{x-y}>\rho$, then $\abs{F(x)-F(y)}
-\le2\sup_K\abs F\le\frac{2\sup_K\abs F}\rho\abs{x-y}$. So $F$ is
-Lipschitz on $K$, with constant $\max(M,2\sup_K\abs F/\rho)$.
+\le2\sup_K\abs F\le\frac{2\sup_K\abs F}\rho\abs{x-y}$, because
+$1<\abs{x-y}/\rho$. So $F$ is Lipschitz on $K$, with constant
+$\max(M,2\sup_K\abs F/\rho)$.
 \end{proof}
+
+The lemma is about compact sets: $F(x)=x^2$ is $C^1$ on $\R$ and
+Lipschitz on every bounded interval, but not on $\R$, since
+$\abs{F(x)-F(y)}=\abs{x+y}\abs{x-y}$ and $\abs{x+y}$ is unbounded. And
+it needs the derivative: $F(x)=\sqrt{\abs x}$ is continuous, but not
+Lipschitz on $[0,1]$, since $\abs{F(x)-F(0)}/\abs x=1/\sqrt x$ is
+unbounded near $0$. Both examples come back with differential
+equations (\cref{analysis:sec:ode}).
 
 % =====================================================================
 \section{Integrals}
@@ -100,7 +138,15 @@ $(f\circ g)\abs{\det Dg}$ is integrable on $U$, the formula then
 holding.
 \end{theorem}
 
-This is \acml{Theorem~20.1}.
+This is \acml{Theorem~20.1}. The standard example is polar coordinates,
+$g(r,\theta)=(r\cos\theta,r\sin\theta)$ from $\left]0,\infty\right[
+\times\left]-\pi,\pi\right[$ onto the plane minus the half-line
+$\{y=0,\ x\le0\}$ (a set of measure zero), with
+$\det Dg=r\cos^2\theta+r\sin^2\theta=r$: so $\int_{\R^2}f\dd x\dd y
+=\int_0^\infty\int_{-\pi}^\pi f(r\cos\theta,r\sin\theta)\,r\dd\theta\dd
+r$. The absolute value of the determinant is what makes the formula
+insensitive to orientation; for differential forms the sign matters
+(\cref{ch:integration}).
 
 \begin{theorem}[Differentiation under the integral sign]
 \label{analysis:thm:differentiation}
@@ -133,9 +179,16 @@ for $s\in\left]-r,r\right[$, with the constant $M$ as integrable bound
 on $[0,1]$: $\partial_iG(x)$ exists and equals $\int_0^1\partial_ig(t,x)
 \dd t$.
 
-\emph{Step 2: continuity.} $\partial_ig$ is uniformly continuous on
-$[0,1]\times\bar B(x,r)$, so $y\mapsto\int_0^1\partial_ig(t,y)\dd t$ is
-continuous at $x$. So $G$ is $C^1$.
+\emph{Step 2: continuity.} $\partial_ig$ is uniformly continuous on the
+compact set $[0,1]\times\bar B(x,r)$: for every $\eps>0$ there is
+$\eta>0$ with $\abs{\partial_ig(t,y)-\partial_ig(t,x)}\le\eps$ whenever
+$\abs{y-x}\le\eta$, for all $t$. Then
+\[
+  \abs{\partial_iG(y)-\partial_iG(x)}\le\int_0^1\abs{\partial_ig(t,y)
+  -\partial_ig(t,x)}\dd t\le\eps ,
+\]
+so $\partial_iG$ is continuous at $x$. All the first partial
+derivatives of $G$ exist and are continuous, so $G$ is $C^1$.
 
 \emph{Step 3: induction.} The partial derivatives $\partial_iG$ are
 integrals of the same kind, with $\partial_ig$ in place of $g$, which
@@ -186,6 +239,23 @@ $J$. For (v): a solution is
 continuous, so $x'=X(t,x)$ is continuous and $x$ is $C^1$; if $x$ is
 $C^k$, then $X(t,x(t))$ is $C^k$, so $x$ is $C^{k+1}$.
 
+\begin{pitfall}[What can go wrong]
+\emph{Without the Lipschitz condition, uniqueness fails.} For
+$X(x)=2\sqrt{\abs x}$ on $\R$, continuous but not Lipschitz near $0$,
+the equation $x'=2\sqrt{\abs x}$ with $x(0)=0$ has the solution $x=0$,
+and also $x(t)=t^2$ for $t\ge0$ (extended by $0$ for $t<0$): indeed
+$(t^2)'=2t=2\sqrt{t^2}$. A point at rest may leave at any moment.
+
+\emph{A solution need not exist for all times.} For $X(x)=x^2$ on
+$U=\R$, smooth, the solution with $x(0)=1$ is $x(t)=\frac1{1-t}$, since
+$x'=\frac1{(1-t)^2}=x^2$. Its maximal interval is $\left]-\infty,1
+\right[$: the solution goes to infinity in finite time
+(\cref{analysis:fig:flow} in \cref{analysis:sec:smooth} shows this
+equation). This is what part (iii) allows: near
+the end $b=1$ the solution leaves every compact subset of $\R$. Part
+(iv) says that this cannot happen for linear equations.
+\end{pitfall}
+
 \begin{lemma}[Gr\"onwall]
 \label{analysis:lem:gronwall}
 Let $u:[0,T]\to[0,\infty)$ be continuous and $c,L\ge0$. If
@@ -233,8 +303,91 @@ is the solution of the \emph{variational equation}: $D_x\varphi(t,x)
 =\Psi(t)$, where $\Psi'(t)=DF(\varphi(t,x))\Psi(t)$ and $\Psi(0)=I$.
 \end{theorem}
 
-The idea is simple. Two solutions that start close stay close for a
-while, by Gr\"onwall's lemma: this gives openness and continuity. The
+Before the proof, an example where everything can be computed. Let
+$n=1$, $U=\R$ and $F(y)=y^2$. Separating the variables, the solution
+with $y(0)=x$ is
+\[
+  \varphi(t,x)=\frac x{1-tx},\qquad\text{defined while }tx<1 ,
+\]
+as one checks: $\partial_t\varphi=\frac{x^2}{(1-tx)^2}=\varphi^2$ and
+$\varphi(0,x)=x$. For $x>0$ the solution blows up at $t=1/x$, for $x<0$
+at $t=1/x<0$, and for $x=0$ it is constant. So
+\[
+  J_x=\begin{cases}\left]-\infty,1/x\right[&(x>0),\\ \R&(x=0),\\
+  \left]1/x,\infty\right[&(x<0),\end{cases}\qquad
+  \mathcal D=\{(t,x):tx<1\} ,
+\]
+the region between the two branches of the hyperbola $tx=1$
+(\cref{analysis:fig:flow}, right). It is open, as the theorem says, but
+it is not a product: no time $t\neq0$ belongs to all the intervals
+$J_x$.
+
+\begin{figure}[!ht]
+\noindent
+\begin{tikzpicture}
+  \begin{axis}[width=7.2cm,height=5.6cm,axis lines=left,xmin=-2.2,
+      xmax=2.4,ymin=-3,ymax=4.6,xlabel={$t$},ylabel={$y$},
+      xtick={-2,-1,0,1,2},ytick={-2,0,2,4}]
+    \addplot[very thick,blue!70!black,domain=-2.2:0.78,samples=80]
+      {1/(1-x)};
+    \addplot[very thick,red!70!black,domain=-2.2:1.78,samples=80]
+      {0.5/(1-0.5*x)};
+    \addplot[very thick,green!45!black,domain=-0.66:2.4,samples=80]
+      {-1/(1+x)};
+    \addplot[thick,gray,domain=-2.2:2.4] {0};
+    \addplot[thick,dashed,blue!70!black] coordinates {(1,-3) (1,4.6)};
+    \addplot[thick,dashed,red!70!black] coordinates {(2,-3) (2,4.6)};
+    \addplot[thick,dashed,green!45!black] coordinates {(-1,-3) (-1,4.6)};
+    \node[blue!70!black,left] at (axis cs:0.6,3.9) {\small$x=1$};
+    \node[red!70!black] at (axis cs:1.5,0.48) {\small$x=\frac12$};
+    \node[green!35!black,right] at (axis cs:-0.55,-2.3) {\small$x=-1$};
+    \node[gray!70!black,below] at (axis cs:-1.6,-0.05) {\small$x=0$};
+  \end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+  \begin{axis}[width=7.2cm,height=5.6cm,axis lines=left,axis on top,
+      xmin=-3,xmax=3,ymin=-3,ymax=3,xlabel={$t$},ylabel={$x$},
+      xtick={-2,-1,0,1,2},ytick={-2,-1,0,1,2}]
+    \addplot[draw=none,fill=blue!12] coordinates
+      {(-3,-0.333) (-2.5,-0.4) (-2,-0.5) (-1.5,-0.667) (-1,-1)
+       (-0.7,-1.429) (-0.5,-2) (-0.4,-2.5) (-0.333,-3) (3,-3)
+       (3,0.333) (2.5,0.4) (2,0.5) (1.5,0.667) (1,1) (0.7,1.429)
+       (0.5,2) (0.4,2.5) (0.333,3) (-3,3)} -- cycle;
+    \addplot[gray,thin] coordinates {(-3,0) (3,0)};
+    \addplot[gray,thin] coordinates {(0,-3) (0,3)};
+    \addplot[very thick,blue!70!black,domain=0.333:3,samples=60] {1/x};
+    \addplot[very thick,blue!70!black,domain=-3:-0.333,samples=60] {1/x};
+    \node at (axis cs:-1.4,1.5) {$\mathcal D$};
+    \node[blue!70!black] at (axis cs:2.1,1.25) {\small$tx=1$};
+    \node[blue!70!black] at (axis cs:-2.1,-1.25) {\small$tx=1$};
+  \end{axis}
+\end{tikzpicture}
+\caption{The equation $y'=y^2$. Left: the solutions $\varphi(t,x)=
+x/(1-tx)$ with initial values $x=1$ (blue), $x=\frac12$ (red) and
+$x=-1$ (green), and the constant solution $0$ (grey). Each non-zero
+solution tends to infinity at the time $t=1/x$ (dashed vertical line of
+the same colour): forwards in time for $x>0$, backwards for $x<0$. Right: the
+domain $\mathcal D=\{(t,x):tx<1\}$ of the flow (shaded), bounded by the
+two branches of the hyperbola $tx=1$ (blue), which do not belong to
+it.}
+\label{analysis:fig:flow}
+\end{figure}
+
+On $\mathcal D$ the map $\varphi$ is a quotient of polynomials
+with non-vanishing denominator, hence smooth, and
+\[
+  D_x\varphi(t,x)=\frac{(1-tx)+tx}{(1-tx)^2}=\frac1{(1-tx)^2}=:\Psi(t) .
+\]
+The variational equation holds: $DF(y)=2y$, $\Psi(0)=1$, and
+\[
+  \Psi'(t)=\frac{2x}{(1-tx)^3}=2\,\frac x{1-tx}\cdot\frac1{(1-tx)^2}
+  =DF(\varphi(t,x))\,\Psi(t) .
+\]
+
+The idea of the proof is simple. Two solutions that start close stay
+close for a while, by Gr\"onwall's lemma: this gives openness and
+continuity. The
 derivative with respect to $x$ should solve the linearised equation,
 and Gr\"onwall again shows that it does. Then the pair formed by the
 solution and its derivative is itself the solution of a smooth
@@ -263,15 +416,22 @@ and $\delta=\frac r2e^{-LT}$.
 \end{equation}
 Consider $t\ge0$. Let $S$ be the set of $s\in[0,b]\cap J_x$ such that
 $\varphi(t,x)\in K$ for all $t\in[0,s]$; it is an interval containing
-$0$, and let $s^*$ be its supremum. For $s\in S$ and $t\in[0,s]$, both
-$\varphi(t,x)$ and $\varphi(t,x_0)$ lie in $K$, so
+$0$, and let $s^*$ be its supremum. A solution satisfies the integral
+equation $\varphi(t,x)=x+\int_0^tF(\varphi(\tau,x))\dd\tau$ (integrate
+$y'=F(y)$ from $0$ to $t$). Subtract the same equation for $x_0$. For
+$s\in S$ and $t\in[0,s]$, both $\varphi(t,x)$ and $\varphi(t,x_0)$ lie
+in $K$, where $F$ is $L$-Lipschitz, so
 $u(t)=\abs{\varphi(t,x)-\varphi(t,x_0)}$ satisfies
 \[
   u(t)\le\abs{x-x_0}+\int_0^t\abs{F(\varphi(\tau,x))-F(\varphi(\tau,
   x_0))}\dd\tau\le\abs{x-x_0}+L\int_0^tu(\tau)\dd\tau ,
 \]
-and Gr\"onwall's lemma gives \eqref{analysis:eq:gronwall} on $[0,s]$;
-in particular $\varphi(t,x)\in K'$ there. Now if $s^*$ were not in
+and Gr\"onwall's lemma (\cref{analysis:lem:gronwall}) gives
+$u(t)\le e^{Lt}\abs{x-x_0}$, which is \eqref{analysis:eq:gronwall} on
+$[0,s]$; the last inequality there holds because $e^{Lt}\abs{x-x_0}
+<e^{LT}\delta=\frac r2$. In particular $\varphi(t,x)$ is at distance
+less than $\frac r2$ from the point $\varphi(t,x_0)$ of $C$, so
+$\varphi(t,x)\in K'$ for $t\in[0,s]$. Now if $s^*$ were not in
 $J_x$, it would be an end of $J_x$ near which the solution stays in the
 compact set $K'$, which \cref{analysis:thm:ode}(iii) forbids. So
 $s^*\in J_x$, and by continuity $\varphi([0,s^*],x)\subset K'$, so
@@ -295,11 +455,18 @@ $A(t)=DF(\varphi(t,x))$, continuous on the open interval $J_x\supset
 equation, so $\Psi$ is defined on all of $J_x$
 (\cref{analysis:thm:ode}(iv) with $J=J_x$). For $h$ with $x+h\in
 B(x_0,\delta)$, let $w(t)=\varphi(t,x+h)-\varphi(t,x)-\Psi(t)h$. Then
-$w(0)=0$ and
+$w(0)=(x+h)-x-h=0$. Write $y=\varphi(t,x+h)$ and $z=\varphi(t,x)$, so
+that $w=y-z-\Psi h$ and $A(t)=DF(z)$. Then
 \[
-  w'(t)=A(t)w(t)+R(t),\qquad R(t)=F(y)-F(z)-DF(z)(y-z) ,
+  w'=F(y)-F(z)-A\Psi h
+  =DF(z)\bigl(y-z-\Psi h\bigr)+\bigl(F(y)-F(z)-DF(z)(y-z)\bigr) ,
 \]
-with $y=\varphi(t,x+h)$ and $z=\varphi(t,x)$. By Step~2, applied to $x$
+that is,
+\[
+  w'(t)=A(t)w(t)+R(t),\qquad R(t)=F(y)-F(z)-DF(z)(y-z) :
+\]
+$w$ solves the linearised equation up to the remainder $R$ of the
+first-order Taylor expansion of $F$ at $z$. By Step~2, applied to $x$
 and to $x+h$, both lie in $K'$; then the Gr\"onwall argument of Step~2,
 with $x$ in place of $x_0$, gives $\abs{y-z}\le e^{LT}\abs h$. When
 $e^{LT}\abs h<
@@ -311,13 +478,22 @@ $\abs{R(t)}\le\omega(e^{LT}\abs h)\,e^{LT}\abs h$, where
 \]
 tends to $0$ with $\rho$, by uniform continuity. Hence, for $0\le t\le
 b$,
+since $w(t)=\int_0^tw'(\tau)\dd\tau$ and $\norm{A(\tau)}=\norm{DF(z)}
+\le M$ ($z\in K$),
 \[
   \abs{w(t)}\le\int_0^t\bigl(M\abs{w(\tau)}+\abs{R(\tau)}\bigr)\dd\tau
   \le T\omega(e^{LT}\abs h)e^{LT}\abs h+M\int_0^t\abs{w(\tau)}\dd\tau ,
 \]
-and Gr\"onwall's lemma gives $\abs{w(t)}\le Te^{(L+M)T}\omega(e^{LT}
-\abs h)\abs h$, which is $o(\abs h)$; likewise for $a\le t\le0$. So
-$x\mapsto\varphi(t,x)$ is differentiable, with derivative $\Psi(t)$.
+and Gr\"onwall's lemma, with $c=T\omega(e^{LT}\abs h)e^{LT}\abs h$ and
+the constant $M$, gives
+\[
+  \abs{w(t)}\le c\,e^{Mt}\le Te^{(L+M)T}\omega(e^{LT}\abs h)\abs h .
+\]
+The factor $\omega(e^{LT}\abs h)$ tends to $0$ with $h$, so
+$\abs{w(t)}=o(\abs h)$; likewise for $a\le t\le0$. By the definition of
+$w$ this says $\varphi(t,x+h)=\varphi(t,x)+\Psi(t)h+o(\abs h)$:
+the map $x\mapsto\varphi(t,x)$ is differentiable, with derivative
+$\Psi(t)$.
 
 \emph{Step 5: $\varphi$ is $C^1$.} On the open set $U\times\R^{n\times
 n}$ consider the smooth field $G(y,\Psi)=(F(y),DF(y)\Psi)$. For
