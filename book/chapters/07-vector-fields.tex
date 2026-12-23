@@ -47,17 +47,31 @@ a smooth map $X:M\to TM$ with $X(p)\in T_pM$ for every $p$. We write
 $X_p$ for $X(p)$, and $\VF M$ for the set of vector fields.
 \end{definition}
 
-In a chart, $X_p=\sum_iX^i(p)\,\partial_i|_p$ with component functions
-$X^i$, and $X$ is smooth if and only if the $X^i$ are smooth: in the
-chart $\tilde\varphi$ of $TM$, $X$ reads $x\mapsto(x,X^1,\dots,X^n)$.
-Vector fields can be added and multiplied by smooth functions, so
+In a chart $(U,\varphi)$, $X_p=\sum_iX^i(p)\,\partial_i|_p$ for
+$p\in U$, with \emph{component functions} $X^i:U\to\R$. The field $X$ is
+smooth on $U$ if and only if the functions $X^i$ are smooth: in the
+chart $\varphi$ of $M$ and the chart $\tilde\varphi$ of $TM$
+(\cref{tangent:thm:bundle}), $X$ reads
+$x\mapsto(x,\hat X^1(x),\dots,\hat X^n(x))$ with
+$\hat X^i=X^i\circ\varphi^{-1}$, and this map is smooth exactly when
+the $\hat X^i$ are. Vector fields can be added and multiplied by smooth
+functions, pointwise: $(X+Y)_p=X_p+Y_p$ and $(fX)_p=f(p)X_p$; the
+components of $X+Y$ and of $fX$ are $X^i+Y^i$ and $fX^i$, smooth. So
 $\VF M$ is a vector space and a module over $\Cinf M$.
 
 A vector field acts on functions: $(Xf)(p)=X_p(f)$, the derivative of
-$f$ in the direction $X_p$. In a chart,
-$Xf=\sum_iX^i\,\partial_if$, a smooth function. The map
-$f\mapsto Xf$ is linear and satisfies the product rule
-$X(fg)=f\,Xg+g\,Xf$: it is a \emph{derivation} of the algebra $\Cinf M$.
+$f$ in the direction $X_p$. In a chart, by
+\eqref{tangent:eq:directional},
+$Xf=\sum_iX^i\,\partial_if$, where $\partial_if$ stands for the
+function $p\mapsto\partial_i|_p(f)=\partial(f\circ\varphi^{-1})/\partial
+x^i(\varphi(p))$; so $Xf$ is a smooth function. The map $f\mapsto Xf$ is
+linear and satisfies the product rule $X(fg)=f\,Xg+g\,Xf$, because each
+$X_p$ is a derivation at $p$:
+$X(fg)(p)=X_p(fg)=f(p)X_p(g)+g(p)X_p(f)$. A linear map
+$D:\Cinf M\to\Cinf M$ with $D(fg)=f\,Dg+g\,Df$ is a \emph{derivation} of
+the algebra $\Cinf M$. A derivation \emph{at $p$}
+(\cref{tangent:def:derivation}) produces a number, a derivation of
+$\Cinf M$ produces a function.
 
 \begin{proposition}[Vector fields are derivations]
 \label{vector-fields:prop:derivations}
@@ -67,16 +81,27 @@ for all $f$.
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: pointwise.} At each $p$, $f\mapsto D(f)(p)$ is a
-derivation at $p$, hence a unique tangent vector $X_p$
-(\cref{tangent:thm:derivations}).
+\emph{Step 1: pointwise.} Fix $p\in M$ and let $D_p(f)=D(f)(p)$. The
+map $D_p:\Cinf M\to\R$ is linear, and evaluating $D(fg)=f\,Dg+g\,Df$ at
+$p$ gives $D_p(fg)=f(p)D_p(g)+g(p)D_p(f)$: $D_p$ is a derivation at $p$.
+By \cref{tangent:thm:derivations} there is exactly one tangent vector
+$X_p\in T_pM$ with $X_p(f)=D_p(f)$ for all $f$. This defines a family
+$X=(X_p)_{p\in M}$ with $(Xf)(p)=X_p(f)=D(f)(p)$, and it is the only
+possible one; what remains is to show that $X$ is smooth.
 
-\emph{Step 2: smoothness.} Fix $p_0$, a chart around it, and functions
-$\tilde x^i\in\Cinf M$ equal to the coordinates $x^i$ on a
-neighbourhood $W$ of $p_0$ (\cref{manifolds:cor:urysohn}). For $q\in W$,
-by locality (Step~1(b) of the proof of \cref{tangent:thm:derivations}),
-$X^i(q)=X_q(\tilde x^i)=D(\tilde x^i)(q)$. So $X^i=D(\tilde x^i)$ on
-$W$, a smooth function, and $X$ is smooth.
+\emph{Step 2: smoothness.} Fix $p_0\in M$, a chart $(U,\varphi)$ around
+$p_0$ with coordinates $x^i$, and functions $\tilde x^i\in\Cinf M$ equal
+to $x^i$ on an open neighbourhood $W\subset U$ of $p_0$
+(\cref{manifolds:cor:urysohn}). Let $q\in W$. The components of the
+tangent vector $X_q$ in the chart are its values on the coordinate
+functions (\cref{tangent:thm:derivations}), and $\tilde x^i$ is a smooth
+function on $M$ equal to $x^i$ near $q$; hence
+\[
+  X^i(q)=X_q(\tilde x^i)=D(\tilde x^i)(q) .
+\]
+So $X^i=D(\tilde x^i)$ on $W$. The function $D(\tilde x^i)$ is smooth,
+because $D$ maps $\Cinf M$ to $\Cinf M$; therefore the components of $X$
+are smooth near $p_0$, and $X$ is a vector field.
 \end{proof}
 
 We shall use both points of view.
@@ -90,16 +115,27 @@ We shall use both points of view.
   \item On $\R^2$, the \emph{rotation field} $R=-y\partial_x+x\partial_y$
         (the field $\partial_\theta$ of polar coordinates,
         \cref{tangent:exr:polar}).
-  \item On $S^2\subset\R^3$, the field $X_p=e_3\cross p$ is tangent
-        (orthogonal to $p$): it turns the sphere about the vertical
-        axis, and vanishes at the poles. It is smooth: for a
-        parametrisation $\psi$ of $S^2$, let $\pi$ be the smooth local
-        inverse of \cref{submanifolds:prop:local-inverse}; from
-        $\pi\circ\psi=\id$, $D\pi(\psi(t))D\psi(t)=I$, and since
-        $X_{\psi(t)}=D\psi(t)a(t)$ lies in $T_{\psi(t)}S^2=
-        \Img D\psi(t)$ (\cref{tangent:ex:submanifold}), its components
-        in the chart $\psi^{-1}$ are $a(t)=D\pi(\psi(t))(e_3\cross
-        \psi(t))$, smooth in $t$.
+  \item On $S^2\subset\R^3$, let $X_p=e_3\cross p=(-p^2,p^1,0)$ for
+        $p=(p^1,p^2,p^3)$. This vector is orthogonal to $p$, so it lies
+        in $T_pS^2=p^\perp$: the field is tangent to the sphere. It
+        turns the sphere about the vertical axis, and vanishes at the
+        poles $\pm e_3$. It is smooth. Let $\psi$ be a parametrisation
+        of $S^2$ and $t$ a point of its domain; the components of
+        $X_{\psi(t)}$ in the chart $\psi^{-1}$ are the vector
+        $a(t)\in\R^2$ with $X_{\psi(t)}=D\psi(t)\,a(t)$
+        (\cref{tangent:ex:submanifold}). Let $\pi$ be the smooth local
+        inverse of $\psi$ given by
+        \cref{submanifolds:prop:local-inverse}: $\pi\circ\psi=\id$ near
+        $t$, so $D\pi(\psi(t))\,D\psi(t)=I$ by the chain rule. Applying
+        $D\pi(\psi(t))$ to $X_{\psi(t)}=D\psi(t)\,a(t)$ gives
+        \[
+          a(t)=D\pi(\psi(t))\,X_{\psi(t)}
+          =D\pi(\psi(t))\,\bigl(e_3\cross\psi(t)\bigr),
+        \]
+        a smooth function of $t$. The same computation shows: if
+        $M\subset\R^N$ is a submanifold and $\tilde X:\R^N\to\R^N$ is a
+        smooth map with $\tilde X(p)\in T_pM$ for every $p\in M$, then
+        $p\mapsto\tilde X(p)$ is a vector field on $M$.
   \item A smooth function $f$ on $\R^n$ gives the \emph{gradient field}
         $\nabla f=\sum_i\partial_if\,\partial_i$. On a general manifold
         this needs a metric (\cref{ch:riemannian}).
@@ -123,15 +159,41 @@ open interval $J$ with $\gamma'(t)=X_{\gamma(t)}$ for every $t\in J$
 (the velocity at time $t$ of \cref{tangent:sec:differential}).
 \end{definition}
 
-In a chart, writing $\gamma(t)$ with coordinates $x(t)=(x^1(t),\dots,
-x^n(t))$, the condition reads
+In a chart $(U,\varphi)$, write $x(t)=\varphi(\gamma(t))=(x^1(t),\dots,
+x^n(t))$ for the coordinates of $\gamma(t)$. The components of the
+velocity $\gamma'(t)$ are the derivatives $\de x^i/\de t$
+(\cref{tangent:sec:differential}), and the components of
+$X_{\gamma(t)}$ are $X^i(\gamma(t))=\hat X^i(x(t))$ with
+$\hat X^i=X^i\circ\varphi^{-1}$. So the condition
+$\gamma'(t)=X_{\gamma(t)}$ reads
 \begin{equation}
 \label{vector-fields:eq:ode}
   \frac{\de x^i}{\de t}=\hat X^i(x^1,\dots,x^n)\qquad(i=1,\dots,n),
 \end{equation}
-with $\hat X^i=X^i\circ\varphi^{-1}$: a system of ordinary differential
-equations with a smooth right-hand side. So the theory of integral
-curves is the theory of ODEs, read in charts.
+a system of ordinary differential equations with a smooth right-hand
+side. So the theory of integral curves is the theory of ODEs, read in
+charts. For the rotation field $R=-y\partial_x+x\partial_y$ of
+\cref{vector-fields:ex:fields}(ii) the system is $\dot x=-y$,
+$\dot y=x$, and the integral curve through $(x_0,y_0)$ is
+\[
+  \gamma(t)=(x_0\cos t-y_0\sin t,\;x_0\sin t+y_0\cos t) ,
+\]
+as one checks by differentiating: $\dot x=-x_0\sin t-y_0\cos t=-y$ and
+$\dot y=x_0\cos t-y_0\sin t=x$. It runs around the circle of radius
+$\sqrt{x_0^2+y_0^2}$ centred at the origin, at unit angular speed.
+
+\begin{pitfall}[An integral curve is a parametrised curve]
+The field prescribes the velocity, not only the direction: an integral
+curve is traversed at the speed imposed by $X$. The fields $R$ and $2R$
+have integral curves with the same images (the circles centred at the
+origin), but they are different curves: $t\mapsto(\cos t,\sin t)$ is an
+integral curve of $R$, and $t\mapsto(\cos2t,\sin2t)$ one of $2R$, not of
+$R$. A reparametrisation of an integral curve of $X$ is in general not
+an integral curve of $X$; only the shifts $t\mapsto\gamma(t+c)$ are
+(their velocity at $t$ is $\gamma'(t+c)=X_{\gamma(t+c)}$). And where
+$X_p=0$ the integral curve through $p$ is the constant curve: it does
+not move.
+\end{pitfall}
 
 \begin{theorem}[Integral curves]
 \label{vector-fields:thm:integral}
@@ -147,28 +209,65 @@ Let $X\in\VF M$ and $p\in M$.
 \end{theorem}
 
 \begin{proof}
-(i) In a chart around $p$, the right-hand side of
-\eqref{vector-fields:eq:ode} is smooth, and \cref{analysis:thm:ode}
-gives a solution with $x(0)=\varphi(p)$, smooth by part~(v) of that
-theorem; then $\gamma=\varphi^{-1}\circ x$.
+(i) Let $(U,\varphi)$ be a chart around $p$. The system
+\eqref{vector-fields:eq:ode} is a differential equation on the open set
+$\varphi(U)\subset\R^n$ with smooth right-hand side $\hat X$, and
+\cref{analysis:thm:ode}(ii) gives a solution $x:J\to\varphi(U)$ on an
+open interval $J\ni0$ with $x(0)=\varphi(p)$, smooth by part~(v) of that
+theorem. Let $\gamma=\varphi^{-1}\circ x$. Then $\gamma(0)=p$, and the
+components of $\gamma'(t)$ in the chart are $\dot x^i(t)=\hat X^i(x(t))$,
+the components of $X_{\gamma(t)}$; so $\gamma$ is an integral curve.
 
 (ii) Let $\gamma_1,\gamma_2$ be integral curves through $p$, defined on
-$J_1\ni0$ and $J_2\ni0$, and $S=\{t\in J_1\cap J_2:\gamma_1(t)
-=\gamma_2(t)\}$. It contains $0$. It is closed in $J_1\cap J_2$, as the
-set where two continuous maps to a Hausdorff space agree. It is open:
-if $\gamma_1(t_0)=\gamma_2(t_0)$, both curves solve the same ODE in a
-chart around this point with the same initial value at $t_0$, so they
-agree near $t_0$ by uniqueness in $\R^n$ (\cref{analysis:thm:ode}(i)).
-The interval $J_1\cap J_2$ is connected, so $S=J_1\cap J_2$.
+$J_1\ni0$ and $J_2\ni0$, and
+\[
+  S=\{t\in J_1\cap J_2:\gamma_1(t)=\gamma_2(t)\} .
+\]
+We show that $S$ is non-empty, closed and open in the interval
+$J_1\cap J_2$.
 
-(iii) Let $J_p$ be the union of the intervals of all integral curves
-through $p$, an open interval, and define $\gamma_p(t)$ as the value at
-$t$ of any of them; by (ii) this does not depend on the choice.
+\emph{$S$ is non-empty:} $0\in S$, since $\gamma_1(0)=p=\gamma_2(0)$.
+
+\emph{$S$ is closed in $J_1\cap J_2$.} Let $t_0\in J_1\cap J_2$ with
+$\gamma_1(t_0)\neq\gamma_2(t_0)$. Since $M$ is Hausdorff, these two
+points have disjoint open neighbourhoods $O_1$ and $O_2$; by continuity
+$\gamma_1(t)\in O_1$ and $\gamma_2(t)\in O_2$ for $t$ near $t_0$, so
+$\gamma_1(t)\neq\gamma_2(t)$ for these $t$. The complement of $S$ is
+open.
+
+\emph{$S$ is open.} Let $t_0\in S$ and $(U,\varphi)$ a chart around
+$\gamma_1(t_0)=\gamma_2(t_0)$. By continuity there is an open interval
+$I\ni t_0$ in $J_1\cap J_2$ with $\gamma_1(I)\subset U$ and
+$\gamma_2(I)\subset U$. On $I$, the curves $\varphi\circ\gamma_1$ and
+$\varphi\circ\gamma_2$ are two solutions of the equation
+\eqref{vector-fields:eq:ode} that agree at the time $t_0$; by uniqueness
+in $\R^n$ (\cref{analysis:thm:ode}(i)) they are equal on $I$. Hence
+$I\subset S$.
+
+The interval $J_1\cap J_2$ is connected, so its only subsets that are
+both open and closed are the empty set and $J_1\cap J_2$; therefore
+$S=J_1\cap J_2$.
+
+(iii) Let $J_p$ be the union of the intervals of all the integral curves
+through $p$. The set $J_p$ is a union of open intervals that all
+contain $0$, hence an open interval containing $0$. For $t\in J_p$
+define $\gamma_p(t)=\gamma(t)$, where $\gamma$ is any integral curve
+through $p$ whose interval contains $t$; by (ii) the value does not
+depend on the choice of $\gamma$. Near each $t\in J_p$ the curve
+$\gamma_p$ coincides with such a $\gamma$, so $\gamma_p$ is smooth and
+is an integral curve. By construction $J_p$ contains the interval of
+every integral curve through $p$, and by (ii) every integral curve
+through $p$ is a restriction of $\gamma_p$; so $\gamma_p$ is the unique
+maximal one.
 \end{proof}
 
-Here we used that $M$ is Hausdorff: on the line with two origins, the
-field $\partial_x$ has two integral curves through $-1$ that agree for
-$t<1$ and then split, one through each origin.
+The proof of (ii) used that $M$ is Hausdorff, and the statement fails
+without it. On the line with two origins
+(\cref{manifolds:ex:two-origins}), the field $\partial_x$ has two
+integral curves through the point $-1$: the curves $t\mapsto c_1(t-1)$
+and $t\mapsto c_2(t-1)$ of that example. They agree for $t<1$, and at
+$t=1$ one passes through the origin $0_1$ and the other through the
+origin $0_2$. The set $S$ is $\R\setminus\{1\}$: open, but not closed.
 
 \begin{definition}[Flow]
 \label{vector-fields:def:flow}
@@ -193,13 +292,68 @@ Let $X\in\VF M$ with flow $\theta$.
 \end{theorem}
 
 \begin{proof}
-(ii) \emph{The group law.} Fix $(t,p)\in\mathcal D$ and let
-$q=\theta_t(p)$. The curve $s\mapsto\gamma_p(s+t)$, defined for
-$s\in J_p-t$, is an integral curve (its velocity is
-$\gamma_p'(s+t)=X_{\gamma_p(s+t)}$) and passes through $q$ at $s=0$. By
-maximality, $J_p-t\subset J_q$ and $\gamma_q(s)=\gamma_p(s+t)$, which is
-the group law. Applying the same to $q$ and $-t$ (note
-$\gamma_q(-t)=p$) gives $J_q+t\subset J_p$; hence equality.
+(ii) \emph{The group law.} First, $\theta_0(p)=\gamma_p(0)=p$. Fix
+$(t,p)\in\mathcal D$ and let $q=\theta_t(p)=\gamma_p(t)$. Here
+$J_p-t=\{s:s+t\in J_p\}$ is an open interval, which contains $0$ because
+$t\in J_p$. The curve $\alpha(s)=\gamma_p(s+t)$, $s\in J_p-t$, is an
+integral curve: its velocity is
+$\alpha'(s)=\gamma_p'(s+t)=X_{\gamma_p(s+t)}=X_{\alpha(s)}$; and
+$\alpha(0)=q$. By \cref{vector-fields:thm:integral}(iii), the interval
+of $\alpha$ is contained in $J_q$ and $\alpha$ is a restriction of
+$\gamma_q$:
+\[
+  J_p-t\subset J_q,\qquad\gamma_q(s)=\gamma_p(s+t)\quad(s\in J_p-t) .
+\]
+The second relation is $\theta_s(\theta_t(p))=\theta_{s+t}(p)$. It
+remains to prove $J_q\subset J_p-t$. Since $0\in J_p$, the number $-t$
+lies in $J_p-t\subset J_q$, and $\gamma_q(-t)=\gamma_p(0)=p$. So
+$(-t,q)\in\mathcal D$ and $\theta_{-t}(q)=p$, and the inclusion just
+proved, applied to $(-t,q)$ in place of $(t,p)$, reads
+$J_q+t\subset J_p$, that is $J_q\subset J_p-t$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[gray,fill=gray!8] (1.5,0.25) ellipse (2.2 and 1.25);
+  \draw[gray,fill=gray!8,fill opacity=0.6] (4.9,0.75) ellipse (2.3 and
+    1.25);
+  \draw[gray,fill=gray!8,fill opacity=0.6] (8.3,0.35) ellipse (2.2 and
+    1.25);
+  \node[gray!50!black] at (0.2,0.95) {$U_1$};
+  \node[gray!50!black] at (4.9,1.7) {$U_2$};
+  \node[gray!50!black] at (8.6,1.3) {$U_3$};
+  \draw[very thick,blue!70!black] plot[smooth] coordinates
+    {(0.3,0) (1.7,0.45) (3.3,0.55) (4.9,0.95) (6.6,0.75) (8.2,0.35)
+     (9.7,0.4)};
+  \draw[thick,red!70!black,dashed] plot[smooth] coordinates
+    {(0.5,-0.55) (1.8,-0.1) (3.3,0.0) (4.9,0.4) (6.6,0.2) (8.2,-0.2)
+     (9.3,-0.15)};
+  \foreach \x/\y in {0.3/0,3.3/0.55,6.6/0.75,9.7/0.4}
+    \fill[blue!70!black] (\x,\y) circle (1.6pt);
+  \foreach \x/\y in {0.5/-0.55,3.3/0.0,6.6/0.2,9.3/-0.15}
+    \fill[red!70!black] (\x,\y) circle (1.6pt);
+  \begin{scope}[every node/.style={fill=white,fill opacity=0.85,
+      text opacity=1,inner sep=1.5pt,font=\small}]
+    \node[text=blue!70!black] at (0.3,0.32) {$p_0$};
+    \node[text=blue!70!black] at (3.3,0.95) {$\gamma_{p_0}(s_1)$};
+    \node[text=blue!70!black] at (6.6,1.15) {$\gamma_{p_0}(s_2)$};
+    \node[text=blue!70!black] at (9.8,0.8) {$\gamma_{p_0}(t_0)$};
+    \node[text=red!70!black] at (1.15,-0.62) {$p=q_0$};
+    \node[text=red!70!black] at (3.3,-0.33) {$q_1$};
+    \node[text=red!70!black] at (6.6,-0.13) {$q_2$};
+    \node[text=red!70!black] at (9.3,-0.5) {$\Theta(t,p)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Step~2 of the proof of \cref{vector-fields:thm:flow}(i), with
+$m=3$. The integral curve of $p_0$ (blue) is cut at the times
+$0=s_0<s_1<s_2<s_3=t_0$ into pieces that each lie in one chart domain
+$U_1$, $U_2$, $U_3$ (grey). For $p$ near $p_0$ and $t$ near $t_0$, the
+point $\Theta(t,p)$ is reached (dashed red) by following the flow in the
+chart $U_1$ for the time $s_1$ (from $q_0=p$ to $q_1$), in $U_2$ for the
+time $s_2-s_1$ (to $q_2$), and in $U_3$ for the time $t-s_2$; each step
+is a smooth map by Step~1.}
+\label{vector-fields:fig:chaining}
+\end{figure}
 
 (i) We first treat one chart, then chain charts along an integral
 curve; the group law (ii), whose proof does not use (i), lets us
@@ -238,7 +392,8 @@ At $(t_0,p_0)$ every argument is the point of $W_i$ named above (by
 induction, $q_i=\gamma_{p_0}(s_i)$); by continuity, all the arguments
 stay in the open sets $W_i$ for $(t,p)$ in a neighbourhood $N$ of
 $(t_0,p_0)$, and $\Theta$ is smooth on $N$, as a composite of smooth
-maps.
+maps (\cref{vector-fields:fig:chaining}).
+
 
 \emph{Step 3: $\Theta=\theta$.} Let $(t,p)\in N$; $q_0=\theta_{s_0}(p)$.
 If $(s_{i-1},p)\in
@@ -250,17 +405,30 @@ gives $(t,p)\in\mathcal D$ and $\Theta(t,p)=\theta(t,p)$. So
 $N\subset\mathcal D$, and $\theta$ is smooth on $N$. As $(t_0,p_0)$ was
 arbitrary, $\mathcal D$ is open and $\theta$ is smooth.
 
-(iii) $M_t$ is open as a slice of the open set $\mathcal D$. By (ii),
-$\theta_t$ maps $M_t$ into $M_{-t}$ and $\theta_{-t}\circ\theta_t=\id$
-on $M_t$; symmetrically $\theta_t\circ\theta_{-t}=\id$ on $M_{-t}$. Both
-are smooth by (i).
+(iii) The set $M_t$ is open: it is the preimage of the open set
+$\mathcal D$ by the continuous map $p\mapsto(t,p)$. Let $p\in M_t$ and
+$q=\theta_t(p)$. By (ii), $J_q=J_p-t$, which contains $-t$ because
+$0\in J_p$; so $q\in M_{-t}$, and
+$\theta_{-t}(\theta_t(p))=\theta_{-t+t}(p)=\theta_0(p)=p$. Thus
+$\theta_t$ maps $M_t$ into $M_{-t}$ and
+$\theta_{-t}\circ\theta_t=\id_{M_t}$. The same with $-t$ in place of $t$
+shows that $\theta_{-t}$ maps $M_{-t}$ into $M_t$ and
+$\theta_t\circ\theta_{-t}=\id_{M_{-t}}$. So $\theta_t:M_t\to M_{-t}$ is
+a bijection with inverse $\theta_{-t}$, and both maps are smooth by (i),
+as restrictions of $\theta$ to slices; therefore $\theta_t$ is a
+diffeomorphism.
 \end{proof}
+
+\Cref{vector-fields:fig:pendulum} shows the three objects of this
+section for the pendulum field of \cref{vector-fields:ex:fields}(v): the
+field (arrows), some integral curves, and the maps $\theta_t$, which
+move a whole region at once.
 
 \input{figures/vf-pendulum}
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
-  \begin{axis}[width=12cm,height=8.4cm,axis lines=middle,
+  \begin{axis}[width=11cm,height=7.7cm,axis lines=middle,
       xmin=-3.7,xmax=3.7,ymin=-3.3,ymax=3.3,
       xtick={-3.1416,3.1416},xticklabels={$-\pi$,$\pi$},
       ytick=\empty,xlabel={$x$},ylabel={$y$}]
@@ -288,6 +456,54 @@ in \texttt{tools/vector\_fields\_data.py}.}
 \label{vector-fields:fig:pendulum}
 \end{figure}
 
+
+\begin{figure}[!b]
+\noindent
+\begin{tikzpicture}[>=Stealth,xscale=1.1,yscale=0.6875]
+  \draw[->] (-2.7,0) -- (2.8,0) node[right] {$t$};
+  \draw[->] (0,-4.2) -- (0,4.3) node[above] {$x$};
+  \foreach \p in {2,1,0.5}{
+    \draw[thick,blue!70!black,domain=-2.5:{1/\p-0.25},samples=60]
+      plot (\x,{\p/(1-\p*\x)});
+    \draw[thick,blue!70!black,domain={-1/\p+0.25}:2.5,samples=60]
+      plot (\x,{-\p/(1+\p*\x)});
+  }
+  \draw[thick,blue!70!black] (-2.5,0) -- (2.5,0);
+  \draw[thick,dashed,red!70!black] (1,-4) -- (1,4);
+  \node[red!70!black,fill=white,inner sep=1pt] at (1.55,-3.4)
+    {\small$t=1$};
+  \fill (0,1) circle (1.6pt);
+  \node[left] at (-0.3,2.4) {\small$p=1$};
+  \draw[thin] (-0.38,2.25) -- (-0.04,1.1);
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[>=Stealth,scale=1.1]
+  \fill[gray!25] (-2.5,2.5) -- (0.4,2.5)
+    -- plot[domain=0.4:2.5,samples=40] (\x,{1/\x})
+    -- (2.5,-2.5) -- (-0.4,-2.5)
+    -- plot[domain=-0.4:-2.5,samples=40] (\x,{1/\x}) -- cycle;
+  \draw[thick,red!70!black,domain=0.4:2.5,samples=40] plot (\x,{1/\x});
+  \draw[thick,red!70!black,domain=-2.5:-0.4,samples=40] plot (\x,{1/\x});
+  \draw[->] (-2.7,0) -- (2.8,0) node[right] {$t$};
+  \draw[->] (0,-2.7) -- (0,2.8) node[above] {$p$};
+  \node at (-1.5,2.0) {$\mathcal D$};
+  \node[red!70!black] at (1.75,1.2) {\small$pt=1$};
+  \node[red!70!black] at (-1.75,-1.2) {\small$pt=1$};
+  \draw[thick,blue!70!black] (-2.5,1) -- (1,1);
+  \draw[blue!70!black,fill=white] (1,1) circle (1.6pt);
+  \node[blue!70!black,above] at (-1.2,1) {\small$J_1$};
+\end{tikzpicture}
+\caption{The field $x^2\partial_x$ on $\R$
+(\cref{vector-fields:ex:complete}(ii)). Left: the integral curves
+$t\mapsto p/(1-pt)$ for $p=\pm2,\pm1,\pm\frac12$ and $p=0$ (blue), drawn
+as graphs; the curve with $p=1$ (black dot at $t=0$) tends to infinity
+as $t\to1$ (dashed red line). Right: the flow domain
+$\mathcal D=\{(t,p):pt<1\}$ (grey), bounded by the two branches of the
+hyperbola $pt=1$ (red), which do not belong to it. The horizontal slice
+at height $p$ is the interval $J_p$; the blue segment is
+$J_1=\left]-\infty,1\right[$.}
+\label{vector-fields:fig:blow-up}
+\end{figure}
+
 \begin{example}[Complete and incomplete fields]
 \label{vector-fields:ex:complete}
 \leavevmode
@@ -296,10 +512,24 @@ in \texttt{tools/vector\_fields\_data.py}.}
         $\theta_t(x)=e^{tA}x$ (\cref{analysis:thm:exp}). For the rotation
         field of \cref{vector-fields:ex:fields}(ii), $e^{tA}$ is the
         rotation by the angle $t$.
-  \item On $\R$, $X=x^2\partial_x$ has integral curves
-        $\gamma_p(t)=p/(1-pt)$, which reach infinity in finite time:
-        $J_p=\left]-\infty,1/p\right[$ for $p>0$. The flow domain is
-        $\{(t,p):pt<1\}$. The field is not complete.
+  \item On $\R$, let $X=x^2\partial_x$. The integral curve through $p$
+        solves $\dot x=x^2$, $x(0)=p$. For $p=0$ it is the constant
+        curve $0$, with $J_0=\R$. For $p\neq0$, as long as $x\neq0$,
+        $\frac{\de}{\de t}\bigl(-\frac1x\bigr)=\frac{\dot x}{x^2}=1$, so
+        $-\frac1{x(t)}=t-\frac1p$, that is
+        \[
+          \gamma_p(t)=\frac p{1-pt} .
+        \]
+        This formula defines a solution on the largest interval
+        containing $0$ on which $1-pt\neq0$: for $p>0$,
+        $J_p=\left]-\infty,1/p\right[$ and $\gamma_p(t)\to+\infty$ as
+        $t\to1/p$; for $p<0$, $J_p=\left]1/p,+\infty\right[$ and
+        $\gamma_p(t)\to-\infty$ as $t\to1/p$. The solution reaches
+        infinity in finite time, so it cannot be extended. In all cases
+        $J_p=\{t:pt<1\}$: the flow is $\theta_t(p)=p/(1-pt)$ on the flow
+        domain $\mathcal D=\{(t,p):pt<1\}$, an open set that is not all
+        of $\R\times\R$ (\cref{vector-fields:fig:blow-up}). The field
+        is not complete.
   \item On $\R\setminus\{0\}$, the field $\partial_x$ is not complete:
         the integral curve from $-1$ stops at time $1$, because the
         point it would reach has been removed.
@@ -317,23 +547,34 @@ vector field on a compact manifold is complete.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: a uniform time.} Let $K=\supp X$. Each $p\in K$ has a
-neighbourhood $U_p$ and $\eps_p>0$ with
-$\left]-\eps_p,\eps_p\right[\times U_p\subset\mathcal D$, because
-$\mathcal D$ is an open set containing $\{0\}\times M$. Finitely many
-$U_p$ cover $K$; let $\eps$ be the smallest of the corresponding
-$\eps_p$. Then $J_p\supset\left]-\eps,\eps\right[$ for $p\in K$; and for
-$p\notin K$, $X_p=0$, the constant curve is an integral curve and
-$J_p=\R$.
+The idea: on a compact set every integral curve lives at least for a
+time $\eps$ that does not depend on the starting point; a curve that
+can always be continued for a time $\eps$ never stops.
 
-\emph{Step 2: extend.} Suppose some $J_p=\left]a,b\right[$ has $b<\infty$.
-Let $t_0\in\left]b-\eps,b\right[$ and $q=\gamma_p(t_0)$. By Step~1,
-$\gamma_q$ is defined on $\left]-\eps,\eps\right[$, and
-$t\mapsto\gamma_q(t-t_0)$ is an integral curve through $\gamma_p(t_0)$ at
-time $t_0$, defined up to $t_0+\eps>b$. Gluing it to $\gamma_p$ (they
-agree where both are defined, by \cref{vector-fields:thm:integral}(ii))
-gives an integral curve through $p$ beyond $b$: contradiction. Likewise
-$a=-\infty$.
+\emph{Step 1: a uniform time.} Let $K=\supp X$. The flow domain
+$\mathcal D$ is an open subset of $\R\times M$ containing
+$\{0\}\times M$ (\cref{vector-fields:thm:flow}(i)); so each $p\in K$ has
+an open neighbourhood $U_p$ and a number $\eps_p>0$ with
+$\left]-\eps_p,\eps_p\right[\times U_p\subset\mathcal D$. The compact
+set $K$ is covered by finitely many of the sets $U_p$, say
+$U_{p_1},\dots,U_{p_r}$; let $\eps=\min(\eps_{p_1},\dots,\eps_{p_r})>0$.
+A point $q\in K$ lies in some $U_{p_j}$, so
+$\left]-\eps,\eps\right[\subset\left]-\eps_{p_j},\eps_{p_j}\right[
+\subset J_q$. A point $q\notin K$ has $X_q=0$; the constant curve at $q$
+is then an integral curve defined on $\R$, so $J_q=\R$. In both cases
+\[
+  \left]-\eps,\eps\right[\subset J_q\qquad\text{for every }q\in M .
+\]
+
+\emph{Step 2: no integral curve stops.} Let $p\in M$ and write
+$J_p=\left]a,b\right[$. Suppose $b<\infty$. Choose $t_0\in J_p$ with
+$t_0>b-\eps$, and let $q=\theta_{t_0}(p)$. By
+\cref{vector-fields:thm:flow}(ii), $J_q=J_p-t_0=\left]a-t_0,b-t_0\right[$,
+whose right end $b-t_0$ is smaller than $\eps$. This contradicts
+$\left]-\eps,\eps\right[\subset J_q$ (Step~1). Hence $b=+\infty$. In the
+same way, if $a>-\infty$, choose $t_0\in J_p$ with $t_0<a+\eps$; then
+the left end $a-t_0$ of $J_q$ is larger than $-\eps$, a contradiction
+again. Therefore $J_p=\R$ for every $p$, and $X$ is complete.
 \end{proof}
 
 For a complete field, (ii) says $\theta_{s+t}=\theta_s\circ\theta_t$ for
@@ -375,8 +616,26 @@ family of tangent vectors $(F_*X)_q=\de F_{F^{-1}(q)}(X_{F^{-1}(q)})$.
 
 The push-forward is a smooth vector field: in charts its components are
 $\sum_i(\partial_i\hat F^j\,X^i)\circ\hat F^{-1}$
-(\cref{tangent:prop:differential}), smooth functions. It is the only
-field $F$-related to $X$, because every $q\in N$ is some $F(p)$.
+(\cref{tangent:prop:differential}), smooth functions. By its definition,
+$(F_*X)_{F(p)}=\de F_p(X_p)$: the field $F_*X$ is $F$-related to $X$. It
+is the only field $F$-related to $X$, because every $q\in N$ is $F(p)$
+for some $p$, and then the value at $q$ of a related field must be
+$\de F_p(X_p)$.
+
+\begin{pitfall}[Related fields when $F$ is not a diffeomorphism]
+\emph{A related field can exist.} Let $F:\R\to S^1$,
+$F(t)=(\cos t,\sin t)$, a map that is not injective. Then
+$\de F_t(\partial_t)=F'(t)=(-\sin t,\cos t)$, which is the value at
+$F(t)$ of the rotation field $R=-y\partial_x+x\partial_y$ restricted to
+the circle. The vector obtained depends only on the point $F(t)$, so
+$\partial_t$ and $R$ are $F$-related.
+
+\emph{A related field can fail to exist.} Let $F:\R\to\R$, $F(t)=t^2$.
+Then $\de F_t(\partial_t)=2t\,\partial_x$ at the point $x=t^2$. The two
+points $t=1$ and $t=-1$ have the same image $x=1$, but give the two
+different vectors $2\partial_x$ and $-2\partial_x$ there: no vector
+field on $\R$ is $F$-related to $\partial_t$.
+\end{pitfall}
 
 \begin{proposition}[Related fields have related flows]
 \label{vector-fields:prop:related}
@@ -388,13 +647,42 @@ $g\in\Cinf N$.
 \end{proposition}
 
 \begin{proof}
-If $\gamma$ is an integral curve of $X$, then
-$(F\circ\gamma)'(t)=\de F(\gamma'(t))=\de F(X_{\gamma(t)})$, which
-equals $Y_{F(\gamma(t))}$ for all such $\gamma$ if and only if the fields
-are related (every $X_p$ is the velocity of an integral curve). The
-identity of flows follows by uniqueness of integral curves of $Y$.
-The last statement is the definition read with derivations:
-$\de F_p(X_p)(g)=X_p(g\circ F)$.
+\emph{Step 1: related fields, integral curves to integral curves.}
+Suppose that $X$ and $Y$ are $F$-related and let $\gamma$ be an integral
+curve of $X$. By the chain rule (\cref{tangent:sec:differential}) and
+the relation at the point $\gamma(t)$,
+\[
+  (F\circ\gamma)'(t)=\de F_{\gamma(t)}(\gamma'(t))
+  =\de F_{\gamma(t)}(X_{\gamma(t)})=Y_{F(\gamma(t))} ;
+\]
+so $F\circ\gamma$ is an integral curve of $Y$.
+
+\emph{Step 2: the converse.} Suppose that $F$ maps integral curves of
+$X$ to integral curves of $Y$, and let $p\in M$. Let $\gamma$ be an
+integral curve of $X$ with $\gamma(0)=p$
+(\cref{vector-fields:thm:integral}(i)), so that $\gamma'(0)=X_p$. Then
+$\de F_p(X_p)=(F\circ\gamma)'(0)$, and since $F\circ\gamma$ is an
+integral curve of $Y$ through $F(p)$, $(F\circ\gamma)'(0)=Y_{F(p)}$.
+Hence $\de F_p(X_p)=Y_{F(p)}$.
+
+\emph{Step 3: flows.} Let $p\in M$ and $t\in J^X_p$, the interval of the
+maximal integral curve $\gamma_p$ of $X$. By Step~1, $F\circ\gamma_p$ is
+an integral curve of $Y$ through $F(p)$, defined on $J^X_p$. By
+\cref{vector-fields:thm:integral}(iii) it is a restriction of the
+maximal integral curve of $Y$ through $F(p)$; hence $\theta^Y_t(F(p))$
+is defined and equals $F(\gamma_p(t))=F(\theta^X_t(p))$.
+
+\emph{Step 4: derivations.} Let $g\in\Cinf N$ and $p\in M$. By the
+description of the differential by derivations
+(\cref{tangent:def:differential}),
+\[
+  \de F_p(X_p)(g)=X_p(g\circ F)=\bigl(X(g\circ F)\bigr)(p),\qquad
+  Y_{F(p)}(g)=(Yg)(F(p))=\bigl((Yg)\circ F\bigr)(p) .
+\]
+Two tangent vectors at $F(p)$ are equal if and only if they take the
+same value on every $g\in\Cinf N$ (\cref{tangent:thm:derivations}). So
+$\de F_p(X_p)=Y_{F(p)}$ for all $p$ if and only if
+$X(g\circ F)=(Yg)\circ F$ for all $g$.
 \end{proof}
 
 % =====================================================================
@@ -429,15 +717,33 @@ and $Y$,
 Subtracting, the four mixed terms cancel and
 $[X,Y](fg)=f\,[X,Y]g+g\,[X,Y]f$.
 
-\emph{Step 2: coordinates.} $Yf=\sum_jY^j\partial_jf$, so
-$X(Yf)=\sum_{i,j}X^i\partial_iY^j\partial_jf+\sum_{i,j}X^iY^j
-\partial_i\partial_jf$. In $X(Yf)-Y(Xf)$ the second sums cancel by
-symmetry of second derivatives, leaving the formula.
+\emph{Step 2: coordinates.} In a chart, $Yf=\sum_jY^j\partial_jf$.
+Applying $X=\sum_iX^i\partial_i$ and the product rule for $\partial_i$,
+\[
+  X(Yf)=\sum_{i,j}X^i\,\partial_i\bigl(Y^j\partial_jf\bigr)
+  =\sum_{i,j}X^i\,\partial_iY^j\,\partial_jf
+  +\sum_{i,j}X^iY^j\,\partial_i\partial_jf .
+\]
+Exchanging the roles of $X$ and $Y$,
+\[
+  Y(Xf)=\sum_{i,j}Y^i\,\partial_iX^j\,\partial_jf
+  +\sum_{i,j}Y^iX^j\,\partial_i\partial_jf .
+\]
+The two sums of second derivatives are equal: exchanging the names of
+the indices $i$ and $j$ in the last one gives
+$\sum_{i,j}Y^jX^i\,\partial_j\partial_if$, and
+$\partial_j\partial_if=\partial_i\partial_jf$. Subtracting,
+\[
+  [X,Y]f=\sum_j\Bigl(\sum_i\bigl(X^i\partial_iY^j-Y^i\partial_iX^j\bigr)
+  \Bigr)\partial_jf ,
+\]
+which is the action on $f$ of the field with the components stated.
 \end{proof}
 
 In $\R^n$, with $X$ and $Y$ seen as maps $\R^n\to\R^n$, the formula
 reads $[X,Y]=DY\cdot X-DX\cdot Y$: the derivative of $Y$ along $X$ minus
-the derivative of $X$ along $Y$.
+the derivative of $X$ along $Y$. Indeed the $j$-th component of the
+vector $DY\cdot X$ is $\sum_i\partial_iY^j\,X^i$.
 
 \begin{example}[Brackets]
 \label{vector-fields:ex:brackets}
@@ -445,9 +751,25 @@ the derivative of $X$ along $Y$.
 \begin{enumerate}
   \item Coordinate fields commute: $[\partial_i,\partial_j]=0$ (their
         components are constant).
-  \item On $\R^2$, $[\partial_x,x\partial_y]=\partial_y$: the first
+  \item On $\R^2$, $[\partial_x,x\partial_y]=\partial_y$. As maps,
+        $X=\partial_x=(1,0)$ and $Y=x\partial_y=(0,x)$, with $DX=0$ and
+        $DY=\begin{psmallmatrix}0&0\\1&0\end{psmallmatrix}$, so
+        $[X,Y]=DY\cdot X-DX\cdot Y=(0,1)-(0,0)=\partial_y$. The first
         field moves right, the second moves up at a speed proportional
-        to $x$; alternating them produces a net upward motion.
+        to $x$; alternating them produces a net upward motion. Here
+        this can be seen exactly. The flows are
+        $\theta_t(x,y)=(x+t,y)$ and $\eta_s(x,y)=(x,y+sx)$, and
+        starting from the origin
+        (\cref{vector-fields:fig:commutator}),
+        \[
+          (0,0)\xrightarrow{\ \theta_t\ }(t,0)
+          \xrightarrow{\ \eta_s\ }(t,st)
+          \xrightarrow{\ \theta_{-t}\ }(0,st)
+          \xrightarrow{\ \eta_{-s}\ }(0,st) .
+        \]
+        The last step does not move the point, because $Y$ vanishes on
+        the line $x=0$. The path does not close: the end point is
+        $(0,0)+ts\,[X,Y]$.
   \item The fields that rotate $\R^3$ about the coordinate axes,
         $R_1=y\partial_z-z\partial_y$, $R_2=z\partial_x-x\partial_z$,
         $R_3=x\partial_y-y\partial_x$, satisfy $[R_1,R_2]=-R_3$, and
@@ -460,6 +782,37 @@ the derivative of $X$ along $Y$.
         cross product of the axes.
 \end{enumerate}
 \end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.5]
+  \draw[->,gray] (-0.5,0) -- (3.2,0) node[right] {$x$};
+  \draw[->,gray] (0,-0.4) -- (0,2.3) node[above] {$y$};
+  \draw[->,very thick,blue!70!black] (0,0) -- (2.4,0);
+  \draw[->,very thick,green!50!black] (2.4,0) -- (2.4,1.56);
+  \draw[->,very thick,blue!70!black] (2.4,1.6) -- (0.04,1.6);
+  \draw[->,very thick,red!70!black] (-0.12,0.04) -- (-0.12,1.56);
+  \fill (0,0) circle (1.3pt);
+  \fill (2.4,0) circle (1.3pt);
+  \fill (2.4,1.6) circle (1.3pt);
+  \fill (0,1.6) circle (1.3pt);
+  \node[below] at (0.18,-0.02) {\small$(0,0)$};
+  \node[below] at (2.4,-0.02) {\small$(t,0)$};
+  \node[right] at (2.42,1.68) {\small$(t,st)$};
+  \node[above right] at (0.0,1.62) {\small$(0,st)$};
+  \node[blue!70!black,above] at (1.2,0.02) {\small$\theta_t$};
+  \node[green!50!black,right] at (2.42,0.8) {\small$\eta_s$};
+  \node[blue!70!black,below] at (1.2,1.58) {\small$\theta_{-t}$};
+  \node[red!70!black,left] at (-0.14,0.8) {\small$ts\,[X,Y]$};
+\end{tikzpicture}
+\caption{The commutator of the flows of $X=\partial_x$ and
+$Y=x\partial_y$ (\cref{vector-fields:ex:brackets}(ii)), from the origin:
+along $X$ for the time $t$ (blue), along $Y$ for the time $s$ (green),
+back along $X$ (blue); the fourth step, back along $Y$, does not move
+the point $(0,st)$, where $Y=0$. The gap between the start and the end
+(red) is $ts\,[X,Y]=ts\,\partial_y$.}
+\label{vector-fields:fig:commutator}
+\end{figure}
 
 \begin{proposition}[Properties of the bracket]
 \label{vector-fields:prop:bracket-properties}
@@ -477,16 +830,55 @@ For $X,Y,Z\in\VF M$ and $f,g\in\Cinf M$:
 \end{proposition}
 
 \begin{proof}
-(i) $[Y,X]f=YXf-XYf=-[X,Y]f$. (ii) Expand:
-$[X,[Y,Z]]f=XYZf-XZYf-YZXf+ZYXf$, and the two cyclic permutations give
-$YZXf-YXZf-ZXYf+XZYf$ and $ZXYf-ZYXf-XYZf+YXZf$. In the sum, each of
+Two vector fields are equal as soon as they act in the same way on
+every $f\in\Cinf M$ (\cref{vector-fields:prop:derivations}); so each
+identity is checked on a function.
+
+(i) The expression $X(Yf)-Y(Xf)$ is linear in $X$ and in $Y$ for real
+coefficients, because $X\mapsto Xf$ and $f\mapsto Xf$ are linear. And
+$[Y,X]f=YXf-XYf=-[X,Y]f$.
+
+(ii) Expand, writing $XYZf$ for $X(Y(Zf))$:
+\[
+  [X,[Y,Z]]f=X(YZf-ZYf)-(YZ-ZY)(Xf)=XYZf-XZYf-YZXf+ZYXf .
+\]
+The two cyclic permutations $X\to Y\to Z\to X$ of this identity give
+$[Y,[Z,X]]f=YZXf-YXZf-ZXYf+XZYf$ and
+$[Z,[X,Y]]f=ZXYf-ZYXf-XYZf+YXZf$. In the sum of the three lines, each of
 the six words $XYZ$, $XZY$, $YZX$, $ZYX$, $ZXY$, $YXZ$ appears once with
-each sign, so the sum is $0$. (iii) $[fX,gY]h=fX(gYh)-gY(fXh)
-=f(Xg)Yh+fgXYh-g(Yf)Xh-gfYXh$. (iv) By the last statement of
-\cref{vector-fields:prop:related}, for $g\in\Cinf N$,
-$X_1(X_2(g\circ F))=X_1((Y_2g)\circ F)=(Y_1Y_2g)\circ F$, and the same
-with the indices exchanged; subtract.
+the sign $+$ and once with the sign $-$; so the sum is $0$.
+
+(iii) Let $h\in\Cinf M$. By the product rule for $X$ and for $Y$,
+\begin{align*}
+  (fX)\bigl((gY)h\bigr)&=f\,X(g\,Yh)=f\,(Xg)\,Yh+fg\,XYh ,\\
+  (gY)\bigl((fX)h\bigr)&=g\,Y(f\,Xh)=g\,(Yf)\,Xh+gf\,YXh .
+\end{align*}
+Subtracting, $[fX,gY]h=fg\,(XYh-YXh)+f\,(Xg)\,Yh-g\,(Yf)\,Xh$.
+
+(iv) Let $g\in\Cinf N$. By the last statement of
+\cref{vector-fields:prop:related}, applied first to $X_2,Y_2$ and the
+function $g$, then to $X_1,Y_1$ and the function $Y_2g$,
+\[
+  X_1\bigl(X_2(g\circ F)\bigr)=X_1\bigl((Y_2g)\circ F\bigr)
+  =(Y_1Y_2g)\circ F ,
+\]
+and in the same way $X_2(X_1(g\circ F))=(Y_2Y_1g)\circ F$. Subtracting,
+$[X_1,X_2](g\circ F)=([Y_1,Y_2]g)\circ F$ for all $g$; by the same
+statement, $[X_1,X_2]$ is $F$-related to $[Y_1,Y_2]$. For a
+diffeomorphism $F$, the fields $X$ and $Y$ are $F$-related to $F_*X$ and
+$F_*Y$, so $[X,Y]$ is $F$-related to $[F_*X,F_*Y]$; since $F_*[X,Y]$ is
+the only field $F$-related to $[X,Y]$, $F_*[X,Y]=[F_*X,F_*Y]$.
 \end{proof}
+
+\begin{pitfall}[The bracket at $p$ is not determined by $X_p$ and $Y_p$]
+By (iii) with $g=1$, $[fX,Y]=f[X,Y]-(Yf)X$: the bracket is not linear
+over $\Cinf M$, and derivatives of the coefficients enter. So
+$[X,Y]_p$ depends on the fields near $p$, not only on the two vectors
+$X_p$ and $Y_p$. In \cref{vector-fields:ex:brackets}(ii) the field
+$Y=x\partial_y$ vanishes at the origin, like the zero field; but
+$[\partial_x,Y]=\partial_y$ does not vanish there, whereas
+$[\partial_x,0]=0$.
+\end{pitfall}
 
 A vector space with a bilinear, antisymmetric product satisfying the
 Jacobi identity is a \emph{Lie algebra}. So $\VF M$ is a Lie algebra,
@@ -514,41 +906,67 @@ $c'(0)=0$ and $c''(0)=2[X,Y]_p$.
 \end{proposition}
 
 \begin{proof}
-Work in a chart, with $X,Y$ seen as maps to $\R^n$ and the derivatives
-evaluated at $p$. Since $\theta_t(x)$ solves $\dot x=X(x)$, its
-second derivative in $t$ is $DX\cdot X$, and Taylor's formula gives
-$\theta_t(x)=x+tX(x)+\frac{t^2}2DX\,X(x)+O(t^3)$, uniformly for $x$
-near $p$; likewise for $\eta$. We compose, keeping terms up to order
-$2$, and evaluating $X,Y$ and their derivatives at $p$.
+Work in a chart, with $X,Y$ seen as smooth maps from an open set of
+$\R^n$ to $\R^n$, and points of $M$ identified with their coordinates.
 
-\emph{Step 1.} $x_1=\theta_t(p)=p+tX+\frac{t^2}2DX\,X$.
-
-\emph{Step 2.} $x_2=\eta_t(x_1)=x_1+tY(x_1)+\frac{t^2}2DY\,Y$, and
-$Y(x_1)=Y+tDY\,X+O(t^2)$. So
-$x_2=p+t(X+Y)+t^2(\frac12DX\,X+DY\,X+\frac12DY\,Y)$.
-
-\emph{Step 3.} $x_3=\theta_{-t}(x_2)=x_2-tX(x_2)+\frac{t^2}2DX\,X$,
-with $X(x_2)=X+tDX(X+Y)+O(t^2)$. So
-$x_3=p+tY+t^2(DY\,X+\frac12DY\,Y-DX\,Y)$.
-
-\emph{Step 4.} $x_4=\eta_{-t}(x_3)=x_3-tY(x_3)+\frac{t^2}2DY\,Y$, with
-$Y(x_3)=Y+tDY\,Y+O(t^2)$. So
+\emph{Step 0: Taylor expansion of a flow.} The curve $t\mapsto
+\theta_t(x)$ solves $\partial_t\theta_t(x)=X(\theta_t(x))$ with
+$\theta_0(x)=x$. Differentiating once more with the chain rule,
+$\partial_t^2\theta_t(x)=DX(\theta_t(x))\,X(\theta_t(x))$. At $t=0$ the
+first two derivatives are $X(x)$ and $DX(x)\,X(x)$, so Taylor's formula
+gives
 \[
-  c(t)=x_4=p+t^2(DY\,X-DX\,Y)+O(t^3)=p+t^2[X,Y]_p+O(t^3).
+  \theta_t(x)=x+tX(x)+\tfrac{t^2}2DX(x)\,X(x)+O(t^3),\qquad
+  \theta_{-t}(x)=x-tX(x)+\tfrac{t^2}2DX(x)\,X(x)+O(t^3),
 \]
+uniformly for $x$ near $p$ (the flow is smooth,
+\cref{vector-fields:thm:flow}(i), so its third derivative in $t$ is
+bounded near $(0,p)$); likewise for $\eta$ and $Y$. We compose the four
+maps, keeping the terms up to order $2$ in $t$. From now on $X$, $Y$,
+$DX$, $DY$ without argument are evaluated at $p$; a term already
+multiplied by $t^2$ may be evaluated at $p$ instead of at a point at
+distance $O(t)$ from $p$, the difference being $O(t^3)$.
+
+\emph{Step 1.} $x_1=\theta_t(p)=p+tX+\frac{t^2}2DX\,X+O(t^3)$.
+
+\emph{Step 2.} $x_2=\eta_t(x_1)=x_1+tY(x_1)+\frac{t^2}2DY\,Y+O(t^3)$.
+Since $x_1=p+tX+O(t^2)$, a first-order expansion of $Y$ at $p$ gives
+$Y(x_1)=Y+t\,DY\,X+O(t^2)$. So
+\begin{align*}
+  x_2&=p+tX+\tfrac{t^2}2DX\,X+tY+t^2DY\,X+\tfrac{t^2}2DY\,Y+O(t^3)\\
+  &=p+t(X+Y)+t^2\bigl(\tfrac12DX\,X+DY\,X+\tfrac12DY\,Y\bigr)+O(t^3) .
+\end{align*}
+
+\emph{Step 3.} $x_3=\theta_{-t}(x_2)=x_2-tX(x_2)+\frac{t^2}2DX\,X
++O(t^3)$. Since $x_2=p+t(X+Y)+O(t^2)$,
+$X(x_2)=X+t\,DX\,(X+Y)+O(t^2)$. So
+\begin{align*}
+  x_3&=p+t(X+Y)+t^2\bigl(\tfrac12DX\,X+DY\,X+\tfrac12DY\,Y\bigr)\\
+  &\qquad-tX-t^2DX\,X-t^2DX\,Y+\tfrac{t^2}2DX\,X+O(t^3)\\
+  &=p+tY+t^2\bigl(DY\,X+\tfrac12DY\,Y-DX\,Y\bigr)+O(t^3) :
+\end{align*}
+the three terms in $DX\,X$ have the coefficients
+$\frac12-1+\frac12=0$.
+
+\emph{Step 4.} $x_4=\eta_{-t}(x_3)=x_3-tY(x_3)+\frac{t^2}2DY\,Y+O(t^3)$.
+Since $x_3=p+tY+O(t^2)$, $Y(x_3)=Y+t\,DY\,Y+O(t^2)$. So
+\begin{align*}
+  c(t)=x_4&=p+tY+t^2\bigl(DY\,X+\tfrac12DY\,Y-DX\,Y\bigr)\\
+  &\qquad-tY-t^2DY\,Y+\tfrac{t^2}2DY\,Y+O(t^3)\\
+  &=p+t^2(DY\,X-DX\,Y)+O(t^3)=p+t^2[X,Y]_p+O(t^3),
+\end{align*}
+by the formula $[X,Y]=DY\cdot X-DX\cdot Y$ after
+\cref{vector-fields:prop:bracket}. Comparing with the Taylor expansion
+$c(t)=c(0)+tc'(0)+\frac{t^2}2c''(0)+O(t^3)$ gives $c'(0)=0$ and
+$c''(0)=2[X,Y]_p$.
 \end{proof}
 
-The same four steps, with the time $t$ for $\theta$ and $s$ for $\eta$,
-give $\eta_{-s}\circ\theta_{-t}\circ\eta_s\circ\theta_t(p)=p+ts\,[X,Y]_p
-+O((\abs t+\abs s)^3)$: the terms in $t^2$ and in $s^2$ cancel as above,
-and the mixed terms are $ts(DY\,X-DX\,Y)$.
-
 \input{figures/vf-parking}
-\begin{figure}[ht]
+\begin{figure}[!b]
 \centering
 \begin{tikzpicture}
-  \begin{axis}[width=9cm,height=7cm,axis equal image,axis lines=middle,
-      xmin=-0.4,xmax=1.4,ymin=-0.9,ymax=0.4,xtick={1},ytick=\empty,
+  \begin{axis}[width=8.4cm,height=7cm,axis equal image,axis lines=middle,
+      xmin=-0.45,xmax=1.4,ymin=-0.75,ymax=0.28,xtick={1},ytick=\empty,
       xlabel={$x$},ylabel={$y$}]
     \addplot[very thick,blue!70!black] table[x=x,y=y]
       {figures/vf-parking.dat};
@@ -580,16 +998,30 @@ in \texttt{tools/vector\_fields\_data.py}.)}
 \label{vector-fields:fig:parking}
 \end{figure}
 
+The same four steps, with the time $t$ for $\theta$ and $s$ for $\eta$,
+give $\eta_{-s}\circ\theta_{-t}\circ\eta_s\circ\theta_t(p)=p+ts\,[X,Y]_p
++O((\abs t+\abs s)^3)$: the terms in $t^2$ and in $s^2$ cancel as above,
+and the mixed terms are $ts(DY\,X-DX\,Y)$. In
+\cref{vector-fields:ex:brackets}(ii) and
+\cref{vector-fields:fig:commutator} this formula is exact, with no
+remainder.
+
+
 \begin{example}[Parallel parking]
 \label{vector-fields:ex:parking}
 The configuration of a robot on the floor is $(x,y,\vartheta)\in\R^2
 \times S^1$: position and heading. It can drive forward,
 $X=\cos\vartheta\,\partial_x+\sin\vartheta\,\partial_y$, and turn on the
-spot, $Y=\partial_\vartheta$. It cannot move sideways. By the coordinate
-formula,
+spot, $Y=\partial_\vartheta$. It cannot move sideways. In the
+coordinates $(x,y,\vartheta)$ the components are
+$X=(\cos\vartheta,\sin\vartheta,0)$ and $Y=(0,0,1)$. By the coordinate
+formula of \cref{vector-fields:prop:bracket}, the $j$-th component of
+$[X,Y]$ is $X(Y^j)-Y(X^j)$; the components $Y^j$ are constant, so
+$X(Y^j)=0$, and $Y(X^j)=\partial X^j/\partial\vartheta$:
 \[
-  [X,Y]=-\sum_jY(X^j)\partial_j=\sin\vartheta\,\partial_x
-  -\cos\vartheta\,\partial_y ,
+  [X,Y]=-\pd{\cos\vartheta}{\vartheta}\,\partial_x
+  -\pd{\sin\vartheta}{\vartheta}\,\partial_y
+  =\sin\vartheta\,\partial_x-\cos\vartheta\,\partial_y ,
 \]
 the sideways direction (to the right of the heading). Alternating
 driving and turning, as in \cref{vector-fields:prop:commutator}, the
@@ -598,8 +1030,14 @@ car can park in a space parallel to the kerb although it cannot move
 sideways: the bracket of two allowed motions is a new allowed motion.
 \end{example}
 
+
 The infinitesimal version of this comparison is the Lie derivative: how
-a field $Y$ changes when it is transported back along the flow of $X$.
+a field $Y$ changes along the flow of $X$. The naive rate of change
+``$(Y_{\theta_t(p)}-Y_p)/t$'' makes no sense on a manifold: the two
+vectors live in the different vector spaces $T_{\theta_t(p)}M$ and
+$T_pM$, and cannot be subtracted. The flow itself provides the remedy:
+the differential of $\theta_{-t}$ carries $T_{\theta_t(p)}M$ back to
+$T_pM$ (\cref{vector-fields:fig:lie-derivative}).
 
 \begin{definition}[Lie derivative]
 \label{vector-fields:def:lie-derivative}
@@ -612,16 +1050,54 @@ derivative} of $Y$ along $X$ is the family of tangent vectors
 For a function, $\Lie_Xf=\frac{\de}{\de t}|_{t=0}f\circ\theta_t$.
 \end{definition}
 
-The expression differentiated is a curve in the single vector space
-$T_pM$: the vector of $Y$ at $\theta_t(p)$, pulled back to $p$ by the
-differential of the flow. In a chart its components are
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[thick,gray] plot[smooth] coordinates
+    {(-0.8,-0.2) (0,0) (2,0.25) (4,0.35) (5,0.3) (6,0.2) (7,0.0)};
+  \node[gray!50!black] at (2.5,-0.12) {\small integral curve of $X$};
+  \fill (0,0) circle (1.6pt);
+  \fill (5,0.3) circle (1.6pt);
+  \node[below] at (0.05,-0.08) {$p$};
+  \node[below] at (5.2,0.22) {$\theta_t(p)$};
+  \draw[->,very thick,blue!70!black] (0,0) -- (-0.3,2.0);
+  \node[blue!70!black,left] at (-0.2,1.0) {$Y_p$};
+  \draw[->,very thick,blue!70!black] (5,0.3) -- (6.1,2.2);
+  \node[blue!70!black,right] at (5.65,1.2) {$Y_{\theta_t(p)}$};
+  \draw[->,very thick,red!70!black] (0,0) -- (1.5,1.8);
+  \node[red!70!black,right] at (1.0,0.95)
+    {$\de(\theta_{-t})\bigl(Y_{\theta_t(p)}\bigr)$};
+  \draw[->,thick,green!50!black] (-0.3,2.0) -- (1.44,1.81);
+  \node[green!50!black,above] at (0.45,2.0) {\small difference};
+  \draw[->,dashed,gray] (5.6,2.35) to[bend right=14] (1.8,2.0);
+  \node[gray!50!black] at (3.7,2.85) {\small$\de(\theta_{-t})$};
+\end{tikzpicture}
+\caption{The Lie derivative (\cref{vector-fields:def:lie-derivative}).
+The vector $Y_{\theta_t(p)}$ (blue, on the right) is tangent at the
+point $\theta_t(p)$ of the integral curve of $X$ through $p$ (grey). The
+differential of $\theta_{-t}$ carries it back to a vector at $p$ (red),
+which can be compared with $Y_p$ (blue, on the left). The difference
+(green) divided by $t$ tends to $(\Lie_XY)_p$ as $t\to0$.}
+\label{vector-fields:fig:lie-derivative}
+\end{figure}
+
+The expression differentiated, $v(t)=\de(\theta_{-t})_{\theta_t(p)}
+(Y_{\theta_t(p)})$, is a curve in the single vector space $T_pM$: the
+vector of $Y$ at $\theta_t(p)$, carried back to $p$ by the differential
+of the flow; the derivative of a curve in a vector space of finite
+dimension is taken component by component in a basis. In a chart the
+components of $v(t)$ are
 $\sum_k\partial_k\theta^j_{-t}(\theta_t(x))\,Y^k(\theta_t(x))$, smooth
 functions of $(t,x)$ near $(0,\varphi(p))$ by
 \cref{vector-fields:thm:flow}(i); so the derivative exists, and
 $\Lie_XY$ is smooth in $p$ (this also follows from
-\cref{vector-fields:thm:lie-bracket} below): it is a vector field. For a
-function, $\Lie_Xf=Xf$ by the chain rule, since $\theta_0=\id$ and
-$\partial_t\theta_t(p)|_{t=0}=X_p$.
+\cref{vector-fields:thm:lie-bracket} below): $\Lie_XY$ is a vector
+field. For a function, $(f\circ\theta_t)(p)=f(\gamma_p(t))$ with
+$\gamma_p$ the integral curve through $p$, so
+\[
+  (\Lie_Xf)(p)=(f\circ\gamma_p)'(0)=\gamma_p'(0)(f)=X_p(f) ,
+\]
+that is $\Lie_Xf=Xf$.
 
 \begin{theorem}[The Lie derivative is the bracket]
 \label{vector-fields:thm:lie-bracket}
@@ -629,24 +1105,65 @@ $\Lie_XY=[X,Y]$.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: test on a function.} Fix $p$ and $f$, and let
-$H(t,s)=f(\theta_{-t}(\eta_s(\theta_t(p))))$, where $\eta$ is the flow
-of $Y$. Then $\frac{\partial H}{\partial s}(t,0)=\de(\theta_{-t})
-(Y_{\theta_t(p)})(f)=:v(t)(f)$, the curve of vectors of
-\cref{vector-fields:def:lie-derivative} applied to $f$. So
-$(\Lie_XY)_pf=\partial_t\partial_sH(0,0)$.
+Both sides are tangent vectors at each $p$, and two tangent vectors at
+$p$ are equal if they take the same value on every $f\in\Cinf M$
+(\cref{tangent:thm:derivations}). So we fix $p$ and $f$ and prove
+$(\Lie_XY)_p(f)=[X,Y]_p(f)$.
 
-\emph{Step 2: compute.} Write $H(t,s)=K(t,s,-t)$ with
-$K(a,s,b)=f(\theta_b(\eta_s(\theta_a(p))))$. By the chain rule,
-$\partial_t\partial_sH(0,0)=\partial_a\partial_sK-\partial_b\partial_sK$
-at $(0,0,0)$. Now $\partial_sK(a,0,0)=(Yf)(\theta_a(p))$, whose
-$a$-derivative at $0$ is $X_p(Yf)$. And $\partial_sK(0,0,b)$ is the
-derivative at $s=0$ of $(f\circ\theta_b)(\eta_s(p))$, that is
-$Y_p(f\circ\theta_b)$; its $b$-derivative at $0$ is
-$Y_p(\partial_b(f\circ\theta_b)|_{b=0})=Y_p(Xf)$ (exchanging the
-derivatives in $b$ and along $Y_p$, legitimate since
-$(b,q)\mapsto f(\theta_b(q))$ is smooth). So $(\Lie_XY)_pf
-=X_p(Yf)-Y_p(Xf)=[X,Y]_pf$.
+\emph{Step 1: the Lie derivative as a mixed second derivative.} Let
+$\eta$ be the flow of $Y$, and for $(t,s)$ near $(0,0)$ let
+\[
+  H(t,s)=f\bigl(\theta_{-t}(\eta_s(\theta_t(p)))\bigr) ,
+\]
+a smooth function of $(t,s)$ (\cref{vector-fields:thm:flow}(i)). For
+fixed $t$, the curve $s\mapsto\eta_s(\theta_t(p))$ is the integral curve
+of $Y$ through $\theta_t(p)$, with velocity $Y_{\theta_t(p)}$ at $s=0$.
+So the derivative in $s$ at $s=0$ of $H(t,s)=(f\circ\theta_{-t})
+(\eta_s(\theta_t(p)))$ is
+\[
+  \pd Hs(t,0)=Y_{\theta_t(p)}(f\circ\theta_{-t})
+  =\de(\theta_{-t})_{\theta_t(p)}\bigl(Y_{\theta_t(p)}\bigr)(f)=v(t)(f),
+\]
+with $v(t)$ the curve in $T_pM$ of
+\cref{vector-fields:def:lie-derivative} (the second equality is the
+description of the differential by derivations,
+\cref{tangent:def:differential}). The map $w\mapsto w(f)$ is linear on
+$T_pM$, so the derivative of $t\mapsto v(t)(f)$ at $0$ is $v'(0)(f)$.
+Hence $(\Lie_XY)_p(f)=v'(0)(f)=\partial_t\partial_sH(0,0)$.
+
+\emph{Step 2: separating the two occurrences of $t$.} Write
+$H(t,s)=K(t,s,-t)$ with
+\[
+  K(a,s,b)=f\bigl(\theta_b(\eta_s(\theta_a(p)))\bigr) .
+\]
+By the chain rule, $\partial_sH(t,0)=\partial_sK(t,0,-t)$, and
+differentiating in $t$ at $0$,
+\[
+  \partial_t\partial_sH(0,0)=\partial_a\partial_sK(0,0,0)
+  -\partial_b\partial_sK(0,0,0) .
+\]
+
+\emph{Step 3: the term in $a$.} With $b=0$, $K(a,s,0)=f(\eta_s(
+\theta_a(p)))$, and its derivative in $s$ at $s=0$ is the derivative of
+$f$ along the integral curve of $Y$ through $\theta_a(p)$:
+$\partial_sK(a,0,0)=(Yf)(\theta_a(p))$. The derivative in $a$ at $a=0$
+of this function of $a$ is the derivative of the function $Yf$ along
+the integral curve of $X$ through $p$:
+$\partial_a\partial_sK(0,0,0)=X_p(Yf)$.
+
+\emph{Step 4: the term in $b$.} With $a=0$,
+$K(0,s,b)=(f\circ\theta_b)(\eta_s(p))$, and its derivative in $s$ at
+$s=0$ is $\partial_sK(0,0,b)=Y_p(f\circ\theta_b)$. In a chart this is
+$\sum_iY^i(p)\,\partial_i(f\circ\theta_b)$, and since
+$(b,q)\mapsto f(\theta_b(q))$ is smooth, the derivative in $b$ may be
+exchanged with the derivatives $\partial_i$:
+\[
+  \partial_b\partial_sK(0,0,0)
+  =Y_p\Bigl(\pdat b\Big|_{b=0}(f\circ\theta_b)\Bigr)=Y_p(Xf),
+\]
+because $\partial_b(f\circ\theta_b)|_{b=0}=\Lie_Xf=Xf$.
+
+\emph{Conclusion.} $(\Lie_XY)_p(f)=X_p(Yf)-Y_p(Xf)=[X,Y]_p(f)$.
 \end{proof}
 
 \begin{theorem}[Commuting flows]
@@ -657,21 +1174,50 @@ $[X,Y]=0$.
 \end{theorem}
 
 \begin{proof}
-\emph{If the flows commute,} $c(t)=p$ in
-\cref{vector-fields:prop:commutator}, so $[X,Y]_p=\frac12c''(0)=0$.
+\emph{If the flows commute.} Let $p\in M$. In
+\cref{vector-fields:prop:commutator},
+\[
+  c(t)=\eta_{-t}\circ\theta_{-t}\circ\eta_t\circ\theta_t(p)
+  =\eta_{-t}\circ\eta_t\circ\theta_{-t}\circ\theta_t(p)=p
+\]
+for all $t$, so $[X,Y]_p=\frac12c''(0)=0$.
 
-\emph{If $[X,Y]=0$.} \emph{Step 1: $Y$ is invariant under $\theta$.} Let
-$v(t)=\de(\theta_{-t})(Y_{\theta_t(p)})\in T_pM$. By the group law,
-$v(t+h)=\de(\theta_{-t})\bigl[\de(\theta_{-h})(Y_{\theta_h(q)})\bigr]$
-with $q=\theta_t(p)$, so differentiating in $h$ at $0$,
-$v'(t)=\de(\theta_{-t})((\Lie_XY)_q)=0$ by
-\cref{vector-fields:thm:lie-bracket}. Hence $v(t)=v(0)=Y_p$: that is,
-$(\theta_t)_*Y=Y$ for all $t$.
+\emph{If $[X,Y]=0$.} \emph{Step 1: $Y$ is invariant under each
+$\theta_t$.} Fix $p\in M$ and let
+$v(t)=\de(\theta_{-t})_{\theta_t(p)}(Y_{\theta_t(p)})\in T_pM$, the
+curve of \cref{vector-fields:def:lie-derivative}. We compute $v'(t)$ at
+an arbitrary time $t$. Let $q=\theta_t(p)$. By the group law,
+$\theta_{t+h}(p)=\theta_h(q)$ and
+$\theta_{-(t+h)}=\theta_{-t}\circ\theta_{-h}$; by the chain rule,
+\[
+  v(t+h)=\de(\theta_{-t})_q\Bigl[\de(\theta_{-h})_{\theta_h(q)}
+  \bigl(Y_{\theta_h(q)}\bigr)\Bigr] .
+\]
+The bracket is the curve of \cref{vector-fields:def:lie-derivative} at
+the point $q$, a curve in $T_qM$ whose derivative at $h=0$ is
+$(\Lie_XY)_q$; and $\de(\theta_{-t})_q:T_qM\to T_pM$ is a fixed linear
+map, which commutes with the derivative in $h$. Hence, by
+\cref{vector-fields:thm:lie-bracket},
+\[
+  v'(t)=\de(\theta_{-t})_q\bigl((\Lie_XY)_q\bigr)
+  =\de(\theta_{-t})_q\bigl([X,Y]_q\bigr)=0 .
+\]
+So $v$ is constant: $\de(\theta_{-t})_{\theta_t(p)}(Y_{\theta_t(p)})
+=v(0)=Y_p$. Applying $\de(\theta_t)_p$, the inverse of
+$\de(\theta_{-t})_{\theta_t(p)}$, gives
+$\de(\theta_t)_p(Y_p)=Y_{\theta_t(p)}$ for all $p$ and $t$: the field
+$Y$ is $\theta_t$-related to itself.
 
-\emph{Step 2: flows commute.} By \cref{vector-fields:prop:related},
-$\theta_t$ maps integral curves of $Y$ to integral curves of
-$(\theta_t)_*Y=Y$: $\theta_t(\eta_s(p))=\eta_s(\theta_t(p))$.
+\emph{Step 2: the flows commute.} By \cref{vector-fields:prop:related}
+with $F=\theta_t$ and both fields equal to $Y$,
+$\theta_t\circ\eta_s=\eta_s\circ\theta_t$.
 \end{proof}
+
+The hypothesis is on the fields near the whole curves, not at one
+point: for the rotation fields $R_1,R_2$ of
+\cref{vector-fields:ex:brackets}(iii), $[R_1,R_2]=-R_3$ vanishes at the
+points of the $z$-axis, but the rotations about the $x$-axis and about
+the $y$-axis do not commute, even at these points.
 
 \begin{intuition}
 Coordinate fields commute, and the theorem has a converse in this

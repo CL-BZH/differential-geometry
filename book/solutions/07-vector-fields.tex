@@ -3,10 +3,15 @@
 
 % ---------------------------------------------------------------------
 \solution{vector-fields:exr:flows}
-\emph{Flows.} For $X$, $\dot x=x$, $\dot y=y$: $\theta_t(x,y)=(e^tx,
-e^ty)$ (dilations). For $Y$: $(e^tx,e^{-t}y)$ (hyperbolic rotations).
-For $Z$, $\dot x=1$, $\dot y=x$: $x(t)=x_0+t$, $y(t)=y_0+x_0t+t^2/2$.
-All three are complete.
+\emph{Flows.} The integral curve through $(x_0,y_0)$ solves the system
+(\ref*{book-vector-fields:eq:ode}). For $X$ the system is $\dot x=x$,
+$\dot y=y$, with solution $(e^tx_0,e^ty_0)$: the flow is
+$\theta^X_t(x,y)=(e^tx,e^ty)$ (dilations). For $Y$ the system is
+$\dot x=x$, $\dot y=-y$: $\theta^Y_t(x,y)=(e^tx,e^{-t}y)$ (hyperbolic
+rotations). For $Z$ the system is $\dot x=1$, $\dot y=x$: first
+$x(t)=x_0+t$, then $\dot y=x_0+t$ gives $y(t)=y_0+x_0t+t^2/2$, so
+$\theta^Z_t(x,y)=(x+t,\,y+xt+t^2/2)$. All three flows are defined for
+all $t$: the fields are complete.
 
 \emph{Brackets}, with $[A,B]=DB\cdot A-DA\cdot B$ and the fields as
 maps $\R^2\to\R^2$: $X=(x,y)$, $DX=I$; $Y=(x,-y)$,
@@ -19,7 +24,11 @@ $DY=\diag(1,-1)$; $Z=(1,x)$, $DZ=\begin{psmallmatrix}0&0\\1&0
 \end{align*}
 By Theorem~\ref*{book-vector-fields:thm:commuting}, only the flows of $X$ and
 $Y$
-commute: indeed $e^s(e^tx,e^{-t}y)=(e^te^sx,e^{-t}e^sy)$.
+commute: indeed $\theta^X_s(\theta^Y_t(x,y))=(e^se^tx,e^se^{-t}y)
+=\theta^Y_t(\theta^X_s(x,y))$. For the other pairs the theorem says that
+the flows do not commute; for instance
+$\theta^X_s(\theta^Z_t(0,0))=(e^st,e^st^2/2)$, whereas
+$\theta^Z_t(\theta^X_s(0,0))=\theta^Z_t(0,0)=(t,t^2/2)$.
 
 % ---------------------------------------------------------------------
 \solution{vector-fields:exr:rotations}

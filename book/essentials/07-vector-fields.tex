@@ -181,7 +181,15 @@ on a smooth manifold $M$, in a chart, and $p\in M$.
         $\partial_x$ on $\R\setminus\{0\}$.
   \item The Lie bracket of vector fields on a manifold $M$ is not
         $\Cinf M$-bilinear: $[fX,gY]$ has the extra
-        terms $f(Xg)Y-g(Yf)X$.
+        terms $f(Xg)Y-g(Yf)X$. So $[X,Y]_p$ is not determined by $X_p$
+        and $Y_p$: on $\R^2$, $Y=x\partial_y$ vanishes at the origin, but
+        $[\partial_x,Y]=\partial_y$ does not.
+  \item An integral curve is a parametrised curve: $R=-y\partial_x+
+        x\partial_y$ and $2R$ on $\R^2$ have the same circles as images
+        of their integral curves, traversed at different speeds.
+  \item A vector field need not be related to any field by a map that is
+        not a diffeomorphism: for $F(t)=t^2$ on $\R$, $\de F_t(\partial_t)
+        =2t\,\partial_x$ takes the two values $\pm2\partial_x$ at $x=1$.
   \item Composing two derivations does not give a derivation, only their
         commutator does: $D=\partial_1\partial_2|_0$ on $\R^n$ has $D(x^1x^2
         )=1$, but $x^1(0)Dx^2+x^2(0)Dx^1=0$ (\exr{tangent:exr:second-order}).
