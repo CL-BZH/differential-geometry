@@ -132,6 +132,7 @@ around a closed loop.
 
 \esssection{Interior product, Lie derivative, Poincar\'e's lemma}
 
+\Needspace{12\baselineskip}
 \begin{essthm}[3]{The interior product is an antiderivation}{forms:lem:interior}
 For a vector field $X$ and a $k$-form $\omega$ on a smooth manifold $M$, the
 interior product $(\iota_X\omega)(X_2,\dots,X_k)=\omega(X,X_2,\dots,X_k)$
@@ -198,7 +199,7 @@ $\de e_i=\sum_j\omega_i^je_j$; $\omega_i^j=-\omega_j^i$. When $e_1, e_2$ come
 by Gram--Schmidt from $\sigma_u,\sigma_v$ for a parametrisation $\sigma$ with
 first fundamental form of coefficients $E,F,G$, $\sigma^*\vartheta^1= \sqrt
 E\,\de u+\frac F{\sqrt E}\de v$ and $\sigma^*\vartheta^2=\sqrt{(EG-
-F^2)/E}\,\de v$ involve only $E,F,G$ (\bk{forms:eq:coframe}).
+F^2)/E}\,\de v$ involve only $E,F,G$ (book, equation (\bk{forms:eq:coframe})).
 \end{essdef}
 
 \begin{essthm}[2]{Structure equations of a surface}{forms:thm:structure}
@@ -264,11 +265,13 @@ $X$ a vector field.
 \end{tight}
 \end{esspitfall}
 
+\Needspace{29\baselineskip}
 \begin{essexercises}
 \begin{tight}
-  \item \exr{forms:exr:vector-calculus}: the product rules for the curl
-        and the divergence of $fV$ from $\de(f\omega)=\de f\wedge\omega+
-        f\,\de\omega$ (\stars{3}).
+  \item \exr{forms:exr:vector-calculus}: for a function $f$ and a vector
+        field $V$ on $\R^3$, $\de(f\omega)=\de f\wedge\omega+f\,\de\omega$
+        gives $\operatorname{curl}(fV)=f\operatorname{curl}V+\grad f\cross
+        V$ and $\divg(fV)=f\divg V+\grad f\dotp V$ (\stars{3}).
   \item \exr{forms:exr:sphere}: $\mu=x\,\de y\wedge\de z+y\,\de z\wedge \de
         x+z\,\de x\wedge\de y$ on $\R^3$ pulled back to the unit sphere by the
         latitude--longitude parametrisation is

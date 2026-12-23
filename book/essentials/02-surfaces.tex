@@ -144,7 +144,7 @@ and $H= \frac12\tr W_p=\frac12(\kappa_1+\kappa_2)$. A point with $\kappa_1=
 \kappa_2$ is an umbilic.
 \end{essdef}
 
-\begin{essthm}[3]{Curvatures in a parametrisation}{surfaces:eq:K-H}
+\begin{essthm}[3]{Curvatures in a parametrisation}{surfaces:sec:principal}
 Let $\sigma(u,v)$ be a regular parametrisation of an oriented surface
 in $\R^3$, with unit normal $\Nsurf$, and $E,F,G$ and $L,M,N$ the
 coefficients of the first and second fundamental forms. The matrix of
@@ -155,7 +155,7 @@ so the Gaussian and mean curvatures are
 \[
 K=\frac{LN-M^2}{EG-F^2},\qquad H=\frac{EN-2FM+GL}{2(EG-F^2)}
 \]
-(book, equation (\bk{surfaces:eq:weingarten}) for $\mathcal W$).
+(book, equation (\bk{surfaces:eq:weingarten}) for $\mathcal W$ and equation (\bk{surfaces:eq:K-H}) for $K$ and $H$).
 \end{essthm}
 
 \begin{essthm}[2]{Euler's formula}{surfaces:thm:euler}
@@ -174,7 +174,7 @@ and unit normal $\Nsurf$, $L,M,N$ the coefficients of its second
 fundamental form $\mathrm{II}$ at $p=\sigma(u_0,v_0)$, and $K$ its
 Gaussian curvature. The height of $\sigma(u_0+a,v_0+b)$
 above the tangent plane is $\frac12(La^2+2Mab+Nb^2)+O(\norm{(a,b)}^3)$
-(\bk{surfaces:eq:height}): to second order the surface is the graph of
+(book, equation (\bk{surfaces:eq:height})): to second order the surface is the graph of
 $\frac12\mathrm{II}$. If $K(p)>0$, a neighbourhood of $p$ in
 $S$ lies on one side of the tangent plane $p+T_pS$, touching it only at
 $p$. If $K(p)<0$, every neighbourhood of $p$ in $S$ has points on both
@@ -265,6 +265,7 @@ $\Gamma^k_{ij}$ and their first derivatives, which depend only on $E,F,
 G$ and their derivatives.
 \end{essproof}
 
+\Needspace{16\baselineskip}
 \begin{essmethod}[3]{compute the curvatures of a parametrised surface}
 Let $\sigma:U\to\R^3$ be a regular parametrisation on an open
 $U\subset\R^2$; $E,F,G$ and $L,M,N$ are the coefficients of its first
@@ -306,8 +307,9 @@ curvatures.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{surfaces:exr:figure-eight}: an injective regular
-        parametrisation that is not a homeomorphism onto its image
+  \item \exr{surfaces:exr:figure-eight}: $\sigma(t,v)=(\sin2t,\sin t,v)$
+        on $\left]-\pi,\pi\right[\times\R$ is an injective regular
+        parametrisation, but not a homeomorphism onto its image
         (\stars{2}).
   \item \exr{surfaces:exr:revolution}: for the surface of revolution
         $(f(v)\cos u,f(v)\sin u,g(v))$, with $(f,g)$ a unit-speed plane curve

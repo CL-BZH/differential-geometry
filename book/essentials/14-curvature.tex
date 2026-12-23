@@ -46,7 +46,7 @@ Let $(M,g)$ be a Riemannian manifold, $R$ the curvature tensor of its
 Levi-Civita connection and $\mathrm{Rm}(X,Y,Z,W)=\inner{R(X,Y)Z}W$. For a
 $2$-plane $\Pi\subset T_pM$ spanned by $u,v$, the sectional curvature is
 $K(\Pi)=\mathrm{Rm}(u,v,v,u)/(\norm u^2\norm v^2-\inner u v^2)$, which depends
-only on $\Pi$ (book, after \bk{curvature:def:sectional}). The Ricci curvature
+only on $\Pi$ (\bk{curvature:lem:sectional}). The Ricci curvature
 is $\Ric(Y,Z)=\tr(X \mapsto R(X,Y)Z)$ and the scalar curvature its trace with
 respect to the metric, $\scal=g^{ij}\Ric_{ij}$ (summed, $(g^{ij})$ the inverse
 of the matrix of $g$ in a chart) (\bk{curvature:def:ricci}). For an
@@ -61,6 +61,8 @@ YZX-\inner XZY)$ for a constant $c$ and all vector fields $X,Y,Z$, then every
 sectional curvature is $c$. This holds for the model spaces: the unit sphere
 ($c=1$), $\R^n$ ($c=0$), hyperbolic space ($c=-1$).
 \end{essex}
+
+\Needspace{11\baselineskip}
 \esssection{Submanifolds}
 
 \begin{essdef}[2]{Second fundamental form}{curvature:def:second}
@@ -128,6 +130,7 @@ $\omega(X)=\inner{\nabla_Xe_1}{e_2}$, then $\gamma'=\cos
 $2\pi\Z$, and $k_g=\theta'+\omega(\gamma')$.
 \end{essthm}
 
+\Needspace{15\baselineskip}
 \begin{essthm}[3]{Gauss--Bonnet formula}{curvature:thm:gauss-bonnet-local}
 A curved polygon is a piecewise smooth simple closed curve, regular on each
 piece, whose one-sided tangents at each corner are not opposite; its exterior
@@ -188,6 +191,7 @@ triangles, with $V$ vertices, $E$ edges and $F$ faces. The sphere has
 $\chi=2$, the torus $\chi=0$, a surface with $h$ handles $\chi=2-2h$.
 \end{essthm}
 
+\Needspace{14\baselineskip}
 \begin{essmethod}[3]{compute the curvature of a surface}
 The surface is a Riemannian manifold of dimension $2$, with metric
 $g_{ij}$ in a chart $(x^1,x^2)$ and Gaussian curvature $K$; the result

@@ -36,15 +36,15 @@ vector acts on functions $f\in\Cinf M$ by $v(f)=(f\circ\gamma)'(0)=
 \sum_iv^i\partial_i(f\circ\varphi^{-1})(\varphi(p))$.
 \end{essdef}
 
-\begin{essthm}[3]{Change of coordinates}{tangent:eq:change}
+\begin{essthm}[3]{Change of coordinates}{tangent:sec:velocities}
 Let $\varphi=(x^i)$ and $\psi=(y^j)$ be charts around a point $p$ of a smooth
 manifold $M$, and $\partial y^j/\partial x^i$ the partial derivatives of
 $\psi\circ\varphi^ {-1}$ at $\varphi(p)$. If $v=\sum_iv^i\partial/\partial
 x^i|_p=\sum_jw^j \partial/\partial y^j|_p$, then $w^j=\sum_i\frac{\partial
 y^j}{\partial x^i}v^i$, and $\frac{\partial}{\partial
 x^i}\big|_p=\sum_j\frac{\partial y^j}{\partial x^i}\frac{\partial}{\partial
-y^j}\big|_p$; for covectors, $\de y^j_p=\sum_i\frac{\partial y^j}{\partial
-x^i}\de x^i_p$ (book, after \bk{tangent:eq:df}).
+y^j}\big|_p$ (book, equation (\bk{tangent:eq:change})); for covectors, $\de y^j_p=\sum_i\frac{\partial y^j}{\partial
+x^i}\de x^i_p$ (book, after equation (\bk{tangent:eq:df})).
 \end{essthm}
 
 \begin{essex}[2]{Submanifolds}{tangent:ex:submanifold}
@@ -72,8 +72,8 @@ $i$-th coordinate near $p$.
 Let $D$ be a derivation at a point $p$ of a smooth manifold $M$, and
 $\hat f=f\circ\varphi^{-1}$ in a chart $\varphi=(x^i)$ centred at $p$.
 \emph{Step 1.} $D$ kills constants ($D(1)=2D(1)$), and is local: if $h=
-0$ near $p$, take a bump $\psi$ with $\psi(p)=1$ and $\psi h=0$, so
-$0=D(\psi h)=D(h)$. \emph{Step 2.} By Hadamard's lemma, near $p$, $f=f(p)
+0$ near $p$, take a bump $\rho$ with $\rho(p)=1$ and $\rho h=0$, so
+$0=D(\rho h)=D(h)$. \emph{Step 2.} By Hadamard's lemma, near $p$, $f=f(p)
 +\sum_ix^ig_i$ with $g_i(p)=\partial_i\hat f(0)$ (\bk{tangent:lem:hadamard},
 in a chart centred at $p$). \emph{Step 3.} The product rule gives
 $D(f)=\sum_iD(x^i)\partial_i\hat f(0)=v(f)$ for $v=\sum_iD(x^i)
@@ -116,7 +116,7 @@ dual of $T_pM$; its elements are covectors. For $f\in\Cinf M$, $\de f_p\in
 T_p^*M$ is $\de f_p(v)=v(f)$. In a chart $(U,\varphi)$ around $p$ with
 coordinates $x^i$, $(\de x^i|_p)$ is the dual basis of $(\partial _i|_p)$ and
 $\de f_p=\sum_i\partial_i(f\circ\varphi^{-1})(\varphi(p))\, \de x^i|_p$
-(\bk{tangent:eq:df}).
+(book, equation (\bk{tangent:eq:df})).
 \end{essdef}
 
 \esssection{The tangent bundle}
@@ -195,6 +195,7 @@ $v\in T_pM$; the differential is $\de F_p(v)$.
 \end{steps}
 \end{essmethod}
 
+\Needspace{24\baselineskip}
 \begin{esspitfall}
 \begin{tight}
   \item The coordinate vector $\partial/\partial x^1$ depends on the

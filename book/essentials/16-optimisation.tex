@@ -109,7 +109,7 @@ $x_{k+1}=R_{x_k}(s_k)$ (\bk{optimisation:def:newton}). If $x^*$ is a critical
 point of $f$ with $\Hess f(x^*)$ invertible and $R$ is any retraction, there
 is a neighbourhood $U$ of $x^*$ such that for $x_0\in U$ the iterates are
 defined for all $k$, converge to $x^*$, and $\abs{x_{k+1}-x^*}\le
-C\abs{x_k-x^*}^2$ for a constant $C$, in any chart around $x^*$.
+C\abs{x_k-x^*}^2$ for a constant $C$ and all large $k$, in any chart around $x^*$.
 \end{essthm}
 
 \begin{essdef}[1]{Second-order retraction}{optimisation:def:second-order}
@@ -120,6 +120,7 @@ order: for $x\dotp v=0$, $c''(0)=-\norm v^2x$ is normal
 (\bk{optimisation:ex:second-order}).
 \end{essdef}
 
+\Needspace{11\baselineskip}
 \esssection{Distances and means}
 
 \begin{essthm}[3]{Gradient of the squared distance}{optimisation:prop:distance}
@@ -180,6 +181,7 @@ $\St(n,k)$, the vertical and horizontal spaces are $\mathcal V_Y=\{Y
 k}:Y\tp H=0\}$ (\bk{optimisation:prop:grassmann-spaces}).
 \end{essthm}
 
+\Needspace{14\baselineskip}
 \begin{essex}[2]{The dominant subspace}{optimisation:ex:brockett}
 Let $A\in\R^{n\times n}$ be symmetric with eigenvalues
 $\lambda_1\ge\dots\ge\lambda_n$, $[Y]$ the span of $Y\in\St(n,k)$, and
@@ -244,6 +246,7 @@ and $f\in\Cinf M$ the function to minimise.
 \end{tight}
 \end{esspitfall}
 
+\Needspace{27\baselineskip}
 \begin{essexercises}
 \begin{tight}
   \item \exr{optimisation:exr:newton-sphere}: for the Rayleigh quotient
