@@ -74,8 +74,81 @@ $X$).
 \end{definition}
 
 So $\tau$ is a displacement expressed in the frame of $X$ (a
-\emph{right}, or local, perturbation), and $(X\oplus\tau)\ominus X=\tau$
-for $\tau$ near $0$. Restricted to a neighbourhood of $0$ on which
+\emph{right}, or local, perturbation), and $(X\oplus\tau)\ominus X
+=\Log(X^{-1}X\Exp(\tau))=\tau$ for $\tau$ near $0$. The simplest case is
+$G=\SO(2)$, where $m=1$, $\Exp(\tau)$ is the rotation $R_\tau$ by the
+angle $\tau$, and the group is commutative: $R_\theta\oplus\tau=
+R_{\theta+\tau}$, and $R_\varphi\ominus R_\theta$ is the angle
+$\varphi-\theta$ brought back to $\left]-\pi,\pi\right[$. So $\oplus$
+and $\ominus$ are the addition and subtraction of angles, done
+correctly across the cut at $\pm\pi$.
+
+On a group that is not commutative the side matters. For a pose
+$X\in\SE(2)$ of a robot, $X\oplus\tau=X\Exp(\tau)$ applies the motion
+$\Exp(\tau)$ in the frame of the robot: $\tau=(1,0,0)$ means ``one unit
+forward'', whatever the pose. The \emph{left} perturbation
+$\Exp(\tau)X$ applies the same motion in the fixed frame of the world:
+$\tau=(1,0,0)$ then means ``one unit along the $x$-axis of the world'',
+and a rotation $\tau=(0,0,\theta)$ turns the robot about the origin of
+the world instead of turning it on the spot
+(\cref{estimation:fig:perturbation}). The two are related by the
+adjoint: $\Exp(\tau)X=X\Exp(\Ad_{X^{-1}}\tau)$. We use right
+perturbations throughout.
+
+\begin{figure}[ht]
+\noindent
+\begin{tikzpicture}[>=Stealth,scale=1.75]
+  \draw[->,gray] (-0.2,0) -- (3.1,0) node[below] {\small$x$};
+  \draw[->,gray] (0,-0.2) -- (0,2.2) node[left] {\small$y$};
+  \fill[gray] (0,0) circle (0.9pt) node[below left] {\small$O$};
+  % X: position (1.5,0.8), heading 50 degrees
+  \draw[->,very thick] (1.5,0.8) -- ++(50:0.45);
+  \fill (1.5,0.8) circle (1.3pt) node[below] {$X$};
+  % right perturbation: one unit forward
+  \draw[->,dashed,blue!70!black] (1.5,0.8) -- (2.143,1.566);
+  \draw[->,very thick,blue!70!black] (2.143,1.566) -- ++(50:0.45);
+  \fill[blue!70!black] (2.143,1.566) circle (1.3pt);
+  \node[blue!70!black,left] at (2.1,1.66) {$X\Exp(\tau)$};
+  % left perturbation: one unit along the world x-axis
+  \draw[->,dashed,red!70!black] (1.5,0.8) -- (2.5,0.8);
+  \draw[->,very thick,red!70!black] (2.5,0.8) -- ++(50:0.45);
+  \fill[red!70!black] (2.5,0.8) circle (1.3pt);
+  \node[red!70!black,below] at (2.6,0.78) {$\Exp(\tau)X$};
+  \node at (1.4,-0.5) {\small$\tau=(1,0,0)$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[>=Stealth,scale=1.75]
+  \draw[->,gray] (-0.2,0) -- (2.6,0) node[below] {\small$x$};
+  \draw[->,gray] (0,-0.2) -- (0,2.2) node[left] {\small$y$};
+  \fill[gray] (0,0) circle (0.9pt) node[below left] {\small$O$};
+  \draw[->,very thick] (1.5,0.8) -- ++(50:0.45);
+  \fill (1.5,0.8) circle (1.3pt) node[below] {$X$};
+  % right perturbation: turn on the spot by 0.6 rad = 34.4 degrees
+  \draw[->,very thick,blue!70!black] (1.5,0.8) -- ++(84.4:0.45);
+  \node[blue!70!black,right] at (1.6,1.25) {$X\Exp(\tau)$};
+  % left perturbation: rotate about the origin of the world
+  \draw[->,dashed,red!70!black] (28.07:1.7) arc (28.07:62.45:1.7);
+  \draw[dotted,gray] (0,0) -- (1.5,0.8);
+  \draw[dotted,gray] (0,0) -- (0.786,1.508);
+  \draw[->,very thick,red!70!black] (0.786,1.508) -- ++(84.4:0.45);
+  \fill[red!70!black] (0.786,1.508) circle (1.3pt);
+  \node[red!70!black,left] at (0.74,1.62) {$\Exp(\tau)X$};
+  \node at (1.2,-0.5) {\small$\tau=(0,0,0.6)$};
+\end{tikzpicture}
+\caption{Right and left perturbations of a pose $X\in\SE(2)$ (black: a
+point for the position, an arrow for the heading; here the position is
+$(1.5,0.8)$ and the heading $50^\circ$). Left panel, $\tau=(1,0,0)$:
+the right perturbation $X\Exp(\tau)$ (blue) moves the robot one unit
+forward, along its heading; the left perturbation $\Exp(\tau)X$ (red)
+moves it one unit along the $x$-axis of the world. Right panel,
+$\tau=(0,0,0.6)$: the right perturbation (blue) turns the robot on the
+spot by $0.6$ radian; the left perturbation (red) rotates the whole
+pose about the origin $O$ of the world, so the position moves on a
+circle centred at $O$.}
+\label{estimation:fig:perturbation}
+\end{figure}
+
+Restricted to a neighbourhood of $0$ on which
 $\Exp$ is a diffeomorphism onto its image, $\tau\mapsto X\oplus\tau$ is
 a local parametrisation around $X$, the inverse of the chart $Y\mapsto
 Y\ominus X$; and $(X,\tau)
@@ -93,6 +166,15 @@ $X$ is the matrix $\frac{Df}{DX}$ such that
 that is, the derivative at $0$ of $\tau\mapsto f(X\oplus\tau)\ominus
 f(X)$.
 \end{definition}
+
+Why not simply differentiate the entries of the matrices? A rotation
+matrix has $9$ entries tied by $6$ constraints; a derivative with
+respect to the entries would have to respect these constraints at every
+step. The Jacobian of the definition is an $m'\times m$ matrix, with
+$m=\dim G$ and $m'=\dim H$: it relates a small motion $\tau$ of the
+input, expressed in the frame of $X$, to the resulting small motion of
+the output, expressed in the frame of $f(X)$. For maps between vector
+spaces it is the usual Jacobian matrix.
 
 \begin{lemma}[The Jacobian is the differential]
 \label{estimation:lem:jacobian}
@@ -138,8 +220,31 @@ g_Y\circ\de f_X$, written in these bases.
 
 \emph{(iii).} $R\Exp(\tau)p=R(I+\sk\tau+O(\norm\tau^2))p=Rp+R(\tau
 \cross p)+O(\norm\tau^2)$, and $\tau\cross p=-p\cross\tau=-\sk p\tau$.
-The derivative in $p$ is that of a linear map.
+So $f(R\oplus\tau,p)=f(R,p)+(-R\sk p)\tau+O(\norm\tau^2)$; the values
+are in the vector space $\R^3$, where $\oplus$ is $+$. The derivative
+in $p$ is that of the linear map $p\mapsto Rp$.
 \end{proof}
+
+In (i) and (ii) no term is neglected: the formulas hold for every
+$\tau$, not only to first order, and this is what makes $\Ad$ the
+basic tool for moving perturbations around. For $\SO(2)$, where
+$\Ad_X=1$, (i) says that inverting a rotation changes the sign of a
+perturbation of its angle, and (ii) that the angle of a product depends
+on the angle of each factor with derivative $1$. For $\SE(2)$, with
+$X=\begin{psmallmatrix}R&t\\0&1\end{psmallmatrix}$ and
+$\tau=(\rho,\theta)$, the adjoint is
+(\cref{lie-groups:exr:ad-se2})
+\begin{equation}
+\label{estimation:eq:ad-se2}
+  \Ad_X(\rho,\theta)=(R\rho-\theta Jt,\ \theta),\qquad
+  \Ad_X=\begin{pmatrix}R&-Jt\\0&1\end{pmatrix} ,
+\end{equation}
+because $X\tau^\wedge X^{-1}=\begin{psmallmatrix}R\theta J&R\rho\\0&0
+\end{psmallmatrix}\begin{psmallmatrix}R\tp&-R\tp t\\0&1
+\end{psmallmatrix}=\begin{psmallmatrix}\theta J&R\rho-\theta Jt\\0&0
+\end{psmallmatrix}$, as $RJR\tp=J$ in the plane. The term $-\theta Jt$
+is the lever arm: a rotation seen from a frame at distance $\norm t$
+has a translation part proportional to that distance.
 
 The one Jacobian that is not elementary is that of $\Exp$ itself: the
 exponential of a sum is not the product of the exponentials.
@@ -155,8 +260,13 @@ $J_l(\tau)$ are the matrices with
 \end{definition}
 
 So $J_r(\tau)=\frac{D\Exp}{D\tau}$ in the sense of
-\cref{estimation:def:jacobian}, and $J_l(\tau)=\Ad_{\Exp(\tau)}J_r(\tau)$
-by the defining property of $\Ad$.
+\cref{estimation:def:jacobian}. The two are related by the adjoint:
+with $X=\Exp(\tau)$ and $\xi=J_r(\tau)\delta+o(\delta)$, the defining
+property $X\Exp(\xi)=\Exp(\Ad_X\xi)X$ of $\Ad$ turns the first
+expression into the second, so $J_l(\tau)=\Ad_{\Exp(\tau)}J_r(\tau)$.
+On a commutative group, such as $\SO(2)$ or $\R^m$,
+$\Exp(\tau+\delta)=\Exp(\tau)\Exp(\delta)$ and $J_r=J_l=I$: these
+Jacobians measure the failure of commutativity.
 
 \begin{theorem}[The Jacobian of the exponential]
 \label{estimation:thm:jr}
@@ -204,13 +314,38 @@ $\ad_\tau$, because $e^x(1-e^{-x})/x=(e^x-1)/x$.
 
 \emph{Step 4: rotations.} On $\R^3$ with $\tau^\wedge=\sk\tau$,
 $\ad_\omega=\sk\omega$, since $[\sk\omega,\sk\eta]=\sk{\omega\cross
-\eta}$ (\eqref{lie-groups:eq:cross}). With $A=\sk\omega$ and $A^3=
--\theta^2A$, the series $\sum_k(-A)^k/(k+1)!$ is computed exactly as in
-the proof of \cref{lie-groups:prop:se3-exp}: the odd powers give
-$-\frac{1-\cos\theta}{\theta^2}A$ and the even powers $k\ge2$ give
-$\frac{\theta-\sin\theta}{\theta^3}A^2$. Changing $\omega$ into $-\omega$
-changes the sign of the odd terms and gives $V$.
+\eta}$ (\eqref{lie-groups:eq:cross}). Let $A=\sk\omega$; then $A^3=
+-\theta^2A$, so for $j\ge0$, $A^{2j+1}=(-\theta^2)^jA$, and for
+$j\ge1$, $A^{2j}=(-\theta^2)^{j-1}A^2$. Split the series $\sum_k(-A)^k/
+(k+1)!$ into the term $k=0$, the odd terms $k=2j+1$ and the even terms
+$k=2j\ge2$:
+\begin{align*}
+  \sum_{j\ge0}\frac{-A^{2j+1}}{(2j+2)!}
+  &=-\frac1{\theta^2}\sum_{j\ge0}\frac{(-1)^j\theta^{2j+2}}{(2j+2)!}\,A
+  =-\frac{1-\cos\theta}{\theta^2}\,A,\\
+  \sum_{j\ge1}\frac{A^{2j}}{(2j+1)!}
+  &=\frac1{\theta^3}\sum_{j\ge1}\frac{(-1)^{j-1}\theta^{2j+1}}{(2j+1)!}
+  \,A^2=\frac{\theta-\sin\theta}{\theta^3}\,A^2 ,
+\end{align*}
+by the series $\cos\theta=1-\sum_{j\ge0}(-1)^j\theta^{2j+2}/(2j+2)!$
+and $\sin\theta=\theta-\sum_{j\ge1}(-1)^{j-1}\theta^{2j+1}/(2j+1)!$.
+Changing $\omega$ into $-\omega$ changes the sign of the odd terms and
+gives the matrix $V$ of \cref{lie-groups:prop:se3-exp}.
 \end{proof}
+
+For a rotation about the third axis, $\omega=(0,0,\theta)$, the formula
+gives $J_r(\omega)e_3=e_3$ and, on the plane of $e_1,e_2$,
+\[
+  J_r(\omega)\big|_{\text{plane}}
+  =\frac{\sin\theta}\theta\begin{pmatrix}1&0\\0&1\end{pmatrix}
+  +\frac{1-\cos\theta}\theta\begin{pmatrix}0&1\\-1&0\end{pmatrix} ,
+\]
+since $\sk\omega$ acts on this plane as $\theta\begin{psmallmatrix}0&-1
+\\1&0\end{psmallmatrix}$ and $\sk\omega^2$ as $-\theta^2I$, so that the
+coefficient of $I$ is $1-\frac{\theta-\sin\theta}\theta
+=\frac{\sin\theta}\theta$. For small $\theta$ this block is close to
+$I$; at $\theta=\pi$ it is $\frac2\pi\begin{psmallmatrix}0&1\\-1&0
+\end{psmallmatrix}$; at $\theta=2\pi$ it is $0$.
 
 \begin{intuition}
 $J_r(\tau)\delta$ answers the question: if I change the parameters of a
@@ -227,25 +362,47 @@ For inverting $J_r$, which is needed below, there is a closed form:
   J_r(\omega)^{-1}=I+\frac12\sk\omega+\Bigl(\frac1{\theta^2}-
   \frac{\cot(\theta/2)}{2\theta}\Bigr)\sk\omega^2\qquad(0<\theta<2\pi)
 \]
-(Sol\`a--Deray--Atchuthan, Appendix~B; Barfoot, Section~7.1). To check
-it, write $A=\sk\omega$, $J_r(\omega)=I-aA+bA^2$ with $a=(1-\cos\theta)
-/\theta^2$, $b=(\theta-\sin\theta)/\theta^3$, and $c$ for the
-coefficient of $A^2$ above; let $s=\sin(\theta/2)$, $k=\cos(\theta/2)$,
-so that $a=2s^2/\theta^2$, $b=(\theta-2sk)/\theta^3$ and $c=1/\theta^2-
-k/(2\theta s)$. Expanding $(I-aA+bA^2)(I+\frac12A+cA^2)$ and reducing
-with $A^3=-\theta^2A$, $A^4=-\theta^2A^2$, the product is $I$ plus
-$\bigl(\frac12-a-\theta^2\frac b2+\theta^2ac\bigr)A$ plus $\bigl(c-
-\frac a2+b-\theta^2bc\bigr)A^2$. The first coefficient is
+(Sol\`a--Deray--Atchuthan, Appendix~B; Barfoot, Section~7.1). Let us
+check it. Write $A=\sk\omega$ and
 \[
-  \tfrac12-\tfrac{2s^2}{\theta^2}-\tfrac12+\tfrac{sk}\theta+
-  \tfrac{2s^2}{\theta^2}-\tfrac{sk}\theta=0 ,
+  J_r(\omega)=I-aA+bA^2,\qquad a=\frac{1-\cos\theta}{\theta^2},\quad
+  b=\frac{\theta-\sin\theta}{\theta^3},\qquad
+  c=\frac1{\theta^2}-\frac{\cot(\theta/2)}{2\theta} ,
 \]
-and, since $1-\theta^2b=2sk/\theta$, the second is
-$c\,\frac{2sk}\theta-\frac{s^2}{\theta^2}+\frac1{\theta^2}-\frac{2sk}
-{\theta^3}=\frac{2sk}{\theta^3}-\frac{k^2}{\theta^2}+\frac{1-s^2}
-{\theta^2}-\frac{2sk}{\theta^3}=0$. For $\SE(2)$ and $\SE(3)$ the
-Jacobians are also explicit
-(the same appendices).
+so that the claimed inverse is $I+\frac12A+cA^2$. Expand the product
+and reduce the powers with $A^3=-\theta^2A$ and $A^4=-\theta^2A^2$:
+\begin{align*}
+  (I-aA+bA^2)(I+\tfrac12A+cA^2)
+  &=I+\tfrac12A+cA^2-aA-\tfrac a2A^2-acA^3+bA^2+\tfrac b2A^3+bcA^4\\
+  &=I+\bigl(\tfrac12-a+\theta^2ac-\tfrac{\theta^2b}2\bigr)A
+  +\bigl(c-\tfrac a2+b-\theta^2bc\bigr)A^2 .
+\end{align*}
+To see that the two brackets vanish, use the half angle: with
+$\sigma=\sin(\theta/2)$ and $\gamma=\cos(\theta/2)$, $1-\cos\theta
+=2\sigma^2$ and $\sin\theta=2\sigma\gamma$, so
+\[
+  a=\frac{2\sigma^2}{\theta^2},\qquad
+  \theta^2b=1-\frac{2\sigma\gamma}\theta,\qquad
+  c=\frac1{\theta^2}-\frac\gamma{2\theta\sigma} .
+\]
+The first bracket is
+\[
+  \tfrac12-\tfrac{2\sigma^2}{\theta^2}
+  +\Bigl(\tfrac{2\sigma^2}{\theta^2}-\tfrac{\sigma\gamma}\theta\Bigr)
+  -\Bigl(\tfrac12-\tfrac{\sigma\gamma}\theta\Bigr)=0 ,
+\]
+where the two terms in brackets are $\theta^2ac$ and $\frac{\theta^2b}
+2$. The second bracket is $c(1-\theta^2b)-\frac a2+b$, and
+$1-\theta^2b=2\sigma\gamma/\theta$, so it equals
+\[
+  \Bigl(\tfrac{2\sigma\gamma}{\theta^3}-\tfrac{\gamma^2}{\theta^2}\Bigr)
+  -\tfrac{\sigma^2}{\theta^2}
+  +\Bigl(\tfrac1{\theta^2}-\tfrac{2\sigma\gamma}{\theta^3}\Bigr)
+  =\tfrac{1-\gamma^2-\sigma^2}{\theta^2}=0 .
+\]
+The formula breaks down at $\theta=2\pi$, where $\cot(\theta/2)$ is
+infinite: there $J_r$ is not invertible, as we saw. For $\SE(2)$ and
+$\SE(3)$ the Jacobians are also explicit (the same appendices).
 
 % =====================================================================
 \section{Uncertainty on a Lie group}
@@ -266,7 +423,12 @@ $\eps\sim\mathcal N(0,\Sigma)$ in $\R^m$.
 The covariance is expressed in the frame of the mean: for a pose, the
 uncertainty ``forward, sideways, heading'' of the robot as it sees it.
 The model makes sense when $\Sigma$ is small enough for $\Exp$ to be
-injective on most of the mass.
+injective on most of the mass. On $\SO(2)$, for instance, $X=R_{\bar
+\theta+\eps}$ with $\eps\sim\mathcal N(0,s^2)$: a Gaussian angle wrapped
+around the circle. If $s$ is small compared with $\pi$, hardly any mass
+wraps around and $\eps$ can be recovered from $X$; if $s$ is of the
+order of $\pi$, very different values of $\eps$ give the same rotation
+and the ``mean'' and ``covariance'' lose their meaning.
 
 \begin{proposition}[Change of frame and propagation]
 \label{estimation:prop:propagation}
@@ -287,11 +449,15 @@ Let $X\sim\mathcal N(\bar X,\Sigma)$.
 
 \begin{proof}
 \emph{(i).} $\bar X\Exp(\eps)=\bigl(\bar X\Exp(\eps)\bar X^{-1}\bigr)
-\bar X=\Exp(\Ad_{\bar X}\eps)\bar X$, and a linear image of a Gaussian
-vector is Gaussian with the transformed covariance.
+\bar X=\Exp(\Ad_{\bar X}\eps)\bar X$, and a linear image $B\eps$ of a
+Gaussian vector $\eps\sim\mathcal N(0,\Sigma)$ is Gaussian with
+covariance $\mathbb E[B\eps\eps\tp B\tp]=B\Sigma B\tp$; here $B=\Ad_{\bar
+X}$.
 
 \emph{(ii).} By the definition of the Jacobian, $f(\bar X\oplus\eps)=
-f(\bar X)\oplus(A\eps+o(\eps))$; drop the $o(\eps)$.
+f(\bar X)\oplus(A\eps+o(\eps))$; drop the $o(\eps)$. What remains is
+$f(\bar X)\oplus A\eps$, with $A\eps\sim\mathcal N(0,A\Sigma A\tp)$ as
+in (i).
 
 \emph{(iii).} Exactly, by \cref{estimation:prop:elementary}(ii),
 \[
@@ -301,22 +467,54 @@ f(\bar X)\oplus(A\eps+o(\eps))$; drop the $o(\eps)$.
 Baker--Campbell--Hausdorff formula (\cref{lie-groups:thm:bch}),
 $\Exp(a)\Exp(b)=\Exp(a+b+O(\abs{(a,b)}^2))$. So the perturbation is
 $\Ad_{\bar X_2^{-1}}\eps_1+\eps_2$ to first order, a sum of independent
-Gaussian vectors.
+Gaussian vectors; the covariance of a sum of independent vectors is the
+sum of the covariances, and that of $\Ad_{\bar X_2^{-1}}\eps_1$ is
+given by (i).
 \end{proof}
+
+\begin{pitfall}[First order only]
+Parts (ii) and (iii) neglect terms of second order in the noise, so
+the result is a Gaussian only approximately; the neglected
+Baker--Campbell--Hausdorff term $\frac12[a,b]$ is small when the
+covariances are small. Part (i) is exact. So is the fact used in
+(iii) that $\eps_1$ is \emph{carried} to the frame of the product by
+$\Ad_{\bar X_2^{-1}}$: forgetting this factor and simply adding
+$\Sigma_1+\Sigma_2$ is the classical mistake, right only when $\bar X_2$
+is close to the identity or the group is commutative.
+\end{pitfall}
 
 Part (iii) is the compounding rule of dead reckoning. A robot that
 applies the motion $\Exp(u+w_k)$ at each step, with noise $w_k\sim
-\mathcal N(0,Q)$, has
+\mathcal N(0,Q)$, has, by the definition of $J_r$,
 \[
-  X_{k+1}=X_k\Exp(u+w_k)=X_k\Exp(u)\Exp\bigl(J_r(u)w_k+o(w_k)\bigr),
+  X_{k+1}=X_k\Exp(u+w_k)=X_k\Exp(u)\Exp\bigl(J_r(u)w_k+o(w_k)\bigr) .
 \]
-hence the recursion
+This is a product of two independent factors: the first is
+$X_k\sim\mathcal N(\bar X_k,\Sigma_k)$, and the second is, to first
+order, Gaussian with mean $\Exp(u)$ and covariance $J_r(u)QJ_r(u)\tp$,
+by (ii). Part (iii) gives the mean $\bar X_{k+1}=\bar X_k\Exp(u)$ and
+the recursion
 \[
   \Sigma_{k+1}=\Ad_{\Exp(u)^{-1}}\Sigma_k\Ad_{\Exp(u)^{-1}}\tp+J_r(u)Q
   J_r(u)\tp .
 \]
-The heading noise accumulates, and through $\Ad$ it is converted into
-sideways position uncertainty that grows with the distance travelled.
+To see what the adjoint does, take a robot in $\SE(2)$ that drives
+straight, $u=(\ell,0,0)$. Then $\Exp(u)^{-1}$ is the translation by
+$t=(-\ell,0)$, with $R=I$, and \eqref{estimation:eq:ad-se2} gives
+$-Jt=(0,\ell)$, so
+\[
+  \Ad_{\Exp(u)^{-1}}=\begin{pmatrix}1&0&0\\0&1&\ell\\0&0&1\end{pmatrix},
+  \qquad
+  \Ad_{\Exp(u)^{-1}}\begin{pmatrix}0\\0\\\theta\end{pmatrix}
+  =\begin{pmatrix}0\\\ell\theta\\\theta\end{pmatrix} .
+\]
+A heading error $\theta$ before the step has become, after the step, the
+same heading error plus a sideways error $\ell\theta$: the robot was
+not pointing where it thought, so it is now off to the side. The
+heading noise accumulates, and through $\Ad$ it is converted into
+sideways position uncertainty that grows with the distance travelled
+(\cref{estimation:exr:compound} finds the growth rate $k^{3/2}$ of its
+standard deviation).
 In the plane of positions the resulting cloud is curved: a heading error
 $\alpha$ after a straight drive of length $L$ puts the robot at $(L\cos
 \alpha,L\sin\alpha)$, on a circle (\cref{estimation:exr:banana}). A
@@ -369,35 +567,31 @@ Estimation problems in robotics are mostly non-linear least squares:
 where $X=(X_1,\dots,X_n)$ lives in a product of groups, each residual
 $r_e$ compares a measurement with its prediction, and $W_e$ is the
 square root of the information matrix (inverse covariance) of the
-measurement: minimising \eqref{estimation:eq:ls} is maximum likelihood
-for Gaussian noise.
+measurement, $W_e\tp W_e=\Sigma_e^{-1}$, so that
+$\norm{W_er_e}^2=r_e\tp\Sigma_e^{-1}r_e$: minimising
+\eqref{estimation:eq:ls} is maximum likelihood for independent Gaussian
+noises of covariances $\Sigma_e$, whose joint density is proportional
+to $\exp\bigl(-\frac12\sum_er_e\tp\Sigma_e^{-1}r_e\bigr)$.
 
 \begin{definition}[Gauss--Newton on a Lie group]
 \label{estimation:def:gauss-newton}
 At the current estimate $X$, linearise $r_e(X\oplus\delta)\approx r_e(X)
-+J_e\delta$ with $J_e=\frac{Dr_e}{DX}$, solve the normal equations
++A_e\delta$ with $A_e=\frac{Dr_e}{DX}$, solve the normal equations
 \[
-  \Bigl(\sum_eJ_e\tp W_e\tp W_eJ_e\Bigr)\delta=-\sum_eJ_e\tp W_e\tp W_e
+  \Bigl(\sum_eA_e\tp W_e\tp W_eA_e\Bigr)\delta=-\sum_eA_e\tp W_e\tp W_e
   r_e(X) ,
 \]
 and set $X\leftarrow X\oplus\delta$ (componentwise $X_i\leftarrow X_i
 \Exp(\delta_i)$).
 \end{definition}
 
-This is the Riemannian Gauss--Newton method of Absil--Mahony--Sepulchre
-(Section~8.4.1) with the retraction $X\oplus\delta$: the Euclidean
-algorithm applied, at each step, to the pull-back $\delta\mapsto
-r(X\oplus\delta)$ on the vector space $\R^{mn}$, recentred after the
-step so that $\delta$ stays small. We quote their analysis. When the
-Jacobian of the residuals has full rank, the step is a descent
-direction; the method converges superlinearly to a non-degenerate
-minimiser at which the residuals vanish, and in general only linearly.
-Levenberg--Marquardt adds a damping term to the matrix for robustness.
-Near the optimum, the inverse of the matrix of the normal equations
-approximates the covariance of the estimate, in the frame of the
-estimate: this is the \emph{Laplace approximation} of the posterior by
-a Gaussian at its mode (Bishop, \emph{Pattern Recognition and Machine
-Learning}, Section~4.4), here in the tangent space.
+The normal equations say that $\delta$ minimises the linearised cost
+$\frac12\sum_e\norm{W_e(r_e(X)+A_e\delta)}^2$, a quadratic function of
+$\delta\in\R^{mn}$: its gradient $\sum_eA_e\tp W_e\tp W_e(r_e(X)+A_e
+\delta)$ vanishes exactly when they hold. Nothing here differs from
+the Euclidean method except the two places where the group enters: the
+Jacobians $A_e$ are those of \cref{estimation:def:jacobian}, and the
+update is $\oplus$ instead of $+$.
 
 \paragraph{Pose graphs.} In pose-graph SLAM the unknowns are poses
 $X_1,\dots,X_n\in\SE(2)$ or $\SE(3)$, and each measurement $Z_{ij}$ is a
@@ -407,7 +601,33 @@ place already visited (a \emph{loop closure}). The residual is
   r_{ij}=\Log(Z_{ij}^{-1}X_i^{-1}X_j)=(X_i^{-1}X_j)\ominus Z_{ij} .
 \]
 The problem is invariant under $X_k\mapsto X_0'X_k$ for a fixed
-$X_0'$ (the measurements are relative), so one pose is held fixed.
+$X_0'$ (the measurements are relative: $(X_0'X_i)^{-1}X_0'X_j=X_i^{-1}
+X_j$), so one pose is held fixed (\cref{estimation:fig:graph}).
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.15,
+    pose/.style={circle,draw,thick,inner sep=1.5pt,minimum size=7mm}]
+  \node[pose,fill=gray!25] (x1) at (0,0) {$X_1$};
+  \node[pose] (x2) at (2.4,-0.3) {$X_2$};
+  \node[pose] (x3) at (4.3,1.0) {$X_3$};
+  \node[pose] (x4) at (3.0,2.6) {$X_4$};
+  \node[pose] (x5) at (0.6,2.2) {$X_5$};
+  \draw[->,thick] (x1) -- node[below] {\small$Z_{12}$} (x2);
+  \draw[->,thick] (x2) -- node[below right=-2pt] {\small$Z_{23}$} (x3);
+  \draw[->,thick] (x3) -- node[above right=-2pt] {\small$Z_{34}$} (x4);
+  \draw[->,thick] (x4) -- node[above] {\small$Z_{45}$} (x5);
+  \draw[->,thick,dashed,red!70!black] (x5) --
+    node[left] {\small$Z_{51}$} (x1);
+\end{tikzpicture}
+\caption{A pose graph with five poses. Each vertex is an unknown pose
+$X_i$; each edge carries a measurement $Z_{ij}$ of the relative pose
+$X_i^{-1}X_j$ and contributes the residual $r_{ij}=\Log(Z_{ij}^{-1}
+X_i^{-1}X_j)$. The black edges are odometry measurements between
+consecutive poses; the dashed red edge is a loop closure, which ties
+the last pose back to the first. The pose $X_1$ (grey) is held fixed.}
+\label{estimation:fig:graph}
+\end{figure}
 
 \begin{proposition}[Jacobians of the relative-pose residual]
 \label{estimation:prop:relative}
@@ -419,38 +639,44 @@ With $r=r_{ij}$,
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: the residual is a logarithm.} Let $E=Z_{ij}^{-1}X_i^{-1}
-X_j$, assumed in the domain of $\Log$, so $r=\Log(E)$. The map
-$u\mapsto\Log(E\Exp(u))$ is smooth near $0$ with value $r$ at $0$; call
-$D$ its derivative there, so $\Log(E\Exp(u))=r+Du+o(u)$. Apply $\Exp$
-and \cref{estimation:def:jr} with $\delta=Du+o(u)$:
+\emph{Step 1: the residual is a logarithm.} Let $Y=Z_{ij}^{-1}X_i^{-1}
+X_j$, assumed in the domain of $\Log$, so $r=\Log(Y)$ and $Y=\Exp(r)$.
+The map $u\mapsto\Log(Y\Exp(u))$ is smooth near $0$ with value $r$ at
+$0$; call $D$ its derivative there, so $\Log(Y\Exp(u))=r+Du+o(u)$.
+Apply $\Exp$ and \cref{estimation:def:jr} with $\tau=r$ and
+$\delta=Du+o(u)$:
 \[
-  E\Exp(u)=\Exp(r+Du+o(u))=E\Exp\bigl(J_r(r)Du+o(u)\bigr) .
+  Y\Exp(u)=\Exp(r+Du+o(u))=\Exp(r)\Exp\bigl(J_r(r)Du+o(u)\bigr)
+  =Y\Exp\bigl(J_r(r)Du+o(u)\bigr) .
 \]
-Cancel $E$ and apply $\Log$ (near $I$): $u=J_r(r)Du+o(u)$, so
-$J_r(r)D=I$. The square matrix $J_r(r)$ is therefore invertible and the
-Jacobian of $\Log$ at $E$ is $D=J_r(r)^{-1}$.
+Cancel $Y$ and apply $\Log$ (near $I$): $u=J_r(r)Du+o(u)$ for all small
+$u$, so $J_r(r)D=I$. The square matrix $J_r(r)$ is therefore invertible
+and the Jacobian of $\Log$ at $Y$ is $D=J_r(r)^{-1}$.
 
-\emph{Step 2: perturb $X_j$.} $Z_{ij}^{-1}X_i^{-1}X_j\Exp(\delta)=
-E\Exp(\delta)$, so by Step~1 the Jacobian is $J_r(r)^{-1}$.
+\emph{Step 2: perturb $X_j$.} $Z_{ij}^{-1}X_i^{-1}(X_j\Exp(\delta))=
+Y\Exp(\delta)$, so $r(X_j\oplus\delta)=\Log(Y\Exp(\delta))=r+J_r(r)^{-1}
+\delta+o(\delta)$ by Step~1: the Jacobian is $J_r(r)^{-1}$.
 
 \emph{Step 3: perturb $X_i$.} $(X_i\Exp(\delta))^{-1}=\Exp(-\delta)
-X_i^{-1}$, and
+X_i^{-1}$. To bring the perturbation to the right of $Y$, insert
+$X_i^{-1}X_j\,(X_j^{-1}X_i)=I$ and use the defining property of $\Ad$:
 \[
-  Z_{ij}^{-1}\Exp(-\delta)X_i^{-1}X_j=E\,(X_j^{-1}X_i)\Exp(-\delta)
-  (X_j^{-1}X_i)^{-1}=E\Exp(-\Ad_{X_j^{-1}X_i}\delta) .
+  Z_{ij}^{-1}\Exp(-\delta)X_i^{-1}X_j=Y\,(X_j^{-1}X_i)\Exp(-\delta)
+  (X_j^{-1}X_i)^{-1}=Y\Exp(-\Ad_{X_j^{-1}X_i}\delta) .
 \]
-By Step~1, the Jacobian is $-J_r(r)^{-1}\Ad_{X_j^{-1}X_i}$.
+By Step~1 with $u=-\Ad_{X_j^{-1}X_i}\delta$, the Jacobian is
+$-J_r(r)^{-1}\Ad_{X_j^{-1}X_i}$.
 \end{proof}
 
-\Cref{estimation:fig:pose-graph} shows a small example: the odometry
+\Needspace{10.5cm}
+\paragraph{An example.} \Cref{estimation:fig:pose-graph} shows a small example: the odometry
 alone drifts, and one loop closure, through Gauss--Newton, spreads the
 accumulated error over the whole loop.
 
-\begin{figure}[ht]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
-  \begin{axis}[width=9cm,height=8cm,axis equal image,axis lines=left,
+  \begin{axis}[width=7.6cm,height=6.8cm,axis equal image,axis lines=left,
       xlabel={$x$},ylabel={$y$},
       legend style={font=\small,draw=none,at={(1.02,0.5)},
       anchor=west}]
@@ -476,6 +702,29 @@ reduces the error to \estopt. Computed by
 against finite differences.}
 \label{estimation:fig:pose-graph}
 \end{figure}
+
+The Jacobians of \cref{estimation:prop:relative} have a simple reading.
+When the estimate fits the measurement well, $r$ is small and
+$J_r(r)^{-1}\approx I$: the residual then responds to a motion of $X_j$
+as the identity, and to a motion of $X_i$ as minus that motion carried
+from the frame of $X_i$ to the frame of $X_j$.
+
+\paragraph{Convergence.} The method of
+\cref{estimation:def:gauss-newton} is the Riemannian Gauss--Newton
+method of Absil--Mahony--Sepulchre
+(Section~8.4.1) with the retraction $X\oplus\delta$: the Euclidean
+algorithm applied, at each step, to the pull-back $\delta\mapsto
+r(X\oplus\delta)$ on the vector space $\R^{mn}$, recentred after the
+step so that $\delta$ stays small. We quote their analysis. When the
+Jacobian of the residuals has full rank, the step is a descent
+direction; the method converges superlinearly to a non-degenerate
+minimiser at which the residuals vanish, and in general only linearly.
+Levenberg--Marquardt adds a damping term to the matrix for robustness.
+Near the optimum, the inverse of the matrix of the normal equations
+approximates the covariance of the estimate, in the frame of the
+estimate: this is the \emph{Laplace approximation} of the posterior by
+a Gaussian at its mode (Bishop, \emph{Pattern Recognition and Machine
+Learning}, Section~4.4), here in the tangent space.
 
 % =====================================================================
 \section{Filtering on groups}

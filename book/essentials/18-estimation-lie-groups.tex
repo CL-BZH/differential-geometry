@@ -121,8 +121,8 @@ Let $X=(X_1,\dots,X_n)$ range over a product of matrix Lie groups, with
 $\oplus$ and Jacobians as in \bk{estimation:def:jacobian}, $r_e$ smooth
 residuals with values in vector spaces and $W_e$ weight matrices. To minimise
 $\frac12\sum_e\norm{W_er_e(X)}^2$, at the current estimate $X$ linearise
-$r_e(X\oplus\delta) \approx r_e(X)+J_e\delta$ with $J_e=\frac{Dr_e}{DX}$,
-solve $(\sum_eJ_e\tp W_e\tp W_eJ_e)\delta=-\sum_eJ_e\tp W_e\tp W_er_e(X)$, and
+$r_e(X\oplus\delta) \approx r_e(X)+A_e\delta$ with $A_e=\frac{Dr_e}{DX}$,
+solve $(\sum_eA_e\tp W_e\tp W_eA_e)\delta=-\sum_eA_e\tp W_e\tp W_er_e(X)$, and
 set $X\leftarrow X\oplus\delta$. Near the optimum, the inverse of the matrix
 of the normal equations approximates the covariance of the estimate, in its
 frame (a Laplace approximation); convergence is quoted.
