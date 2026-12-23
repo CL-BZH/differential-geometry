@@ -143,6 +143,24 @@ $\tilde\gamma'(u)=\varphi'(u)\gamma'(\varphi(u))$: a reparametrisation
 of a regular curve is regular, and the velocity changes only by the
 positive or negative factor $\varphi'(u)$.
 
+\begin{pitfall}[Regular is a property of the map, not of its image]
+The line $y=x$ is the image of the regular curve $\gamma(t)=(t,t)$,
+$t\in\R$. It is also the image of the smooth curve
+$\delta(u)=(u^3,u^3)$, $u\in\R$, which is not regular:
+$\delta'(u)=(3u^2,3u^2)$ vanishes at $u=0$. So a curve that is not
+regular need not have a corner (the curve $\delta$ has none, the cusp of
+\cref{curves:ex:three}(iii) has one), and one set can be traced both by
+a regular curve and by a curve that is not regular.
+
+The same pair explains why \cref{curves:def:reparametrisation} asks for
+a smooth inverse. Here $\delta=\gamma\circ\varphi$ with
+$\varphi(u)=u^3$, a smooth bijection from $\R$ onto $\R$; but the
+inverse $t\mapsto t^{1/3}$ of $\varphi$ is not differentiable at $0$, so
+$\delta$ is \emph{not} a reparametrisation of $\gamma$. If such changes
+of parameter were allowed, a reparametrisation of a regular curve could
+fail to be regular.
+\end{pitfall}
+
 % =====================================================================
 \section{Arc length}
 \label{curves:sec:arc-length}
@@ -272,8 +290,12 @@ $\sigma'=\norm{\gamma'}$; hence it is smooth, and $\sigma'>0$.
 \emph{Step 2: $\sigma$ is a bijection onto an interval, with smooth
 inverse.} A function with positive derivative is strictly increasing,
 hence injective, and its image $J=\sigma(I)$ is an interval (by the
-intermediate value theorem), open because $\sigma$ is increasing and
-$I$ is open. The inverse $\sigma^{-1}:J\to I$ is differentiable with
+intermediate value theorem). The interval $J$ is open. Suppose that
+$J$ contained its supremum $s_*=\sigma(t_*)$, with $t_*\in I$. Since $I$
+is open, there is $t\in I$ with $t>t_*$, and then
+$\sigma(t)>\sigma(t_*)=s_*$ is a point of $J$ larger than the supremum
+of $J$, which is impossible; the same argument with $t<t_*$ shows that
+$J$ does not contain its infimum. The inverse $\sigma^{-1}:J\to I$ is differentiable with
 $(\sigma^{-1})'(s)=1/\sigma'(\sigma^{-1}(s))$ (the derivative of an
 inverse function), and this formula shows by induction that it is
 $C^k$ for every $k$: if $\sigma^{-1}$ is $C^k$, the right-hand side is
@@ -284,13 +306,18 @@ $\tilde\gamma'(s)=(\sigma^{-1})'(s)\gamma'(\sigma^{-1}(s))
 =\gamma'(t)/\norm{\gamma'(t)}$ with $t=\sigma^{-1}(s)$, a unit vector.
 
 \emph{Step 4: uniqueness.} Let $\hat\gamma=\gamma\circ\psi$ be another
-unit-speed reparametrisation, $\psi:K\to I$. Then
-$\hat\gamma=\tilde\gamma\circ(\sigma\circ\psi)$, and
-$\chi=\sigma\circ\psi$ satisfies
+unit-speed reparametrisation, $\psi:K\to I$. Since
+$\tilde\gamma=\gamma\circ\sigma^{-1}$, we have
+$\gamma=\tilde\gamma\circ\sigma$, hence
+$\hat\gamma=\tilde\gamma\circ(\sigma\circ\psi)$. Put
+$\chi=\sigma\circ\psi:K\to J$. By the chain rule
+$\hat\gamma'(u)=\chi'(u)\tilde\gamma'(\chi(u))$, and both curves have
+unit speed, so
 $1=\norm{\hat\gamma'(u)}=\abs{\chi'(u)}\norm{\tilde\gamma'(\chi(u))}
 =\abs{\chi'(u)}$. Since $\chi'$ is continuous and never zero it has a
-constant sign, so $\chi'=1$ or $\chi'=-1$ on the interval $K$, and
-$\chi(u)=\pm u+c$.
+constant sign, so $\chi'=1$ on $K$ or $\chi'=-1$ on $K$. Integrating,
+$\chi(u)=u+c$ or $\chi(u)=-u+c$ for a constant $c$; therefore
+$\hat\gamma(u)=\tilde\gamma(\pm u+c)$.
 \end{proof}
 
 \begin{intuition}
@@ -424,8 +451,12 @@ $\T\cross\T=0$,
 \]
 
 \emph{Step 3: norms.} The vectors $\T$ and $\T'$ are orthogonal
-(\cref{curves:lem:constant-norm}) and $\norm\T=1$, so
-$\norm{\T\cross\T'}=\norm\T\norm{\T'}=\kappa$. Hence
+(\cref{curves:lem:constant-norm}) and $\norm\T=1$. The norm of a cross
+product is $\norm{a\cross b}=\norm a\norm b\sin\alpha$, with $\alpha$
+the angle between $a$ and $b$; here $\alpha=\pi/2$, so
+$\norm{\T\cross\T'}=\norm\T\norm{\T'}=\norm{\T'}$, and $\norm{\T'}$,
+evaluated at $\sigma(t)$, is the curvature $\kappa(t)$ of $\gamma$ at
+$t$ (\cref{curves:def:curvature}). Hence
 $\norm{\gamma'\cross\gamma''}=v^3\kappa$. For a plane curve,
 $\gamma'\cross\gamma''=(0,0,x'y''-x''y')$.
 \end{proof}
@@ -438,6 +469,7 @@ $\kappa=1$, and tends to $0$ as the parabola straightens out far from
 the vertex.
 \end{example}
 
+\Needspace{12cm}
 The curvature has a picture. Among all circles touching the curve at a
 point, one hugs it best: the circle with the same tangent and the same
 curvature, on the side to which the curve bends.
@@ -456,15 +488,16 @@ spanned by $\T(s)$ and $\Nc(s)$.
 \input{figures/curves-osculating}
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[>=Stealth,scale=1.7]
+\begin{tikzpicture}[>=Stealth,scale=1.35]
   \draw[->,gray] (-1.6,0) -- (2.0,0);
   \draw[->,gray] (0,-0.3) -- (0,2.4);
   \draw[very thick,blue!70!black,domain=-1.6:1.9,samples=100]
     plot (\x,{\x*\x/2});
   \draw[thick,green!50!black] (\osccx,\osccy) circle (\oscR);
-  \fill (\oscx,\oscy) circle (0.9pt) node[below right] {$\gamma(t)$};
+  \fill (\oscx,\oscy) circle (0.9pt)
+    node[right=5pt,yshift=-1.5pt] {$\gamma(t)$};
   \fill (\osccx,\osccy) circle (0.9pt)
-    node[left] {\small centre of curvature};
+    node[above left=-1pt and -2pt] {\small centre};
   \draw[->,very thick,red!70!black] (\oscx,\oscy) --
     ++(0.6*\osctx,0.6*\oscty) node[right] {$\T$};
   \draw[->,very thick,red!70!black] (\oscx,\oscy) --
@@ -477,20 +510,32 @@ $\gamma(t)=(t,t^2/2)$ of \cref{curves:ex:parabola} at
 $t=\pgfmathprintnumber[precision=1]{\oscx}$. There
 $\kappa=\pgfmathprintnumber[precision=4]{\osckappa}$, so the radius is
 $1/\kappa=\pgfmathprintnumber[precision=4]{\oscR}$. The centre is
-$\gamma(t)+\Nc/\kappa$; the circle stays close to the parabola near the
+$\gamma(t)+\Nc/\kappa$, at distance $1/\kappa$ from $\gamma(t)$ along
+the dashed segment; the circle stays close to the parabola near the
 point of contact (values computed by \texttt{tools/curves\_data.py}).}
 \label{curves:fig:osculating}
 \end{figure}
 
 \begin{intuition}
-Why does the osculating circle hug the curve? Expand $\gamma$ at $s_0$
-by Taylor's formula:
-$\gamma(s_0+h)=\gamma(s_0)+h\T+\tfrac{h^2}2\kappa\Nc+O(h^3)$. The
-circle through $\gamma(s_0)$ with tangent $\T$, centre on the
-$\Nc$ side and radius $1/\kappa$, traced at unit speed, has exactly the
-same expansion up to order two (by \cref{curves:ex:lines-circles}(ii)).
-So the curve and its osculating circle agree to second order, while a
-circle of another radius agrees only to first order.
+Why does the osculating circle hug the curve? Write $\T$, $\Nc$,
+$\kappa$ for their values at $s_0$. Since $\gamma'=\T$ and
+$\gamma''=\T'=\kappa\Nc$, Taylor's formula at $s_0$ reads
+\[
+  \gamma(s_0+h)=\gamma(s_0)+h\T+\tfrac{h^2}2\kappa\Nc+O(h^3).
+\]
+The circle of radius $r>0$ through $\gamma(s_0)$, with tangent $\T$
+there and centre $\gamma(s_0)+r\Nc$, traced at unit speed, is
+\[
+  c_r(h)=\gamma(s_0)+r\Nc+r\Bigl(\sin\frac hr\,\T-\cos\frac hr\,\Nc\Bigr),
+\]
+with $c_r(0)=\gamma(s_0)$, $c_r'(0)=\T$ and $c_r''(0)=\Nc/r$, so
+$c_r(h)=\gamma(s_0)+h\T+\tfrac{h^2}{2r}\Nc+O(h^3)$. Subtracting,
+\[
+  \gamma(s_0+h)-c_r(h)=\frac{h^2}2\Bigl(\kappa-\frac1r\Bigr)\Nc+O(h^3).
+\]
+The term in $h^2$ vanishes exactly when $r=1/\kappa$: the curve and its
+osculating circle agree to second order, while a circle of another
+radius agrees only to first order.
 \end{intuition}
 
 \begin{mlthread}[In robotics: curvature limits]
@@ -531,6 +576,60 @@ orthogonal to $\T$ are the multiples of $J\T$. Thus
 $\kappa_s=\T'\dotp\Nc_s$ and $\abs{\kappa_s}=\kappa$. The sign is
 positive when the curve turns to the left (anticlockwise), negative
 when it turns to the right.
+
+The two normals of a plane curve must not be confused. The signed normal
+$\Nc_s=J\T$ is defined at every point and always lies on the left of
+$\T$. The principal normal $\Nc=\T'/\kappa$
+(\cref{curves:def:osculating}) is defined only where $\kappa>0$, and
+there $\T'=\kappa_s\Nc_s$ and $\kappa=\abs{\kappa_s}$ give
+\[
+  \Nc=\frac{\kappa_s}{\abs{\kappa_s}}\,\Nc_s :
+\]
+the principal normal is $\Nc_s$ where the curve turns left and $-\Nc_s$
+where it turns right. It points to the side towards which the curve
+bends, and it jumps to the other side at a point where $\kappa_s$
+changes sign (\cref{curves:fig:signed}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.25]
+  \draw[very thick,blue!70!black,domain=0:6.2832,samples=120]
+    plot (\x,{sin(\x r)});
+  % point where the curve turns right
+  \fill (1.5708,1) circle (1.3pt);
+  \draw[->,very thick,red!70!black] (1.5708,1) -- ++(0.9,0)
+    node[right] {$\T$};
+  \draw[->,very thick,violet] (1.5708,1) -- ++(0,0.9)
+    node[right] {$\Nc_s$};
+  \draw[->,very thick,green!50!black] (1.5708,1) -- ++(0,-0.9)
+    node[below] {$\Nc=-\Nc_s$};
+  \node[left] at (1.2,1.45) {\small$\kappa_s<0$};
+  % inflection point
+  \fill (3.1416,0) circle (1.3pt);
+  \draw[->,very thick,red!70!black] (3.1416,0) -- ++(0.636,-0.636)
+    node[below] {$\T$};
+  \draw[->,very thick,violet] (3.1416,0) -- ++(0.636,0.636)
+    node[right] {$\Nc_s$};
+  \node[left] at (3.05,-0.6) {\small$\kappa_s=0$};
+  % point where the curve turns left
+  \fill (4.7124,-1) circle (1.3pt);
+  \draw[->,very thick,red!70!black] (4.7124,-1) -- ++(0.9,0)
+    node[right] {$\T$};
+  \draw[->,very thick,violet] (4.6724,-1) -- ++(0,0.9);
+  \draw[->,very thick,green!50!black] (4.7524,-1) -- ++(0,0.9)
+    node[right] {$\Nc=\Nc_s$};
+  \node[below] at (4.7124,-1.1) {\small$\kappa_s>0$};
+\end{tikzpicture}
+\caption{The curve $\gamma(t)=(t,\sin t)$, $0\le t\le2\pi$, traced from
+left to right, with its unit tangent $\T$ (red) and its signed normal
+$\Nc_s=J\T$ (violet) at $t=\pi/2$, $\pi$ and $3\pi/2$. The signed normal
+is always on the left of $\T$. On the first arch the curve turns right:
+$\kappa_s<0$ and the principal normal $\Nc$ (green) is $-\Nc_s$. On the
+second arch the curve turns left: $\kappa_s>0$ and $\Nc=\Nc_s$ (the
+violet and the green arrows are drawn side by side). At
+$t=\pi$ the signed curvature vanishes and $\Nc$ is not defined.}
+\label{curves:fig:signed}
+\end{figure}
 
 \begin{definition}[Signed curvature of a regular plane curve]
 \label{curves:def:signed-regular}
@@ -670,6 +769,21 @@ $\tilde\gamma'=(\cos(\theta+\alpha),\sin(\theta+\alpha))
 derivative and equals a constant $c$.
 \end{proof}
 
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[width=5.6cm,height=5.6cm,axis equal,axis lines=middle,
+      xmin=-1.4,xmax=1.4,ymin=-1.4,ymax=1.4,xtick={-1,1},ytick={-1,1}]
+    \addplot[very thick,blue!70!black] table {figures/curves-clothoid.dat};
+  \end{axis}
+\end{tikzpicture}
+\caption{The Euler spiral of \cref{curves:ex:clothoid}, with signed
+curvature $\kappa_s(s)=s$, for $-5\le s\le5$: straight at the origin
+($s=0$), curling to the left for $s>0$ and to the right for $s<0$
+(integrated numerically by \texttt{tools/curves\_data.py}).}
+\label{curves:fig:clothoid}
+\end{figure}
+
 \begin{example}[The Euler spiral]
 \label{curves:ex:clothoid}
 Take $k(s)=s$ on $\R$: the curvature grows linearly with the distance
@@ -682,23 +796,6 @@ points. Road and railway engineers use arcs of it to pass from a
 straight line ($\kappa=0$) to a circular bend ($\kappa=1/r$) without a
 jump in curvature, hence without a jerk of the steering wheel.
 \end{example}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}
-  \begin{axis}[width=8cm,height=8cm,axis equal,axis lines=middle,
-      xmin=-1.4,xmax=1.4,ymin=-1.4,ymax=1.4,xtick={-1,1},ytick={-1,1}]
-    \addplot[very thick,blue!70!black] table {figures/curves-clothoid.dat};
-  \end{axis}
-\end{tikzpicture}
-\caption{The Euler spiral of \cref{curves:ex:clothoid}, with signed
-curvature $\kappa_s(s)=s$, for $-5\le s\le5$. At the origin $s=0$
-the curve is momentarily straight; it curls to the left for $s>0$ and
-to the right for $s<0$. (Computed by integrating
-$\gamma'=(\cos(s^2/2),\sin(s^2/2))$ numerically in
-\texttt{tools/curves\_data.py}.)}
-\label{curves:fig:clothoid}
-\end{figure}
 
 \subsection*{Closed curves and the rotation index}
 
@@ -734,34 +831,59 @@ $\theta$, its \emph{rotation index} is
 \end{definition}
 
 The rotation index counts how many full turns the tangent makes while
-the curve is traced once. For a closed regular curve $\gamma$ of period
-$L$ that does not have unit speed, let
+the curve is traced once. The definition extends to a closed regular
+curve $\gamma$ of period $L$ that does not have unit speed, in four
+steps. Let $\sigma(t)=\int_0^t\norm{\gamma'}$ and let
 $\tilde\gamma=\gamma\circ\sigma^{-1}$ be the unit-speed
-reparametrisation of \cref{curves:prop:arc-length}. Since $\norm
-{\gamma'}$ has period $L$, $\sigma(t+L)-\sigma(t)=\int_t^{t+L}
-\norm{\gamma'}=\ell$ does not depend on $t$, so $\sigma^{-1}(s+\ell)=
-\sigma^{-1}(s)+L$ and $\tilde\gamma(s+\ell)=\tilde\gamma(s)$: $\ell$, the
-length of one period of $\gamma$, is a period of $\tilde\gamma$, though
-not always the smallest one. (For
-$\gamma(t)=(\cos\phi(t),\sin\phi(t))$ with $\phi(t)=2t+\frac12\sin t$,
-the period of $\gamma$ is $2\pi$ and $\ell=\phi(2\pi)-\phi(0)=4\pi$,
-while $\tilde\gamma$ is the unit circle at unit speed, of period
-$2\pi$.) We define the rotation index of $\gamma$ as
+reparametrisation of \cref{curves:prop:arc-length}.
+
+\emph{The length of one period.} The function $\norm{\gamma'}$ has
+period $L$, so the derivative of $t\mapsto\int_t^{t+L}\norm{\gamma'}$,
+which is $\norm{\gamma'(t+L)}-\norm{\gamma'(t)}$, is zero. Hence
+\[
+  \ell=\int_t^{t+L}\norm{\gamma'(u)}\dd u=\sigma(t+L)-\sigma(t)
+\]
+does not depend on $t$: it is the length of one period of $\gamma$.
+
+\emph{The number $\ell$ is a period of $\tilde\gamma$.} Take
+$t=\sigma^{-1}(s)$ in $\sigma(t+L)=\sigma(t)+\ell$: this gives
+$\sigma(\sigma^{-1}(s)+L)=s+\ell$, that is
+$\sigma^{-1}(s+\ell)=\sigma^{-1}(s)+L$. Therefore
+$\tilde\gamma(s+\ell)=\gamma(\sigma^{-1}(s)+L)=\gamma(\sigma^{-1}(s))
+=\tilde\gamma(s)$. The number $\ell$ is not always the smallest period
+of $\tilde\gamma$. For $\gamma(t)=(\cos\phi(t),\sin\phi(t))$ with
+$\phi(t)=2t+\frac12\sin t$, the period of $\gamma$ is $2\pi$ and, as
+$\norm{\gamma'}=\phi'=2+\frac12\cos t>0$,
+$\ell=\phi(2\pi)-\phi(0)=4\pi$; but $\tilde\gamma$ is the unit circle at
+unit speed, of period $2\pi$.
+
+\emph{The definition.} We define the rotation index of $\gamma$ as
 \[
   I_\gamma=\frac{\theta(\ell)-\theta(0)}{2\pi},
 \]
-with $\theta$ a turning angle of $\tilde\gamma$: one period of
-$\gamma$, not of $\tilde\gamma$. It is an integer, since
-$(\cos\theta,\sin\theta)=\tilde\T$ takes the same value at $0$ and
-$\ell$, and for a unit-speed curve it is
-\cref{curves:def:rotation-index}. When $\gamma$ is simple, $\ell$ is the
-period of $\tilde\gamma$, which is then injective on $[0,\ell[$. Since
-$\tilde\T(\sigma(t))=\gamma'(t)/\norm{\gamma'(t)}$, a turning angle of
-$\tilde\gamma$ composed with $\sigma$ is a continuous angle of
-$\gamma'/\norm{\gamma'}$: the rotation index is the increment over one
-period of $\gamma$ of a continuous angle of $\gamma'/\norm{\gamma'}$,
-divided by $2\pi$, which is how \cref{curves:fig:limacon} computes
-it; in the example it is $2$, the unit circle traced twice.
+with $\theta$ a turning angle of $\tilde\gamma$: the increment of
+$\theta$ over one period of $\gamma$, not of $\tilde\gamma$. It is an
+integer, since $(\cos\theta,\sin\theta)=\tilde\T$ takes the same value
+at $0$ and at $\ell$. For a unit-speed curve, $\sigma(t)=t$ and
+$\ell=L$, so this is \cref{curves:def:rotation-index}. In the example
+above, $\theta(s)=s+\pi/2$ and $I_\gamma=4\pi/2\pi=2$: the unit circle
+traced twice.
+
+\emph{How to compute it.} Since
+$\tilde\T(\sigma(t))=\gamma'(t)/\norm{\gamma'(t)}$, the function
+$\psi=\theta\circ\sigma$ is a continuous angle of the unit vector
+$\gamma'/\norm{\gamma'}$, and
+$\psi(L)-\psi(0)=\theta(\ell)-\theta(0)$. So the rotation index is the
+increment, over one period of $\gamma$, of a continuous angle of
+$\gamma'/\norm{\gamma'}$, divided by $2\pi$; no arc-length parameter is
+needed.
+
+When $\gamma$ is simple, $\ell$ is the smallest period of
+$\tilde\gamma$. Indeed $\sigma^{-1}$ maps $[0,\ell[$ onto $[0,L[$, where
+$\gamma$ is injective, so $\tilde\gamma=\gamma\circ\sigma^{-1}$ is
+injective on $[0,\ell[$; a period $\ell'<\ell$ of $\tilde\gamma$ would
+give $\tilde\gamma(\ell')=\tilde\gamma(0)$ with $0<\ell'<\ell$, against
+this injectivity.
 
 \begin{proposition}[Total curvature of a closed curve]
 \label{curves:prop:total-curvature}
@@ -785,6 +907,16 @@ for a constant integer $m$ (Step~5 of the proof of
 \emph{Step 3: the integral.} By \cref{curves:prop:turning},
 $\int_0^L\kappa_s=\int_0^L\theta'=\theta(L)-\theta(0)$.
 \end{proof}
+
+For example, the \emph{lima\c{c}on}
+$\gamma(t)=\bigl((\tfrac12+\cos t)\cos t,(\tfrac12+\cos t)\sin t\bigr)$,
+the curve with polar equation $r=\tfrac12+\cos t$, is closed of period
+$2\pi$. It is not simple: it passes through the origin at $t=2\pi/3$ and
+at $t=4\pi/3$, where $\cos t=-\tfrac12$, and between these two
+parameters it traces an inner loop. \Cref{curves:fig:limacon} follows a
+continuous angle of $\gamma'/\norm{\gamma'}$ over one period, as
+explained before \cref{curves:prop:total-curvature}: the angle increases
+by $4\pi$, so the rotation index is $2$.
 
 \input{figures/curves-limacon}
 \begin{figure}[ht]
@@ -862,6 +994,21 @@ $\det(\T,\Nc,\B)=1$. So $(\T,\Nc,\B)$ is a positive orthonormal basis of
 $\R^3$, which moves with the point. The binormal is the normal to the
 osculating plane: if the curve stays in a plane, $\B$ is constant. How
 fast $\B$ turns measures the twisting.
+
+\begin{pitfall}[No Frenet frame where the curvature vanishes]
+The hypothesis $\kappa>0$ cannot be dropped. On a line, $\T'=0$
+everywhere, and no normal direction is singled out. Even one point with
+$\kappa=0$ can break the frame. The regular curve
+$\gamma(t)=(t,t^3,0)$ has $\gamma'\cross\gamma''=(0,0,6t)$, so by
+\cref{curves:prop:curvature-formula} its curvature
+$6\abs t/(1+9t^4)^{3/2}$ vanishes only at $t=0$. For $t>0$ the curve
+turns left in the plane $z=0$, and its binormal is $\B=(0,0,1)$; for
+$t<0$ it turns right, and $\B=(0,0,-1)$ (in both cases
+$\B=\gamma'\cross\gamma''/\norm{\gamma'\cross\gamma''}$, as in the proof
+of \cref{curves:prop:torsion-formula} below). The principal normal and
+the binormal jump at $t=0$: there is no way to define them there so
+that the frame is continuous.
+\end{pitfall}
 
 \begin{lemma}[The binormal turns along the normal]
 \label{curves:lem:binormal}
@@ -1068,6 +1215,27 @@ continuous with values in $\{1,-1\}$, so it is constant, and $\B$ is
 the constant vector $\pm u$. Then $\B'=0$ and $\tau=0$.
 \end{proof}
 
+\begin{pitfall}[Zero torsion wherever it is defined is not enough]
+In \cref{curves:prop:planar} the curvature must be positive on the
+whole interval. Let $h(t)=e^{-1/t}$ for $t>0$ and $h(t)=0$ for $t\le0$,
+a smooth function on $\R$ (\cref{manifolds:lem:flat}), and
+\[
+  \gamma(t)=\bigl(t,\,h(-t),\,h(t)\bigr),\qquad -\tfrac12<t<\tfrac12 .
+\]
+This curve is regular (the first component of $\gamma'$ is $1$). For
+$t\le0$ it lies in the plane $z=0$, and for $t\ge0$ in the plane $y=0$.
+For $0<t<\frac12$, $h''(t)=e^{-1/t}(1-2t)/t^4>0$, so
+$\gamma''(t)=(0,0,h''(t))$ is not parallel to $\gamma'(t)=(1,0,h'(t))$
+and $\kappa(t)>0$; in the same way $\kappa(t)>0$ for $-\frac12<t<0$. On
+each of these two intervals the curve is plane, so its torsion is zero
+by \cref{curves:prop:planar}. But the whole curve lies in no plane: its
+first half contains three points of the plane $z=0$ that are not on a
+line, so the only plane containing the first half is $z=0$, and the
+second half leaves this plane. The curve passes from one plane to the
+other at $t=0$, where $\gamma''(0)=0$, so $\kappa(0)=0$ and the torsion
+is not defined.
+\end{pitfall}
+
 % =====================================================================
 \section{The fundamental theorem of space curves}
 \label{curves:sec:fundamental}
@@ -1101,9 +1269,23 @@ $R\tp R=I$ and $\det R=1$,
   (Ru\cross Rv)\dotp w=\det(Ru,Rv,RR\tp w)=\det R\,\det(u,v,R\tp w)
   =(u\cross v)\dotp R\tp w=R(u\cross v)\dotp w ,
 \]
-so $Ru\cross Rv=R(u\cross v)$. Hence the binormal is $R\T\cross R\Nc=R\B$, and
-$(R\B)'=R\B'=-\tau R\Nc$: the torsion is $\tau$.
+so $Ru\cross Rv=R(u\cross v)$. Hence the binormal is
+$R\T\cross R\Nc=R\B$, and $(R\B)'=R\B'=-\tau R\Nc$: the torsion is
+$\tau$.
 \end{proof}
+
+\begin{pitfall}[A reflection changes the sign of the torsion]
+The condition $\det R=1$ is used only for the torsion. If $R\tp R=I$ and
+$\det R=-1$ (for instance the reflection $(x,y,z)\mapsto(x,y,-z)$), the
+computation above gives $Ru\cross Rv=-R(u\cross v)$
+(\cref{curves:exr:cross}). The curve $R\gamma+c$ still has unit speed,
+curvature $\kappa$ and principal normal $R\Nc$, but its binormal is
+$R\T\cross R\Nc=-R\B$, and $(-R\B)'=\tau R\Nc$: its torsion is $-\tau$.
+For example, the mirror image $(\cos t,\sin t,-ct)$ of the helix
+$(\cos t,\sin t,ct)$ of \cref{curves:ex:helix-frenet} has the same
+curvature $1/(1+c^2)$ and the opposite torsion $-c/(1+c^2)$. The sign of
+the torsion tells a right-handed screw from a left-handed one.
+\end{pitfall}
 
 \begin{theorem}[Fundamental theorem of space curves]
 \label{curves:thm:fundamental}
@@ -1168,9 +1350,11 @@ By the Frenet--Serret equations for both curves (same $k$ and $t$),
 \end{align*}
 since the terms cancel in pairs. So $f$ is constant, equal to $3$ (its
 value at $s_0$). Each of the three dot products is at most $1$ (unit
-vectors, Cauchy--Schwarz), so each equals $1$, which forces
-$\hat\T=\tilde\T$ (as $\norm{a-b}^2=2-2a\dotp b$ for unit vectors) (and likewise
-for the other two). Then
+vectors, Cauchy--Schwarz), and their sum is $3$, so each equals $1$.
+For unit vectors $a,b$ we have
+$\norm{a-b}^2=\norm a^2-2a\dotp b+\norm b^2=2-2a\dotp b$, so
+$a\dotp b=1$ forces $a=b$. Therefore $\hat\T=\tilde\T$,
+$\hat\Nc=\tilde\Nc$ and $\hat\B=\tilde\B$ on $I$. Then
 $(\tilde\gamma-\hat\gamma)'=0$, and $\tilde\gamma=\hat\gamma$ because
 they agree at $s_0$.
 \end{proof}
