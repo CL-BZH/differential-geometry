@@ -353,9 +353,10 @@ On $\R$, the chart $\psi(x)=x^3$ is a homeomorphism, so $\{(\R,\psi)\}$
 is an atlas. It is not compatible with $\{(\R,\id)\}$, because
 $\id\circ\psi^{-1}(y)=y^{1/3}$ is not differentiable at $0$. So $\R$
 carries two different smooth structures. They are nevertheless
-diffeomorphic (\cref{manifolds:exr:cube}): the identity is not a
-diffeomorphism between them, but $\psi$ is (in the charts $\psi$ and
-$\id$ its local representative is the identity). On $\R^n$ for $n\ne4$, and
+diffeomorphic, in the sense of \cref{manifolds:def:smooth-map} below
+(\cref{manifolds:exr:cube}): the identity is not a diffeomorphism
+between them, but $\psi$ is (read in the charts $\psi$ and $\id$, the
+map $\psi$ becomes $\id\circ\psi\circ\psi^{-1}$, the identity). On $\R^n$ for $n\ne4$, and
 on $S^n$ for $n\le3$, all smooth structures are diffeomorphic (for
 $n\le3$ this goes back to E.~Moise, \emph{Affine structures in
 3-manifolds~V}, Ann.\ of Math.\ 56, 1952; for $\R^n$, $n\ge5$, to
@@ -449,6 +450,58 @@ transition). They form a smooth atlas, contained in a unique maximal
 one (\cref{manifolds:prop:maximal}).
 \end{proof}
 
+\begin{pitfall}[Conditions (iii) and (iv) cannot be dropped]
+Conditions (i) and (ii) are the ones we expect; (iii) and (iv) look
+technical, but they are what gives a second countable Hausdorff space.
+
+\emph{Without (iv).} The line with two origins of
+\cref{manifolds:ex:two-origins} is the set $M$ of classes $[(x,i)]$,
+$i=1,2$. Let $U_i$ be the image of the $i$-th copy of $\R$ and
+$\varphi_i([(x,i)])=x$. Then $\varphi_i(U_i)=\R$ and
+$\varphi_1(U_1\cap U_2)=\varphi_2(U_1\cap U_2)=\R\setminus\{0\}$ are
+open, the transition map is the identity of $\R\setminus\{0\}$, and two
+sets cover $M$: (i), (ii) and (iii) hold. But (iv) fails for the two
+origins: no $U_i$ contains both $0_1$ and $0_2$, and $U_1$, $U_2$ are
+not disjoint. And indeed the space is not Hausdorff.
+
+\emph{Without (iii).} Let $M=\R\times\R$, with the sets
+$U_a=\R\times\{a\}$, $a\in\R$, and $\varphi_a(x,a)=x$: uncountably many
+disjoint copies of the line. Conditions (i), (ii) and (iv) hold (the
+$U_a$ are pairwise disjoint), but no countable subfamily covers $M$. In
+the topology of Step~1 each $U_a$ is open, so a base of the topology
+must contain a non-empty subset of each $U_a$, and these subsets are
+pairwise disjoint: no base is countable.
+\end{pitfall}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.55]
+  \draw[->,gray] (-0.7,0) -- (2.9,0) node[right,black] {$x^0$};
+  \draw[->,gray] (0,-0.6) -- (0,1.9) node[left,black] {$x^1$};
+  \draw[thick,red!70!black] (1,-0.6) -- (1,1.9)
+    node[above] {\small$x^0=1$};
+  \draw[thick,green!50!black] (-0.7,1) -- (2.9,1)
+    node[right] {\small$x^1=1$};
+  \draw[very thick,blue!70!black] (-0.7,-0.42) -- (2.75,1.65)
+    node[right] {$\ell=[1:u]$};
+  \fill[red!70!black] (1,0.6) circle (1.3pt);
+  \fill[green!50!black] (1.6667,1) circle (1.3pt);
+  \draw[<->,thin] (1.12,0) -- node[right] {\small$u$} (1.12,0.6);
+  \draw[<->,thin] (0,1.12) -- node[above,pos=0.28] {\small$1/u$}
+    (1.6667,1.12);
+  \fill (0,0) circle (1pt) node[below left] {\small$0$};
+\end{tikzpicture}
+\caption{The projective line $\RP^1$: its points are the lines through
+$0$ in the plane with coordinates $(x^0,x^1)$. The chart $\varphi_0$
+sends the line $\ell$ (blue) to the height $u$ at which $\ell$ meets
+the line $x^0=1$ (red); the chart $\varphi_1$ sends $\ell$ to the
+abscissa at which $\ell$ meets the line $x^1=1$ (green), which is
+$1/u$. The vertical axis $[0:1]$ does not meet the red line: it is the
+only point of $\RP^1$ outside $U_0$. The horizontal axis $[1:0]$ is the
+only point outside $U_1$.}
+\label{manifolds:fig:rp1}
+\end{figure}
+
 \begin{example}[Real projective space]
 \label{manifolds:ex:projective}
 Let $\RP^n$ be the set of lines through $0$ in $\R^{n+1}$. Write
@@ -461,7 +514,8 @@ For $i=0,\dots,n$, let $U_i=\{[x]:x^i\neq0\}$ and
 \]
 where the hat means that this entry is omitted. It does not depend on
 the representative $x$ of the line. Geometrically, $\varphi_i$ records
-where the line meets the affine hyperplane $x^i=1$.
+where the line meets the affine hyperplane $x^i=1$
+(\cref{manifolds:fig:rp1} shows the case $n=1$).
 
 These $n+1$ charts do not satisfy condition (iv) of
 \cref{manifolds:thm:chart-lemma}: the lines $[1:0:\dots:0]$ and
@@ -628,6 +682,16 @@ changes of charts.
 \end{enumerate}
 \end{example}
 
+\begin{pitfall}[A smooth bijection need not be a diffeomorphism]
+The map $F:\R\to\R$, $F(x)=x^3$, is smooth, bijective, and even a
+homeomorphism. But its inverse $y\mapsto y^{1/3}$ is not differentiable
+at $0$, so $F$ is not a diffeomorphism of $\R$ with its standard
+structure. In the definition of a diffeomorphism the smoothness of the
+inverse is a separate requirement. (This is the same phenomenon as in
+\cref{manifolds:ex:cube}: used as a chart, the same map $x\mapsto x^3$
+defines a smooth structure that is not the standard one.)
+\end{pitfall}
+
 % =====================================================================
 \section{Bump functions and partitions of unity}
 \label{manifolds:sec:partitions}
@@ -678,6 +742,44 @@ smooth, $g=1$ for $t\le r$, $0<g\le1$ for $t<R$ and $g=0$ for $t\ge R$.
 Let $H(x)=g(\norm x)$. It is smooth away from $0$ (where $\norm x$ is
 smooth) and equal to $1$ on the ball $B(0,r)$, hence smooth there too.
 \end{proof}
+
+\Cref{manifolds:fig:bump} shows the two functions of one variable from
+which the bump is built: the flat start $h$ and the smooth step $g$.
+
+\begin{figure}[!ht]
+\centering
+\noindent
+\begin{tikzpicture}
+  \begin{axis}[width=7.2cm,height=4.4cm,axis lines=middle,xmin=-1.2,
+      xmax=4.4,ymin=-0.08,ymax=1.2,xtick={1,2,3,4},ytick={1},
+      xlabel={$t$},title={\small$h(t)$},title style={yshift=-4pt}]
+    \addplot[dashed,gray,domain=0.3:4.4,samples=2] {1};
+    \addplot[very thick,blue!70!black,domain=-1.2:0,samples=2] {0};
+    \addplot[very thick,blue!70!black,domain=0.02:4.4,samples=120]
+      {exp(-1/x)};
+  \end{axis}
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}
+  \begin{axis}[width=7.2cm,height=4.4cm,axis lines=middle,xmin=-0.3,
+      xmax=3.3,ymin=-0.08,ymax=1.2,xtick={1,2,3},
+      xticklabels={$r$,$R$,},ytick={1},xlabel={$t$},
+      title={\small$g(t)$},title style={yshift=-4pt}]
+    \addplot[very thick,red!70!black,domain=0:1.02,samples=2] {1};
+    \addplot[very thick,red!70!black,domain=1.02:1.98,samples=120]
+      {exp(-1/(2-x))/(exp(-1/(2-x))+exp(-1/(x-1)))};
+    \addplot[very thick,red!70!black,domain=1.98:3.3,samples=2] {0};
+  \end{axis}
+\end{tikzpicture}
+\caption{Left: the function $h(t)=e^{-1/t}$ for $t>0$, $h(t)=0$ for
+$t\le0$ (blue) of \cref{manifolds:lem:flat}. It leaves the value $0$ so
+flatly that all its derivatives vanish at $0$, and it increases to the
+limit $1$ (dashed) as $t\to\infty$. Right: the function
+$g(t)=h(R-t)/(h(R-t)+h(t-r))$ (red) of the proof of
+\cref{manifolds:lem:bump}, drawn for $r=1$, $R=2$: equal to $1$ up to
+$r$, to $0$ from $R$ on, and decreasing smoothly in between.}
+\label{manifolds:fig:bump}
+\end{figure}
 
 \begin{definition}[Support, partition of unity]
 \label{manifolds:def:partition}
@@ -781,7 +883,9 @@ $B_j\subset K_j$). Put $K_0=K_{-1}=\emptyset$.
 $(U_\alpha)$ be the open cover. For each $j\ge1$, the set
 $K_j\setminus\operatorname{int}K_{j-1}$ is compact (closed in $K_j$),
 and contained in the open set $O_j=\operatorname{int}K_{j+1}\setminus
-K_{j-2}$. Each of its points $p$ lies in some $U_{\alpha(p)}$ and in a
+K_{j-2}$: indeed $K_j\subset\operatorname{int}K_{j+1}$, and a point
+outside $\operatorname{int}K_{j-1}$ is outside $K_{j-2}$, because
+$K_{j-2}\subset\operatorname{int}K_{j-1}$ (Step~2). Each of its points $p$ lies in some $U_{\alpha(p)}$ and in a
 regular ball $B_p=\varphi^{-1}(B(x,r))$ with $\varphi^{-1}(\bar B(x,R))
 \subset U_{\alpha(p)}\cap O_j$ (Step~1 with $W=U_{\alpha(p)}\cap O_j$); by
 \cref{manifolds:lem:bump} (translated to the centre $x$)
@@ -800,9 +904,12 @@ j+2$ (since $O_i$ avoids $K_{i-2}\supset K_j$). So it meets only the
 supports of the bumps of stages $i\le j+1$: finitely many.
 
 \emph{Step 4: normalise.} Let $f=\sum_kf_k$: near each point a finite
-sum of smooth functions, so smooth. It is positive everywhere, because
-every point lies in some $K_j\setminus\operatorname{int}K_{j-1}$, where
-one of the stage-$j$ bumps is positive. So $g_k=f_k/f$ is smooth,
+sum of smooth functions, so smooth. It is positive everywhere. Indeed,
+let $p\in M$ and let $j\ge1$ be the smallest index with $p\in K_j$
+(there is one, since $\bigcup_jK_j=M$). Then $p\notin K_{j-1}$, so
+$p\notin\operatorname{int}K_{j-1}$: the point $p$ lies in
+$K_j\setminus\operatorname{int}K_{j-1}$, which is covered by the sets
+where the stage-$j$ bumps are positive (Step~3). So $g_k=f_k/f$ is smooth,
 $\sum_kg_k=1$, and $\supp g_k=\supp f_k\subset U_{\alpha(k)}$.
 
 \emph{Step 5: one function per open set.} For each $\alpha$ let
