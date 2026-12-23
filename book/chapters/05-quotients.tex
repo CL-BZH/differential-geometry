@@ -102,6 +102,18 @@ $\pi^{-1}(V)\ni x$, which contains some $B_k\ni x$, and then
 $\pi(x)\in\pi(B_k)\subset V$.
 \end{proof}
 
+Let us test the criterion on the two non-Hausdorff spaces met so far.
+For the relation $x-y\in\Q$ of \cref{quotients:ex:non-hausdorff}, the
+graph $R=\{(x,y)\in\R^2:x-y\in\Q\}$ is a union of parallel lines that is
+dense in $\R^2$ and is not all of $\R^2$: it is not closed. For the
+line with two origins of \cref{manifolds:ex:two-origins}, the quotient
+of $X=\R\times\{1,2\}$ by $(x,1)\sim(x,2)$ for $x\neq0$, the relation
+is open (the saturation of an open set $O$ is $O$ together with the
+copy, in the other line, of $O$ minus the origins, which is open), and
+the pairs $\bigl((\tfrac1m,1),(\tfrac1m,2)\bigr)$, $m\ge1$, lie in $R$
+while their limit $\bigl((0,1),(0,2)\bigr)$ does not: again $R$ is not
+closed.
+
 % =====================================================================
 \section{Projective space as a quotient}
 \label{quotients:sec:projective}
@@ -212,6 +224,34 @@ small neighbourhood are disjoint, so that $U$ maps bijectively onto its
 image in the quotient. Condition (ii) is the Hausdorff property of the
 quotient (Step~1 of the proof of \cref{quotients:prop:hausdorff}).
 
+\begin{pitfall}[Neither condition can be dropped]
+\emph{A fixed point destroys the manifold.} The group $\{\pm1\}$ acts on
+$\R$ by $x\mapsto\pm x$. Condition (i) fails at the fixed point $0$:
+every neighbourhood $U$ of $0$ meets $-U$. The map $[x]\mapsto\abs x$
+is a homeomorphism from the quotient onto $\left[0,\infty\right[$ (it
+is a continuous bijection, and it is open because $x\mapsto\abs x$ maps
+open sets of $\R$ to open sets of $\left[0,\infty\right[$). The
+half-line is not a manifold of dimension $1$: if a connected
+neighbourhood $\left[0,\eps\right[$ of $0$ were homeomorphic to an open
+interval, removing the point $0$ would leave the connected set
+$\left]0,\eps\right[$ on one side and a disconnected set, an interval
+minus a point, on the other.
+
+\emph{Condition (i) does not imply condition (ii).} Let $\Z$ act on
+$M=\R^2\setminus\{0\}$ by $k\cdot(x,y)=(2^kx,2^{-k}y)$. Condition (i)
+holds: if $p=(x,y)$ with $x\neq0$, the open set
+$U=\{(x',y')\in M:\abs x/\sqrt2<\abs{x'}<\sqrt2\abs x\}$ contains $p$,
+and for $k\neq0$ the first coordinates of the points of $k\cdot U$ have
+absolute values between $2^k\abs x/\sqrt2$ and $2^k\sqrt2\abs x$, an
+interval disjoint from the one of $U$; if $x=0$, then $y\neq0$ and the
+same argument works with the second coordinate. But condition (ii)
+fails for $p=(1,0)$ and $q=(0,1)$, which are in different orbits: if
+$U\ni p$ and $V\ni q$ are open, then for $m$ large $(1,2^{-m})\in U$
+and $(-m)\cdot(1,2^{-m})=(2^{-m},1)\in V$. The quotient is not
+Hausdorff; \cref{quotients:exr:plane} is the same example with the
+group $\R$ in place of $\Z$.
+\end{pitfall}
+
 \begin{theorem}[Quotients by covering actions]
 \label{quotients:thm:discrete}
 Let a group $\Gamma$ act on a manifold $M$ by a covering action. Then
@@ -288,38 +328,73 @@ diffeomorphism; and the functions $f\circ\pi$ are exactly the
 $\Z^n$-periodic ones.
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[!ht]
 \centering
-\begin{tikzpicture}[>=Stealth,scale=0.9]
-  \begin{scope}
-    \foreach \i in {-1,0,1,2}
-      \foreach \j in {-1,0,1}
-        \fill[gray] (\i,\j) circle (1.3pt);
-    \fill[blue!12] (0,0) rectangle (1,1);
-    \draw[thick,blue!70!black] (0,0) rectangle (1,1);
-    \foreach \i/\j in {0/0,1/0,-1/0,0/1,1/1,-1/1,0/-1,1/-1,-1/-1,2/0,
-        2/1,2/-1}
+\noindent
+\begin{tikzpicture}[>=Stealth,scale=0.85]
+  \foreach \i in {-1,0,1,2}
+    \foreach \j in {-1,0,1}
+      \fill[gray] (\i,\j) circle (1.3pt);
+  \fill[blue!12] (0,0) rectangle (1,1);
+  \draw[thick,blue!70!black] (0,0) rectangle (1,1);
+  \foreach \i in {-1,0,1,2}
+    \foreach \j in {-1,0,1}
       \fill[red!70!black] ({\i+0.3},{\j+0.45}) circle (1.6pt);
-    \node[below] at (0.5,-1.3) {\small$\R^2$ and an orbit of $\Z^2$};
-  \end{scope}
-  \begin{scope}[xshift=5cm]
-    \fill[blue!12] (0,-0.5) rectangle (2,1.5);
-    \draw[very thick,red!70!black,->] (0,-0.5) -- (1.1,-0.5);
-    \draw[very thick,red!70!black] (1,-0.5) -- (2,-0.5);
-    \draw[very thick,red!70!black,->] (0,1.5) -- (1.1,1.5);
-    \draw[very thick,red!70!black] (1,1.5) -- (2,1.5);
-    \draw[very thick,green!50!black,->>] (0,-0.5) -- (0,0.6);
-    \draw[very thick,green!50!black] (0,0.5) -- (0,1.5);
-    \draw[very thick,green!50!black,->>] (2,-0.5) -- (2,0.6);
-    \draw[very thick,green!50!black] (2,0.5) -- (2,1.5);
-    \node[below] at (1,-0.8) {\small$T^2$: glue opposite sides};
-  \end{scope}
+  \node[below] at (0.65,-1.2) {\small orbit of $\Z^2$};
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}[>=Stealth,scale=0.85]
+  \fill[blue!12] (0,-0.5) rectangle (2,1.5);
+  \draw[very thick,red!70!black,->] (0,-0.5) -- (1.1,-0.5);
+  \draw[very thick,red!70!black] (1,-0.5) -- (2,-0.5);
+  \draw[very thick,red!70!black,->] (0,1.5) -- (1.1,1.5);
+  \draw[very thick,red!70!black] (1,1.5) -- (2,1.5);
+  \draw[very thick,green!50!black,->>] (0,-0.5) -- (0,0.6);
+  \draw[very thick,green!50!black] (0,0.5) -- (0,1.5);
+  \draw[very thick,green!50!black,->>] (2,-0.5) -- (2,0.6);
+  \draw[very thick,green!50!black] (2,0.5) -- (2,1.5);
+  \node[below] at (1,-0.7) {\small torus $T^2$};
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}[>=Stealth,scale=0.85]
+  \foreach \i in {-1,0,1,2}
+    \foreach \j in {-1,0,1}
+      \fill[gray] (\i,\j) circle (1.3pt);
+  \fill[blue!12] (0,0) rectangle (1,1);
+  \draw[thick,blue!70!black] (0,0) rectangle (1,1);
+  \foreach \i in {-1,0,1,2}{
+    \fill[red!70!black] ({\i+0.25},0.4) circle (1.6pt);
+    \fill[red!70!black] ({\i+0.75},1.4) circle (1.6pt);
+    \fill[red!70!black] ({\i+0.75},-0.6) circle (1.6pt);
+  }
+  \node[above right=-2pt] at (0.25,0.4) {\small$p$};
+  \node[above left=-2pt] at (-0.25,1.4) {\small$b(p)$};
+  \node[below] at (0.65,-1.2) {\small orbit of $\Gamma$};
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}[>=Stealth,scale=0.85]
+  \fill[blue!12] (0,-0.5) rectangle (2,1.5);
+  \draw[very thick,red!70!black,->] (0,-0.5) -- (1.1,-0.5);
+  \draw[very thick,red!70!black] (1,-0.5) -- (2,-0.5);
+  \draw[very thick,red!70!black,->] (2,1.5) -- (0.9,1.5);
+  \draw[very thick,red!70!black] (1,1.5) -- (0,1.5);
+  \draw[very thick,green!50!black,->>] (0,-0.5) -- (0,0.6);
+  \draw[very thick,green!50!black] (0,0.5) -- (0,1.5);
+  \draw[very thick,green!50!black,->>] (2,-0.5) -- (2,0.6);
+  \draw[very thick,green!50!black] (2,0.5) -- (2,1.5);
+  \node[below] at (1,-0.7) {\small Klein bottle $K$};
 \end{tikzpicture}
-\caption{The torus $T^2=\R^2/\Z^2$ (\cref{quotients:ex:torus}). Left:
+\caption{The torus $T^2=\R^2/\Z^2$ (\cref{quotients:ex:torus}) and the
+Klein bottle $K=\R^2/\Gamma$ (\cref{quotients:ex:klein}). First panel:
 the orbit of one point (red) under the integer translations; the unit
 square (blue) contains exactly one point of each orbit, except on its
-boundary. Right: the torus is the square with opposite sides glued in
-the same direction (arrows of the same type are identified).}
+boundary. Second panel: the torus is the square with opposite sides
+glued in the same direction (arrows of the same type are identified).
+Third panel: the orbit of $p=(0.25,0.4)$ under $\Gamma$; the glide
+reflection $b$ sends $p$ to $b(p)=(-0.25,1.4)$, so the pattern is
+mirrored from one row to the next. Fourth panel: for the Klein bottle
+the vertical sides (double arrows) are glued in the same direction, the
+horizontal sides (single arrows) in opposite directions.}
 \label{quotients:fig:torus}
 \end{figure}
 
@@ -343,8 +418,9 @@ $k\in\Z$ with $(-1)^lx+k\in[0,1[$, and $g_{k,l}(x,y)\in[0,1[^2$. It is
 the unit square with the vertical sides glued in the same direction ($a$
 identifies $(0,y)$ with
 $(1,y)$) and the horizontal sides glued with a flip ($a\circ b$
-identifies $(x,0)$ with $(1-x,1)$). It is a compact
-surface that cannot be oriented (\cref{ch:integration}).
+identifies $(x,0)$ with $(1-x,1)$); see the last two panels of
+\cref{quotients:fig:torus}. It
+is a compact surface that cannot be oriented (\cref{ch:integration}).
 \end{example}
 
 \begin{example}[Projective space again]
@@ -391,27 +467,9 @@ of a linear map from $W$ to $W'$: it consists of the vectors $w+Aw$,
 $w\in W$ (\cref{quotients:fig:graph-chart}). The map $A$ is the
 coordinate.
 
-\begin{lemma}[Graphs]
-\label{quotients:lem:graph}
-Let $\R^n=W\oplus W'$ with $\dim W=k$, and let $P$ be the projection
-onto $W$ along $W'$. For $V\in\Gr(k,n)$, the following are equivalent:
-(a) $V\cap W'=\{0\}$; (b) $P|_V:V\to W$ is bijective; (c) $V=\{w+Aw:w\in
-W\}$ for a linear map $A:W\to W'$. The map $A$ is then unique:
-$A=(I-P)\circ(P|_V)^{-1}$.
-\end{lemma}
-
-\begin{proof}
-(a)$\Rightarrow$(b): $\Ker P|_V=V\cap W'=\{0\}$, and $\dim V=\dim W$.
-(b)$\Rightarrow$(c): every $v\in V$ is $v=Pv+(I-P)v=w+Aw$ with
-$w=Pv$ and $A=(I-P)(P|_V)^{-1}$, and $w$ ranges over $W$. (c)$\Rightarrow$%
-(a): if $w+Aw\in W'$ then its $W$-component $w$ is $0$, so the vector is
-$0$. Uniqueness: from (c), $P(w+Aw)=w$, so $(P|_V)^{-1}(w)=w+Aw$ and
-$A=(I-P)(P|_V)^{-1}$.
-\end{proof}
-
-\begin{figure}[ht]
+\begin{figure}[!ht]
 \centering
-\begin{tikzpicture}[>=Stealth,scale=1.4]
+\begin{tikzpicture}[>=Stealth,scale=1.25]
   \pgfmathsetmacro{\slope}{0.45}
   \draw[->,gray] (-2.2,0) -- (2.4,0) node[right] {$W$};
   \draw[->,gray] (0,-1.4) -- (0,1.6) node[above] {$W'$};
@@ -432,6 +490,24 @@ infinity; a line close to $W'$, such as $V_2$, is better described in
 the chart built from the decomposition $W'\oplus W$.}
 \label{quotients:fig:graph-chart}
 \end{figure}
+
+\begin{lemma}[Graphs]
+\label{quotients:lem:graph}
+Let $\R^n=W\oplus W'$ with $\dim W=k$, and let $P$ be the projection
+onto $W$ along $W'$. For $V\in\Gr(k,n)$, the following are equivalent:
+(a) $V\cap W'=\{0\}$; (b) $P|_V:V\to W$ is bijective; (c) $V=\{w+Aw:w\in
+W\}$ for a linear map $A:W\to W'$. The map $A$ is then unique:
+$A=(I-P)\circ(P|_V)^{-1}$.
+\end{lemma}
+
+\begin{proof}
+(a)$\Rightarrow$(b): $\Ker P|_V=V\cap W'=\{0\}$, and $\dim V=\dim W$.
+(b)$\Rightarrow$(c): every $v\in V$ is $v=Pv+(I-P)v=w+Aw$ with
+$w=Pv$ and $A=(I-P)(P|_V)^{-1}$, and $w$ ranges over $W$. (c)$\Rightarrow$%
+(a): if $w+Aw\in W'$ then its $W$-component $w$ is $0$, so the vector is
+$0$. Uniqueness: from (c), $P(w+Aw)=w$, so $(P|_V)^{-1}(w)=w+Aw$ and
+$A=(I-P)(P|_V)^{-1}$.
+\end{proof}
 
 \begin{theorem}[The Grassmannian is a compact manifold]
 \label{quotients:thm:grassmannian}
@@ -529,6 +605,38 @@ $\Gr(2,3)\to\Gr(1,3)=\RP^2$. It is a diffeomorphism: this is the case
 $k=2$, $n=3$ of \cref{quotients:exr:complement}, which shows that for
 $1\le k\le n-1$, $V\mapsto V^\perp$ is a diffeomorphism $\Gr(k,n)\to
 \Gr(n-k,n)$, consistent with $k(n-k)=(n-k)k$.
+\end{example}
+
+\begin{example}[Coordinates of a plane in $\R^4$]
+\label{quotients:ex:gr24}
+In $\Gr(2,4)$, of dimension $2\cdot2=4$, take $W=\spn(e_1,e_2)$ and
+$W'=\spn(e_3,e_4)$, the chart of the index set $I=\{1,2\}$ in Step~3 of
+the proof of \cref{quotients:thm:grassmannian}. A plane $V$ is the
+column space of a $4\times2$ matrix $Y$ of rank $2$; write $Y_I$ for
+its first two rows and $Y_{I^c}$ for its last two.
+\begin{enumerate}
+  \item If $Y=\begin{psmallmatrix}I_2\\A\end{psmallmatrix}$, the columns
+        of $Y$ are $e_1+Ae_1$ and $e_2+Ae_2$, so $V$ is the graph of
+        $A$: the coordinate of $V$ is the $2\times2$ matrix $A$, four
+        numbers.
+  \item In general $V$ is in the chart exactly when $Y_I$ is invertible,
+        and then the matrix $YY_I^{-1}$ has the same column space and
+        the form of (i), with $A=Y_{I^c}Y_I^{-1}$. For
+        \[
+          Y=\begin{pmatrix}1&1\\1&2\\0&1\\1&0\end{pmatrix}:\qquad
+          Y_I^{-1}=\begin{pmatrix}2&-1\\-1&1\end{pmatrix},\qquad
+          A=\begin{pmatrix}0&1\\1&0\end{pmatrix}
+            \begin{pmatrix}2&-1\\-1&1\end{pmatrix}
+           =\begin{pmatrix}-1&1\\2&-1\end{pmatrix}.
+        \]
+        So the plane spanned by $(1,1,0,1)$ and $(1,2,1,0)$ is also
+        spanned by $(1,0,-1,2)$ and $(0,1,1,-1)$, and its coordinates
+        are $(-1,1,2,-1)$.
+  \item The plane $\spn(e_1,e_3)$ is not in this chart: it contains
+        $e_3\in W'$, and indeed $Y_I=\begin{psmallmatrix}1&0\\0&0
+        \end{psmallmatrix}$ is not invertible. It is in the chart of
+        $I=\{1,3\}$, where its coordinate is $A=0$.
+\end{enumerate}
 \end{example}
 
 \begin{mlthread}[Subspaces as data]
