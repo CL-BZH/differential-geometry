@@ -52,13 +52,28 @@ $g\mapsto g^{-1}$ are smooth. Its identity element is $e$. For $g\in G$,
 the \emph{left translation} is $L_g(h)=gh$ and the \emph{right
 translation} is $R_g(h)=hg$; they are diffeomorphisms, with inverses
 $L_{g^{-1}}$ and $R_{g^{-1}}$. A subgroup $H\subset G$ that is an
-embedded submanifold is an \emph{(embedded) Lie subgroup}; it is a Lie
-group: multiplication and inversion of $H$ are the restrictions of
-those of $G$ to $H\times H$ and $H$, with values in $H$, hence smooth
-(\cref{tangent:cor:restriction}); $H\times H$ is an embedded
-submanifold of $G\times G$, since products of slice charts are slice
-charts after reordering the coordinates.
+embedded submanifold (\cref{tangent:def:embedded}) is an
+\emph{(embedded) Lie subgroup}.
 \end{definition}
+
+The translations are smooth because $L_g(h)=m(g,h)$ and $R_g(h)=m(h,g)$
+are the multiplication $m:G\times G\to G$ with one argument fixed, and
+$L_g\circ L_{g^{-1}}=L_{gg^{-1}}=L_e=\id$ (the same for $R_g$), so each
+translation has a smooth inverse.
+
+A Lie subgroup $H\subset G$ is itself a Lie group. First, $H\times H$
+is an embedded submanifold of $G\times G$: if $\psi_1$ and $\psi_2$ are
+slice charts of $G$ for $H$, then $\psi_1\times\psi_2$, followed by the
+permutation of coordinates that puts the two blocks of slice coordinates
+first, is a slice chart of $G\times G$ for $H\times H$. The
+multiplication of $H$ is the restriction to $H\times H$ of the
+multiplication of $G$; this restriction is smooth as a map $H\times H\to
+G$ (\cref{tangent:cor:restriction}(i)) and takes its values in $H$;
+therefore, by \cref{tangent:cor:restriction}(ii), it is smooth as a map
+$H\times H\to H$. The same two steps apply to the inversion $H\to H$.
+A subgroup that is not an embedded submanifold need not be a Lie group
+for the subspace topology: see the winding line in the torus
+(p.~\pageref{lie-groups:pit:winding}).
 
 \begin{example}[Lie groups]
 \label{lie-groups:ex:groups}
@@ -98,7 +113,9 @@ charts after reordering the coordinates.
 
 Not every manifold is a Lie group: we shall see that a Lie group has a
 nowhere vanishing vector field (\cref{lie-groups:prop:parallelisable}),
-so $S^2$ is not one, by the hairy ball theorem.
+whereas every vector field on $S^2$ vanishes somewhere, by the hairy
+ball theorem (\cref{integration:thm:hairy-ball}); so no group
+structure makes $S^2$ a Lie group.
 
 % =====================================================================
 \section{The Lie algebra}
@@ -125,17 +142,85 @@ left-invariant.
 =\de(L_{gh})_e(\xi)=\xi^L_{gh}$, by the chain rule and $L_g\circ L_h
 =L_{gh}$.
 
-\emph{Smoothness.} Let $\gamma$ be a curve with $\gamma(0)=e$,
-$\gamma'(0)=\xi$. Then $\xi^L_g=\frac{\de}{\de t}|_0g\gamma(t)$, so for
-$f\in\Cinf G$, $(\xi^Lf)(g)=\frac{\partial}{\partial t}|_0f(m(g,
-\gamma(t)))$ with $m$ the multiplication, a smooth function of $g$.
+\emph{Smoothness.} Let $\gamma$ be a smooth curve in $G$ with
+$\gamma(0)=e$ and $\gamma'(0)=\xi$. The curve $t\mapsto
+L_g(\gamma(t))=g\gamma(t)$ passes through $g$ at $t=0$ with velocity
+$\de(L_g)_e(\gamma'(0))=\xi^L_g$. So, in a chart $(U,x)$ of $G$, the
+components of $\xi^L$ at $g\in U$ are
+\[
+  (\xi^L)^i(g)=\xi^L_g(x^i)
+  =\frac{\partial}{\partial t}\Big|_{t=0}x^i\bigl(m(g,\gamma(t))\bigr),
+\]
+with $m$ the multiplication. The function $(g,t)\mapsto x^i(m(g,
+\gamma(t)))$ is smooth on the open set of $U\times\R$ where
+$m(g,\gamma(t))\in U$, which contains $U\times\{0\}$; its partial
+derivative in $t$ at $t=0$ is therefore a smooth function of $g\in U$.
+The components of $\xi^L$ in every chart being smooth, $\xi^L$ is a
+smooth vector field (\cref{vector-fields:def:field} and the remark
+after it).
 
-\emph{Isomorphism.} A left-invariant field satisfies
-$X_g=\de(L_g)_e(X_e)=(X_e)^L_g$, so it is determined by $X_e$.
+\emph{Isomorphism.} The map $X\mapsto X_e$ is linear. Taking $h=e$ in
+the definition of left-invariance gives $X_g=\de(L_g)_e(X_e)=(X_e)^L_g$
+for every $g$: so $X=(X_e)^L$, and $X\mapsto X_e$ is injective. It is
+onto, because $(\xi^L)_e=\de(L_e)_e(\xi)=\xi$. Its inverse is
+$\xi\mapsto\xi^L$.
 
-\emph{Bracket.} By \cref{vector-fields:prop:bracket-properties}(iv),
-$(L_g)_*[X,Y]=[(L_g)_*X,(L_g)_*Y]=[X,Y]$.
+\emph{Bracket.} Let $X$, $Y$ be left-invariant. By
+\cref{vector-fields:prop:bracket-properties}(iv) applied to the
+diffeomorphism $L_g$, $(L_g)_*[X,Y]=[(L_g)_*X,(L_g)_*Y]=[X,Y]$ for
+every $g$: so $[X,Y]$ is left-invariant.
 \end{proof}
+
+\Needspace{8.4cm}
+\begin{figure}[!ht]
+\noindent
+\begin{tikzpicture}[>=Stealth,scale=1.15]
+  \draw[thick] (0,0) circle (1);
+  \foreach \a in {50,170,230,290}
+    \draw[->,thick,red!35] (\a:1) -- ++({\a+90}:0.6);
+  \draw[->,very thick,red!70!black] (0:1) -- ++(90:0.6)
+    node[right] {$\xi$};
+  \draw[->,very thick,red!70!black] (110:1) -- ++(200:0.6)
+    node[left] {$\xi^L_g$};
+  \fill (0:1) circle (1.3pt) node[below right=-1pt] {$e=1$};
+  \fill (110:1) circle (1.3pt) node[above=1pt] {$g$};
+  \draw[->,gray,thick] (8:0.72) arc[start angle=8,end angle=102,radius=0.72];
+  \node[gray] at (55:0.45) {$L_g$};
+  \node at (-0.25,-0.35) {$S^1$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[>=Stealth,scale=1.15]
+  \draw[gray!60] (-0.3,-0.3) rectangle (4.3,2.1);
+  \foreach \x/\y in {0.5/1.5,1.6/0.1,1.9/1.45,3.4/0.15,0.2/0.75}
+    \draw[->,thick,red!35] (\x,\y) -- ++(0.55,0.25);
+  \draw[->,very thick,red!70!black] (0.6,0.1) -- ++(0.55,0.25)
+    node[right] {$\xi$};
+  \draw[->,very thick,red!70!black] (3.1,1.3) -- ++(0.55,0.25)
+    node[right] {$\xi^L_g$};
+  \fill (0.6,0.1) circle (1.3pt) node[below] {$e=0$};
+  \fill (3.1,1.3) circle (1.3pt) node[below=1pt] {$g$};
+  \draw[->,gray,thick] (0.75,0.3) -- node[above left=-2pt] {$L_g$}
+    (2.9,1.2);
+  \node at (3.75,-0.05) {$\R^2$};
+\end{tikzpicture}
+\caption{Left-invariant fields. Dark red: $\xi$ at $e$ and
+$\xi^L_g=\de(L_g)_e(\xi)$ at $g$; light red: other values of $\xi^L$;
+grey: the left translation $L_g$. Left: the circle $S^1$, where $L_g$
+is a rotation. Right: $(\R^2,+)$, where $L_g$ is a translation and
+$\xi^L$ is constant.}
+\label{lie-groups:fig:left-invariant}
+\end{figure}
+
+\begin{intuition}
+A left-invariant field is known everywhere as soon as it is known at
+$e$: the vector at $g$ is the vector at $e$ carried there by $L_g$
+(\cref{lie-groups:fig:left-invariant}). On $(\R^n,+)$, $L_g$ is the
+translation $h\mapsto g+h$, whose differential is the identity: the
+left-invariant fields are the constant fields. On the circle
+$S^1\subset\C$, $L_g$ is the rotation $h\mapsto gh$, whose differential
+is multiplication by $g$: with $\xi=\mathrm ic\in T_1S^1=\mathrm i\R$,
+the left-invariant field is $\xi^L_g=g\,\mathrm ic$, of constant speed
+$\abs c$.
+\end{intuition}
 
 \begin{definition}[Lie algebra of a Lie group]
 \label{lie-groups:def:algebra}
@@ -151,17 +236,30 @@ $\lie g$ is a Lie algebra.
 \end{lemma}
 
 \begin{proof}
-$[\xi^L,\eta^L]$ is left-invariant (\cref{lie-groups:prop:left-invariant}),
-so it is the left-invariant field with value $[\xi^L,\eta^L]_e=[\xi,
-\eta]$ at $e$, that is $[\xi,\eta]^L$. The map $\xi\mapsto\xi^L$ is
-linear and injective, and by the first part it sends brackets of $\lie
-g$ to brackets of vector fields. Bilinearity, antisymmetry and the
-Jacobi identity hold for vector fields
-(\cref{vector-fields:prop:bracket-properties}); applying them to
-$\xi^L,\eta^L,\zeta^L$ and evaluating at $e$ gives them for $\lie g$.
-For instance $[\xi,[\eta,\zeta]]=[\xi^L,[\eta,\zeta]^L]_e=[\xi^L,
-[\eta^L,\zeta^L]]_e$, and the Jacobi identity of the fields gives that of
-$\lie g$.
+\emph{Step 1: $[\xi^L,\eta^L]=[\xi,\eta]^L$.} The field
+$[\xi^L,\eta^L]$ is left-invariant
+(\cref{lie-groups:prop:left-invariant}), and its value at $e$ is
+$[\xi,\eta]$ by \cref{lie-groups:def:algebra}. A left-invariant field
+$X$ equals $(X_e)^L$ (\cref{lie-groups:prop:left-invariant}); hence
+$[\xi^L,\eta^L]=[\xi,\eta]^L$.
+
+\emph{Step 2: the three properties.} The map $\xi\mapsto\xi^L$ is
+linear, and the bracket of vector fields is bilinear, antisymmetric
+and satisfies the Jacobi identity
+(\cref{vector-fields:prop:bracket-properties}(i),(ii)). Evaluating at
+$e$:
+\begin{align*}
+  [a\xi+b\tilde\xi,\eta]&=[a\xi^L+b\tilde\xi^L,\eta^L]_e
+    =a[\xi^L,\eta^L]_e+b[\tilde\xi^L,\eta^L]_e=a[\xi,\eta]+b[\tilde\xi,\eta],\\
+  [\eta,\xi]&=[\eta^L,\xi^L]_e=-[\xi^L,\eta^L]_e=-[\xi,\eta],\\
+  [\xi,[\eta,\zeta]]&=[\xi^L,[\eta,\zeta]^L]_e
+    =[\xi^L,[\eta^L,\zeta^L]]_e\quad\text{(Step 1)},
+\end{align*}
+for $a,b\in\R$ and $\xi,\tilde\xi,\eta,\zeta\in\lie g$. Linearity in the
+second argument follows from the first two lines. Adding the third line
+to its two cyclic permutations, the Jacobi identity of the fields
+$\xi^L,\eta^L,\zeta^L$, evaluated at $e$, gives
+$[\xi,[\eta,\zeta]]+[\eta,[\zeta,\xi]]+[\zeta,[\xi,\eta]]=0$.
 \end{proof}
 
 \begin{proposition}[Parallelisability]
@@ -172,14 +270,29 @@ $TG\cong G\times\lie g$, $(g,v)\mapsto(g,\de(L_{g^{-1}})_g(v))$.
 \end{proposition}
 
 \begin{proof}
-$\de(L_g)_e$ is an isomorphism (with inverse $\de(L_{g^{-1}})_g$), so
-it maps a basis to a basis. The inverse map $(g,\xi)\mapsto(g,\xi^L_g)=
-(g,\sum_i\xi^i(\xi_i^L)_g)$, with $\xi=\sum_i\xi^i\xi_i$, is smooth because
-the $\xi_i^L$ are (\cref{lie-groups:prop:left-invariant}). The map of
-the statement is smooth too: in a chart, the components of $v\in T_gG$
-in the frame $(\xi_i^L)_g$ are obtained by inverting the matrix of the
-frame, whose entries are smooth functions of $g$.
+The linear map $\de(L_g)_e:\lie g\to T_gG$ is an isomorphism, with
+inverse $\de(L_{g^{-1}})_g$ (chain rule applied to $L_{g^{-1}}\circ
+L_g=\id$); so it maps the basis $(\xi_i)$ of $\lie g$ to a basis
+$((\xi_i^L)_g)$ of $T_gG$. The map of the statement is a bijection,
+with inverse $(g,\xi)\mapsto(g,\xi^L_g)=(g,\sum_i\xi^i(\xi_i^L)_g)$,
+where $\xi=\sum_i\xi^i\xi_i$. This inverse is smooth because the fields
+$\xi_i^L$ are smooth (\cref{lie-groups:prop:left-invariant}). The map
+of the statement is smooth too: in a chart $(U,x)$ of $G$, write
+$(\xi_i^L)_g=\sum_jA^j_i(g)\,\partial_j|_g$; the matrix $A(g)=(A^j_i(g))$
+is invertible (its columns are a basis) with smooth entries, so the
+components $\xi^i=\sum_j(A(g)^{-1})^i_jv^j$ of $v=\sum_jv^j\partial_j|_g$
+in the frame are smooth functions of $(g,v)$ (Cramer's rule).
 \end{proof}
+
+\begin{pitfall}[Parallelisable is special]
+Most manifolds have no global frame of vector fields: on $S^2$ there is
+not even one nowhere vanishing field
+(\cref{integration:thm:hairy-ball}), so $TS^2\not\cong S^2\times\R^2$
+(\cref{tangent:ex:bundles}). The frame $(\xi_i^L)$ exists on a Lie group
+because the group moves one basis of $T_eG$ to every point. The spheres
+$S^1$ and $S^3$ are Lie groups (\cref{lie-groups:ex:groups}), hence
+parallelisable.
+\end{pitfall}
 
 For a matrix group, everything can be computed with matrices.
 
@@ -195,16 +308,36 @@ commutator,
 \end{proposition}
 
 \begin{proof}
-$L_g$ is the restriction of the linear map $h\mapsto gh$ of
-$\R^{n\times n}$, so $\de(L_g)_I(\xi)=g\xi$. For the bracket it
-suffices to compute in $\GL(n)$, an open subset of $\R^{n\times n}$, and
-to restrict ($G$ is embedded, and $\xi^L$, $\eta^L$ are the restrictions
-of the corresponding fields of $\GL(n)$, so their bracket is the
-restriction: \cref{vector-fields:prop:bracket-properties}(iv) with the
-inclusion). In $\R^{n\times n}$ the fields are $A(g)=g\xi$ and
-$B(g)=g\eta$, with derivatives $DA(g)H=H\xi$ and $DB(g)H=H\eta$, so
-$[A,B](g)=DB(g)A(g)-DA(g)B(g)=g\xi\eta-g\eta\xi$.
+\emph{Step 1: the field.} $L_g$ is the restriction to $G$ of the
+linear map $h\mapsto gh$ of $\R^{n\times n}$, and the differential of a
+linear map is the map itself; so $\xi^L_g=\de(L_g)_I(\xi)=g\xi$.
+
+\emph{Step 2: the bracket in $\GL(n)$.} On the open subset $\GL(n)$ of
+$\R^{n\times n}$, consider the fields $A(g)=g\xi$ and $B(g)=g\eta$.
+They are linear in $g$, with derivatives $DA(g)H=H\xi$ and
+$DB(g)H=H\eta$. By the formula $[A,B]=DB\cdot A-DA\cdot B$ for fields
+on an open subset of a vector space (after
+\cref{vector-fields:prop:bracket}),
+\[
+  [A,B](g)=DB(g)A(g)-DA(g)B(g)=(g\xi)\eta-(g\eta)\xi=g(\xi\eta-\eta\xi).
+\]
+
+\emph{Step 3: restriction to $G$.} Let $\iota:G\to\GL(n)$ be the
+inclusion. By Step~1, $\de\iota_g(\xi^L_g)=g\xi=A(\iota(g))$: the field
+$\xi^L$ on $G$ is $\iota$-related to $A$, and $\eta^L$ to $B$. Hence,
+by \cref{vector-fields:prop:bracket-properties}(iv), $[\xi^L,\eta^L]$
+is $\iota$-related to $[A,B]$; at $g=I$ this reads
+$[\xi,\eta]=[\xi^L,\eta^L]_I=[A,B](I)=\xi\eta-\eta\xi$.
 \end{proof}
+
+\begin{pitfall}[The product $\xi\eta$ is not in the Lie algebra]
+For a matrix group, $\xi\eta$ and $\eta\xi$ are matrices, but in
+general neither lies in $\lie g$; only their difference does. In
+$\lie{so}(2)$, $\xi=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$ has
+$\xi^2=-I$, which is not antisymmetric. The Lie algebra is a vector
+space with a bracket, not an algebra of matrices. In a commutative
+group such as $(\R^n,+)$ or the diagonal matrices, the bracket is $0$.
+\end{pitfall}
 
 \begin{example}[Lie algebras of matrix groups]
 \label{lie-groups:ex:algebras}
@@ -242,7 +375,9 @@ A \emph{one-parameter subgroup} of $G$ is a smooth group homomorphism
 $\gamma:(\R,+)\to G$: $\gamma(s+t)=\gamma(s)\gamma(t)$.
 \end{definition}
 
+\Needspace{12.5cm}
 \begin{theorem}[One-parameter subgroups and the exponential]
+
 \label{lie-groups:thm:exp}
 \leavevmode
 \begin{enumerate}
@@ -260,19 +395,74 @@ $\gamma:(\R,+)\to G$: $\gamma(s+t)=\gamma(s)\gamma(t)$.
 \end{enumerate}
 \end{theorem}
 
+\begin{figure}[!ht]
+\noindent
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+  % the Lie algebra as a plane
+  \draw[fill=gray!8] (0,0) -- (4.6,0) -- (5.6,2.6) -- (1,2.6) -- cycle;
+  \node at (2.3,2.25) {$\lie g=T_eG$};
+  \draw[gray,dashed] (1.0,0.55) -- (4.9,2.11);
+  \fill (2.0,0.95) circle (1.4pt) node[below] {$0$};
+  \draw[->,very thick,red!70!black] (2.0,0.95) -- (3.0,1.35)
+    node[below right=-1pt] {$\xi$};
+  \fill[blue!70!black] (4.25,1.85) circle (1.4pt)
+    node[below right=-1pt] {$t\xi$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+  % the group as a blob
+  \draw[fill=gray!8] plot[smooth cycle] coordinates
+    {(0,0.1) (2.5,-0.3) (5.2,0.2) (5.6,2.4) (3,3.2) (0.3,2.7)};
+  \node at (0.7,1.55) {$G$};
+  % one-parameter subgroup through e
+  \draw[very thick,blue!70!black,domain=0.5:4.8,samples=60]
+    plot (\x,{0.75+0.25*sin((\x-1)*60)});
+  \fill (1.5,0.875) circle (1.4pt) node[below] {$e$};
+  \draw[->,very thick,red!70!black] (1.5,0.875) -- ++(0.975,0.221)
+    node[above=1pt] {$\xi$};
+  \fill[blue!70!black] (3.5,0.875) circle (1.4pt)
+    node[below=2pt] {$\exp(t\xi)$};
+  % its left translate through g
+  \draw[very thick,blue!70!black,dashed,domain=0.9:5.0,samples=60]
+    plot (\x,{2.05+0.25*sin((\x-0.5)*60)});
+  \fill (2,2.3) circle (1.4pt) node[above left=-1pt] {$g$};
+  \draw[->,very thick,red!70!black] (2,2.3) -- ++(0.9,0)
+    node[above=1pt] {$\xi^L_g$};
+  \fill[blue!70!black] (3.5,2.05) circle (1.4pt)
+    node[above right=0pt] {$g\exp(t\xi)$};
+  \draw[->,gray,thick] (1.35,1.1) to[bend left=25]
+    node[left=1pt] {$L_g$} (1.8,2.15);
+\end{tikzpicture}
+\caption{The exponential map (\cref{lie-groups:thm:exp}). Left: the Lie
+algebra $\lie g=T_eG$, a vector space, with the line $t\mapsto t\xi$
+(dashed) through $0$ in the direction $\xi$ (red). Right: the group
+$G$. The exponential map sends the line to the one-parameter subgroup
+$t\mapsto\exp(t\xi)$ (solid blue), the integral curve through $e$ of the
+left-invariant field $\xi^L$, with velocity $\xi$ (red) at $e$. The left
+translation $L_g$ (grey arrow) carries $e$ to $g$, $\xi$ to $\xi^L_g$
+(red) and this curve to the integral curve $t\mapsto g\exp(t\xi)$
+through $g$ (dashed blue).}
+\label{lie-groups:fig:exp}
+\end{figure}
+
 \begin{proof}
 \emph{Step 1: left translates of integral curves are integral curves.}
-If $\gamma$ is an integral curve of $\xi^L$, then $L_g\circ\gamma$ is
-one, because $(L_g\circ\gamma)'=\de L_g(\xi^L_\gamma)=\xi^L_{g\gamma}$
-(left-invariance and \cref{vector-fields:prop:related}).
+If $\gamma$ is an integral curve of $\xi^L$, that is
+$\gamma'(t)=\xi^L_{\gamma(t)}$, then $L_g\circ\gamma$ is one, because
+by the chain rule and left-invariance
+(\cref{lie-groups:def:left-invariant})
+\[
+  (L_g\circ\gamma)'(t)=\de(L_g)_{\gamma(t)}(\gamma'(t))
+  =\de(L_g)_{\gamma(t)}(\xi^L_{\gamma(t)})=\xi^L_{g\gamma(t)} .
+\]
 
 \emph{Step 2: completeness.} Let $\gamma_\xi$ be the maximal integral
 curve through $e$, defined on $\left]a,b\right[$ with $a<0<b$, and
 suppose $b<\infty$. Fix $s\in\left]0,b\right[$. The curve
 $u\mapsto\gamma_\xi(s)\gamma_\xi(u-s)$, defined for $u\in\left]a+s,
 b+s\right[$, is an integral curve (Step~1 and a shift of time), equal to
-$\gamma_\xi(s)$ at $u=s$. So by uniqueness it agrees with $\gamma_\xi$
-on $\left]a+s,b\right[$, and the two together form an integral curve on
+$\gamma_\xi(s)\gamma_\xi(0)=\gamma_\xi(s)$ at $u=s$. So by uniqueness
+of integral curves (\cref{vector-fields:thm:integral}) it agrees with
+$\gamma_\xi$ on the common interval $\left]a+s,b\right[$, and the two together form an integral curve on
 $\left]a,b+s\right[$ extending $\gamma_\xi$ beyond $b$: a contradiction
 with maximality. The same argument with $s\in\left]a,0\right[$ shows
 $a=-\infty$. By Step~1, the integral curve through $g$ is
@@ -281,18 +471,29 @@ left-invariant field is complete, with flow $\theta_t(g)=g\gamma_\xi(t)$
 (this is (iv)).
 
 \emph{Step 3: one-parameter subgroups.} For fixed $s$, the curves
-$t\mapsto\gamma_\xi(s+t)$ and $t\mapsto\gamma_\xi(s)\gamma_\xi(t)$ are
-integral curves (Step~1) with the same value at $t=0$, so
-$\gamma_\xi(s+t)=\gamma_\xi(s)\gamma_\xi(t)$ for all $s,t$. Conversely, if
-$\gamma$ is a one-parameter subgroup
-with $\gamma'(0)=\xi$, then $\gamma'(t)=\frac{\de}{\de h}|_0
-\gamma(t)\gamma(h)=\de L_{\gamma(t)}(\xi)=\xi^L_{\gamma(t)}$, so
-$\gamma=\gamma_\xi$ by uniqueness.
+$t\mapsto\gamma_\xi(s+t)$ (a shift of time) and
+$t\mapsto\gamma_\xi(s)\gamma_\xi(t)$ (Step~1 with $g=\gamma_\xi(s)$) are
+integral curves of $\xi^L$ with the same value $\gamma_\xi(s)$ at
+$t=0$; so, by uniqueness, $\gamma_\xi(s+t)=\gamma_\xi(s)\gamma_\xi(t)$
+for all $s,t$: the curve $\gamma_\xi$ is a one-parameter subgroup, and
+$\gamma_\xi'(0)=\xi^L_e=\xi$. Conversely, let $\gamma$ be a
+one-parameter subgroup with $\gamma'(0)=\xi$. Then $\gamma(0)=e$
+(because $\gamma(0)=\gamma(0)\gamma(0)$), and differentiating
+$\gamma(t+h)=\gamma(t)\gamma(h)=L_{\gamma(t)}(\gamma(h))$ in $h$ at
+$h=0$ gives
+\[
+  \gamma'(t)=\de(L_{\gamma(t)})_e(\gamma'(0))
+  =\de(L_{\gamma(t)})_e(\xi)=\xi^L_{\gamma(t)} .
+\]
+So $\gamma$ is the integral curve of $\xi^L$ through $e$: $\gamma=
+\gamma_\xi$ by uniqueness.
 
-\emph{Step 4: $\exp(t\xi)=\gamma_\xi(t)$.} The curve
-$s\mapsto\gamma_\xi(ts)$ is a one-parameter subgroup with velocity
-$t\xi$ at $0$, so it is $\gamma_{t\xi}$; at $s=1$,
-$\gamma_\xi(t)=\exp(t\xi)$.
+\emph{Step 4: $\exp(t\xi)=\gamma_\xi(t)$.} Fix $t\in\R$. The curve
+$c(s)=\gamma_\xi(ts)$ is a one-parameter subgroup, since
+$c(s+s')=\gamma_\xi(ts+ts')=\gamma_\xi(ts)\gamma_\xi(ts')=c(s)c(s')$,
+with velocity $c'(0)=t\gamma_\xi'(0)=t\xi$. By Step~3, $c=
+\gamma_{t\xi}$; at $s=1$,
+$\exp(t\xi)=\gamma_{t\xi}(1)=c(1)=\gamma_\xi(t)$.
 
 \emph{Step 5: smoothness and $\de\exp_0$.} On $G\times\lie g$, the field
 $V_{(g,\xi)}=(\xi^L_g,0)$ is smooth, and its flow is
@@ -325,12 +526,38 @@ uniqueness $f(t)=e^{t(\xi+\eta)}$. The determinant formula is
 \cref{analysis:thm:exp}(iii).
 \end{proof}
 
+The hypothesis $\xi\eta=\eta\xi$ matters: for matrices that do not
+commute, $e^\xi e^\eta\neq e^{\xi+\eta}$ in general. For instance, with
+$\xi=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$ and
+$\eta=\begin{psmallmatrix}0&0\\1&0\end{psmallmatrix}$, we have
+$\xi^2=\eta^2=0$, so $e^\xi=I+\xi$, $e^\eta=I+\eta$ and
+\[
+  e^\xi e^\eta=\begin{pmatrix}1&1\\0&1\end{pmatrix}
+  \begin{pmatrix}1&0\\1&1\end{pmatrix}
+  =\begin{pmatrix}2&1\\1&1\end{pmatrix},
+  \qquad
+  e^{\xi+\eta}=\begin{pmatrix}\cosh1&\sinh1\\ \sinh1&\cosh1\end{pmatrix}
+  \approx\begin{pmatrix}1.54&1.18\\1.18&1.54\end{pmatrix}
+\]
+(because $(\xi+\eta)^2=I$, so the even powers of $\xi+\eta$ sum to
+$\cosh1\,I$ and the odd powers to $\sinh1\,(\xi+\eta)$).
+\Cref{lie-groups:thm:bch} measures the defect: to second order it is
+$\frac12[\xi,\eta]$.
+
 \begin{example}[The exponential is not always onto]
 \label{lie-groups:ex:sl2}
 In $\SL(2)$, $g=\begin{psmallmatrix}-2&0\\0&-1/2\end{psmallmatrix}$ is
-not an exponential (\cref{lie-groups:exr:sl2}): the eigenvalues of
-$e^\xi$, $\xi\in\lie{sl}(2)$, are $e^{\lambda},e^{-\lambda}$ with
-$\lambda$ real or purely imaginary, and $-2,-1/2$ are not of this form.
+not an exponential (\cref{lie-groups:exr:sl2}). A matrix
+$\xi\in\lie{sl}(2)$ has trace $0$, so its characteristic polynomial is
+$\lambda^2+\det\xi$ and its eigenvalues are $\pm\lambda$ with
+$\lambda^2=-\det\xi\in\R$: $\lambda$ is real or purely imaginary. The
+eigenvalues of $e^\xi$ are then $e^{\lambda}$ and $e^{-\lambda}$: both
+positive if $\lambda$ is real, both of modulus $1$ if $\lambda$ is
+imaginary. The eigenvalues $-2$ and $-1/2$ of $g$ are neither.
+Nor is $\exp$ injective in general: on the circle $S^1\subset\C$, with
+Lie algebra $\mathrm i\R$, $\exp(\mathrm i\theta)=e^{\mathrm i\theta}$
+takes the value $1$ at every $\theta\in2\pi\Z$. \Cref{lie-groups:thm:exp}
+only says that $\exp$ is a diffeomorphism \emph{near $0$}.
 On compact connected Lie groups, such as $\SO(n)$, $\exp$ is onto (a
 theorem we quote: Lee, \emph{Introduction to Riemannian Manifolds},
 Problem~6-13, via a bi-invariant metric; for $\SO(3)$ we prove it
@@ -359,61 +586,204 @@ $T_IG=\lie g$.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: a limit lemma.} If $g_k\in G$, $g_k\to I$, $g_k\neq I$,
-and $\xi_k=\log g_k$ (the inverse of $\exp$ near $I$, from
-\cref{lie-groups:thm:exp}(iii)) satisfy $\xi_k/\norm{\xi_k}\to\xi$,
-then $\xi\in\lie g$. Indeed, fix $t$ and let $m_k$ be the integer part
-of $t/\norm{\xi_k}$. Then $g_k^{m_k}=e^{m_k\xi_k}\in G$ and
-$m_k\xi_k=(m_k\norm{\xi_k})\,\xi_k/\norm{\xi_k}\to t\xi$, because
-$\abs{m_k\norm{\xi_k}-t}\le\norm{\xi_k}\to0$. As $G$ is closed,
-$e^{t\xi}=\lim e^{m_k\xi_k}\in G$.
+The idea: the directions in which $G$ can be approached from $I$ are
+the elements of $\lie g$ (Step~1); so $\lie g$ is a vector space
+(Steps~2 and~3), no point of $G$ near $I$ lies off $\exp(\lie g)$
+(Step~4), and $\exp$ straightens $G$ near $I$ into the subspace $\lie g$
+(Step~5). Throughout, $\log$ is the inverse of the matrix exponential
+near $I$: by \cref{lie-groups:thm:exp}(iii) for $\GL(n)$ and
+\cref{lie-groups:prop:matrix-exp}, there are open sets
+$U_0\ni0$ in $\R^{n\times n}$ and $U_I\ni I$ in $\GL(n)$ such that
+$\xi\mapsto e^\xi$ is a diffeomorphism $U_0\to U_I$, with inverse
+$\log:U_I\to U_0$.
 
-\emph{Step 2: $\lie g$ is a subspace.} It is clearly stable under
-scalar multiplication. For $\xi,\eta\in\lie g$, let
-$g(t)=e^{t\xi}e^{t\eta}\in G$; near $t=0$, $g(t)=e^{\zeta(t)}$ with
-$\zeta(t)=\log g(t)=t(\xi+\eta)+O(t^2)$ (the derivative of $\log\circ
-g$ at $0$ is $\xi+\eta$). If $\xi+\eta=0$ there is nothing to prove.
-Otherwise, for $t_k=1/k$ and $k$ large, $\zeta(t_k)=t_k(\xi+\eta)+
-O(t_k^2)\neq0$, $g(t_k)\neq I$, $g(t_k)\to I$, and
-$\zeta(t_k)/\norm{\zeta(t_k)}\to(\xi+\eta)/\norm{\xi+\eta}$. By Step~1,
-$(\xi+\eta)/\norm{\xi+\eta}\in\lie g$, hence $\xi+\eta\in\lie g$.
+\emph{Step 1: a limit lemma.} We show: if $g_k\in G\cap U_I$,
+$g_k\to I$, $g_k\neq I$, and $\xi_k=\log g_k$ satisfy
+$\xi_k/\norm{\xi_k}\to\xi$, then $\xi\in\lie g$. Note that $\xi_k\neq0$
+(as $g_k\neq I$) and $\xi_k\to\log I=0$. Fix $t\in\R$ and let $m_k$ be
+the integer part of $t/\norm{\xi_k}$, so that
+$0\le t/\norm{\xi_k}-m_k<1$, that is,
+$\abs{m_k\norm{\xi_k}-t}<\norm{\xi_k}\to0$. Then
+\[
+  m_k\xi_k=(m_k\norm{\xi_k})\,\frac{\xi_k}{\norm{\xi_k}}
+  \longrightarrow t\xi ,
+  \qquad e^{m_k\xi_k}=(e^{\xi_k})^{m_k}=g_k^{m_k}\in G ,
+\]
+the second fact because $G$ is a group ($m_k$ may be negative). The
+exponential is continuous, so $e^{m_k\xi_k}\to e^{t\xi}$; and $G$ is
+closed in $\GL(n)$, so the limit $e^{t\xi}$ is in $G$. This holds for
+every $t$: $\xi\in\lie g$.
 
-\emph{Step 3: closed under the commutator.} For $\xi,\eta\in\lie g$ and
-$g\in G$, $e^{tg\eta g^{-1}}=ge^{t\eta}g^{-1}\in G$, so $g\eta g^{-1}\in
-\lie g$. Take $g=e^{s\xi}$: the curve $s\mapsto e^{s\xi}\eta e^{-s\xi}$
-stays in the subspace $\lie g$, so does its derivative at $s=0$, which
-is $\xi\eta-\eta\xi$.
+\emph{Step 2: $\lie g$ is a subspace.} $0\in\lie g$, since $e^{t0}=I
+\in G$. If $\xi\in\lie g$ and $c\in\R$, then $e^{t(c\xi)}=e^{(tc)\xi}\in
+G$ for all $t$, so $c\xi\in\lie g$. Let $\xi,\eta\in\lie g$; we show
+$\xi+\eta\in\lie g$. If $\xi+\eta=0$ this is done. Otherwise let
+$g(t)=e^{t\xi}e^{t\eta}\in G$, a smooth curve with $g(0)=I$ and
+$g'(0)=\xi+\eta$ (product rule). For $t$ near $0$, $g(t)\in U_I$ and
+$\zeta(t)=\log g(t)$ is a smooth curve with $\zeta(0)=0$ and
+$\zeta'(0)=\de\log_I(g'(0))=\xi+\eta$, because $\de\log_I$ is the inverse
+of $\de\exp_0=\id$. So $\zeta(t)=t(\xi+\eta)+O(t^2)$. Take $t_k=1/k$.
+For $k$ large, $\zeta(t_k)\neq0$ (because $\xi+\eta\neq0$), hence
+$g(t_k)=e^{\zeta(t_k)}\neq I$; also $g(t_k)\to I$, and
+\[
+  \frac{\zeta(t_k)}{\norm{\zeta(t_k)}}
+  =\frac{(\xi+\eta)+O(t_k)}{\norm{(\xi+\eta)+O(t_k)}}
+  \longrightarrow\frac{\xi+\eta}{\norm{\xi+\eta}} .
+\]
+By Step~1, $(\xi+\eta)/\norm{\xi+\eta}\in\lie g$; therefore, by
+stability under scalar multiplication, $\xi+\eta\in\lie g$.
 
-\emph{Step 4: near $I$, $G$ is the image of $\lie g$.} Choose a
-complementary subspace $\lie m$ with $\R^{n\times n}=\lie g\oplus\lie
-m$. The map $\Phi(\xi,\eta)=e^\xi e^\eta$ from $\lie g\times\lie m$ to
-$\GL(n)$ has derivative $(\xi,\eta)\mapsto\xi+\eta$ at $0$, invertible;
-so it is a diffeomorphism from a neighbourhood $U$ of $0$ onto a
-neighbourhood of $I$. We claim that there is a neighbourhood
+\emph{Step 3: closed under the commutator.} Let $\xi,\eta\in\lie g$ and
+$g\in G$. Since $(g\eta g^{-1})^k=g\eta^kg^{-1}$, summing the series
+gives $e^{tg\eta g^{-1}}=ge^{t\eta}g^{-1}$, a product of three elements
+of $G$; so $g\eta g^{-1}\in\lie g$. Take $g=e^{s\xi}\in G$: the curve
+$c(s)=e^{s\xi}\eta e^{-s\xi}$ stays in the subspace $\lie g$. A linear
+subspace of $\R^{n\times n}$ is closed, so the limit $c'(0)=\lim_{s\to0}
+(c(s)-c(0))/s$ of elements of $\lie g$ is in $\lie g$; and by the
+product rule $c'(0)=\xi\eta-\eta\xi$.
+
+\emph{Step 4: near $I$, no point of $G$ lies off $\exp(\lie g)$.}
+Choose a complementary subspace $\lie m$ with $\R^{n\times n}=\lie
+g\oplus\lie m$. The map $\Phi(\xi,\eta)=e^\xi e^\eta$ from $\lie
+g\times\lie m$ to $\GL(n)$ has differential $(\xi,\eta)\mapsto\xi+\eta$
+at $(0,0)$ (product rule), a linear isomorphism from $\lie g\times\lie
+m$ onto $\R^{n\times n}$ because the sum is direct; so, by the inverse
+function theorem, $\Phi$ is a diffeomorphism from a neighbourhood $U$ of
+$(0,0)$ onto a neighbourhood of $I$. We claim that there is a neighbourhood
 $V\subset\lie m$ of $0$ with $e^\eta\notin G$ for $\eta\in V\setminus
 \{0\}$. Otherwise there are $\eta_k\in\lie m\setminus\{0\}$,
-$\eta_k\to0$, with $g_k=e^{\eta_k}\in G$. For $k$ large, $\eta_k$ lies
-in the neighbourhood of $0$ on which $\exp$ is inverted by $\log$, so
-$\log g_k=\eta_k\neq0$ and $g_k\neq I$, $g_k\to I$. Passing to a
-subsequence, $\eta_k/\norm{\eta_k}\to\eta\in\lie m$ with $\norm\eta=1$
-(the unit sphere of $\lie m$ is compact), and Step~1 gives $\eta\in
-\lie g$. But
-$\lie g\cap\lie m=\{0\}$. Contradiction.
+$\eta_k\to0$, with $g_k=e^{\eta_k}\in G$. For $k$ large, $\eta_k\in
+U_0$, so $\log g_k=\eta_k\neq0$; hence $g_k\neq I$, and $g_k\to I$.
+The unit sphere of $\lie m$ is compact; so, passing to a subsequence,
+$\eta_k/\norm{\eta_k}\to\eta\in\lie m$ with $\norm\eta=1$. Step~1 gives
+$\eta\in\lie g$. But $\lie g\cap\lie m=\{0\}$ and $\eta\neq0$: a
+contradiction.
 
-\emph{Step 5: a slice chart at $I$.} Shrinking $U$ to
-$U_1\times V_1$ with $V_1\subset V$, a point $\Phi(\xi,\eta)$ with
-$(\xi,\eta)\in U_1\times V_1$ is in $G$ if and only if $e^\eta=
-e^{-\xi}\Phi(\xi,\eta)\in G$ (since $e^\xi\in G$), that is, if and only
-if $\eta=0$. So $\Phi^{-1}$ is a chart around $I$ in which $G$ is the
-slice $\eta=0$ (\cref{tangent:def:embedded}), of dimension $\dim\lie
-g$.
+\emph{Step 5: a slice chart at $I$.} Shrink $U$ to a product
+$U_1\times V_1$ of neighbourhoods of $0$ in $\lie g$ and in $\lie m$,
+with $V_1\subset V$. Let $(\xi,\eta)\in U_1\times V_1$. Since
+$e^{\xi}\in G$ (as $\xi\in\lie g$) and $G$ is a group,
+\[
+  \Phi(\xi,\eta)=e^\xi e^\eta\in G
+  \iff e^\eta=(e^{\xi})^{-1}\,\Phi(\xi,\eta)\in G
+  \iff\eta=0 ,
+\]
+the last equivalence by the claim of Step~4 (and $e^0=I\in G$). So
+$\Phi^{-1}$ is a chart of $\GL(n)$ around $I$ in which $G$ is the slice
+$\eta=0$ (\cref{tangent:def:embedded}), of dimension $\dim\lie g$.
 
-\emph{Step 6: everywhere.} For $g\in G$, the chart $\Phi^{-1}\circ
-L_{g^{-1}}$ around $g$ is a slice chart for $G$, because $L_{g^{-1}}$
-is a diffeomorphism of $\GL(n)$ mapping $G$ onto $G$. So $G$ is an
-embedded submanifold, and its tangent space at $I$ is the tangent space
-of the slice, $\lie g$.
+\emph{Step 6: everywhere.} Let $g\in G$. The map $L_{g^{-1}}$ is a
+diffeomorphism of $\GL(n)$ that maps $G$ onto $G$ and $g$ to $I$; so
+$\Phi^{-1}\circ L_{g^{-1}}$ is a chart of $\GL(n)$ around $g$, and it
+is a slice chart for $G$. Hence $G$ is an embedded submanifold. In the
+chart $\Phi^{-1}$, $G$ is the slice $\{(\xi,0)\}$, parametrised by
+$\xi\mapsto\Phi(\xi,0)=e^\xi$; so $T_IG$ is the image of $\lie g$ under
+$\de\exp_0=\id$, that is, $T_IG=\lie g$. Finally $G$ is a Lie subgroup
+of $\GL(n)$, hence a Lie group (\cref{lie-groups:sec:groups}).
 \end{proof}
+
+\Needspace{16cm}
+\begin{figure}[!ht]
+\noindent
+\begin{tikzpicture}[scale=4.3]
+  \def\al{0.618034}
+  \draw[thick] (-0.5,-0.5) rectangle (0.5,0.5);
+  \begin{scope}
+    \clip (-0.5,-0.5) rectangle (0.5,0.5);
+    \foreach \m in {-13,...,13} {
+      \pgfmathsetmacro{\c}{\al*\m-round(\al*\m)}
+      \ifnum\m=0
+        \draw[very thick,blue!70!black] (-0.5,{-0.5*\al}) -- (0.5,{0.5*\al});
+      \else
+        \foreach \s in {-1,0,1}
+          \draw[red!70!black,line width=0.35pt]
+            (-0.5,{\c-0.5*\al+\s}) -- (0.5,{\c+0.5*\al+\s});
+      \fi
+    }
+  \end{scope}
+  \draw[black,thick] (-0.16,-0.16) rectangle (0.16,0.16);
+  \fill (0,0) circle (0.35pt);
+  \node[below] at (0,-0.5) {\small$a$};
+  \node[left] at (-0.5,0) {\small$b$};
+  \node[below] at (-0.5,-0.5) {\small$-\pi$};
+  \node[below] at (0.5,-0.5) {\small$\pi$};
+  \node[left] at (-0.5,0.5) {\small$\pi$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=13.6]
+  \def\al{0.618034}
+  \draw[thick] (-0.16,-0.16) rectangle (0.16,0.16);
+  \draw[gray,dashed] (0,-0.16) -- (0,0.16);
+  \begin{scope}
+    \clip (-0.16,-0.16) rectangle (0.16,0.16);
+    \foreach \m in {-13,...,13} {
+      \pgfmathsetmacro{\c}{\al*\m-round(\al*\m)}
+      \ifnum\m=0
+        \draw[very thick,blue!70!black] (-0.5,{-0.5*\al}) -- (0.5,{0.5*\al});
+      \else
+        \draw[red!70!black,thick] (-0.5,{\c-0.5*\al}) -- (0.5,{\c+0.5*\al});
+        \fill[red!70!black] (0,\c) circle (0.13pt);
+      \fi
+    }
+  \end{scope}
+  \fill (0,0) circle (0.15pt);
+  \node[fill=white,inner sep=1pt] at (0.022,-0.016) {\small$I$};
+  \node[right] at (0.16,0.099) {\small$b=\alpha a$};
+  \node[above] at (0,0.16) {\small$a=0$};
+\end{tikzpicture}
+\caption{The winding line (pitfall below), drawn for
+$\alpha=(\sqrt5-1)/2$. Left: the torus $T$ in the coordinates $(a,b)$,
+opposite sides of the square identified; the blue segment is $h(t)$ for
+$\abs t<\pi$, the red segments are $h(t)$ for $\pi<\abs t<27\pi$. Right:
+zoom on the small black square around $I$; the red dots are the points
+of $H$ on the dashed line $a=0$. With all of $H$ drawn, the segments
+would be dense in the square: no neighbourhood of $I$ in $H$ is a
+single arc.}
+\label{lie-groups:fig:winding}
+\end{figure}
+
+\begin{pitfall}[A subgroup that is not closed: the winding line]
+\phantomsection\label{lie-groups:pit:winding}
+The word ``closed'' cannot be dropped. Let $\alpha$ be irrational,
+\[
+  T=\Bigl\{\begin{psmallmatrix}e^{\mathrm ia}&0\\0&e^{\mathrm ib}
+  \end{psmallmatrix}:a,b\in\R\Bigr\}\subset\GL(2,\C),
+  \qquad
+  H=\Bigl\{h(t)=\begin{psmallmatrix}e^{\mathrm it}&0\\0&
+  e^{\mathrm i\alpha t}\end{psmallmatrix}:t\in\R\Bigr\}\subset T .
+\]
+$T$ is a closed subgroup, a torus $S^1\times S^1$, and $H$ is the
+image of a one-parameter subgroup of $T$, so $H$ is a subgroup. But
+$H$ winds around the torus without ever closing up
+(\cref{lie-groups:fig:winding}, left): $H$ is dense in $T$
+(\cref{quotients:exr:irrational}) and $H\neq T$ (the first entry of
+$h(t)$ is $1$ only for $t\in2\pi\Z$, so $H$ contains only countably
+many of the matrices $\begin{psmallmatrix}1&0\\0&e^{\mathrm ib}
+\end{psmallmatrix}$), so $H$ is not closed.
+And $H$, with the subspace topology, is not a manifold; in particular
+$H$ is not an embedded submanifold (\cref{tangent:prop:embedded}).
+
+To see this, use the coordinates $(a,b)\in V=\left]-\pi,\pi\right[^2$
+of $T$ near $I$. The point $h(t)$ has coordinates $(a,b)$ exactly when
+$t=a+2\pi m$ and $\alpha t=b+2\pi n$ for some integers $m,n$, that is,
+when $b-\alpha a=2\pi(\alpha m-n)$. So
+\[
+  H\cap V=\{(a,b)\in V:b-\alpha a\in D\},\qquad
+  D=\{2\pi(\alpha m-n):m,n\in\Z\} ,
+\]
+a union of parallel segments, one for each element of the countable
+set $D$ (\cref{lie-groups:fig:winding}, right); and $D$ is dense in
+$\R$ (this is the density of the points $[0,\alpha m]$ in the hint of
+\cref{quotients:exr:irrational}). Suppose that $H$ were a manifold for
+the subspace topology. Then $I$ would have a connected neighbourhood
+$W\subset H\cap V$ in $H$. The continuous function $c(a,b)=b-\alpha a$
+maps $W$ onto a connected subset of $\R$ contained in the countable set
+$D$; an interval with more than one point is uncountable, so $c(W)$ is
+the single point $c(I)=0$: $W$ lies in the segment $b=\alpha a$. But a
+neighbourhood of $I$ in $H$ contains all the points of $H$ in some ball
+around $I$, among them points $(0,d)$ with $d\in D$, $d\neq0$, as small
+as we like, where $c=d\neq0$: a contradiction.
+\end{pitfall}
+
 
 \begin{example}[Unitary groups]
 \label{lie-groups:ex:unitary}
@@ -424,8 +794,12 @@ Here $\xi$ is a real $2n\times2n$ matrix; it is complex-linear,
 because differentiating $e^{t\xi}J=Je^{t\xi}$ (where $J$ is
 multiplication by $\mathrm i$) at $0$ gives $\xi J=J\xi$, so $\xi^*$ makes
 sense. Then differentiate $(e^{t\xi})^*e^{t\xi}=I$ at $0$ for one
-inclusion; for the other, $(e^{t\xi})^*=e^{t\xi^*}=e^{-t\xi}$. Its dimension is
-$n^2$.
+inclusion; for the other, if $\xi^*=-\xi$ then
+$(e^{t\xi})^*=e^{t\xi^*}=e^{-t\xi}=(e^{t\xi})^{-1}$. A matrix with
+$\xi^*=-\xi$ has $n$ purely imaginary diagonal entries and
+$\frac{n(n-1)}2$ free complex entries above the diagonal, which fix
+those below; so the real dimension of $\mathrm U(n)$ is
+$n+2\cdot\frac{n(n-1)}2=n^2$.
 \end{example}
 
 % =====================================================================
@@ -453,8 +827,11 @@ Indeed, for every $v$, by the identity $a\cross(b\cross c)=(a\dotp c)b
   \cross v)=(\omega\dotp v)\eta-(\eta\dotp v)\omega
   =(\omega\cross\eta)\cross v ,
 \]
-the last step by the same identity applied to $-v\cross(\omega\cross
-\eta)$. So $(\R^3,\cross)$
+the last step by the same identity applied to
+$(\omega\cross\eta)\cross v=-v\cross(\omega\cross\eta)
+=-\bigl((v\dotp\eta)\omega-(v\dotp\omega)\eta\bigr)$; in the middle
+step, the two terms $-(\omega\dotp\eta)v$ and $+(\eta\dotp\omega)v$ have
+cancelled. So $(\R^3,\cross)$
 is a Lie algebra; in the language of mechanics, $\omega$ is an angular
 velocity, and $\dot R=R\sk\omega$ describes a body rotating with angular
 velocity $\omega$ measured in its own frame. The Frenet frame of
@@ -473,44 +850,57 @@ when $k$ points towards the viewer).
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: powers of $K$.} $K^2v=k\cross(k\cross v)=(k\dotp v)k-v$,
-so $K^2=kk\tp-I$, and $K^3=K(kk\tp-I)=-K$ (since $Kk=k\cross k=0$).
-Hence $K^{2m+1}=(-1)^mK$ and $K^{2m}=(-1)^{m-1}K^2$ for $m\ge1$.
+Since $\sk\omega=\theta K$, we compute $e^{\theta K}$.
 
-\emph{Step 2: sum the series.} Grouping odd and even powers,
+\emph{Step 1: powers of $K$.} By the identity $a\cross(b\cross c)=(a
+\dotp c)b-(a\dotp b)c$ and $k\dotp k=1$, $K^2v=k\cross(k\cross v)=(k
+\dotp v)k-v$, so $K^2=kk\tp-I$, and $K^3=K(kk\tp-I)=(Kk)k\tp-K=-K$
+(since $Kk=k\cross k=0$). Hence $K^{2m+1}=(-1)^mK$ for $m\ge0$ and
+$K^{2m}=(-1)^{m-1}K^2$ for $m\ge1$.
+
+\emph{Step 2: sum the series.} The series $e^{\theta K}=\sum_{j\ge0}
+\theta^jK^j/j!$ converges absolutely, so its terms can be grouped: the
+term $j=0$, the odd powers $j=2m+1$ and the even powers $j=2m\ge2$.
+With Step~1,
 \[
   e^{\theta K}=I+\Bigl(\sum_{m\ge0}\frac{(-1)^m\theta^{2m+1}}
   {(2m+1)!}\Bigr)K+\Bigl(\sum_{m\ge1}\frac{(-1)^{m-1}\theta^{2m}}{(2m)!}
-  \Bigr)K^2=I+\sin\theta\,K+(1-\cos\theta)K^2 .
+  \Bigr)K^2=I+\sin\theta\,K+(1-\cos\theta)K^2 ,
 \]
+because $\sin\theta=\sum_{m\ge0}(-1)^m\theta^{2m+1}/(2m+1)!$ and
+$\cos\theta=1+\sum_{m\ge1}(-1)^m\theta^{2m}/(2m)!$.
 
 \emph{Step 3: geometric meaning.} Write $v=v_\parallel+v_\perp$ with
-$v_\parallel=(k\dotp v)k$. Then $Kv=k\cross v_\perp$ and
-$K^2v=-v_\perp$, so
+$v_\parallel=(k\dotp v)k$ along $k$ and $v_\perp=v-v_\parallel$
+orthogonal to $k$. Then $Kv=k\cross v_\parallel+k\cross v_\perp=k\cross
+v_\perp$ and, by Step~1, $K^2v=(k\dotp v)k-v=-v_\perp$, so
 \[
   e^{\theta K}v=v_\parallel+\cos\theta\,v_\perp+\sin\theta\,(k\cross
   v_\perp) :
 \]
-$v_\parallel$ is fixed and $v_\perp$ turns by $\theta$ in the plane
-orthogonal to $k$, from $v_\perp$ towards $k\cross v_\perp$
-(\cref{lie-groups:fig:rodrigues}).
+$v_\parallel$ is fixed. The vectors $v_\perp$ and $k\cross v_\perp$ are
+orthogonal to $k$ and to each other, and have the same norm; so
+$\cos\theta\,v_\perp+\sin\theta\,(k\cross v_\perp)$ is $v_\perp$ turned
+by $\theta$ in the plane orthogonal to $k$, from $v_\perp$ towards
+$k\cross v_\perp$ (\cref{lie-groups:fig:rodrigues}).
 \end{proof}
 
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[>=Stealth,scale=1.4]
   % axis k
-  \draw[->,very thick,blue!70!black] (0,0) -- (0,2.4) node[above] {$k$};
+  \draw[->,very thick,blue!70!black] (0,0) -- (0,2.5) node[above] {$k$};
   % circle in plane orthogonal to k at height 1.2 (drawn as ellipse)
-  \draw[gray] (0,1.2) ellipse (1.3 and 0.4);
-  \draw[->,thick,red!70!black] (0,0) -- (1.3,1.2) node[right] {$v$};
-  \draw[->,thick,green!50!black] (0,0) -- ({1.3*cos(110)},{1.2+0.4*sin(110)})
+  \draw[gray] (0,1.2) ellipse (1.5 and 0.55);
+  \draw[->,thick,red!70!black] (0,0) -- (1.5,1.2) node[right] {$v$};
+  \draw[->,thick,green!50!black] (0,0) -- ({1.5*cos(110)},{1.2+0.55*sin(110)})
     node[above left] {$e^{\theta K}v$};
-  \draw[dashed] (0,1.2) -- (1.3,1.2);
-  \draw[dashed] (0,1.2) -- ({1.3*cos(110)},{1.2+0.4*sin(110)});
+  \draw[dashed] (0,1.2) -- (1.5,1.2)
+    node[pos=0.74,above=-1pt] {\small$v_\perp$};
+  \draw[dashed] (0,1.2) -- ({1.5*cos(110)},{1.2+0.55*sin(110)});
   \draw[->,thick,violet] (0.6,1.2) arc[start angle=0,end angle=110,
-    x radius=0.6,y radius=0.185];
-  \node[violet] at (0.55,1.55) {$\theta$};
+    x radius=0.6,y radius=0.22];
+  \node[violet] at (0.3,1.58) {\small$\theta$};
   \node[right] at (0.05,0.6) {\small$v_\parallel$};
   \draw[decorate,decoration={brace,amplitude=4pt,mirror}] (0.05,0)
     -- (0.05,1.2);
@@ -518,8 +908,10 @@ orthogonal to $k$, from $v_\perp$ towards $k\cross v_\perp$
 \caption{Rodrigues' formula (\cref{lie-groups:thm:rodrigues}). The
 rotation $e^{\theta K}$ about the unit axis $k$ keeps the component
 $v_\parallel$ of $v$ along $k$, and turns the orthogonal component by
-the angle $\theta$ in the plane orthogonal to $k$: the tip of $v$ moves
-on a circle (grey) around the axis.}
+the angle $\theta$ (violet) in the plane orthogonal to $k$: the tip of
+$v$ (red) moves on a circle (grey) around the axis to the tip of
+$e^{\theta K}v$ (green). The dashed segments are $v_\perp$ and its
+image.}
 \label{lie-groups:fig:rodrigues}
 \end{figure}
 
@@ -541,21 +933,45 @@ of radius $\pi$, and is smooth there.
 \begin{proof}
 \emph{Step 1: every rotation has an axis.} $\det(R-I)=\det(R\tp(R-I)
 )=\det(I-R\tp)=\det((I-R)\tp)=\det(I-R)=-\det(R-I)$ (a $3\times3$
-matrix), so $\det(R-I)=0$ and $Rk=k$ for a unit vector $k$. Since $R$
-preserves inner products and fixes $k$, it maps the plane $k^\perp$ to
-itself; on it, $R$ is an orthogonal map with determinant $1$, a
-rotation by an angle $\theta\in[0,\pi]$ (after choosing the sign of $k$).
-By \cref{lie-groups:thm:rodrigues}, $R=e^{\theta\sk k}$: $\exp$ is onto.
+matrix: $\det(-A)=(-1)^3\det A$), so $\det(R-I)=0$ and $Rk=k$ for a
+unit vector $k$. Since $R$ preserves inner products and fixes $k$, it
+maps the plane $k^\perp$ to itself: if $v\dotp k=0$ then $Rv\dotp
+k=Rv\dotp Rk=v\dotp k=0$. On this plane, $R$ is an orthogonal map; its
+determinant is $1$, because $\det R=1$ is the product of this
+determinant and of the eigenvalue $1$ on the line $\R k$. An orthogonal
+map of a plane with determinant $1$ is a rotation: for a unit vector
+$u\perp k$, in the orthonormal basis $(u,k\cross u)$ of $k^\perp$,
+$Ru=\cos\theta\,u+\sin\theta\,(k\cross u)$ for some
+$\theta\in\left]-\pi,\pi\right]$; replacing $k$ by $-k$ changes $\theta$
+into $-\theta$, so we may take $\theta\in[0,\pi]$. This is how
+$e^{\theta\sk k}$ acts on $k$ and on $k^\perp$ (Step~3 of the proof of
+\cref{lie-groups:thm:rodrigues}); hence $R=e^{\theta\sk k}=e^{\sk{\theta
+k}}$: $\exp$ is onto. If $\theta=\pi$, both $k$ and $-k$ are possible:
+$R=e^{\pi\sk k}=e^{-\pi\sk k}$.
 
-\emph{Step 2: the formulas.} From Rodrigues, $\tr e^{\theta K}
-=3+(1-\cos\theta)\tr K^2=3-2(1-\cos\theta)=1+2\cos\theta$ (using
-$\tr K^2=\tr(kk\tp-I)=-2$), which gives $\theta$; and
-$R-R\tp=2\sin\theta\,K$ ($K$ antisymmetric, $K^2$ symmetric), which gives
-$K$ when $\sin\theta\neq0$.
+\emph{Step 2: the formulas.} Let $R=e^{\theta K}$ with $K=\sk k$, $k$
+a unit vector and $\theta\in[0,\pi]$. From Rodrigues' formula, $\tr K=0$
+and $\tr K^2=\tr(kk\tp-I)=\norm k^2-3=-2$,
+\[
+  \tr R=3+(1-\cos\theta)\tr K^2=3-2(1-\cos\theta)=1+2\cos\theta ,
+\]
+so $\cos\theta=\frac{\tr R-1}2$ and
+$\theta=\arccos\frac{\tr R-1}2$; in particular $\theta=0$ exactly when
+$R=I$, and $\theta=\pi$ exactly when $\tr R=-1$. Next, $K\tp=-K$ and
+$(K^2)\tp=K^2$, so $R\tp=I-\sin\theta\,K+(1-\cos\theta)K^2$ and
+\[
+  R-R\tp=2\sin\theta\,K ,\qquad\text{that is}\qquad
+  \sk\omega=\theta K=\frac\theta{2\sin\theta}(R-R\tp)
+  \quad\text{when }0<\theta<\pi .
+\]
+When $\theta=\pi$, $R=I+2K^2=2kk\tp-I$ fixes exactly the line $\R k$:
+the axis is $\Ker(R-I)$, and its two unit vectors $\pm k$ both give $R$.
 
-\emph{Step 3: uniqueness and smoothness.} The formulas determine
-$\theta\in\left]0,\pi\right[$ and $k$ from $R$, so $\omega=\theta k$ is
-unique with $\norm\omega<\pi$; they are smooth functions of $R$ where
+\emph{Step 3: uniqueness and smoothness.} Let $R\neq I$ with
+$\tr R\neq-1$. If $R=e^{\sk\omega}$ with $0<\norm\omega<\pi$, Step~2
+applies with $\theta=\norm\omega$ and $k=\omega/\theta$, and shows that
+$\theta$ and $\sk\omega$ are given by the two formulas; so $\omega$ is
+unique. The formulas are smooth functions of $R$ where
 $-1<\tr R<3$. Near $I$, $\exp$ has a smooth local inverse
 (\cref{lie-groups:thm:exp}(iii)) whose values are small, of norm
 $<\pi$; by the uniqueness just proved it coincides with $\Log$, which
@@ -563,8 +979,9 @@ is therefore smooth at $I$ too, with $\Log I=0$.
 \end{proof}
 
 \begin{intuition}
-$\exp$ maps the ball of radius $\pi$ in $\R^3$ onto $\SO(3)$; it is
-injective on the open ball, and on the boundary sphere it identifies
+$\exp$ maps the closed ball of radius $\pi$ in $\R^3$ onto $\SO(3)$
+(beyond it nothing new appears: $e^{2\pi\sk k}=I$ by Rodrigues'
+formula); it is injective on the open ball, and on the boundary sphere it identifies
 $\omega$ with $-\omega$ (a rotation by $\pi$ about $k$ equals the
 rotation by $\pi$ about $-k$). So $\SO(3)$ is the closed ball with
 antipodal boundary points identified, which is $\RP^3$ (compare
@@ -599,13 +1016,35 @@ for $k\ge1$. So $e^{\hat\xi}$ has the block $e^A$ at the top left, and
 $\sum_{k\ge1}A^{k-1}\rho/k!=\bigl(\sum_{j\ge0}A^j/(j+1)!\bigr)\rho$ at
 the top right.
 
-\emph{Step 2: sum.} With $A^3=-\theta^2A$ (Step~1 of the proof of
-\cref{lie-groups:thm:rodrigues}, scaled), the odd powers $A^{2m+1}=
-(-\theta^2)^mA$ contribute $\sum_m(-1)^m\theta^{2m}/(2m+2)!\cdot A
-=\frac{1-\cos\theta}{\theta^2}A$, and the even powers $A^{2m}=
-(-\theta^2)^{m-1}A^2$, $m\ge1$, contribute $\sum_{m\ge1}(-1)^{m-1}
-\theta^{2m-2}/(2m+1)!\cdot A^2=\frac{\theta-\sin\theta}{\theta^3}A^2$.
+For $\omega=0$, $A=0$ and only $j=0$ remains: the top right block is
+$\rho$.
+
+\emph{Step 2: sum.} Let $V=\sum_{j\ge0}A^j/(j+1)!$. Since $A=\theta K$
+with $K^3=-K$ (Step~1 of the proof of \cref{lie-groups:thm:rodrigues}),
+$A^3=-\theta^2A$; hence $A^{2m+1}=(-\theta^2)^mA$ for $m\ge0$ and
+$A^{2m}=(-\theta^2)^{m-1}A^2$ for $m\ge1$. Grouping the term $j=0$, the
+odd $j=2m+1$ and the even $j=2m\ge2$,
+\[
+  V=I+\Bigl(\sum_{m\ge0}\frac{(-1)^m\theta^{2m}}{(2m+2)!}\Bigr)A
+  +\Bigl(\sum_{m\ge1}\frac{(-1)^{m-1}\theta^{2m-2}}{(2m+1)!}\Bigr)A^2 .
+\]
+The two sums are recognised from the series of $\cos$ and $\sin$:
+\begin{align*}
+  1-\cos\theta&=\sum_{m\ge0}\frac{(-1)^m\theta^{2m+2}}{(2m+2)!}
+  =\theta^2\sum_{m\ge0}\frac{(-1)^m\theta^{2m}}{(2m+2)!} ,\\
+  \theta-\sin\theta&=\sum_{m\ge1}\frac{(-1)^{m-1}\theta^{2m+1}}{(2m+1)!}
+  =\theta^3\sum_{m\ge1}\frac{(-1)^{m-1}\theta^{2m-2}}{(2m+1)!} .
+\end{align*}
+So $V=I+\frac{1-\cos\theta}{\theta^2}A+\frac{\theta-\sin\theta}
+{\theta^3}A^2$.
 \end{proof}
+
+As $\theta\to0$, $\frac{1-\cos\theta}{\theta^2}\to\frac12$ and
+$\frac{\theta-\sin\theta}{\theta^3}\to\frac16$, so $V\to I$: the formula
+for $\omega\neq0$ tends to the translation of the case $\omega=0$. In
+numerical code, the two coefficients are replaced by their Taylor
+series for small $\theta$, to avoid dividing by a quantity close to
+$0$.
 
 \input{figures/lie-se2}
 \begin{figure}[ht]
@@ -637,13 +1076,14 @@ $\omega=\pgfmathprintnumber[precision=1]{\seW}$, an arc of circle: the
 body drives and turns at the same time. Red: first translating by
 $(\pgfmathprintnumber[precision=0]{\seVx},
 \pgfmathprintnumber[precision=0]{\seVy})$, then rotating on the spot, ends
-elsewhere, because $\xi_v$
-and $\xi_\omega$ do not commute. The green circle is the
+elsewhere, because $\xi_v=(v,0)$
+and $\xi_\omega=(0,\omega)$ do not commute. The green circle is the
 second-order Baker--Campbell--Hausdorff prediction
 $\exp(\xi_v+\xi_\omega+\frac12[\xi_v,\xi_\omega])$ for the red end
-point (\cref{lie-groups:thm:bch}); it misses it by
-$\pgfmathprintnumber[precision=4]{\seGap}$, the effect of the neglected
-third-order terms. Computed in
+point (\cref{lie-groups:thm:bch}); its distance to the red end point
+is $\pgfmathprintnumber[precision=4]{\seGap}$, the effect of the
+neglected terms of order three and more (here $\omega$ is not
+small). Computed in
 \texttt{tools/lie\_data.py}.}
 \label{lie-groups:fig:se2}
 \end{figure}
@@ -654,11 +1094,32 @@ In $\SE(2)$, a twist is $(v,\omega)\in\R^2\times\R$, and the same
 computation gives $\exp(v,\omega)=(R_\omega,V_\omega v)$ with
 $V_\omega=\frac1\omega\begin{psmallmatrix}\sin\omega&-(1-\cos\omega)\\
 1-\cos\omega&\sin\omega\end{psmallmatrix}$ for $\omega\neq0$, and
-$V_0=I$. The path
-$s\mapsto\exp(s\xi)$ is an arc of the circle of radius
-$\norm v/\abs\omega$ (\cref{lie-groups:fig:se2}): a robot with constant
-wheel speeds moves on a circle. This is the motion model of a
-differential-drive robot over one time step.
+$V_0=I$. Here $R_\omega$ is the rotation of the plane by the angle
+$\omega$, and the matrix of the twist is
+$\begin{psmallmatrix}\omega J&v\\0&0\end{psmallmatrix}$ with
+$J=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$. Indeed $J^2=-I$,
+so $(\omega J)^{2m}=(-1)^m\omega^{2m}I$ and
+$(\omega J)^{2m+1}=(-1)^m\omega^{2m+1}J$, and Step~1 of the proof of
+\cref{lie-groups:prop:se3-exp} gives
+$V_\omega=\sum_{j\ge0}(\omega J)^j/(j+1)!
+=\frac{\sin\omega}\omega I+\frac{1-\cos\omega}\omega J$.
+
+\emph{The path is a circle.} For $\omega\neq0$, the position after the
+time $s$ is the translation part of $\exp(s\xi)=\exp(sv,s\omega)$:
+\[
+  p(s)=V_{s\omega}(sv)=\frac{\sin(s\omega)}\omega\,v
+  +\frac{1-\cos(s\omega)}\omega\,Jv
+  =c-R_{s\omega}c ,\qquad c=\frac{Jv}\omega ,
+\]
+because $R_{s\omega}=\cos(s\omega)I+\sin(s\omega)J$ and $J(Jv)=-v$. So
+$\norm{p(s)-c}=\norm{R_{s\omega}c}=\norm c=\norm v/\abs\omega$: the
+path $s\mapsto\exp(s\xi)$ is an arc of the circle of centre $c$ and
+radius $\norm v/\abs\omega$ (\cref{lie-groups:fig:se2}, where
+$v=(1,0)$, $\omega=1.2$, $c=(0,1/1.2)\approx(0,0.83)$ and the radius is
+$0.83$). A robot with constant wheel speeds moves on a circle: this is
+the motion model of a differential-drive robot over one time step. In
+the figure, $\xi_v=(v,0)$ is the pure translation and
+$\xi_\omega=(0,\omega)$ the pure rotation, so that $\xi=\xi_v+\xi_\omega$.
 \end{example}
 
 % =====================================================================
@@ -690,19 +1151,47 @@ $\Ad_g=\de(C_g)_e:\lie g\to\lie g$, and $\ad_\xi=\frac{\de}{\de t}|_0
 
 \begin{proof}
 We give the proof for matrix groups, where the formulas are explicit;
-the general case follows the same lines with $\exp$ in place of $e$
-(Gorodski, Section~3.5). (o) $\Ad_g\eta=\frac{\de}{\de s}|_0\,g\exp(s\eta)
-g^{-1}$ is a derivative of the smooth map $(g,s)\mapsto g\exp(s\eta)
-g^{-1}$, hence smooth in $g$, and linear in $\eta$. For matrix groups
-$C_g$ is the restriction of the linear map $h\mapsto ghg^{-1}$, so
-$\Ad_g\eta=g\eta g^{-1}$. (i) $\Ad_{gh}\eta=gh\eta h^{-1}g^{-1}$, and
-$ge^\eta g^{-1}=\sum_kg\eta^kg^{-1}/k!=\sum_k(g\eta g^{-1})^k/k!$.
-(ii) $\frac{\de}{\de t}|_0e^{t\xi}\eta e^{-t\xi}=\xi\eta-\eta\xi$.
-(iii) Let $F(t)=\Ad_{e^{t\xi}}$, a curve of linear maps of $\lie g$.
-By (i), $F(t+h)=F(t)F(h)$, so $F'(t)=F(t)F'(0)=F(t)\ad_\xi$, with
-$F(0)=I$; by uniqueness of solutions of linear ODEs,
-$F(t)=e^{t\ad_\xi}$.
+the general case follows the same lines with $\exp$ in place of the
+matrix exponential (Gorodski, Section~3.5).
+
+\emph{(o)} The curve $s\mapsto\exp(s\eta)$ passes through $e$ with
+velocity $\eta$, so $\Ad_g\eta=\de(C_g)_e(\eta)=\frac{\de}{\de s}|_0\,g
+\exp(s\eta)g^{-1}$. This is the partial derivative in $s$ of the smooth
+map $(g,\eta,s)\mapsto g\exp(s\eta)g^{-1}$, hence smooth in $(g,\eta)$;
+it is linear in $\eta$, being a differential. For matrix groups $C_g$ is
+the restriction to $G$ of the linear map $h\mapsto ghg^{-1}$ of
+$\R^{n\times n}$, whose differential is itself; so $\Ad_g\eta=g\eta
+g^{-1}$.
+
+\emph{(i)} $\Ad_{gh}\eta=(gh)\eta(gh)^{-1}=g(h\eta h^{-1})g^{-1}
+=\Ad_g(\Ad_h\eta)$. Since $(g\eta g^{-1})^k=g\eta^kg^{-1}$,
+\[
+  \exp(\Ad_g\eta)=\sum_{k\ge0}\frac{(g\eta g^{-1})^k}{k!}
+  =g\Bigl(\sum_{k\ge0}\frac{\eta^k}{k!}\Bigr)g^{-1}=ge^\eta g^{-1} .
+\]
+
+\emph{(ii)} By (o) and the product rule,
+$\ad_\xi\eta=\frac{\de}{\de t}|_0\,e^{t\xi}\eta e^{-t\xi}
+=\xi\eta+\eta(-\xi)=[\xi,\eta]$ (\cref{lie-groups:prop:matrix}).
+
+\emph{(iii)} Let $F(t)=\Ad_{e^{t\xi}}$, a curve of linear maps of $\lie
+g$ with $F(0)=\Ad_I=\id$. By (i), $F(t+h)=\Ad_{e^{t\xi}e^{h\xi}}=F(t)
+F(h)$; differentiating in $h$ at $h=0$ gives $F'(t)=F(t)F'(0)=F(t)
+\ad_\xi$. The curve $t\mapsto e^{t\ad_\xi}$ solves the same linear
+differential equation with the same value $\id$ at $t=0$
+(\cref{analysis:thm:exp}); by uniqueness of solutions,
+$F(t)=e^{t\ad_\xi}$, and $t=1$ is the statement.
 \end{proof}
+
+\begin{intuition}
+$\Ad_g\eta$ is the velocity $\eta$ seen from another frame. From (i),
+$g\exp(\eta)=\exp(\Ad_g\eta)\,g$: moving the factor $g$ across an
+exponential replaces $\eta$ by $\Ad_g\eta$. And $\ad_\xi$ is
+the infinitesimal version: it measures, to first order in $t$, how much
+$\eta$ changes when conjugated by $\exp(t\xi)$, namely by
+$t[\xi,\eta]$. The bracket vanishes exactly when this conjugation does
+nothing to first order.
+\end{intuition}
 
 \begin{proposition}[Adjoint of rotations and rigid motions]
 \label{lie-groups:prop:ad-rigid}
@@ -759,8 +1248,9 @@ For a matrix Lie group and $\xi,\eta$ small,
 \emph{Step 2: take the logarithm.} For $M=I+Z$ with $Z$ small, let
 $W=\log(I+Z)$, the smooth local inverse of $\exp$ near $I$
 (\cref{lie-groups:thm:exp}(iii)); since $\de\log_I=\id$, $W=O(Z)$. From
-$I+Z=e^W=I+W+\frac12W^2+O(W^3)$ we get $W=Z-\frac12W^2+O(Z^3)=Z-\frac12Z^2
-+O(Z^3)$. With $Z=\xi+\eta+\frac12\xi^2+\xi\eta+
+$I+Z=e^W=I+W+\frac12W^2+O(W^3)$ we get $W=Z-\frac12W^2+O(Z^3)$. This
+gives first $W=Z+O(Z^2)$, hence $W^2=Z^2+O(Z^3)$, and then
+$W=Z-\frac12Z^2+O(Z^3)$. With $Z=\xi+\eta+\frac12\xi^2+\xi\eta+
 \frac12\eta^2+O(3)$, $Z^2=(\xi+\eta)^2+O(3)=\xi^2+\xi\eta+\eta\xi+
 \eta^2+O(3)$, so
 \[
@@ -781,53 +1271,88 @@ plus brackets, captures the geometry of $G$ near the identity.
 
 \begin{example}[Quaternions and rotations]
 \label{lie-groups:ex:quaternions}
-The quaternions $\mathbb H=\R^4$ have basis $1,i,j,k$, and the
-bilinear product with $1$ neutral and
+\emph{The algebra.} The quaternions $\mathbb H=\R^4$ have basis
+$1,i,j,k$, and the bilinear product with $1$ neutral and
 \[
   i^2=j^2=k^2=-1,\quad ij=-ji=k,\quad jk=-kj=i,\quad ki=-ik=j
 \]
 (Hamilton's relations $i^2=j^2=k^2=ijk=-1$ summarise this table).
-\emph{It is associative:} the linear injective map $\phi:\mathbb H\to
-\C^{2\times2}$ with $\phi(1)=I$, $\phi(i)=\begin{psmallmatrix}\mathrm i&
+
+\emph{The product is associative.} The linear injective map
+$\phi:\mathbb H\to\C^{2\times2}$ with $\phi(1)=I$,
+$\phi(i)=\begin{psmallmatrix}\mathrm i&
 0\\0&-\mathrm i\end{psmallmatrix}$, $\phi(j)=\begin{psmallmatrix}0&1\\
 -1&0\end{psmallmatrix}$, $\phi(k)=\begin{psmallmatrix}0&\mathrm i\\
 \mathrm i&0\end{psmallmatrix}$ satisfies the same table (for instance
 $\phi(i)\phi(j)=\phi(k)$ and $\phi(k)^2=-I$, by multiplying the
-matrices), so by bilinearity $\phi(pq)=\phi(p)\phi(q)$, and the
-associativity of matrix products gives $(pq)r=p(qr)$. A quaternion is
-$q=a+u$ with $a\in\R$ and $u\in\R^3$ (the span of $i,j,k$), and checking
-on the basis gives $(a+u)(b+v)=ab-u\dotp v+av+bu+u\cross v$. With the
-conjugate $\bar q=a-u$, this formula gives $q\bar q=a^2+\norm u^2=\norm
-q^2$ and $\overline{pq}=\bar q\bar p$; so, real numbers commuting with
-everything, $\norm{pq}^2=pq\bar q\bar p=\norm q^2p\bar p=\norm p^2\norm
-q^2$. Hence the unit quaternions form a group $S^3$, with $q^{-1}=\bar
-q$, and a Lie group: the product is bilinear and the inverse is linear.
-For $q\in S^3$ and $v\in\R^3$, $\rho_q(v)=qv\bar q$ has
-$\overline{qv\bar q}=q\bar v\bar q=-qv\bar q$, so its real part is
-$0$: $\rho_q$ maps $\R^3$ to itself, preserves norms, and
-$\rho_{pq}=\rho_p\rho_q$ by associativity. Every unit quaternion is
-$q=c+s\,k$ with $c=\cos\frac\theta2$, $s=\sin\frac\theta2$,
-$\theta\in[0,2\pi]$ and $k$ a unit vector of $\R^3$, and this $q$ gives
-the rotation by $\theta$ about $k$: $k$ commutes with $q$, so $\rho_q(k)
-=k$; for $v\perp k$, $kv=k\cross v=-vk$, so $qv=cv+s\,k\cross v$ and
+matrices), so by bilinearity $\phi(pq)=\phi(p)\phi(q)$ for all
+quaternions $p,q$. Then $\phi((pq)r)=\phi(p)\phi(q)\phi(r)=\phi(p(qr))$
+by the associativity of matrix products, and $(pq)r=p(qr)$ because
+$\phi$ is injective.
+
+\emph{Scalar and vector parts.} A quaternion is $q=a+u$ with $a\in\R$
+and $u\in\R^3$ (the span of $i,j,k$), and checking on the basis gives
 \[
-  qv\bar q=(cv+s\,k\cross v)(c-sk)=c^2v+2cs\,k\cross v-s^2(k\cross v)k
-  =\cos\theta\,v+\sin\theta\,k\cross v ,
+  (a+u)(b+v)=ab-u\dotp v+av+bu+u\cross v .
 \]
-using $(k\cross v)k=(k\cross v)\cross k=v$; by Step~3 of the proof of
-\cref{lie-groups:thm:rodrigues}, this is the rotation by $\theta$ about
-$k$. So $\rho:S^3\to\SO(3)$ is a smooth
-group homomorphism (its entries are quadratic in $q$); it is onto,
-because every rotation is a rotation by some $\theta$ about some axis
-(Step~1 of the proof of \cref{lie-groups:prop:log}); and $\rho_q=I$ if
-and only if $\theta\in\{0,2\pi\}$, that is $q=\pm1$. Since $q$ and $-q$
-give the same rotation, $\SO(3)$ is in bijection with
+In particular, for $u,v\in\R^3$, $uv=-u\dotp v+u\cross v$. With the
+conjugate $\bar q=a-u$, the formula gives $q\bar q=a^2+\norm u^2=\norm
+q^2$ and $\overline{pq}=\bar q\bar p$. Real numbers commute with every
+quaternion, so
+$\norm{pq}^2=pq\,\overline{pq}=p(q\bar q)\bar p=\norm q^2p\bar p=\norm
+p^2\norm q^2$.
+
+\emph{The group $S^3$.} Hence the unit quaternions form a group $S^3$,
+with $q^{-1}=\bar q$. It is a Lie group: the product is the restriction
+of a bilinear map and the inverse that of a linear map, and $S^3$ is an
+embedded submanifold of $\R^4$ (\cref{tangent:cor:restriction}).
+
+\emph{The action on $\R^3$.} For $q\in S^3$ and $v\in\R^3$, let
+$\rho_q(v)=qv\bar q$. Since $\bar v=-v$,
+$\overline{qv\bar q}=q\bar v\bar q=-qv\bar q$, so the real part of
+$qv\bar q$ is $0$: $\rho_q$ maps $\R^3$ to itself. It is linear,
+preserves norms ($\norm{qv\bar q}=\norm q\norm v\norm{\bar q}=\norm v$),
+and $\rho_{pq}=\rho_p\rho_q$ by associativity and
+$\overline{pq}=\bar q\bar p$.
+
+\emph{$\rho_q$ is a rotation.} Every unit quaternion is
+$q=c+s\,n$ with $c=\cos\frac\theta2$, $s=\sin\frac\theta2$,
+$\theta\in[0,2\pi]$ and $n$ a unit vector of $\R^3$ (write $q=a+u$
+with $a^2+\norm u^2=1$). We show that $\rho_q$ is the rotation by
+$\theta$ about $n$. First, $n$ commutes with $q=c+sn$, so
+$\rho_q(n)=qn\bar q=nq\bar q=n$. Next let $v\perp n$. Then
+$nv=n\cross v$ and $vn=v\cross n=-n\cross v$, so $qv=cv+s\,n\cross v$,
+and
+\[
+  qv\bar q=(cv+s\,n\cross v)(c-sn)=c^2v-cs\,vn+cs\,n\cross v
+  -s^2(n\cross v)n
+  =(c^2-s^2)\,v+2cs\,n\cross v ,
+\]
+using $-vn=n\cross v$ and $(n\cross v)n=(n\cross v)\cross n=v$ (the
+vector $n\cross v$ is orthogonal to $n$, and $(n\cross v)\cross
+n=(n\dotp n)v-(n\dotp v)n=v$). As $c^2-s^2=\cos\theta$ and
+$2cs=\sin\theta$,
+\[
+  \rho_q(v)=\cos\theta\,v+\sin\theta\,n\cross v\qquad(v\perp n);
+\]
+by Step~3 of the proof of \cref{lie-groups:thm:rodrigues} (with axis
+$n$), $\rho_q$ is the rotation by $\theta$ about $n$.
+
+\emph{The map $\rho:S^3\to\SO(3)$.} So $\rho$ is a smooth group
+homomorphism into $\SO(3)$ (the entries of $\rho_q$ are quadratic in
+$q$). It is onto, because every rotation is a rotation by some $\theta$
+about some axis (Step~1 of the proof of \cref{lie-groups:prop:log}). And
+$\rho_q=I$ if and only if $\theta\in\{0,2\pi\}$, that is, $q=\pm1$. So
+$\rho_p=\rho_q$ exactly when $p=\pm q$: $\SO(3)$ is in bijection with
 $S^3/\{\pm1\}=\RP^3$, as in the intuition above (this bijection is a
 diffeomorphism, by \cref{homogeneous:thm:transitive} applied to the
-action $q\cdot R=\rho_qR$ of $S^3$ on $\SO(3)$). Unit quaternions are the
-parametrisation of
-rotations used in most robotics and graphics software: four numbers
-with one constraint, no singularity, and a cheap product.
+action $q\cdot R=\rho_qR$ of $S^3$ on $\SO(3)$).
+
+Unit quaternions are the parametrisation of rotations used in most
+robotics and graphics software: four numbers with one constraint, no
+singularity, and a cheap product. The price is the double cover: $q$
+and $-q$ are the same rotation, and the angle of the rotation is twice
+the angle $\frac\theta2$ that appears in $q$.
 \end{example}
 
 \begin{mlthread}[Equivariant networks]

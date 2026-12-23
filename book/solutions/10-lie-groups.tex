@@ -49,11 +49,15 @@ linear velocity is rotated and corrected by the motion of the new origin.
 \solution{lie-groups:exr:sl2}
 Let $\xi\in\lie{sl}(2)$. Its characteristic polynomial is
 $\lambda^2+\det\xi$ (trace $0$), so its eigenvalues are $\pm\lambda$
-with $\lambda^2=-\det\xi$. If $\det\xi<0$, $\lambda$ is real and
-non-zero, $\xi$ is diagonalisable over $\R$, and the eigenvalues of
-$e^\xi$ are $e^{\pm\lambda}>0$. If $\det\xi>0$, $\lambda=i\beta$ is
-imaginary, and the eigenvalues of $e^\xi$ are $e^{\pm i\beta}$, of
-modulus $1$. If $\det\xi=0$, $\xi^2=0$ (Cayley--Hamilton) and
+with $\lambda^2=-\det\xi$. If $w\neq0$ is a (complex) eigenvector,
+$\xi w=\mu w$, then $\xi^kw=\mu^kw$ and $e^\xi w=\sum_k\xi^kw/k!=e^\mu
+w$: so $e^\mu$ is an eigenvalue of $e^\xi$. If $\det\xi<0$, $\lambda$
+is real and non-zero, $\xi$ has the two distinct real eigenvalues
+$\pm\lambda$, and the two eigenvalues of $e^\xi$ are
+$e^{\pm\lambda}>0$. If $\det\xi>0$, $\lambda=\mathrm i\beta$ with
+$\beta$ real and non-zero, $\xi$ has the two distinct complex
+eigenvalues $\pm\mathrm i\beta$, and the two eigenvalues of $e^\xi$ are
+$e^{\pm\mathrm i\beta}$, of modulus $1$. If $\det\xi=0$, $\xi^2=0$ (Cayley--Hamilton) and
 $e^\xi=I+\xi$ has both eigenvalues $1$. In no case are the eigenvalues
 $-2$ and $-\frac12$: these are real, negative and not of modulus $1$.
 
@@ -79,7 +83,12 @@ it is fixed.
 
 % ---------------------------------------------------------------------
 \solution{lie-groups:exr:small}
-The first statement is the series truncated after the linear term. By
+For the first statement, $e^{\sk\omega}=I+\sk\omega+\sum_{k\ge2}
+\sk\omega^k/k!$. The operator norm of $\sk\omega$ is at most
+$\norm\omega$, because $\norm{\omega\cross v}\le\norm\omega\norm v$; so
+the remainder has norm at most $\sum_{k\ge2}\norm\omega^k/k!\le
+\norm\omega^2e^{\norm\omega}=O(\norm\omega^2)$. For the second
+statement, by
 Theorem~\ref*{book-lie-groups:thm:bch} and
 Exercise~\ref*{book-lie-groups:exr:cross},
 \[

@@ -207,8 +207,8 @@ the inverse of the matrix exponential near $I$, $\log(e^\xi e^\eta)=\xi+
 Write a quaternion as $q=a+u$, $a\in\R$, $u\in\R^3$, with $\bar q=a-u$ and
 $(a+u)(b+v)=ab-u\dotp v+av+bu+u\cross v$. Unit quaternions form the Lie group
 $S^3$, with $q^{-1}=\bar q$. The map $\rho_q(v)=qvq^{-1}$ on $v\in\R^3$ is the
-rotation by $\theta$ about the unit vector $k$ for $q=\cos\frac\theta2+
-\sin\frac\theta2\,k$, and $\rho:S^3\to\SO(3)$ is a surjective homomorphism
+rotation by $\theta$ about the unit vector $n\in\R^3$ for $q=\cos\frac\theta2+
+\sin\frac\theta2\,n$, and $\rho:S^3\to\SO(3)$ is a surjective homomorphism
 with kernel $\{\pm1\}$, so $\SO(3)$ is in bijection with $S^3/\{\pm1\}=\RP^3$.
 \end{essex}
 
@@ -240,6 +240,13 @@ Here $\sk\omega$ is the antisymmetric matrix with $\sk\omega v=\omega
         ($\sk\omega v=\omega\cross v$) in the two orders gives rotation
         vectors $\omega+\eta\pm\frac12\omega\cross\eta$, which differ at
         second order by $\omega\cross\eta$ (\exr{lie-groups:exr:small}).
+  \item A subgroup of $\GL(n)$ that is not closed need not be a Lie
+        subgroup: for $\alpha$ irrational, the matrices
+        $\begin{psmallmatrix}e^{\mathrm it}&0\\0&e^{\mathrm i\alpha t}
+        \end{psmallmatrix}$, $t\in\R$, form a subgroup of $\GL(2,\C)$
+        that winds densely in the torus of diagonal unitary matrices
+        and is not an embedded submanifold (the winding line,
+        p.~\pageref*{book-lie-groups:pit:winding} of the book).
   \item The logarithm of $\SO(3)$ is defined only where $\tr R\ne-1$: a
         rotation by $\pi$ is $e^{\pm\pi\sk k}$, its unit axis vector $k$
         being determined only up to sign.
