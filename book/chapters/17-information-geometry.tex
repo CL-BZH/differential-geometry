@@ -75,10 +75,22 @@ The \emph{score} $\de\ell_y$ has mean zero, $\mathbb E_p[\partial_i
 \end{lemma}
 
 \begin{proof}
-Differentiate $\sum_y\rho(y;p)=1$, using $\partial_i\rho=\rho\,
-\partial_i\ell$: $0=\sum_y\rho\,\partial_i\ell=\mathbb E[\partial_i
-\ell]$. Differentiate again: $0=\sum_y\partial_j(\rho\,\partial_i\ell)=
-\sum_y\rho\,(\partial_j\ell\,\partial_i\ell+\partial_i\partial_j\ell)$.
+Since $\ell=\ln\rho$, $\partial_i\ell=\partial_i\rho/\rho$, that is,
+$\partial_i\rho=\rho\,\partial_i\ell$. Differentiate the identity
+$\sum_y\rho(y;p)=1$ in a chart:
+\[
+  0=\sum_y\partial_i\rho=\sum_y\rho\,\partial_i\ell=\mathbb E[\partial_i
+  \ell] .
+\]
+Differentiate once more, with the product rule and $\partial_j\rho=
+\rho\,\partial_j\ell$:
+\[
+  0=\sum_y\partial_j(\rho\,\partial_i\ell)
+  =\sum_y\rho\,\bigl(\partial_j\ell\,\partial_i\ell+\partial_i\partial_j
+  \ell\bigr)=\mathbb E[\partial_i\ell\,\partial_j\ell]+\mathbb E[
+  \partial_i\partial_j\ell] .
+  \qedhere
+\]
 \end{proof}
 
 \begin{definition}[Fisher metric]
@@ -96,10 +108,38 @@ and only if $\de\ell_y(u)=0$ for every outcome $y$: a regular model is
 one in which no direction leaves all the log-likelihoods unchanged to
 first order, and its Fisher metric is a Riemannian metric.
 
+\paragraph{Running example: a coin.} Let $\mathcal Y=\{0,1\}$ (tails,
+heads) and $M=\left]0,1\right[$, with the coordinate $\eta$, the
+probability of heads: $\rho(1;\eta)=\eta$ and $\rho(0;\eta)=1-\eta$.
+The log-likelihoods are $\ell_1=\ln\eta$ and $\ell_0=\ln(1-\eta)$, and
+the score is
+\[
+  \partial_\eta\ell_1=\frac1\eta,\qquad
+  \partial_\eta\ell_0=-\frac1{1-\eta},\qquad
+  \mathbb E_\eta[\partial_\eta\ell]=\eta\cdot\frac1\eta+(1-\eta)\cdot
+  \Bigl(-\frac1{1-\eta}\Bigr)=1-1=0 ,
+\]
+as \cref{information:lem:score} says. The Fisher metric has the single
+coefficient
+\[
+  g_{\eta\eta}=\mathbb E_\eta\bigl[(\partial_\eta\ell)^2\bigr]
+  =\eta\cdot\frac1{\eta^2}+(1-\eta)\cdot\frac1{(1-\eta)^2}
+  =\frac1\eta+\frac1{1-\eta}=\frac1{\eta(1-\eta)} .
+\]
+The second form gives the same: $\partial_\eta^2\ell_1=-\eta^{-2}$ and
+$\partial_\eta^2\ell_0=-(1-\eta)^{-2}$, so $-\mathbb E[\partial_\eta^2
+\ell]=\eta^{-1}+(1-\eta)^{-1}$. The metric is large near the ends:
+$g_{\eta\eta}(0.5)=4$ while $g_{\eta\eta}(0.01)\approx101$. A change of
+$\eta$ from $0.01$ to $0.02$ doubles the frequency of heads and is easy
+to detect from data; a change from $0.50$ to $0.51$ is not. The Fisher
+metric measures displacements in the model by how distinguishable the
+distributions are. We come back to this example throughout the chapter.
+
 \begin{definition}[Kullback--Leibler divergence, natural gradient]
 \label{information:def:kl}
 The \emph{Kullback--Leibler divergence} of $p,q\in M$ is
-$D(p\,\|\,q)=\mathbb E_p[\ell_y(p)-\ell_y(q)]$. The \emph{natural
+$D(p\,\|\,q)=\mathbb E_p[\ell_y(p)-\ell_y(q)]=\sum_y\rho(y;p)\ln
+\frac{\rho(y;p)}{\rho(y;q)}$. The \emph{natural
 gradient} of a function $L$ on a regular model is its Riemannian
 gradient for the Fisher metric; in a chart its components are
 $F^{-1}\nabla_\theta L$, with $F=(g_{ij})$ the \emph{Fisher matrix}
@@ -123,15 +163,54 @@ $x=1$,
 \]
 with equality only if $\rho(y;q)=\rho(y;p)$ for every $y$.
 
-\emph{Step 2: derivatives.} In a chart, $\partial_iD(p\,\|\,\cdot)(q)=
--\mathbb E_p[\partial_i\ell(q)]$ and $\partial_i\partial_jD(p\,\|\,
-\cdot)(q)=-\mathbb E_p[\partial_i\partial_j\ell(q)]$. At $q=p$ these are
-$0$ and $g_{ij}(p)$, by \cref{information:lem:score}.
+\emph{Step 2: derivatives.} In $D(p\,\|\,q)=\sum_y\rho(y;p)\bigl(
+\ell_y(p)-\ell_y(q)\bigr)$ only $\ell_y(q)$ depends on $q$. So, in a
+chart, $\partial_iD(p\,\|\,\cdot)(q)=-\mathbb E_p[\partial_i\ell(q)]$
+and $\partial_i\partial_jD(p\,\|\,\cdot)(q)=-\mathbb E_p[\partial_i
+\partial_j\ell(q)]$, the expectations being taken at $p$ and the
+derivatives at $q$. At $q=p$ these are $-\mathbb E_p[\partial_i\ell(p)]
+=0$ and $-\mathbb E_p[\partial_i\partial_j\ell(p)]=g_{ij}(p)$, by
+\cref{information:lem:score}.
 \end{proof}
 
-So, to second order, $D(p\,\|\,q)$ is half the squared Fisher length of
-the displacement from $p$ to $q$: the Fisher metric is the
+By Taylor's formula at $q=p$, with $\Delta\theta$ the difference of the
+coordinates of $q$ and $p$,
+\[
+  D(p\,\|\,q)=\tfrac12g_{ij}(p)\,\Delta\theta^i\Delta\theta^j
+  +O(\abs{\Delta\theta}^3) :
+\]
+to second order, $D(p\,\|\,q)$ is half the squared Fisher length of
+the displacement from $p$ to $q$. The Fisher metric is the
 infinitesimal form of the divergence.
+
+\paragraph{The coin.} For two coins, with probabilities of heads
+$\eta_1$ and $\eta_2$,
+\[
+  D(\eta_1\,\|\,\eta_2)=\eta_1\ln\frac{\eta_1}{\eta_2}+(1-\eta_1)\ln
+  \frac{1-\eta_1}{1-\eta_2} .
+\]
+For two coins close to each other, $D(0.5\,\|\,0.51)
+=0.5\ln\frac{0.5}{0.51}+0.5\ln\frac{0.5}{0.49}\approx0.000200$, and
+the second-order term is $\frac12g_{\eta\eta}(0.5)\,(0.01)^2=\frac12
+\cdot4\cdot10^{-4}=0.0002$. The natural gradient of a function $L(\eta)$ has the
+component $g_{\eta\eta}^{-1}L'(\eta)=\eta(1-\eta)L'(\eta)$: steps are
+shortened near the ends of the interval, where a small change of
+$\eta$ is a large change of the distribution.
+
+\begin{pitfall}[The divergence is not a distance]
+$D$ is not symmetric and does not satisfy the triangle inequality. For
+the coin,
+\begin{align*}
+  D(0.5\,\|\,0.1)&=0.5\ln\tfrac{0.5}{0.1}+0.5\ln\tfrac{0.5}{0.9}
+  \approx0.8047-0.2939=0.5108,\\
+  D(0.1\,\|\,0.5)&=0.1\ln\tfrac{0.1}{0.5}+0.9\ln\tfrac{0.9}{0.5}
+  \approx-0.1609+0.5290=0.3681 .
+\end{align*}
+Only its second-order part is symmetric, and that part is the Fisher
+metric. The Riemannian distance of the Fisher metric is a true
+distance; it is a different function, computed for the coin after
+\cref{information:prop:simplex}.
+\end{pitfall}
 
 \begin{definition}[Exponential family]
 \label{information:def:exponential}
@@ -164,10 +243,36 @@ does not depend on $y$, so $g_{ij}=-\mathbb E[\partial_i\partial_j\ell]
 \mathbb ET_j)]$ is the covariance. $u\tp(g_{ij})u$ is the variance of
 $u\tp T$, zero only when $u\tp T$ is constant.
 
-(ii) $D(\theta_1\,\|\,\theta_2)=\mathbb E_{\theta_1}[(\theta_1-
-\theta_2)\tp T]-A(\theta_1)+A(\theta_2)$, and $\mathbb E_{\theta_1}[T]=
-\nabla A(\theta_1)$.
+(ii) The difference of the log-likelihoods is
+$\ell_y(\theta_1)-\ell_y(\theta_2)=(\theta_1-\theta_2)\tp T(y)
+-A(\theta_1)+A(\theta_2)$, the terms $\ln h(y)$ cancelling. Taking the
+expectation at $\theta_1$ and using $\mathbb E_{\theta_1}[T]=\nabla
+A(\theta_1)$ from (i),
+\[
+  D(\theta_1\,\|\,\theta_2)=(\theta_1-\theta_2)\tp\nabla A(\theta_1)
+  -A(\theta_1)+A(\theta_2) ,
+\]
+which is the formula.
 \end{proof}
+
+\paragraph{The coin as an exponential family.} Take $\theta=\ln\frac
+\eta{1-\eta}$ (the \emph{log-odds}), $T(y)=y$ and $h=1$. Then
+$e^\theta=\eta/(1-\eta)$, $A(\theta)=\ln(e^{\theta\cdot0}+e^{\theta
+\cdot1})=\ln(1+e^\theta)=-\ln(1-\eta)$, and indeed
+$\exp(\theta y-A(\theta))$ is $1-\eta$ for $y=0$ and $e^\theta(1-\eta)
+=\eta$ for $y=1$. The proposition gives
+\[
+  A'(\theta)=\frac{e^\theta}{1+e^\theta}=\eta=\mathbb E_\theta[y],
+  \qquad
+  g_{\theta\theta}=A''(\theta)=\frac{e^\theta}{(1+e^\theta)^2}
+  =\eta(1-\eta) ,
+\]
+the variance of $y$. This agrees with $g_{\eta\eta}=1/(\eta(1-\eta))$:
+a metric transforms as $g_{\theta\theta}=g_{\eta\eta}\,(\de\eta/
+\de\theta)^2$, and $\de\eta/\de\theta=A''(\theta)=\eta(1-\eta)$, so
+$g_{\theta\theta}=\frac{(\eta(1-\eta))^2}{\eta(1-\eta)}=\eta(1-\eta)$.
+The coefficient of the metric depends on the chart; the metric does
+not.
 
 \begin{proposition}[The simplex is a piece of sphere]
 \label{information:prop:simplex}
@@ -182,9 +287,72 @@ is an isometry onto the part of the sphere of radius $2$ in $\R^{
 Here $\ell_y(p)=\ln p_y$, so $\de\ell_y(u)=u_y/p_y$ and $g_p(u,v)=\sum_y
 p_y(u_y/p_y)(v_y/p_y)$. The map $\Phi(p)=(2\sqrt{p_y})_y$ is smooth with
 smooth inverse $z\mapsto(z_y^2/4)$, its image is the positive part of
-the sphere $\sum_yz_y^2=4$, and $\de\Phi_p(u)=(u_y/\sqrt{p_y})_y$, whose
-Euclidean inner products are $\sum_yu_yv_y/p_y$.
+the sphere $\sum_yz_y^2=4$, since $\sum_y(2\sqrt{p_y})^2=4\sum_yp_y=4$.
+Its differential is $\de\Phi_p(u)=(u_y/\sqrt{p_y})_y$, because the
+derivative of $2\sqrt t$ is $1/\sqrt t$; and the Euclidean inner
+product of $\de\Phi_p(u)$ and $\de\Phi_p(v)$ is $\sum_yu_yv_y/p_y
+=g_p(u,v)$.
 \end{proof}
+
+The most useful consequence is a formula for the Fisher distance. On a
+sphere of radius $2$ the distance between two points $z,z'$ is $2$
+times the angle between them, and the great circle arc between two
+points with positive coordinates stays in the positive part. So the
+Fisher distance between two distributions $p,q$ of the simplex is
+\[
+  \dist(p,q)=2\arccos\Bigl(\sum_y\sqrt{p_y\,q_y}\Bigr) ,
+\]
+since the cosine of the angle is $\frac{z\dotp z'}{2\cdot2}=\sum_y
+\sqrt{p_yq_y}$. For the coin, the simplex is the segment
+$\{(1-\eta,\eta)\}$ and its image is a quarter of a circle of radius
+$2$ (\cref{information:fig:coin}): the point of parameter $\eta$ goes
+to the angle $\phi=\arcsin\sqrt\eta$, and
+$\dist(\eta_1,\eta_2)=2\abs{\arcsin\sqrt{\eta_1}-\arcsin\sqrt{\eta_2}}$.
+The whole interval $\left]0,1\right[$ has the finite Fisher length
+$2\cdot\frac\pi2=\pi$, although $D(\eta_1\,\|\,\eta_2)\to\infty$ when
+$\eta_2\to0$.
+
+\begin{figure}[ht]
+\noindent
+\begin{tikzpicture}[>=Stealth,scale=3.4]
+  \draw[->,gray] (0,0) -- (1.2,0) node[right] {\small$p_0=1-\eta$};
+  \draw[->,gray] (0,0) -- (0,1.15) node[left] {\small$p_1=\eta$};
+  \draw[very thick,blue!70!black] (1,0) -- (0,1);
+  \foreach \e in {0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9}
+    \fill[red!70!black] ({1-\e},{\e}) circle (0.45pt);
+  \draw (1,0.02) -- (1,-0.02) node[below] {\small$1$};
+  \draw (0.02,1) -- (-0.02,1) node[left] {\small$1$};
+  \node[right] at (0.9,0.1) {\small$\eta=0.1$};
+  \node[right] at (0.5,0.5) {\small$\eta=0.5$};
+  \node[right] at (0.1,0.9) {\small$\eta=0.9$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[>=Stealth,scale=1.7]
+  \draw[->,gray] (0,0) -- (2.4,0) node[right] {\small$z_0=2\sqrt{1-\eta}$};
+  \draw[->,gray] (0,0) -- (0,2.3) node[left] {\small$z_1=2\sqrt\eta$};
+  \draw[very thick,blue!70!black] (2,0) arc (0:90:2);
+  \foreach \a in {18.43,26.57,33.21,39.23,45,50.77,56.79,63.43,71.57}
+    \fill[red!70!black] (\a:2) circle (0.9pt);
+  \draw (2,0.04) -- (2,-0.04) node[below] {\small$2$};
+  \draw (0.04,2) -- (-0.04,2) node[left] {\small$2$};
+  \node[right] at (18.43:2.03) {\small$\eta=0.1$};
+  \node[right] at (45:2.03) {\small$\eta=0.5$};
+  \node[above right=-1pt] at (71.57:2.0) {\small$\eta=0.9$};
+  \draw[gray] (0,0) -- (18.43:2);
+  \draw (0.7,0) arc (0:18.43:0.7);
+  \node at (9:0.9) {\small$\phi$};
+\end{tikzpicture}
+\caption{The simplex of the coin and its Fisher geometry. Left: the
+distributions $(1-\eta,\eta)$ form a segment (blue); the red points are
+$\eta=0.1,0.2,\dots,0.9$. Right: the map $p\mapsto(2\sqrt{p_0},2
+\sqrt{p_1})$ sends the segment to a quarter of the circle of radius $2$
+(blue), on which the Fisher distance is the arc length. The same nine
+points (red) are no longer equally spaced: the step from $\eta=0.1$ to
+$0.2$ is an angle of $8.1^\circ$, the step from $0.4$ to $0.5$ only
+$5.8^\circ$. The angle $\phi=\arcsin\sqrt\eta$ of the point $\eta=0.1$
+is marked.}
+\label{information:fig:coin}
+\end{figure}
 
 Why this metric? A statistic $S:\mathcal Y\to\mathcal Z$ summarises the
 data; a summary cannot contain more information than the data, and a
@@ -327,6 +495,33 @@ constant. One may picture $\nabla$ stretching vectors in some
 directions while $\nabla^*$ shrinks them in the same proportion.
 \end{intuition}
 
+\paragraph{The coin.} The coin model has two natural charts, the
+probability $\eta$ and the log-odds $\theta=\ln\frac\eta{1-\eta}$, with
+$\de\eta/\de\theta=\eta(1-\eta)$. Let $\nabla$ be the connection whose
+Christoffel symbol vanishes in the chart $\theta$, so that
+$\partial_\theta$ is $\nabla$-parallel, and $\nabla^*$ the connection
+whose Christoffel symbol vanishes in the chart $\eta$, so that
+$\partial_\eta$ is $\nabla^*$-parallel. By the chain rule
+$\partial_\eta=\frac{\de\theta}{\de\eta}\,\partial_\theta
+=\frac1{\eta(1-\eta)}\,\partial_\theta$, and
+$g_{\theta\theta}=\eta(1-\eta)$, so
+\[
+  \inner{\partial_\theta}{\partial_\eta}
+  =\frac1{\eta(1-\eta)}\,g_{\theta\theta}=1 .
+\]
+The two connections are dual: for $Y=\partial_\theta$, $Z=\partial_\eta$
+both sides of the duality identity are $0$ (the left side is the
+derivative of the constant $1$), and the general case
+$Y=a\,\partial_\theta$, $Z=b\,\partial_\eta$ follows from the product
+rules. Here the statement (ii) can be seen directly: the
+$\nabla$-parallel field $\partial_\theta$ has squared length
+$g_{\theta\theta}=\eta(1-\eta)$, which shrinks towards the ends of the
+interval; the $\nabla^*$-parallel field $\partial_\eta$ has squared
+length $g_{\eta\eta}=1/(\eta(1-\eta))$, which grows in the same
+proportion; and their inner product stays equal to $1$. We shall see
+that $\nabla$ and $\nabla^*$ are the exponential and the mixture
+connections of the model.
+
 % =====================================================================
 \section{The \texorpdfstring{$\alpha$}{alpha}-connections}
 \label{information:sec:alpha}
@@ -335,37 +530,54 @@ directions while $\nabla^*$ shrinks them in the same proportion.
 \begin{definition}[Amari--Chentsov tensor]
 \label{information:def:chentsov}
 The \emph{Amari--Chentsov tensor} of a statistical model is
-$T(u,v,w)=\mathbb E[\de\ell(u)\,\de\ell(v)\,\de\ell(w)]$.
+$C(u,v,w)=\mathbb E[\de\ell(u)\,\de\ell(v)\,\de\ell(w)]$, with
+components $C_{ijk}=\mathbb E[\partial_i\ell\,\partial_j\ell\,
+\partial_k\ell]$ in a chart.
 \end{definition}
+
+The Fisher metric is the second moment of the score, and $C$ is its
+third moment. (Many books write $T$ for this tensor; we keep $T$ for
+the sufficient statistic of an exponential family.)
 
 \begin{lemma}[$\alpha$-connections]
 \label{information:lem:alpha}
 Let the model be regular, with Fisher metric $g$ and Levi-Civita
-connection $\nabla$, and $\alpha\in\R$. $T$ is a smooth symmetric
-covariant $3$-tensor field, and there is a unique connection
-$\nabla^{(\alpha)}$ with
+connection $\nabla$, and $\alpha\in\R$. The Amari--Chentsov tensor $C$
+is a smooth symmetric covariant $3$-tensor field, and there is a unique
+connection $\nabla^{(\alpha)}$ with
 \[
   \inner{\nabla^{(\alpha)}_XY}Z=\inner{\nabla_XY}Z-\frac\alpha2
-  T(X,Y,Z)
+  C(X,Y,Z)
 \]
 for all vector fields $X,Y,Z$. It is symmetric.
 \end{lemma}
 
 \begin{proof}
-$T$ is a tensor because each $\de\ell_y$ is a covector, symmetric
-because the product is, and smooth because in a chart its components
-$\mathbb E[\partial_i\ell\,\partial_j\ell\,\partial_k\ell]$ are finite
-sums of smooth functions. Since $g$ is positive definite, for vector
-fields $X,Y$ there is a unique vector field $A(X,Y)$ with $\inner{A(X,Y)}
-Z=-\frac\alpha2T(X,Y,Z)$ for all $Z$ (the $\sharp$ of a smooth $1$-form),
-and $A$ is linear over $\Cinf M$ in $X$ and $Y$. Then $\nabla^{(\alpha)}
-=\nabla+A$ satisfies the identity, and it is the only connection that
-does, the metric being non-degenerate. It is a connection, because
-adding to a connection a map $A$ that is linear over $\Cinf M$ in both
-arguments preserves the three rules of
-\cref{riemannian:def:connection}: in the product rule,
-$A(X,fY)=fA(X,Y)$ adds no derivative of $f$. It is symmetric because
-$\nabla$ is and $A(X,Y)=A(Y,X)$, $T$ being symmetric.
+\emph{Step 1: $C$ is a tensor field.} $C$ is a tensor because each
+$\de\ell_y$ is a covector, symmetric because the product of three
+numbers does not depend on their order, and smooth because in a chart
+its components $\mathbb E[\partial_i\ell\,\partial_j\ell\,\partial_k
+\ell]$ are finite sums of smooth functions.
+
+\emph{Step 2: the difference with $\nabla$.} Since $g$ is positive
+definite, for vector fields $X,Y$ there is a unique vector field
+$\Lambda(X,Y)$ with $\inner{\Lambda(X,Y)}Z=-\frac\alpha2C(X,Y,Z)$ for
+all $Z$ (the $\sharp$ of the smooth $1$-form $Z\mapsto-\frac\alpha2
+C(X,Y,Z)$), and $\Lambda$ is linear over $\Cinf M$ in $X$ and in $Y$.
+Then $\nabla^{(\alpha)}=\nabla+\Lambda$ satisfies the identity, and it
+is the only map that does, the metric being non-degenerate.
+
+\emph{Step 3: it is a connection.} Adding to a connection a map
+$\Lambda$ that is linear over $\Cinf M$ in both arguments preserves the
+three rules of \cref{riemannian:def:connection}: linearity over
+$\Cinf M$ in $X$ and additivity in $Y$ are clear, and in the product
+rule $\nabla^{(\alpha)}_X(fY)=(Xf)Y+f\nabla_XY+f\Lambda(X,Y)$, since
+$\Lambda(X,fY)=f\Lambda(X,Y)$ adds no derivative of $f$.
+
+\emph{Step 4: it is symmetric.} $\nabla^{(\alpha)}_XY-\nabla^{(\alpha)}
+_YX=\nabla_XY-\nabla_YX+\Lambda(X,Y)-\Lambda(Y,X)=[X,Y]$, because
+$\nabla$ is symmetric and $\Lambda(X,Y)=\Lambda(Y,X)$, $C$ being
+symmetric.
 \end{proof}
 
 \begin{definition}[$\alpha$-connections]
@@ -402,25 +614,53 @@ $\nabla^{(-1)}$.
 
 \emph{Step 2: Levi-Civita.} The Christoffel symbols of the first kind of
 $g$ are $\frac12(\partial_ig_{jk}+\partial_jg_{ik}-\partial_kg_{ij})$
-(\cref{riemannian:thm:levi-civita}). Insert Step~1: the terms with a
-second derivative $\partial_i\partial_k\ell$ or $\partial_j\partial_k
-\ell$ cancel in pairs, the terms with $\partial_i\partial_j\ell$ add up
-to $2\,\mathbb E[\partial_i\partial_j\ell\,\partial_k\ell]$, and the
-cubic terms add up to $T_{ijk}$. So
-$\Gamma_{ij,k}=\mathbb E[\partial_i\partial_j\ell\,\partial_k\ell]+
-\frac12T_{ijk}$, and subtracting $\frac\alpha2T_{ijk}$ gives (i). For
-$\alpha=-1$, use $\partial_i\partial_j\ell+\partial_i\ell\,\partial_j
-\ell=\partial_i\partial_j\rho/\rho$.
+(\cref{riemannian:thm:levi-civita}). By Step~1, with the indices
+renamed,
+\begin{align*}
+  \partial_ig_{jk}&=\mathbb E[\partial_i\partial_j\ell\,\partial_k\ell
+  +\partial_j\ell\,\partial_i\partial_k\ell]+C_{ijk},\\
+  \partial_jg_{ik}&=\mathbb E[\partial_i\partial_j\ell\,\partial_k\ell
+  +\partial_i\ell\,\partial_j\partial_k\ell]+C_{ijk},\\
+  \partial_kg_{ij}&=\mathbb E[\partial_i\partial_k\ell\,\partial_j\ell
+  +\partial_i\ell\,\partial_j\partial_k\ell]+C_{ijk} .
+\end{align*}
+Add the first two lines and subtract the third. The terms with
+$\partial_i\partial_k\ell$ cancel (first and third lines), so do the
+terms with $\partial_j\partial_k\ell$ (second and third lines); the
+terms with $\partial_i\partial_j\ell$ add up to $2\,\mathbb E[
+\partial_i\partial_j\ell\,\partial_k\ell]$, and the cubic terms to
+$C_{ijk}+C_{ijk}-C_{ijk}=C_{ijk}$. Halving,
+\[
+  \Gamma_{ij,k}=\mathbb E[\partial_i\partial_j\ell\,\partial_k\ell]+
+  \tfrac12C_{ijk} .
+\]
+By the definition of $\nabla^{(\alpha)}$, $\Gamma^{(\alpha)}_{ij,k}=
+\Gamma_{ij,k}-\frac\alpha2C_{ijk}=\mathbb E[\partial_i\partial_j\ell\,
+\partial_k\ell]+\frac{1-\alpha}2C_{ijk}$, which is (i). For
+$\alpha=-1$ the bracket is $\partial_i\partial_j\ell+\partial_i\ell\,
+\partial_j\ell$, and this is $\partial_i\partial_j\rho/\rho$:
+differentiating $\partial_j\rho=\rho\,\partial_j\ell$ gives
+$\partial_i\partial_j\rho=\rho\,\partial_i\ell\,\partial_j\ell
++\rho\,\partial_i\partial_j\ell$.
 
 \emph{Step 3: duality.} By the definition,
 \[
   \inner{\nabla^{(\alpha)}_XY}Z+\inner Y{\nabla^{(-\alpha)}_XZ}
-  =\inner{\nabla_XY}Z+\inner Y{\nabla_XZ}-\tfrac\alpha2T(X,Y,Z)
-  +\tfrac\alpha2T(X,Z,Y) ,
+  =\inner{\nabla_XY}Z+\inner Y{\nabla_XZ}-\tfrac\alpha2C(X,Y,Z)
+  +\tfrac\alpha2C(X,Z,Y) ,
 \]
-which is $X\inner YZ$ by compatibility of $\nabla$ and symmetry of
-$T$.
+which is $X\inner YZ$: the first two terms by compatibility of
+$\nabla$, and the last two cancel by symmetry of $C$.
 \end{proof}
+
+The two cases $\alpha=\pm1$ have a meaning that explains their names.
+The formula for $\Gamma^{(1)}$ involves the second derivatives of
+$\ell=\ln\rho$: this connection treats the logarithms of the
+probabilities as the linear objects. The formula for $\Gamma^{(-1)}$
+involves the second derivatives of $\rho$: this connection treats the
+probabilities themselves as linear. The next section makes this
+precise, and $\alpha=0$ is the Levi-Civita connection, the average of
+the two (\cref{information:prop:dual}(i)).
 
 % =====================================================================
 \section{Exponential and mixture families}
@@ -447,8 +687,16 @@ the geodesic equation is $\ddot\theta=0$.
 \end{proof}
 
 Along an $e$-geodesic, $\ln\rho$ moves on a straight line up to
-normalisation: $\rho_t\propto\rho_0^{1-t}\rho_1^t$, a \emph{geometric}
-interpolation.
+normalisation. Indeed, for $\theta_t=(1-t)\theta_0+t\theta_1$,
+\[
+  \rho(y;\theta_t)=h(y)\,e^{(1-t)\theta_0\tp T(y)+t\theta_1\tp T(y)
+  -A(\theta_t)}
+  =\rho(y;\theta_0)^{1-t}\rho(y;\theta_1)^t\,e^{(1-t)A(\theta_0)
+  +tA(\theta_1)-A(\theta_t)} ,
+\]
+and the last factor does not depend on $y$: $\rho_t\propto\rho_0^{1-t}
+\rho_1^t$, a \emph{geometric} interpolation, normalised to have total
+mass $1$.
 
 \begin{definition}[Mixture family]
 \label{information:def:mixture}
@@ -483,8 +731,43 @@ great circle in the coordinates $2\sqrt\rho$
 on the sphere of radius $2$, a great circle at constant speed has
 $\gamma''=-c\gamma$, normal to the sphere, as in
 \cref{geodesics:ex:models}(ii)).
-\Cref{information:fig:simplex} draws the three.
+\Cref{information:fig:simplex} draws the three. For the coin ($n=2$),
+these are the charts $\eta$ and $\theta=\ln(\eta/(1-\eta))$ of our
+running example; the three kinds of geodesics have the same image, the
+interval, run with different parametrisations.
 \end{example}
+
+\input{figures/info}
+\begin{figure}[ht]
+\centering
+\pgfplotsset{simplex/.style={width=6.6cm,height=6.2cm,axis equal image,
+  axis lines=none,xmin=-0.05,xmax=1.05,ymin=-0.06,ymax=0.92,
+  clip=false,after end axis/.code={
+    \node[below left,font=\scriptsize] at (axis cs:0,0) {$1$};
+    \node[below right,font=\scriptsize] at (axis cs:1,0) {$2$};
+    \node[above,font=\scriptsize] at (axis cs:0.5,0.866) {$3$};}}}
+\begin{tikzpicture}
+  \begin{axis}[simplex]
+    \addplot[gray] coordinates {(0,0) (1,0) (0.5,0.8660) (0,0)};
+    \addplot[red!70!black,thick] table {figures/info-e.dat};
+    \addplot[blue!70!black,thick] table {figures/info-m.dat};
+    \addplot[green!45!black,thick,dashed] table {figures/info-fisher.dat};
+    \addplot[only marks,mark=*,mark size=1.4pt,
+      nodes near coords,point meta=explicit symbolic,
+      visualization depends on={value \thisrow{anchor}\as\labanchor},
+      nodes near coords style={font=\small,anchor=\labanchor}]
+      table[meta=label] {figures/info-pts-a.dat};
+  \end{axis}
+\end{tikzpicture}
+\caption{The simplex of distributions on three outcomes (the vertex $i$
+is the distribution concentrated on outcome $i$), and three curves
+between two distributions $p$ and $q$: the $m$-geodesic (blue) is the
+straight segment, the $e$-geodesic (red) is the normalised geometric
+interpolation $p^{1-t}q^t$, and the geodesic of the Fisher metric
+(dashed green) lies in between. Computed by
+\texttt{tools/information\_data.py}.}
+\label{information:fig:simplex}
+\end{figure}
 
 % =====================================================================
 \section{Dually flat manifolds}
@@ -536,10 +819,19 @@ $\eta_j=\partial_j\psi$ for some $\psi$. Hence $\partial_j\partial_k\psi
 convex domain.
 
 \emph{Step 3: a chart.} The Jacobian matrix of $\theta\mapsto\eta$ is
-$(g_{jk})$, invertible; and $\eta=\de\psi$ is injective, because
-$(\de\psi(\theta)-\de\psi(\theta'))(\theta-\theta')>0$ for $\theta\neq
-\theta'$ by strict convexity (integrate the Hessian along the segment).
-By the inverse function theorem, $\eta$ is a chart.
+$(\partial_k\eta_j)=(g_{jk})$, invertible, so by the inverse function
+theorem (\cref{analysis:thm:inverse}) this map is a local
+diffeomorphism. It is also injective. For $\theta\neq\theta'$ in the
+convex domain, let $\theta_t=\theta'+t(\theta-\theta')$ and
+$\delta=\theta-\theta'$; then
+\[
+  \bigl(\eta_j(\theta)-\eta_j(\theta')\bigr)\delta^j
+  =\int_0^1\frac{\de}{\de t}\,\eta_j(\theta_t)\,\delta^j\dd t
+  =\int_0^1g_{jk}(\theta_t)\,\delta^j\delta^k\dd t>0 ,
+\]
+because $(g_{jk})$ is positive definite; so $\eta(\theta)\neq\eta(
+\theta')$. An injective local diffeomorphism is a diffeomorphism onto
+its image, which is open: $\eta$ is a chart.
 
 \emph{Step 4: dual bases.} Write $\partial^j=\partial/\partial\eta_j$.
 By the chain rule $\partial^j=\frac{\partial\theta^l}{\partial\eta_j}
@@ -555,12 +847,24 @@ $i$ is arbitrary, $\nabla^*_X\partial^j=0$: the coordinate fields of
 $\eta$ are $\nabla^*$-parallel, so the Christoffel symbols of $\nabla^*$
 vanish in the chart $\eta$.
 
-\emph{Step 6: Legendre.} $\de\varphi=\theta^i\de\eta_i+\eta_i\de
-\theta^i-\partial_i\psi\,\de\theta^i=\theta^i\de\eta_i$, so
-$\partial\varphi/\partial\eta_i=\theta^i$, and its derivative
-$\partial\theta^i/\partial\eta_j$ is the inverse of the Jacobian
-$(g_{jk})$ of Step~3.
+\emph{Step 6: Legendre.} By the product rule and $\de\psi=\partial_i
+\psi\,\de\theta^i=\eta_i\,\de\theta^i$,
+\[
+  \de\varphi=\theta^i\de\eta_i+\eta_i\de\theta^i-\eta_i\,\de\theta^i
+  =\theta^i\de\eta_i ,
+\]
+so $\partial\varphi/\partial\eta_i=\theta^i$. Differentiating once
+more, $\partial^2\varphi/\partial\eta_i\partial\eta_j=\partial\theta^i/
+\partial\eta_j$, the entry of the inverse of the Jacobian matrix
+$(\partial\eta_j/\partial\theta^k)=(g_{jk})$ of Step~3, that is
+$g^{ij}$.
 \end{proof}
+
+The symmetry between the two charts is complete: $\theta$ and $\eta$
+are affine for $\nabla$ and $\nabla^*$, the potentials $\psi$ and
+$\varphi$ generate each chart from the other ($\eta=\de\psi$,
+$\theta=\de\varphi$), and the matrices of the metric in the two charts,
+$(g_{ij})$ and $(g^{ij})$, are inverse to each other.
 
 For a regular exponential family with a convex parameter set $\Theta$
 (for instance $\Theta=\R^d$; the theorem applies with $\nabla=
@@ -571,8 +875,26 @@ take $\psi=A$, since $\partial_i\partial_jA=g_{ij}$
 (\cref{information:prop:exponential}), and $\nabla^*=\nabla^{(-1)}$. The dual
 potential
 is $\varphi(\eta)=\theta\tp\eta-A(\theta)=\mathbb E_\theta[\ln\rho-\ln
-h]$, the negative entropy relative to $h$. For the simplex,
+h]$, the negative entropy relative to $h$. That $\nabla^*=\nabla^{(-1)}$
+follows from \cref{information:prop:alpha}(ii) and the uniqueness of
+the dual connection (\cref{information:prop:dual}(o)). For the simplex,
 $\eta_i=\rho(i)$: the mixture coordinates.
+
+\paragraph{The coin.} Here $\psi(\theta)=A(\theta)=\ln(1+e^\theta)$ and
+$\eta=\psi'(\theta)=e^\theta/(1+e^\theta)$, the probability of heads:
+the two charts of the running example are dual coordinates, and the
+connections $\nabla,\nabla^*$ considered after
+\cref{information:prop:dual} are $\nabla^{(1)}$ and $\nabla^{(-1)}$.
+With $\theta=\ln\frac\eta{1-\eta}$ and $A(\theta)=-\ln(1-\eta)$, the
+dual potential is
+\[
+  \varphi(\eta)=\theta\eta-A(\theta)=\eta\ln\frac\eta{1-\eta}+\ln(1-
+  \eta)=\eta\ln\eta+(1-\eta)\ln(1-\eta) ,
+\]
+the negative entropy of the coin. One checks the theorem directly:
+$\varphi'(\eta)=\ln\eta-\ln(1-\eta)=\theta$ and
+$\varphi''(\eta)=\frac1\eta+\frac1{1-\eta}=\frac1{\eta(1-\eta)}
+=g^{\theta\theta}$, the inverse of $g_{\theta\theta}=\eta(1-\eta)$.
 
 \begin{definition}[Dually flat manifold, canonical divergence]
 \label{information:def:canonical}
@@ -591,10 +913,50 @@ Since $\varphi(\eta_p)=\theta_p^i\eta_{p,i}-\psi(\theta_p)$,
   (\theta_q-\theta_p)^i ,
 \]
 the gap at $\theta_q$ between $\psi$ and its tangent plane at
-$\theta_p$ (a \emph{Bregman divergence}): $D\ge0$, with equality only for
+$\theta_p$ (a \emph{Bregman divergence},
+\cref{information:fig:bregman}): $D\ge0$, with equality only for
 $p=q$, by strict convexity. For an exponential family this is exactly
 the Kullback--Leibler divergence $D(p\,\|\,q)$
-(\cref{information:prop:exponential}(ii), with $\psi=A$).
+(\cref{information:prop:exponential}(ii), with $\psi=A$). For
+$\psi(\theta)=\frac12\norm\theta^2$ on $\R^n$ with the Euclidean
+metric, $\eta=\theta$, both connections are the Euclidean one, and
+$D(p\,\|\,q)=\frac12\norm{\theta_q}^2-\frac12\norm{\theta_p}^2
+-\theta_p\dotp(\theta_q-\theta_p)=\frac12\norm{\theta_q-\theta_p}^2$,
+half the squared distance: the canonical divergence generalises it.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,xscale=1.9,yscale=1.05]
+  \draw[->,gray] (-0.2,0) -- (4.0,0) node[below] {$\theta$};
+  \draw[->,gray] (0,-0.2) -- (0,4.4);
+  \draw[very thick,blue!70!black,domain=0:3.5,samples=60]
+    plot (\x,{0.3*\x*\x+0.5});
+  \node[blue!70!black,left] at (3.4,4.1) {$\psi$};
+  % tangent at theta_p = 1: value 0.8, slope 0.6
+  \draw[thick,red!70!black] (0,0.2) -- (3.6,2.36);
+  \node[red!70!black,right] at (3.6,2.36) {\small tangent at $\theta_p$};
+  \node[circle,fill,inner sep=1.3pt] at (1,0.8) {};
+  \draw[dashed,gray] (1,0) -- (1,0.8);
+  \draw[dashed,gray] (3,0) -- (3,2.0);
+  \node[below] at (1,0) {$\theta_p$};
+  \node[below] at (3,0) {$\theta_q$};
+  \node[circle,fill,inner sep=1.3pt] at (3,3.2) {};
+  \node[circle,fill,inner sep=1.3pt] at (3,2.0) {};
+  \draw[<->,very thick,green!45!black] (3,2.06) -- (3,3.14);
+  \node[green!35!black,left] at (2.98,2.62) {$D(p\,\|\,q)$};
+  \node[left] at (1,1.0) {\small$\psi(\theta_p)$};
+  \node[right] at (3.03,3.25) {\small$\psi(\theta_q)$};
+\end{tikzpicture}
+\caption{The canonical divergence as a Bregman divergence, for a
+manifold of dimension $1$. The potential $\psi$ (blue) is convex, so
+its graph lies above its tangent at $\theta_p$ (red), whose slope is
+$\eta_p=\psi'(\theta_p)$. The divergence $D(p\,\|\,q)$ is the vertical
+gap (green) at $\theta_q$ between the graph and this tangent:
+$\psi(\theta_q)-\psi(\theta_p)-\psi'(\theta_p)(\theta_q-\theta_p)$. It
+is not symmetric: the gap at $\theta_p$ between the graph and the
+tangent at $\theta_q$ is in general a different number.}
+\label{information:fig:bregman}
+\end{figure}
 
 \begin{lemma}[The canonical divergence is well defined]
 \label{information:lem:canonical}
@@ -640,13 +1002,21 @@ chart $\eta$. In particular, if $\inner uw=0$, $D(p\,\|\,r)=D(p\,\|\,q)
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: expand.} By the definition, and $\psi(\theta_q)+
-\varphi(\eta_q)=\theta_q^i\eta_{q,i}$,
+\emph{Step 1: expand.} Write the three divergences with the
+definition:
 \begin{align*}
-  &D(p\,\|\,q)+D(q\,\|\,r)-D(p\,\|\,r)\\
-  &\quad=\psi(\theta_q)+\varphi(\eta_q)-\theta_q^i\eta_{p,i}
-  -\theta_r^i\eta_{q,i}+\theta_r^i\eta_{p,i}
-  =(\theta_r-\theta_q)^i(\eta_p-\eta_q)_i .
+  D(p\,\|\,q)&=\psi(\theta_q)+\varphi(\eta_p)-\theta_q^i\eta_{p,i},\\
+  D(q\,\|\,r)&=\psi(\theta_r)+\varphi(\eta_q)-\theta_r^i\eta_{q,i},\\
+  D(p\,\|\,r)&=\psi(\theta_r)+\varphi(\eta_p)-\theta_r^i\eta_{p,i} .
+\end{align*}
+In the first plus the second minus the third, $\varphi(\eta_p)$ and
+$\psi(\theta_r)$ cancel. Using $\psi(\theta_q)+\varphi(\eta_q)=
+\theta_q^i\eta_{q,i}$ (the definition of $\varphi$),
+\begin{align*}
+  D(p\,\|\,q)+D(q\,\|\,r)-D(p\,\|\,r)
+  &=\theta_q^i\eta_{q,i}-\theta_q^i\eta_{p,i}
+  -\theta_r^i\eta_{q,i}+\theta_r^i\eta_{p,i}\\
+  &=(\theta_r-\theta_q)^i(\eta_p-\eta_q)_i .
 \end{align*}
 
 \emph{Step 2: the inner product.} $u=(\theta_r-\theta_q)^i\partial_i$
@@ -654,6 +1024,15 @@ and $w=(\eta_p-\eta_q)_j\partial^j$; by
 \cref{information:thm:dually-flat}(iii), $\inner uw=(\theta_r-
 \theta_q)^i(\eta_p-\eta_q)_i$.
 \end{proof}
+
+In the Euclidean case $\psi=\frac12\norm\theta^2$, where
+$D(p\,\|\,q)=\frac12\norm{p-q}^2$ and $u=r-q$, $w=p-q$, the theorem is
+the law of cosines $\norm{p-r}^2=\norm{p-q}^2+\norm{q-r}^2-2\inner{r-q}
+{p-q}$, and its last statement is the theorem of Pythagoras for a
+triangle with a right angle at $q$. In general the two sides of the
+right angle are geodesics of two different connections: the side $qr$
+is straight in the chart $\theta$, the side $qp$ is straight in the
+chart $\eta$.
 
 \begin{theorem}[Projection theorem]
 \label{information:thm:projection}
@@ -668,9 +1047,17 @@ $T_{q^*}S$. There is at most one minimiser; when it exists, it is the
 
 \begin{proof}
 \emph{Step 1: the derivative.} For $u\in T_{q^*}S$, the line
-$\theta(t)=\theta_{q^*}+tu$ stays in $S$ for small $t$, and
+$\theta(t)=\theta_{q^*}+tu$ stays in $S$ for small $t$; let $q(t)$ be
+the point with coordinates $\theta(t)$. The function
 $D(p\,\|\,q(t))=\psi(\theta(t))+\varphi(\eta_p)-\theta(t)^i\eta_{p,i}$
-has derivative at $0$ equal to $(\eta_{q^*}-\eta_p)_iu^i=-\inner uw$.
+has derivative at $0$
+\[
+  \partial_i\psi(\theta_{q^*})\,u^i-u^i\eta_{p,i}
+  =(\eta_{q^*}-\eta_p)_iu^i=-\inner uw ,
+\]
+because $\partial_i\psi=\eta_i$, and $w$ has components $\eta_p-
+\eta_{q^*}$ in the chart $\eta$, so that $\inner uw=u^i(\eta_p-
+\eta_{q^*})_i$ by \cref{information:thm:dually-flat}(iii).
 
 \emph{Step 2: necessity.} At a minimiser the derivative vanishes for all
 $u$: $w\perp T_{q^*}S$.
@@ -679,10 +1066,23 @@ $u$: $w\perp T_{q^*}S$.
 $r\in S$. The $\nabla$-geodesic from $q^*$ to $r$ is a segment in $S$,
 so its velocity $u$ is tangent to $S$ and $\inner uw=0$. By
 \cref{information:thm:pythagoras}, $D(p\,\|\,r)=D(p\,\|\,q^*)+
-D(q^*\,\|\,r)>D(p\,\|\,q^*)$ for $r\neq q^*$.
+D(q^*\,\|\,r)>D(p\,\|\,q^*)$ for $r\neq q^*$, since $D(q^*\,\|\,r)>0$.
+So $q^*$ is a minimiser, and the only one.
 \end{proof}
 
-\input{figures/info}
+The roles of the two connections can be exchanged. The canonical
+divergence of the dual structure $(\nabla^*,\nabla)$, with affine
+chart $\eta$ and potential $\varphi$, is $\varphi(\eta_q)+\psi(\theta_p)
+-\eta_{q,i}\theta_p^i=D(q\,\|\,p)$: the same function with its
+arguments exchanged. So, when the chart $\eta$ has a convex image, the
+theorem also says: on a $\nabla^*$-flat submanifold $S$ (affine in the
+chart $\eta$), a point $q^*$ minimises $D(\cdot\,\|\,p)$ if and only if
+the $\nabla$-geodesic direction from $q^*$ to $p$ is orthogonal to
+$T_{q^*}S$; it is then the \emph{$\nabla$-projection} of $p$ on $S$. In
+statistics the two cases are the $m$-projection, which minimises
+$D(p\,\|\,\cdot)$ over an $e$-flat family, and the $e$-projection,
+which minimises $D(\cdot\,\|\,p)$ over an $m$-flat family.
+
 \begin{figure}[ht]
 \centering
 \pgfplotsset{simplex/.style={width=6.6cm,height=6.2cm,axis equal image,
@@ -691,19 +1091,6 @@ D(q^*\,\|\,r)>D(p\,\|\,q^*)$ for $r\neq q^*$.
     \node[below left,font=\scriptsize] at (axis cs:0,0) {$1$};
     \node[below right,font=\scriptsize] at (axis cs:1,0) {$2$};
     \node[above,font=\scriptsize] at (axis cs:0.5,0.866) {$3$};}}}
-\begin{tikzpicture}
-  \begin{axis}[simplex]
-    \addplot[gray] coordinates {(0,0) (1,0) (0.5,0.8660) (0,0)};
-    \addplot[red!70!black,thick] table {figures/info-e.dat};
-    \addplot[blue!70!black,thick] table {figures/info-m.dat};
-    \addplot[green!45!black,thick,dashed] table {figures/info-fisher.dat};
-    \addplot[only marks,mark=*,mark size=1.4pt,
-      nodes near coords,point meta=explicit symbolic,
-      visualization depends on={value \thisrow{anchor}\as\labanchor},
-      nodes near coords style={font=\small,anchor=\labanchor}]
-      table[meta=label] {figures/info-pts-a.dat};
-  \end{axis}
-\end{tikzpicture}\hfill
 \begin{tikzpicture}
   \begin{axis}[simplex]
     \addplot[gray] coordinates {(0,0) (1,0) (0.5,0.8660) (0,0)};
@@ -718,20 +1105,28 @@ D(q^*\,\|\,r)>D(p\,\|\,q^*)$ for $r\neq q^*$.
     \node[red!70!black,font=\small] at (axis cs:0.16,0.36) {$S$};
   \end{axis}
 \end{tikzpicture}
-\caption{The simplex of distributions on three outcomes (the vertex $i$
-is the distribution concentrated on outcome $i$). Left: between two
-distributions $p$ and $q$, the $m$-geodesic (blue) is the straight
-segment, the $e$-geodesic (red) the normalised geometric interpolation
-$p^{1-t}q^t$, and the geodesic of the Fisher metric (dashed) lies in
-between.
-Right: an $e$-flat curve $S$ (red, a one-parameter exponential family),
-the $m$-projection $q^*$ of $p$ on $S$ (the $m$-geodesic $pq^*$ is
-Fisher-orthogonal to $S$), and another point $r$ of $S$. The divergences
-satisfy $D(p\,\|\,r)=\infoDpr=\infoDpq+\infoDqr=D(p\,\|\,q^*)+
+\caption{The projection theorem in the simplex of distributions on
+three outcomes (the vertex $i$ is the distribution concentrated on
+outcome $i$). The red curve $S$ is $e$-flat (a one-parameter
+exponential family). The point $q^*$ is the $m$-projection of $p$ on
+$S$: the $m$-geodesic from $p$ to $q^*$ (solid blue segment) is
+Fisher-orthogonal to $S$ at $q^*$. For another point $r$ of $S$ (joined
+to $p$ by the dashed blue segment), the divergences satisfy
+$D(p\,\|\,r)=\infoDpr=\infoDpq+\infoDqr=D(p\,\|\,q^*)+
 D(q^*\,\|\,r)$ (\cref{information:thm:pythagoras}). Computed by
 \texttt{tools/information\_data.py}.}
-\label{information:fig:simplex}
+\label{information:fig:projection}
 \end{figure}
+
+\Cref{information:fig:projection} shows the theorem at work in the
+simplex of three outcomes, with $\nabla=\nabla^{(1)}$ and
+$\nabla^*=\nabla^{(-1)}$. The curve $S$ is $e$-flat, and $p$ is a
+distribution outside $S$. The $m$-geodesic from $p$, a straight segment
+of the simplex, that meets $S$ at a right angle for the Fisher metric
+ends at the $m$-projection $q^*$; so $q^*$ is the point of $S$ that
+minimises $D(p\,\|\,\cdot)$. For any other point $r$ of $S$, the
+theorem of Pythagoras gives $D(p\,\|\,r)=D(p\,\|\,q^*)+D(q^*\,\|\,
+r)$, as the numbers of the caption confirm.
 
 % =====================================================================
 \section{Maximum likelihood as a projection}
@@ -775,9 +1170,21 @@ $\hat p(y)-q^*(y)$ in the chart $\eta_M$. By
 \]
 where the sum may include $y_0$ (its term is $0$) and the terms in
 $T_a(y_0)$ cancel because $\hat p$ and $q^*$ both have total mass $1$.
-\Cref{information:fig:simplex} (right)
-shows a projection on a one-dimensional exponential family of the
-simplex and checks the Pythagorean theorem numerically.
+
+For example, let $\mathcal Y=\{0,1\}^2$ be the results of two tosses,
+$M$ the simplex of positive distributions on these four outcomes (of
+dimension $3$), and $S$ the family of two independent tosses of the
+same coin, $\rho(y;\theta)=\exp(\theta(y_1+y_2)-2\ln(1+e^\theta))$: an
+exponential family of dimension $1$ with $T(y)=y_1+y_2$, the number of
+heads, whose mean is $2\eta$ with $\eta=e^\theta/(1+e^\theta)$. Moment
+matching reads $2\hat\eta=\mathbb E_{\hat p}[y_1+y_2]$: the estimated
+probability of heads is the observed frequency of heads among all the
+tosses, as expected. The projection forgets everything else about
+$\hat p$, for instance whether the two tosses looked correlated in the
+data.
+\Cref{information:fig:projection} shows a projection on a
+one-dimensional exponential family of the simplex and checks the
+Pythagorean theorem numerically.
 
 % =====================================================================
 \section{The Gaussian family}
@@ -793,10 +1200,22 @@ $(\de x^2+\de\sigma^2)/\sigma^2$ of the hyperbolic half-plane.
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: the metric.} With $z=(y-\mu)/\sigma$, standard normal,
-$\partial_\mu\ell=z/\sigma$ and $\partial_\sigma\ell=(z^2-1)/\sigma$.
-Since $\mathbb E[z^2]=1$, $\mathbb E[z(z^2-1)]=0$ and $\mathbb E[(z^2-1)^2]
-=3-2+1=2$, the Fisher matrix is $\diag(1,2)/\sigma^2$.
+\emph{Step 1: the metric.} The log-likelihood is $\ell=-\ln\sigma
+-\frac12\ln(2\pi)-\frac{(y-\mu)^2}{2\sigma^2}$. With $z=(y-\mu)/\sigma$,
+which is standard normal under $\mathcal N(\mu,\sigma^2)$,
+\[
+  \partial_\mu\ell=\frac{y-\mu}{\sigma^2}=\frac z\sigma,\qquad
+  \partial_\sigma\ell=-\frac1\sigma+\frac{(y-\mu)^2}{\sigma^3}
+  =\frac{z^2-1}\sigma .
+\]
+A standard normal variable has $\mathbb E[z]=\mathbb E[z^3]=0$,
+$\mathbb E[z^2]=1$ and $\mathbb E[z^4]=3$. So
+$g_{\mu\mu}=\mathbb E[z^2]/\sigma^2=1/\sigma^2$,
+$g_{\mu\sigma}=\mathbb E[z(z^2-1)]/\sigma^2=(0-0)/\sigma^2=0$ and
+$g_{\sigma\sigma}=\mathbb E[(z^2-1)^2]/\sigma^2=(3-2+1)/\sigma^2
+=2/\sigma^2$: the Fisher matrix is $\diag(1,2)/\sigma^2$. In the
+coordinates $(x,\sigma)$ with $\mu=\sqrt2\,x$, $\de\mu^2=2\,\de x^2$
+and the metric is $2(\de x^2+\de\sigma^2)/\sigma^2$.
 
 \emph{Step 2: the curvature.} Take the orthonormal coframe
 $\vartheta^1=\sqrt2\,\de x/\sigma$, $\vartheta^2=\sqrt2\,\de\sigma/
@@ -814,7 +1233,10 @@ Multiplying a metric by a constant does not change its Levi-Civita
 connection (the Christoffel symbols \eqref{riemannian:eq:christoffel}
 are unchanged), so the geodesics are, up to speed, the images of the
 hyperbolic ones (\cref{geodesics:ex:models}(v)): vertical lines ($\mu$
-fixed) and half-ellipses $\{(\mu/\sqrt2-c)^2+\sigma^2=R^2\}$. In the
+fixed) and half-ellipses $\{(\mu/\sqrt2-c)^2+\sigma^2=R^2\}$.
+
+\Needspace{10.5cm}
+In the
 hyperbolic plane, which is complete with negative curvature, every
 geodesic segment is the unique minimising curve between its end points
 (Lee, \emph{Introduction to Riemannian Manifolds}, Theorem~12.8 and
@@ -822,12 +1244,9 @@ Proposition~12.9, which we quote). So the shortest way from $\mathcal
 N(-\mu_0,\sigma^2)$ to $\mathcal N(\mu_0,
 \sigma^2)$ goes through wider distributions
 (\cref{information:fig:gaussian}): when $\sigma$ is large, moving the
-mean is cheap. The Gaussian family is also an exponential family, with
-$\theta=(\mu/\sigma^2,-1/(2\sigma^2))$ and $\eta=(\mu,\mu^2+\sigma^2)$:
-flat for $\nabla^{(\pm1)}$, curved for the Levi-Civita connection.
-Flatness is a property of a connection, not of a metric alone.
+mean is cheap, because $g_{\mu\mu}=1/\sigma^2$ is small.
 
-\begin{figure}[ht]
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
   \begin{axis}[width=6.4cm,height=5.4cm,axis lines=left,
@@ -863,6 +1282,29 @@ narrows again. Computed by \texttt{tools/information\_data.py}.}
 \label{information:fig:gaussian}
 \end{figure}
 
+The Gaussian family is also an exponential family: expanding the
+square,
+\[
+  \ell=\frac\mu{\sigma^2}\,y-\frac1{2\sigma^2}\,y^2-\Bigl(\frac{\mu^2}
+  {2\sigma^2}+\ln\sigma\Bigr)-\tfrac12\ln(2\pi) ,
+\]
+so $T(y)=(y,y^2)$, $\theta=(\mu/\sigma^2,-1/(2\sigma^2))$ and
+$\eta=\mathbb E[T]=(\mu,\mu^2+\sigma^2)$. The same manifold is
+therefore flat for $\nabla^{(1)}$ and $\nabla^{(-1)}$ and curved for
+the Levi-Civita connection of the same metric.
+
+\begin{pitfall}[Flat for which connection?]
+Flatness is a property of a connection, not of a metric alone, and
+``the geodesics'' of a statistical model depend on the connection. On
+the Gaussian family the $e$-geodesics are straight lines in
+$\theta=(\mu/\sigma^2,-1/(2\sigma^2))$, the $m$-geodesics straight
+lines in $\eta=(\mu,\mu^2+\sigma^2)$, and the Fisher geodesics
+half-ellipses in $(\mu,\sigma)$: three different families of curves.
+Only the last ones minimise the Fisher length, and only for the
+Levi-Civita connection does curvature have the metric meaning of
+\cref{ch:curvature} (angle sums of triangles, spreading of geodesics).
+\end{pitfall}
+
 % =====================================================================
 \section{The natural gradient in dual coordinates}
 \label{information:sec:natural}
@@ -891,8 +1333,10 @@ is mirror descent with the dual potential $\varphi$
 (\cref{information:thm:dually-flat}(iv)): since $\theta=\nabla
 \varphi(\eta)$, the step reads $\nabla\varphi(\eta_{k+1})=\nabla
 \varphi(\eta_k)-\eps\nabla_\eta L(\eta_k)$, which is the definition of
-mirror descent with the potential $\varphi$. This is how
-natural-gradient variational
+mirror descent with the potential $\varphi$. For the coin, $F=g_{\theta\theta}=\eta(1-\eta)$ and $\partial_\theta
+=\frac{\de\eta}{\de\theta}\,\partial_\eta=\eta(1-\eta)\,\partial_\eta$,
+so $F^{-1}\partial_\theta L=\partial_\eta L$, as the proposition says.
+This is how natural-gradient variational
 inference is implemented for exponential-family approximations: the
 gradient with respect to the expectation parameters is often easy to
 compute, and no Fisher matrix is ever inverted.
@@ -935,7 +1379,7 @@ plane). \emph{Advanced Calculus for Machine Learning}, Chapter~15.
         \inner Y{\nabla^*_XZ}$; their average is Levi-Civita, the pair
         of transports preserves inner products, and one is flat iff the
         other is.
-  \item The $\alpha$-connections $\nabla-\frac\alpha2T$ come in dual
+  \item The $\alpha$-connections $\nabla-\frac\alpha2C$ come in dual
         pairs $\pm\alpha$; exponential families are flat for
         $\nabla^{(1)}$ in natural parameters, mixture families for
         $\nabla^{(-1)}$.
@@ -965,7 +1409,8 @@ of heads $y_1+y_2$, and of $y_1$ alone. Which statistics are sufficient?
 \begin{exercise}[$\alpha$-connections of an exponential family]
 \label{information:exr:alpha-exp}
 In the natural parameters of an exponential family, show that
-$T_{ijk}=\partial_i\partial_j\partial_kA$ and
+the Amari--Chentsov tensor is
+$C_{ijk}=\partial_i\partial_j\partial_kA$ and
 $\Gamma^{(\alpha)}_{ij,k}=\frac{1-\alpha}2\partial_i\partial_j\partial_k
 A$.
 \end{exercise}

@@ -106,10 +106,10 @@ and only if $\nabla^*$ is (\bk{information:prop:dual}).
 
 \begin{essdef}[2]{$\alpha$-connections}{information:def:alpha}
 In a regular statistical model with log-likelihood $\ell$ and Fisher metric
-$\inner\cdot\cdot$, the Amari--Chentsov tensor is $T(u,v,w)=\mathbb
+$\inner\cdot\cdot$, the Amari--Chentsov tensor is $C(u,v,w)=\mathbb
 E[\de\ell(u)\de\ell(v)\de \ell(w)]$, and the $\alpha$-connection,
 $\alpha\in\R$, is $\inner{\nabla^{(\alpha)}_XY}Z
-=\inner{\nabla_XY}Z-\frac\alpha2T(X,Y,Z)$, with $\nabla$ the Levi-Civita
+=\inner{\nabla_XY}Z-\frac\alpha2C(X,Y,Z)$, with $\nabla$ the Levi-Civita
 connection of the Fisher metric; $\nabla^{(1)}$ is the exponential ($e$-)
 connection, $\nabla^{(-1)}$ the mixture ($m$-) connection. In coordinates,
 with $\Gamma_{ij,k}=\inner{\nabla_{\partial_i}\partial_j} {\partial_k}$,
@@ -272,7 +272,7 @@ expectation $\mathbb E$ at $\theta$.
         sufficient, one toss is not (\stars{2}).
   \item \exr{information:exr:alpha-exp}: in the natural parameters of an
         exponential family with log-partition function $A$, the
-        Amari--Chentsov tensor is $T_{ijk}= \partial_i\partial_j\partial_kA$
+        Amari--Chentsov tensor is $C_{ijk}= \partial_i\partial_j\partial_kA$
         and the $\alpha$-connection has $\Gamma^{(\alpha)}_{ij,k}=
         \frac{1-\alpha}2\partial_i\partial_j\partial_kA$ (\stars{2}).
   \item \exr{information:exr:simplex}: the canonical divergence of the
