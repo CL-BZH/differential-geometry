@@ -40,9 +40,8 @@ collected in Appendix A, which also proves the smooth dependence of
 solutions on initial values. Results of other books are cited by number
 and not proved again.
 
-**Status: in progress.** All chapters are *drafted* (written, not yet
-checked). `PLAN.md` records the plan of the book and the state of the
-work.
+**Status.** All chapters are complete (*drafted* in the table below). The
+text may still be revised.
 
 The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
@@ -102,7 +101,7 @@ book/essentials.tex      the Essentials      book/essentials/NN-slug.tex
 tex/                     packages and style shared by all documents
 tools/                   scripts that compute the data of figures
 STYLE.md                 conventions (environments, notation, writing)
-PLAN.md                  plan of the book and state of the work
+PLAN.md                  scope, sources and design decisions
 ```
 
 Build with `make` in `book/` (`make solutions` for the solutions volume,
