@@ -50,7 +50,7 @@ $M$ such that
   \item $M$ is \emph{Hausdorff}: two distinct points have disjoint
         neighbourhoods (\topo{Definition~21.1});
   \item $M$ is \emph{second countable}: its topology has a countable
-        base (\topo{Definition~14.9});
+        base (\topo{Definition~14.15});
   \item $M$ is \emph{locally Euclidean of dimension $n$}: every point
         has an open neighbourhood $U$ with a homeomorphism $\varphi$
         from $U$ onto an open subset of $\R^n$.
@@ -884,8 +884,8 @@ $B=\varphi^{-1}(B(x,r))$, where $(U,\varphi)$ is a chart and the closed
 ball $\bar B(x,R)\subset\varphi(U)$ for some $R>r$. Its closure in $M$
 is compact: $K=\varphi^{-1}(\bar B(x,r))$ is compact (continuous image
 of a compact set), hence closed in the Hausdorff space $M$
-(\topo{Proposition~20.5}); so $\bar B\subset K$ is compact, as a closed
-subset of a compact set (\topo{Proposition~20.4}). Every open set $W$
+(\topo{Proposition~20.6}); so $\bar B\subset K$ is compact, as a closed
+subset of a compact set (\topo{Proposition~20.5}). Every open set $W$
 of $M$ is a union of regular balls $\varphi^{-1}(B(x,r))$ with
 $\varphi^{-1}(\bar B(x,R))\subset W$: for $p\in W$ and a chart
 $(U,\varphi)$ around $p$, $\varphi(U\cap W)$ is an open set containing
@@ -894,7 +894,7 @@ $x=\varphi(p)$ and $r=R/2$.
 
 \emph{Step 2: an exhaustion by compact sets.} Since $M$ is second
 countable, every open cover of $M$ has a countable subcover
-(\topo{Proposition~14.10}); so $M$ is the union of countably many
+(\topo{Proposition~14.16}); so $M$ is the union of countably many
 regular balls $B_1,B_2,\dots$. Let $K_1=\bar B_1$. If $K_j$ is a
 compact set, it is covered by finitely many $B_i$; let $m_j$ be the
 smallest $m\ge j+1$ with $K_j\subset B_1\cup\dots\cup B_m$, and
@@ -975,7 +975,7 @@ chart $(V,\varphi)$ at $p$ with $V\subset U$ and $r>0$ with $\bar B(
 \varphi(p),r)\subset\varphi(V)$, and $A=\varphi^{-1}(\bar B(\varphi(p),
 r))$: it is compact, as the image of a compact set by the continuous
 map $\varphi^{-1}$, hence closed in the Hausdorff space $M$
-(\topo{Proposition~20.5}), and it contains the neighbourhood
+(\topo{Proposition~20.6}), and it contains the neighbourhood
 $\varphi^{-1}(B(\varphi(p),r))$ of $p$; apply the first part to this
 $A$.
 \end{proof}
