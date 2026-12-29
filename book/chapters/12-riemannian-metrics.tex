@@ -61,7 +61,7 @@ $T_pM$. We write $\inner vw=g_p(v,w)$ and $\norm v=\sqrt{\inner vv}$.
 A manifold with a Riemannian metric is a \emph{Riemannian manifold}.
 In a chart, $g=g_{ij}\,\de x^i\de x^j$, with $g_{ij}=\inner{\partial_i}
 {\partial_j}$ a symmetric positive definite matrix of smooth functions;
-its inverse matrix is written $(g^{ij})$, so $g^{ik}g_{kj}=\delta^i_j$.
+its inverse matrix is written $[g^{ij}]$, so $g^{ik}g_{kj}=\delta^i_j$.
 \end{definition}
 
 Here $\de x^i\de x^j$ is the symmetric product
@@ -353,8 +353,8 @@ the natural gradient (\cref{ch:information}).
 For instance, let $f(x,y)=x+y$ on $\R^2$, so $\de f=\de x+\de y$ and
 $\partial_xf=\partial_yf=1$. For the Euclidean metric, $g^{ij}=
 \delta^{ij}$ and $\grad f=\partial_x+\partial_y$. For the metric
-$g=\de x^2+4\,\de y^2$, the matrix $(g_{ij})=\diag(1,4)$ has inverse
-$(g^{ij})=\diag(1,\frac14)$, and
+$g=\de x^2+4\,\de y^2$, the matrix $[g_{ij}]=\diag(1,4)$ has inverse
+$[g^{ij}]=\diag(1,\frac14)$, and
 \[
   \grad f=g^{xx}\partial_xf\,\partial_x+g^{yy}\partial_yf\,\partial_y
   =\partial_x+\tfrac14\partial_y .
@@ -363,7 +363,7 @@ $(g^{ij})=\diag(1,\frac14)$, and
 \Needspace{8.5cm}
 \noindent A step in the direction $y$ costs twice as much length for $g$, so the
 steepest ascent leans towards the direction $x$
-(\cref{riemannian:fig:gradient}). On the hyperbolic plane, $(g^{ij})
+(\cref{riemannian:fig:gradient}). On the hyperbolic plane, $[g^{ij}]
 =\diag(y^2,y^2)$ and $\grad f=y^2(\partial_xf\,\partial_x+\partial_yf\,
 \partial_y)$: the Euclidean gradient scaled by $y^2$.
 
@@ -798,7 +798,7 @@ Multiply by $g^{lm}$ and sum over $l$.
 For $g=(\de x^2+\de y^2)/y^2$ on the upper half-plane, $g_{xx}=g_{yy}=
 y^{-2}$, $g_{xy}=0$, $g^{xx}=g^{yy}=y^2$, and the only non-zero
 derivatives of the $g_{ij}$ are $\partial_yg_{xx}=\partial_yg_{yy}=
--2y^{-3}$. Since $(g^{kl})$ is diagonal, only $l=k$ contributes in
+-2y^{-3}$. Since $[g^{kl}]$ is diagonal, only $l=k$ contributes in
 \eqref{riemannian:eq:christoffel}: $\Gamma^k_{ij}=\frac12g^{kk}(
 \partial_ig_{jk}+\partial_jg_{ik}-\partial_kg_{ij})$ (no sum over $k$).
 So

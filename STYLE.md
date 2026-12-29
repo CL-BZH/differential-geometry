@@ -123,6 +123,11 @@ one `esspitfall` box and one `essexercises` box per chapter. Rules:
 
 ## Notation and conventions
 
+- A tuple (vector or point of R^n given by numbers) has round brackets
+  and commas; a matrix has square brackets (`bmatrix`, `bsmallmatrix`) and
+  no commas, rows included. A vector has a column, it is not one: no
+  transposed tuple, and a column of numbers only inside a product of
+  matrices.
 - Manifolds are Hausdorff and second countable, with a maximal smooth
   atlas; "smooth" means C^infinity. Chapters 1–3 work in R^n, Chapter 4
   on are abstract.

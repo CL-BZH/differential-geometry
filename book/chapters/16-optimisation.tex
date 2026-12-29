@@ -548,9 +548,9 @@ Newton's method on the Rayleigh quotient. On the sphere the Newton
 equation $\Hess f(x)[s]=-\grad f(x)$, $x\dotp s=0$, is the linear
 system
 \[
-  \begin{pmatrix}A-\rho I & x\\ x\tp & 0\end{pmatrix}
-  \begin{pmatrix}s\\ \mu\end{pmatrix}
-  =\begin{pmatrix}-(Ax-\rho x)\\ 0\end{pmatrix} ,
+  \begin{bmatrix}A-\rho I & x\\ x\tp & 0\end{bmatrix}
+  \begin{bmatrix}s\\ \mu\end{bmatrix}
+  =\begin{bmatrix}-(Ax-\rho x)\\ 0\end{bmatrix} ,
 \]
 with $\rho=\rho(x)$. Here is where it comes from. By the formulas
 above, $\Hess f(x)[s]=2(P_x(As)-\rho s)$ and $\grad f(x)=2(Ax-\rho x)$,
@@ -1145,23 +1145,23 @@ orthogonal projection $P_X(Z)$.
 \end{proof}
 
 The smallest example shows the three pieces. For $m=n=2$, $r=1$ and
-$X=\begin{psmallmatrix}1&0\\0&0\end{psmallmatrix}$, with
-$U=V=\begin{psmallmatrix}1\\0\end{psmallmatrix}$ and $\Sigma=(1)$:
+$X=\begin{bsmallmatrix}1&0\\0&0\end{bsmallmatrix}$, with
+$U=V=\begin{bsmallmatrix}1\\0\end{bsmallmatrix}$ and $\Sigma=\begin{bsmallmatrix}1\end{bsmallmatrix}$:
 \[
-  T_X\mathcal M_1=\Bigl\{\begin{pmatrix}a&b\\c&0\end{pmatrix}\Bigr\},
+  T_X\mathcal M_1=\Bigl\{\begin{bmatrix}a&b\\c&0\end{bmatrix}\Bigr\},
   \qquad
-  P_X\begin{pmatrix}a&b\\c&d\end{pmatrix}
-  =\begin{pmatrix}a&b\\c&0\end{pmatrix} ,
+  P_X\begin{bmatrix}a&b\\c&d\end{bmatrix}
+  =\begin{bmatrix}a&b\\c&0\end{bmatrix} ,
 \]
 where $a$ is the term $UMV\tp$, $c$ the term $U_pV\tp$ and $b$ the term
 $UV_p\tp$; the dimension is $3=r(m+n-r)$. Moving $X$ in the normal
-direction $\begin{psmallmatrix}0&0\\0&d\end{psmallmatrix}$ gives
-$\begin{psmallmatrix}1&0\\0&d\end{psmallmatrix}$, of rank $2$: this is
+direction $\begin{bsmallmatrix}0&0\\0&d\end{bsmallmatrix}$ gives
+$\begin{bsmallmatrix}1&0\\0&d\end{bsmallmatrix}$, of rank $2$: this is
 the one direction that leaves the manifold to first order.
 
 \begin{pitfall}[$\mathcal M_r$ is not closed]
 A limit of matrices of rank $r$ can have smaller rank:
-$\begin{psmallmatrix}1&0\\0&1/k\end{psmallmatrix}$ has rank $2$ for
+$\begin{bsmallmatrix}1&0\\0&1/k\end{bsmallmatrix}$ has rank $2$ for
 every $k$ and tends to a matrix of rank $1$. So $\mathcal M_r$ is not
 compact, and a minimising sequence for a function on $\mathcal M_r$ may
 converge to a matrix of lower rank, outside the manifold, where the

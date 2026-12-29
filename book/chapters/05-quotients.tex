@@ -664,7 +664,7 @@ the proof of \cref{quotients:thm:grassmannian}. A plane $V$ is the
 column space of a $4\times2$ matrix $Y$ of rank $2$; write $Y_I$ for
 its first two rows and $Y_{I^c}$ for its last two.
 \begin{enumerate}
-  \item If $Y=\begin{psmallmatrix}I_2\\A\end{psmallmatrix}$, the columns
+  \item If $Y=\begin{bsmallmatrix}I_2\\A\end{bsmallmatrix}$, the columns
         of $Y$ are $e_1+Ae_1$ and $e_2+Ae_2$, so $V$ is the graph of
         $A$: the coordinate of $V$ is the $2\times2$ matrix $A$, four
         numbers.
@@ -672,18 +672,18 @@ its first two rows and $Y_{I^c}$ for its last two.
         and then the matrix $YY_I^{-1}$ has the same column space and
         the form of (i), with $A=Y_{I^c}Y_I^{-1}$. For
         \[
-          Y=\begin{pmatrix}1&1\\1&2\\0&1\\1&0\end{pmatrix}:\qquad
-          Y_I^{-1}=\begin{pmatrix}2&-1\\-1&1\end{pmatrix},\qquad
-          A=\begin{pmatrix}0&1\\1&0\end{pmatrix}
-            \begin{pmatrix}2&-1\\-1&1\end{pmatrix}
-           =\begin{pmatrix}-1&1\\2&-1\end{pmatrix}.
+          Y=\begin{bmatrix}1&1\\1&2\\0&1\\1&0\end{bmatrix}:\qquad
+          Y_I^{-1}=\begin{bmatrix}2&-1\\-1&1\end{bmatrix},\qquad
+          A=\begin{bmatrix}0&1\\1&0\end{bmatrix}
+            \begin{bmatrix}2&-1\\-1&1\end{bmatrix}
+           =\begin{bmatrix}-1&1\\2&-1\end{bmatrix}.
         \]
         So the plane spanned by $(1,1,0,1)$ and $(1,2,1,0)$ is also
         spanned by $(1,0,-1,2)$ and $(0,1,1,-1)$, and its coordinates
         are $(-1,1,2,-1)$.
   \item The plane $\spn(e_1,e_3)$ is not in this chart: it contains
-        $e_3\in W'$, and indeed $Y_I=\begin{psmallmatrix}1&0\\0&0
-        \end{psmallmatrix}$ is not invertible. It is in the chart of
+        $e_3\in W'$, and indeed $Y_I=\begin{bsmallmatrix}1&0\\0&0
+        \end{bsmallmatrix}$ is not invertible. It is in the chart of
         $I=\{1,3\}$, where its coordinate is $A=0$.
 \end{enumerate}
 \end{example}

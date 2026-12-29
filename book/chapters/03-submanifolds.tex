@@ -180,7 +180,7 @@ B$, $g(x',x'')=0$ if and only if $x''=h(x')$. That is (c).
 $V=A\times B$ and $\psi(x)=(x,h(x))$, both read in the permuted
 coordinates (that is, composed with the permutation of coordinates that
 undoes the one of (c)). Then $\psi$ is
-smooth, and $D\psi(x)=\begin{psmallmatrix}I_k\\Dh(x)\end{psmallmatrix}$
+smooth, and $D\psi(x)=\begin{bsmallmatrix}I_k\\Dh(x)\end{bsmallmatrix}$
 is injective. It is a bijection from $A$ onto $M\cap V$, whose inverse
 $(x,h(x))\mapsto x$ is the restriction of the projection onto the first
 $k$ coordinates, which is continuous.
@@ -195,7 +195,7 @@ on $\Omega\times\R^{n-k}$
 \[
   F(t,y)=\psi(t)+y_1w_1+\dots+y_{n-k}w_{n-k} .
 \]
-Then $F(t,0)=\psi(t)$ and $DF(t_0,0)=(D\psi(t_0)\;w_1\cdots w_{n-k})$ is
+Then $F(t,0)=\psi(t)$ and $DF(t_0,0)=\begin{bmatrix}D\psi(t_0)&w_1&\cdots&w_{n-k}\end{bmatrix}$ is
 invertible. By the inverse function theorem, $F$ restricts to a
 diffeomorphism from an open set $O\ni(t_0,0)$ onto an open set
 $V_1\ni p$. Shrinking $O$, we may take $O=\Omega_1\times B$ with
@@ -508,13 +508,13 @@ $r(m+n-r)$.
 invertible $r\times r$ submatrix. Permuting rows and columns, a linear
 isomorphism of $\R^{m\times n}$ that preserves the rank and permutes the
 coordinates, we may assume that it is the top left block. Write
-$X=\begin{psmallmatrix}A&B\\C&D\end{psmallmatrix}$ with $A$ of size
+$X=\begin{bsmallmatrix}A&B\\C&D\end{bsmallmatrix}$ with $A$ of size
 $r\times r$, and let $W$ be the open set where $A$ is invertible.
 
 \emph{Step 2: rank on $W$.} For $X\in W$,
 \[
-  \begin{pmatrix}I&0\\-CA^{-1}&I\end{pmatrix}X\begin{pmatrix}I&-A^{-1}B
-  \\0&I\end{pmatrix}=\begin{pmatrix}A&0\\0&D-CA^{-1}B\end{pmatrix} ,
+  \begin{bmatrix}I&0\\-CA^{-1}&I\end{bmatrix}X\begin{bmatrix}I&-A^{-1}B
+  \\0&I\end{bmatrix}=\begin{bmatrix}A&0\\0&D-CA^{-1}B\end{bmatrix} ,
 \]
 and multiplying by invertible matrices does not change the rank. So
 $\operatorname{rank}X=r+\operatorname{rank}(D-CA^{-1}B)$, and $X\in
@@ -720,8 +720,8 @@ circle $S^1\subset\R^2$, the function $f(x,y)=x$ has the two extensions
 $F_1(x,y)=x$ and $F_2(x,y)=x+(x^2+y^2-1)$, which agree on $S^1$. Their
 derivatives at $p=(a,b)\in S^1$ are different,
 \[
-  DF_1(p)=\begin{pmatrix}1&0\end{pmatrix},\qquad
-  DF_2(p)=\begin{pmatrix}1+2a&2b\end{pmatrix},
+  DF_1(p)=\begin{bmatrix}1&0\end{bmatrix},\qquad
+  DF_2(p)=\begin{bmatrix}1+2a&2b\end{bmatrix},
 \]
 but they differ by $2p\tp$, which vanishes on the tangent line
 $T_pS^1=p^\perp$. On the tangent vector $v=(-b,a)$ both give

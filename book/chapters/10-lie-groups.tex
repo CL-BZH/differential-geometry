@@ -98,7 +98,7 @@ for the subspace topology: see the winding line in the torus
         $x\mapsto Rx+t$, $R\in\SO(n)$, $t\in\R^n$, identified with the
         matrices
         \[
-          T=\begin{pmatrix}R&t\\0&1\end{pmatrix}\in\GL(n+1) ,
+          T=\begin{bmatrix}R&t\\0&1\end{bmatrix}\in\GL(n+1) ,
         \]
         so that composing motions is multiplying matrices. The map
         $\SO(n)\times\R^n\to\GL(n+1)$, $(R,t)\mapsto T$, is the
@@ -281,7 +281,7 @@ with inverse $(g,\xi)\mapsto(g,\xi^L_g)=(g,\sum_i\xi^i(\xi_i^L)_g)$,
 where $\xi=\sum_i\xi^i\xi_i$. This inverse is smooth because the fields
 $\xi_i^L$ are smooth (\cref{lie-groups:prop:left-invariant}). The map
 of the statement is smooth too: in a chart $(U,x)$ of $G$, write
-$(\xi_i^L)_g=\sum_jA^j_i(g)\,\partial_j|_g$; the matrix $A(g)=(A^j_i(g))$
+$(\xi_i^L)_g=\sum_jA^j_i(g)\,\partial_j|_g$; the matrix $A(g)=[A^j_i(g)]$
 is invertible (its columns are a basis) with smooth entries, so the
 components $\xi^i=\sum_j(A(g)^{-1})^i_jv^j$ of $v=\sum_jv^j\partial_j|_g$
 in the frame are smooth functions of $(g,v)$ (Cramer's rule).
@@ -336,7 +336,7 @@ $[\xi,\eta]=[\xi^L,\eta^L]_I=[A,B](I)=\xi\eta-\eta\xi$.
 \begin{pitfall}[The product $\xi\eta$ is not in the Lie algebra]
 For a matrix group, $\xi\eta$ and $\eta\xi$ are matrices, but in
 general neither lies in $\lie g$; only their difference does. In
-$\lie{so}(2)$, $\xi=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$ has
+$\lie{so}(2)$, $\xi=\begin{bsmallmatrix}0&-1\\1&0\end{bsmallmatrix}$ has
 $\xi^2=-I$, which is not antisymmetric. The Lie algebra is a vector
 space with a bracket, not an algebra of matrices. In a commutative
 group such as $(\R^n,+)$ or the diagonal matrices, the bracket is $0$.
@@ -351,19 +351,19 @@ $\lie{so}(n)=\lie o(n)=\{\xi:\xi\tp=-\xi\}$;
 $\lie{sl}(n)=\{\xi:\tr\xi=0\}$;
 and, for $\SE(n)$,
 \[
-  \lie{se}(n)=\Bigl\{\begin{pmatrix}\Omega&v\\0&0\end{pmatrix}:
+  \lie{se}(n)=\Bigl\{\begin{bmatrix}\Omega&v\\0&0\end{bmatrix}:
   \Omega\in\lie{so}(n),\ v\in\R^n\Bigr\},
 \]
-the tangent vectors at $I$ of curves $\begin{psmallmatrix}R(t)&t(t)\\0&1
-\end{psmallmatrix}$. Each is closed under the commutator, as the
+the tangent vectors at $I$ of curves $\begin{bsmallmatrix}R(t)&t(t)\\0&1
+\end{bsmallmatrix}$. Each is closed under the commutator, as the
 proposition predicts: if $\xi\tp=-\xi$ and $\eta\tp=-\eta$, then
 $(\xi\eta-\eta\xi)\tp=\eta\tp\xi\tp-\xi\tp\eta\tp=\eta\xi-\xi\eta$;
 $\tr(\xi\eta-\eta\xi)=0$ for all $\xi,\eta$; and
 \[
-  \Bigl[\begin{pmatrix}\Omega&v\\0&0\end{pmatrix},
-  \begin{pmatrix}\Omega'&v'\\0&0\end{pmatrix}\Bigr]
-  =\begin{pmatrix}\Omega\Omega'-\Omega'\Omega&\Omega v'-\Omega'v\\
-  0&0\end{pmatrix}\in\lie{se}(n).
+  \Bigl[\begin{bmatrix}\Omega&v\\0&0\end{bmatrix},
+  \begin{bmatrix}\Omega'&v'\\0&0\end{bmatrix}\Bigr]
+  =\begin{bmatrix}\Omega\Omega'-\Omega'\Omega&\Omega v'-\Omega'v\\
+  0&0\end{bmatrix}\in\lie{se}(n).
 \]
 \end{example}
 
@@ -534,16 +534,16 @@ uniqueness $f(t)=e^{t(\xi+\eta)}$. The determinant formula is
 
 The hypothesis $\xi\eta=\eta\xi$ matters: for matrices that do not
 commute, $e^\xi e^\eta\neq e^{\xi+\eta}$ in general. For instance, with
-$\xi=\begin{psmallmatrix}0&1\\0&0\end{psmallmatrix}$ and
-$\eta=\begin{psmallmatrix}0&0\\1&0\end{psmallmatrix}$, we have
+$\xi=\begin{bsmallmatrix}0&1\\0&0\end{bsmallmatrix}$ and
+$\eta=\begin{bsmallmatrix}0&0\\1&0\end{bsmallmatrix}$, we have
 $\xi^2=\eta^2=0$, so $e^\xi=I+\xi$, $e^\eta=I+\eta$ and
 \[
-  e^\xi e^\eta=\begin{pmatrix}1&1\\0&1\end{pmatrix}
-  \begin{pmatrix}1&0\\1&1\end{pmatrix}
-  =\begin{pmatrix}2&1\\1&1\end{pmatrix},
+  e^\xi e^\eta=\begin{bmatrix}1&1\\0&1\end{bmatrix}
+  \begin{bmatrix}1&0\\1&1\end{bmatrix}
+  =\begin{bmatrix}2&1\\1&1\end{bmatrix},
   \qquad
-  e^{\xi+\eta}=\begin{pmatrix}\cosh1&\sinh1\\ \sinh1&\cosh1\end{pmatrix}
-  \approx\begin{pmatrix}1.54&1.18\\1.18&1.54\end{pmatrix}
+  e^{\xi+\eta}=\begin{bmatrix}\cosh1&\sinh1\\ \sinh1&\cosh1\end{bmatrix}
+  \approx\begin{bmatrix}1.54&1.18\\1.18&1.54\end{bmatrix}
 \]
 (because $(\xi+\eta)^2=I$, so the even powers of $\xi+\eta$ sum to
 $\cosh1\,I$ and the odd powers to $\sinh1\,(\xi+\eta)$).
@@ -552,7 +552,7 @@ $\frac12[\xi,\eta]$.
 
 \begin{example}[The exponential is not always onto]
 \label{lie-groups:ex:sl2}
-In $\SL(2)$, $g=\begin{psmallmatrix}-2&0\\0&-1/2\end{psmallmatrix}$ is
+In $\SL(2)$, $g=\begin{bsmallmatrix}-2&0\\0&-1/2\end{bsmallmatrix}$ is
 not an exponential (\cref{lie-groups:exr:sl2}). A matrix
 $\xi\in\lie{sl}(2)$ has trace $0$, so its characteristic polynomial is
 $\lambda^2+\det\xi$ and its eigenvalues are $\pm\lambda$ with
@@ -752,11 +752,11 @@ single arc.}
 \phantomsection\label{lie-groups:pit:winding}
 The word ``closed'' cannot be dropped. Let $\alpha$ be irrational,
 \[
-  T=\Bigl\{\begin{psmallmatrix}e^{\mathrm ia}&0\\0&e^{\mathrm ib}
-  \end{psmallmatrix}:a,b\in\R\Bigr\}\subset\GL(2,\C),
+  T=\Bigl\{\begin{bsmallmatrix}e^{\mathrm ia}&0\\0&e^{\mathrm ib}
+  \end{bsmallmatrix}:a,b\in\R\Bigr\}\subset\GL(2,\C),
   \qquad
-  H=\Bigl\{h(t)=\begin{psmallmatrix}e^{\mathrm it}&0\\0&
-  e^{\mathrm i\alpha t}\end{psmallmatrix}:t\in\R\Bigr\}\subset T .
+  H=\Bigl\{h(t)=\begin{bsmallmatrix}e^{\mathrm it}&0\\0&
+  e^{\mathrm i\alpha t}\end{bsmallmatrix}:t\in\R\Bigr\}\subset T .
 \]
 $T$ is a closed subgroup, a torus $S^1\times S^1$, and $H$ is the
 image of a one-parameter subgroup of $T$, so $H$ is a subgroup. But
@@ -764,8 +764,8 @@ $H$ winds around the torus without ever closing up
 (\cref{lie-groups:fig:winding}, left): $H$ is dense in $T$
 (\cref{quotients:exr:irrational}) and $H\neq T$ (the first entry of
 $h(t)$ is $1$ only for $t\in2\pi\Z$, so $H$ contains only countably
-many of the matrices $\begin{psmallmatrix}1&0\\0&e^{\mathrm ib}
-\end{psmallmatrix}$), so $H$ is not closed.
+many of the matrices $\begin{bsmallmatrix}1&0\\0&e^{\mathrm ib}
+\end{bsmallmatrix}$), so $H$ is not closed.
 And $H$, with the subspace topology, is not a manifold; in particular
 $H$ is not an embedded submanifold (\cref{tangent:prop:embedded}).
 
@@ -818,8 +818,8 @@ The Lie algebra $\lie{so}(3)$ of antisymmetric $3\times3$ matrices is
 three-dimensional. Identify it with $\R^3$ through the \emph{hat map}
 \[
   \omega=(\omega_1,\omega_2,\omega_3)\mapsto\sk\omega
-  =\begin{pmatrix}0&-\omega_3&\omega_2\\ \omega_3&0&-\omega_1\\
-  -\omega_2&\omega_1&0\end{pmatrix},
+  =\begin{bmatrix}0&-\omega_3&\omega_2\\ \omega_3&0&-\omega_1\\
+  -\omega_2&\omega_1&0\end{bmatrix},
   \qquad\sk\omega v=\omega\cross v .
 \]
 The commutator becomes the cross product:
@@ -999,7 +999,7 @@ constraint, singular only at angle $\pi$.
 
 \paragraph{Rigid motions.} An element of $\lie{se}(3)$ is a
 \emph{twist} $\xi=(\rho,\omega)\in\R^6$, written as the matrix
-$\hat\xi=\begin{psmallmatrix}\sk\omega&\rho\\0&0\end{psmallmatrix}$:
+$\hat\xi=\begin{bsmallmatrix}\sk\omega&\rho\\0&0\end{bsmallmatrix}$:
 $\omega$ is an angular velocity and $\rho$ a linear velocity. Its
 one-parameter subgroup is the motion with constant velocities in the
 body frame: a screw motion.
@@ -1008,17 +1008,17 @@ body frame: a screw motion.
 \label{lie-groups:prop:se3-exp}
 For $\xi=(\rho,\omega)$ with $\theta=\norm\omega>0$,
 \[
-  e^{\hat\xi}=\begin{pmatrix}e^{\sk\omega}&V\rho\\0&1\end{pmatrix},
+  e^{\hat\xi}=\begin{bmatrix}e^{\sk\omega}&V\rho\\0&1\end{bmatrix},
   \qquad V=I+\frac{1-\cos\theta}{\theta^2}\sk\omega
   +\frac{\theta-\sin\theta}{\theta^3}\sk\omega^2 .
 \]
-For $\omega=0$, $e^{\hat\xi}=\begin{psmallmatrix}I&\rho\\0&1
-\end{psmallmatrix}$, a translation.
+For $\omega=0$, $e^{\hat\xi}=\begin{bsmallmatrix}I&\rho\\0&1
+\end{bsmallmatrix}$, a translation.
 \end{proposition}
 
 \begin{proof}
 \emph{Step 1: powers.} With $A=\sk\omega$, by induction
-$\hat\xi^k=\begin{psmallmatrix}A^k&A^{k-1}\rho\\0&0\end{psmallmatrix}$
+$\hat\xi^k=\begin{bsmallmatrix}A^k&A^{k-1}\rho\\0&0\end{bsmallmatrix}$
 for $k\ge1$. So $e^{\hat\xi}$ has the block $e^A$ at the top left, and
 $\sum_{k\ge1}A^{k-1}\rho/k!=\bigl(\sum_{j\ge0}A^j/(j+1)!\bigr)\rho$ at
 the top right.
@@ -1099,12 +1099,12 @@ small). Computed in
 \label{lie-groups:ex:se2}
 In $\SE(2)$, a twist is $(v,\omega)\in\R^2\times\R$, and the same
 computation gives $\exp(v,\omega)=(R_\omega,V_\omega v)$ with
-$V_\omega=\frac1\omega\begin{psmallmatrix}\sin\omega&-(1-\cos\omega)\\
-1-\cos\omega&\sin\omega\end{psmallmatrix}$ for $\omega\neq0$, and
+$V_\omega=\frac1\omega\begin{bsmallmatrix}\sin\omega&-(1-\cos\omega)\\
+1-\cos\omega&\sin\omega\end{bsmallmatrix}$ for $\omega\neq0$, and
 $V_0=I$. Here $R_\omega$ is the rotation of the plane by the angle
 $\omega$, and the matrix of the twist is
-$\begin{psmallmatrix}\omega J&v\\0&0\end{psmallmatrix}$ with
-$J=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$. Indeed $J^2=-I$,
+$\begin{bsmallmatrix}\omega J&v\\0&0\end{bsmallmatrix}$ with
+$J=\begin{bsmallmatrix}0&-1\\1&0\end{bsmallmatrix}$. Indeed $J^2=-I$,
 so $(\omega J)^{2m}=(-1)^m\omega^{2m}I$ and
 $(\omega J)^{2m+1}=(-1)^m\omega^{2m+1}J$, and Step~1 of the proof of
 \cref{lie-groups:prop:se3-exp} gives
@@ -1203,10 +1203,10 @@ nothing to first order.
 \begin{proposition}[Adjoint of rotations and rigid motions]
 \label{lie-groups:prop:ad-rigid}
 For $R\in\SO(3)$ and $\omega\in\R^3$, $\Ad_R\sk\omega=R\sk\omega R\tp=
-\sk{R\omega}$. For $T=\begin{psmallmatrix}R&t\\0&1\end{psmallmatrix}\in
+\sk{R\omega}$. For $T=\begin{bsmallmatrix}R&t\\0&1\end{bsmallmatrix}\in
 \SE(3)$, in the coordinates $(\rho,\omega)$ of $\lie{se}(3)$,
 \[
-  \Ad_T=\begin{pmatrix}R&\sk tR\\0&R\end{pmatrix} .
+  \Ad_T=\begin{bmatrix}R&\sk tR\\0&R\end{bmatrix} .
 \]
 \end{proposition}
 
@@ -1217,14 +1217,14 @@ w$, so $Ra\cross Rb=R(a\cross b)$. Hence, for every $v$,
 $R\sk\omega R\tp v=R(\omega\cross R\tp v)=R\omega\cross RR\tp v=
 \sk{R\omega}v$.
 
-\emph{Rigid motions.} $T^{-1}=\begin{psmallmatrix}R\tp&-R\tp t\\0&1
-\end{psmallmatrix}$ and $T\hat\xi=\begin{psmallmatrix}R\sk\omega&R\rho
-\\0&0\end{psmallmatrix}$ for $\hat\xi=\begin{psmallmatrix}\sk\omega&
-\rho\\0&0\end{psmallmatrix}$, so by the first part
+\emph{Rigid motions.} $T^{-1}=\begin{bsmallmatrix}R\tp&-R\tp t\\0&1
+\end{bsmallmatrix}$ and $T\hat\xi=\begin{bsmallmatrix}R\sk\omega&R\rho
+\\0&0\end{bsmallmatrix}$ for $\hat\xi=\begin{bsmallmatrix}\sk\omega&
+\rho\\0&0\end{bsmallmatrix}$, so by the first part
 \[
-  T\hat\xi T^{-1}=\begin{pmatrix}R\sk\omega R\tp&-R\sk\omega R\tp t
-  +R\rho\\0&0\end{pmatrix}=\begin{pmatrix}\sk{R\omega}&R\rho
-  +t\cross R\omega\\0&0\end{pmatrix},
+  T\hat\xi T^{-1}=\begin{bmatrix}R\sk\omega R\tp&-R\sk\omega R\tp t
+  +R\rho\\0&0\end{bmatrix}=\begin{bmatrix}\sk{R\omega}&R\rho
+  +t\cross R\omega\\0&0\end{bmatrix},
 \]
 since $-\sk{R\omega}t=-(R\omega)\cross t=t\cross R\omega$. The new
 twist is $(\rho',\omega')=(R\rho+\sk tR\omega,R\omega)$, which is the
@@ -1287,10 +1287,10 @@ $1,i,j,k$, and the bilinear product with $1$ neutral and
 
 \emph{The product is associative.} The linear injective map
 $\phi:\mathbb H\to\C^{2\times2}$ with $\phi(1)=I$,
-$\phi(i)=\begin{psmallmatrix}\mathrm i&
-0\\0&-\mathrm i\end{psmallmatrix}$, $\phi(j)=\begin{psmallmatrix}0&1\\
--1&0\end{psmallmatrix}$, $\phi(k)=\begin{psmallmatrix}0&\mathrm i\\
-\mathrm i&0\end{psmallmatrix}$ satisfies the same table (for instance
+$\phi(i)=\begin{bsmallmatrix}\mathrm i&
+0\\0&-\mathrm i\end{bsmallmatrix}$, $\phi(j)=\begin{bsmallmatrix}0&1\\
+-1&0\end{bsmallmatrix}$, $\phi(k)=\begin{bsmallmatrix}0&\mathrm i\\
+\mathrm i&0\end{bsmallmatrix}$ satisfies the same table (for instance
 $\phi(i)\phi(j)=\phi(k)$ and $\phi(k)^2=-I$, by multiplying the
 matrices), so by bilinearity $\phi(pq)=\phi(p)\phi(q)$ for all
 quaternions $p,q$. Then $\phi((pq)r)=\phi(p)\phi(q)\phi(r)=\phi(p(qr))$
@@ -1427,15 +1427,15 @@ mirror?
 
 \begin{exercise}[Adjoint on planar motions]
 \label{lie-groups:exr:ad-se2}
-For $T=\begin{psmallmatrix}R&t\\0&1\end{psmallmatrix}\in\SE(2)$ and a
-twist $\hat\xi=\begin{psmallmatrix}\omega J&v\\0&0\end{psmallmatrix}$,
+For $T=\begin{bsmallmatrix}R&t\\0&1\end{bsmallmatrix}\in\SE(2)$ and a
+twist $\hat\xi=\begin{bsmallmatrix}\omega J&v\\0&0\end{bsmallmatrix}$,
 $J$ the rotation by $\pi/2$, compute $T\hat\xi T^{-1}$ and deduce the
 $3\times3$ matrix of $\Ad_T$ in the coordinates $(v,\omega)$.
 \end{exercise}
 
 \begin{exercise}[Not an exponential]
 \label{lie-groups:exr:sl2}
-Show that $\begin{psmallmatrix}-2&0\\0&-1/2\end{psmallmatrix}\in\SL(2)$
+Show that $\begin{bsmallmatrix}-2&0\\0&-1/2\end{bsmallmatrix}\in\SL(2)$
 is not $e^\xi$ for any $\xi\in\lie{sl}(2)$.
 \hint{The eigenvalues of $\xi$ are $\pm\lambda$ with $\lambda^2=
 -\det\xi$ real; distinguish $\lambda$ real, $\lambda$ imaginary and

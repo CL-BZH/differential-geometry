@@ -1103,9 +1103,9 @@ $\Nc'\dotp\B=-\Nc\dotp\B'=-\Nc\dotp(-\tau\Nc)=\tau$.
 
 \begin{intuition}
 Write the frame as the columns of a rotation matrix
-$F=(\T\;\Nc\;\B)$. The equations say $F'=FA$ with
+$F=\begin{bmatrix}\T&\Nc&\B\end{bmatrix}$. The equations say $F'=FA$ with
 \[
-  A=\begin{pmatrix}0&-\kappa&0\\ \kappa&0&-\tau\\ 0&\tau&0\end{pmatrix}.
+  A=\begin{bmatrix}0&-\kappa&0\\ \kappa&0&-\tau\\ 0&\tau&0\end{bmatrix}.
 \]
 The matrix $A$ is antisymmetric: an infinitesimal rotation. In the
 frame of the moving point, the frame rotates about the binormal at rate
@@ -1316,7 +1316,7 @@ Let $k,t:I\to\R$ be smooth functions with $k>0$.
 
 \begin{proof}
 Fix $s_0\in I$ and let
-$A(s)=\begin{psmallmatrix}0&-k&0\\k&0&-t\\0&t&0\end{psmallmatrix}$, an
+$A(s)=\begin{bsmallmatrix}0&-k&0\\k&0&-t\\0&t&0\end{bsmallmatrix}$, an
 antisymmetric matrix depending smoothly on $s$.
 
 \emph{Step 1: solve for the frame.} Consider the linear differential

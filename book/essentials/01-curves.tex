@@ -200,9 +200,9 @@ Frenet frame $(\T,\Nc,\B)$ and torsion $\tau$. Then
 \[
 \T'=\kappa\Nc,\qquad\Nc'=-\kappa\T+\tau\B,\qquad\B'=-\tau\Nc .
 \]
-For the rotation matrix $F=(\T\;\Nc\;\B)$ this is $F'=FA$ with the
-antisymmetric $A=\begin{psmallmatrix}0&-\kappa&0\\\kappa&0&-\tau\\0&\tau&0
-\end{psmallmatrix}$.
+For the rotation matrix $F=\begin{bmatrix}\T&\Nc&\B\end{bmatrix}$ this is $F'=FA$ with the
+antisymmetric $A=\begin{bsmallmatrix}0&-\kappa&0\\\kappa&0&-\tau\\0&\tau&0
+\end{bsmallmatrix}$.
 \end{essthm}
 
 \begin{essproof}[3]{Expand $\Nc'$ in the orthonormal frame}{curves:thm:frenet-serret}
@@ -250,8 +250,8 @@ torsion, \bk{curves:lem:rigid}).
 Let $k,t:I\to\R$ be smooth on an interval $I$, with $k>0$, and
 $s_0\in I$; a unit-speed curve $\gamma:I\to\R^3$ with curvature $k$ and
 torsion $t$ is built, and shown unique up to a rigid motion.
-\emph{Step 1.} With $A=\begin{psmallmatrix}0&-k&0\\k&0&-t\\0&t&0
-\end{psmallmatrix}$, the linear equation $F'=FA$, $F(s_0)=I$, has a unique
+\emph{Step 1.} With $A=\begin{bsmallmatrix}0&-k&0\\k&0&-t\\0&t&0
+\end{bsmallmatrix}$, the linear equation $F'=FA$, $F(s_0)=I$, has a unique
 smooth solution on $I$. \emph{Step 2.} $G=F\tp F$ solves $G'=A\tp G+GA$,
 as does $I$ since $A\tp=-A$; so $G=I$, and $\det F=1$ by continuity.
 \emph{Step 3.} With $T,N,B$ the columns of $F$, $\gamma(s)=\int_{s_0}^s

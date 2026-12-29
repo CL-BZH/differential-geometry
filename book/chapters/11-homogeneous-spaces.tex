@@ -69,12 +69,12 @@ stabiliser.
         $(b_1,\dots,b_{n-1},x)$, changing $b_1$ into $-b_1$ if needed to
         get determinant $1$; the matrix $R$ with these columns is a
         rotation with $Re_n=x$), with stabiliser of $e_n$ the rotations
-        $\begin{psmallmatrix}R'&0\\0&1\end{psmallmatrix}$,
+        $\begin{bsmallmatrix}R'&0\\0&1\end{bsmallmatrix}$,
         $R'\in\SO(n-1)$: a rotation fixing $e_n$ preserves $e_n^\perp$.
   \item $\Orth(n)$ acts on $\St(n,k)$ by $Q\cdot Y=QY$: transitively (any
         orthonormal $k$-frame can be completed to an orthonormal basis);
-        the stabiliser of $Y_0=\begin{psmallmatrix}I_k\\0\end{psmallmatrix}$
-        is $\bigl\{\begin{psmallmatrix}I_k&0\\0&Q'\end{psmallmatrix}:
+        the stabiliser of $Y_0=\begin{bsmallmatrix}I_k\\0\end{bsmallmatrix}$
+        is $\bigl\{\begin{bsmallmatrix}I_k&0\\0&Q'\end{bsmallmatrix}:
         Q'\in\Orth(n-k)\bigr\}$.
   \item $\Orth(k)$ acts on $\St(n,k)$ on the right by $Y\cdot Q=YQ$:
         freely ($YQ=Y$ implies $Q=Y\tp YQ=Y\tp Y=I$). The orbits are the
@@ -139,7 +139,7 @@ is an immersion.
 \end{proof}
 
 For the rotations of the plane (\cref{homogeneous:ex:actions}(iv)), with
-$\lie{so}(2)=\R J$, $J=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$:
+$\lie{so}(2)=\R J$, $J=\begin{bsmallmatrix}0&-1\\1&0\end{bsmallmatrix}$:
 $\de(\theta_p)_I(J)=\frac{\de}{\de t}|_0e^{tJ}p=Jp$, the vector $p$
 turned by a quarter turn. It is non-zero for $p\neq0$, where $\theta_p$
 is an immersion of the circle $\SO(2)$ onto the circle through $p$; it
@@ -472,8 +472,8 @@ submersion is open, since in the charts of
 sets to open sets; so the continuous open surjection $\pi$ is a
 quotient map, and the topology of \cref{ch:quotients} is the quotient
 topology.) In the graph chart of $\Gr(k,n)$ for
-$\R^n=\R^k\oplus\R^{n-k}$, writing $Y=\begin{psmallmatrix}Y_1\\Y_2
-\end{psmallmatrix}$ with $Y_1$ invertible, $\pi$ reads $Y\mapsto Y_2
+$\R^n=\R^k\oplus\R^{n-k}$, writing $Y=\begin{bsmallmatrix}Y_1\\Y_2
+\end{bsmallmatrix}$ with $Y_1$ invertible, $\pi$ reads $Y\mapsto Y_2
 Y_1^{-1}$; its differential $\dot Y\mapsto\dot Y_2Y_1^{-1}-Y_2Y_1^{-1}\dot
 Y_1Y_1^{-1}$ is onto (take $\dot Y_1=0$). Other graph charts are
 obtained by permuting coordinates; the same holds for $\RP^n$.
@@ -748,7 +748,7 @@ For $r=1$, a matrix of rank $1$ is $X=uv\tp$ with $u\in\R^m\setminus
 \{0\}$, $v\in\R^n\setminus\{0\}$, and the only freedom is
 $(u,v)\mapsto(u/c,cv)$, $c\neq0$: the dimension is $m+n-1$. For
 $m=n=2$ this gives $3$: the matrices of rank $1$ are the non-zero
-matrices $\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}$ with
+matrices $\begin{bsmallmatrix}a&b\\c&d\end{bsmallmatrix}$ with
 $ad-bc=0$, a hypersurface of $\R^4$ with the origin removed. The origin
 must be removed: the set $\{ad-bc=0\}$ of matrices of rank
 \emph{at most} $1$ is a cone, and it is not a submanifold of $\R^4$

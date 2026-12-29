@@ -24,8 +24,8 @@ subgroup, itself a Lie group.
 The following are Lie groups:
 $(\R^n,+)$, $S^1$, $T^n$; $\GL(n)$, open in $\R^{n\times n}$; $\Orth(n)$,
 $\SO(n)$, $\SL(n)$; the special Euclidean group $\SE(n)$ of rigid motions
-$x\mapsto Rx+t$, as matrices $\begin{psmallmatrix}R&t\\0&1
-\end{psmallmatrix}$ with $R\in\SO(n)$, $t\in\R^n$.
+$x\mapsto Rx+t$, as matrices $\begin{bsmallmatrix}R&t\\0&1
+\end{bsmallmatrix}$ with $R\in\SO(n)$, $t\in\R^n$.
 \end{essex}
 
 \begin{essdef}[3]{Left-invariant fields, Lie algebra}{lie-groups:def:algebra}
@@ -56,8 +56,8 @@ $\lie g$ is the commutator $[\xi,\eta]=\xi\eta-\eta\xi$.
 \begin{essex}[3]{Lie algebras of matrix groups}{lie-groups:ex:algebras}
 The Lie algebras of $\GL(n)$, $\SO(n)$, $\SL(n)$ and $\SE(n)$ are
 $\lie{gl}(n)=\R^{n\times n}$; $\lie{so}(n)=\{\xi\tp=-\xi\}$; $\lie{sl}(
-n)=\{\tr\xi=0\}$; $\lie{se}(n)=\{\begin{psmallmatrix}\Omega&v\\0&0
-\end{psmallmatrix}:\Omega\in\lie{so}(n),v\in\R^n\}$. For $\lie{so}(3)$,
+n)=\{\tr\xi=0\}$; $\lie{se}(n)=\{\begin{bsmallmatrix}\Omega&v\\0&0
+\end{bsmallmatrix}:\Omega\in\lie{so}(n),v\in\R^n\}$. For $\lie{so}(3)$,
 $\xi=\sk\omega$, the antisymmetric matrix with $\sk\omega v=\omega \cross v$,
 for $\omega\in\R^3$, and $[\sk\omega,\sk\eta]=\sk{\omega \cross\eta}$
 (\exr{lie-groups:exr:cross}).
@@ -147,17 +147,17 @@ radius $\pi$.
 \end{essthm}
 
 \begin{essthm}[3]{Exponential of a twist}{lie-groups:prop:se3-exp}
-For $\xi=(\rho,\omega)\in\R^3\times\R^3$, let $\hat\xi=\begin{psmallmatrix}
-\sk\omega&\rho\\0&0\end{psmallmatrix}\in\lie{se}(3)$, where $\sk\omega$
+For $\xi=(\rho,\omega)\in\R^3\times\R^3$, let $\hat\xi=\begin{bsmallmatrix}
+\sk\omega&\rho\\0&0\end{bsmallmatrix}\in\lie{se}(3)$, where $\sk\omega$
 is the antisymmetric matrix with $\sk\omega v=\omega\cross v$, and
 $\theta=\norm\omega$. If $\theta>0$, then
 \[
-e^{\hat\xi}=\begin{pmatrix}e^{\sk\omega}&V\rho\\0&1\end{pmatrix},\qquad
+e^{\hat\xi}=\begin{bmatrix}e^{\sk\omega}&V\rho\\0&1\end{bmatrix},\qquad
 V=I+\frac{1-\cos\theta}{\theta^2}\sk\omega+\frac{\theta-\sin\theta}
 {\theta^3}\sk\omega^2 ;
 \]
-for $\omega=0$, $e^{\hat\xi}=\begin{psmallmatrix}I&\rho\\0&1
-\end{psmallmatrix}$.
+for $\omega=0$, $e^{\hat\xi}=\begin{bsmallmatrix}I&\rho\\0&1
+\end{bsmallmatrix}$.
 \end{essthm}
 
 \begin{essex}[2]{Planar motions}{lie-groups:ex:se2}
@@ -166,8 +166,8 @@ written $(R,t)$, a twist is $\xi=(v,\omega)\in\R^2\times\R$, the
 coordinates of an element of $\lie{se}(2)$; for $\omega\ne0$,
 $\exp(v,\omega)=(R_\omega,V_\omega v)$, with $R_\omega$ the rotation by the
 angle $\omega$ and $V_\omega=\frac1
-\omega\begin{psmallmatrix}\sin\omega&-(1-\cos\omega)\\1-\cos\omega&\sin
-\omega\end{psmallmatrix}$: the path $s\mapsto\exp(s\xi)$ is an arc of a
+\omega\begin{bsmallmatrix}\sin\omega&-(1-\cos\omega)\\1-\cos\omega&\sin
+\omega\end{bsmallmatrix}$: the path $s\mapsto\exp(s\xi)$ is an arc of a
 circle of radius $\norm v/\abs\omega$, the motion of a differential-drive
 robot with constant wheel speeds.
 \end{essex}
@@ -191,9 +191,9 @@ $\Ad_g\eta=g\eta g^{-1}$ for matrix groups; $\Ad_{gh}=\Ad_g\Ad_h$ and
 $g\exp(\eta)g^{-1}=\exp(\Ad_g\eta)$; $\ad_\xi\eta=[\xi,\eta]$; and
 $\Ad_{\exp\xi}=e^{\ad_\xi}$. For $R\in\SO(3)$ and $\omega\in\R^3$,
 with $\sk\omega v=\omega\cross v$, $R\sk\omega R\tp=\sk{R\omega}$; for
-$T=\begin{psmallmatrix}R&t\\0&1\end{psmallmatrix}\in\SE(3)$, in the
+$T=\begin{bsmallmatrix}R&t\\0&1\end{bsmallmatrix}\in\SE(3)$, in the
 coordinates $(\rho,\omega)$ of $\lie{se}(3)$, $\Ad_T=
-\begin{psmallmatrix}R&\sk tR\\0&R\end{psmallmatrix}$
+\begin{bsmallmatrix}R&\sk tR\\0&R\end{bsmallmatrix}$
 (\bk{lie-groups:prop:ad-rigid}).
 \end{essthm}
 
@@ -231,8 +231,8 @@ Here $\sk\omega$ is the antisymmetric matrix with $\sk\omega v=\omega
 
 \begin{esspitfall}
 \begin{tight}
-  \item The exponential need not be onto: $\begin{psmallmatrix}-2&0\\0&
-        -1/2\end{psmallmatrix}\in\SL(2)$ is not $e^\xi$, since the
+  \item The exponential need not be onto: $\begin{bsmallmatrix}-2&0\\0&
+        -1/2\end{bsmallmatrix}\in\SL(2)$ is not $e^\xi$, since the
         eigenvalues of $e^\xi$, $\xi\in\lie{sl}(2)$, are $e^{\pm\lambda}$
         with $\lambda$ real or imaginary (\exr{lie-groups:exr:sl2}).
   \item $e^{\xi+\eta}=e^\xi e^\eta$ holds when $\xi$ and $\eta$ commute,
@@ -243,8 +243,8 @@ Here $\sk\omega$ is the antisymmetric matrix with $\sk\omega v=\omega
         second order by $\omega\cross\eta$ (\exr{lie-groups:exr:small}).
   \item A subgroup of $\GL(n)$ that is not closed need not be a Lie
         subgroup: for $\alpha$ irrational, the matrices
-        $\begin{psmallmatrix}e^{\mathrm it}&0\\0&e^{\mathrm i\alpha t}
-        \end{psmallmatrix}$, $t\in\R$, form a subgroup of $\GL(2,\C)$
+        $\begin{bsmallmatrix}e^{\mathrm it}&0\\0&e^{\mathrm i\alpha t}
+        \end{bsmallmatrix}$, $t\in\R$, form a subgroup of $\GL(2,\C)$
         that winds densely in the torus of diagonal unitary matrices
         and is not an embedded submanifold (the winding line,
         p.~\pageref*{book-lie-groups:pit:winding} of the book).
@@ -263,10 +263,10 @@ Here $\sk\omega$ is the antisymmetric matrix with $\sk\omega v=\omega
         \sk{R\omega}$ for $R\in\Orth(3)$: angular velocity is a
         pseudovector (\stars{3}).
   \item \exr{lie-groups:exr:ad-se2}: for $T\in\SE(2)$, $\Ad_T=
-        \begin{psmallmatrix}R&-Jt\\0&1\end{psmallmatrix}$ in the
+        \begin{bsmallmatrix}R&-Jt\\0&1\end{bsmallmatrix}$ in the
         coordinates $(v,\omega)$ (\stars{2}).
-  \item \exr{lie-groups:exr:sl2}: $\begin{psmallmatrix}-2&0\\0&-1/2
-        \end{psmallmatrix}\in\SL(2)$ is not $e^\xi$ for any $\xi\in
+  \item \exr{lie-groups:exr:sl2}: $\begin{bsmallmatrix}-2&0\\0&-1/2
+        \end{bsmallmatrix}\in\SL(2)$ is not $e^\xi$ for any $\xi\in
         \lie{sl}(2)$ (\stars{2}).
   \item \exr{lie-groups:exr:quaternions}: the quarter turn about $e_3$
         followed by the quarter turn about $e_1$ has the unit quaternion

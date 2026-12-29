@@ -16,7 +16,7 @@ smoothly (it is induced by the smooth action on $\R^{n+1}\setminus\{0\}$
 and the submersion $\pi$) and transitively (every unit vector is
 $Qe_0$). The stabiliser of $[e_0]$ is the set of $Q$ with $Qe_0=\pm e_0$;
 since $Q$ is orthogonal it then preserves $e_0^\perp$, so
-$Q=\begin{psmallmatrix}\pm1&0\\0&Q'\end{psmallmatrix}$ with
+$Q=\begin{bsmallmatrix}\pm1&0\\0&Q'\end{bsmallmatrix}$ with
 $Q'\in\Orth(n)$: the stabiliser is $\Orth(1)\times\Orth(n)$. By
 Theorem~\ref*{book-homogeneous:thm:transitive},
 $\RP^n\cong\Orth(n+1)/(\Orth(1)\times
@@ -50,8 +50,8 @@ is diffeomorphic to $S^1\times\R$, compatibly with the bijections above.
 
 % ---------------------------------------------------------------------
 \solution{homogeneous:exr:principal}
-$Y_U=(e_1\;e_2)$, $Y_V=(e_1\;\cos\alpha\,e_2+\sin\alpha
-\,e_3)$, both with orthonormal columns, and $Y_U\tp Y_V=\diag(1,
+$Y_U=\begin{bmatrix}e_1&e_2\end{bmatrix}$ and
+$Y_V=\begin{bmatrix}e_1&\cos\alpha\,e_2+\sin\alpha\,e_3\end{bmatrix}$, both with orthonormal columns, and $Y_U\tp Y_V=\diag(1,
 \cos\alpha)$, whose singular values are $1$ and $\abs{\cos\alpha}$. The
 principal angles are $0$ and $\arccos\abs{\cos\alpha}$: this is $\alpha$
 for $0\le\alpha\le\pi/2$, $\pi-\alpha$ for $\pi/2\le\alpha\le\pi$, and in

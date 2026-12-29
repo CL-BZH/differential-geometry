@@ -149,8 +149,8 @@ Let $\sigma(u,v)$ be a regular parametrisation of an oriented surface
 in $\R^3$, with unit normal $\Nsurf$, and $E,F,G$ and $L,M,N$ the
 coefficients of the first and second fundamental forms. The matrix of
 the shape operator $W$ in the
-basis $(\sigma_u,\sigma_v)$ is $\mathcal W=\begin{psmallmatrix}E&F\\F&G
-\end{psmallmatrix}^{-1}\begin{psmallmatrix}L&M\\M&N\end{psmallmatrix}$,
+basis $(\sigma_u,\sigma_v)$ is $\mathcal W=\begin{bsmallmatrix}E&F\\F&G
+\end{bsmallmatrix}^{-1}\begin{bsmallmatrix}L&M\\M&N\end{bsmallmatrix}$,
 so the Gaussian and mean curvatures are
 \[
 K=\frac{LN-M^2}{EG-F^2},\qquad H=\frac{EN-2FM+GL}{2(EG-F^2)}
@@ -218,15 +218,15 @@ $U$ with $\sigma_{uu}=\Gamma^1_{11}\sigma_u+\Gamma^2_{11}\sigma_v+L\Nsurf$,
 $\sigma_{uv}=\Gamma^1_{12}\sigma_u+\Gamma^2_{12}\sigma_v+M\Nsurf$,
 $\sigma_{vv}=\Gamma^1_{22}\sigma_u+\Gamma^2_{22}\sigma_v+N\Nsurf$. They are
 determined by $E,F,G$ and their first derivatives
-(\bk{surfaces:lem:christoffel}): with $\mathcal G=\begin{psmallmatrix}E&F\\
-F&G\end{psmallmatrix}$,
+(\bk{surfaces:lem:christoffel}): with $\mathcal G=\begin{bsmallmatrix}E&F\\
+F&G\end{bsmallmatrix}$,
 \[
-\mathcal G\begin{pmatrix}\Gamma^1_{11}\\\Gamma^2_{11}\end{pmatrix}=
-\begin{pmatrix}\frac12E_u\\F_u-\frac12E_v\end{pmatrix},\quad
-\mathcal G\begin{pmatrix}\Gamma^1_{12}\\\Gamma^2_{12}\end{pmatrix}=
-\begin{pmatrix}\frac12E_v\\\frac12G_u\end{pmatrix},\quad
-\mathcal G\begin{pmatrix}\Gamma^1_{22}\\\Gamma^2_{22}\end{pmatrix}=
-\begin{pmatrix}F_v-\frac12G_u\\\frac12G_v\end{pmatrix}.
+\mathcal G\begin{bmatrix}\Gamma^1_{11}\\\Gamma^2_{11}\end{bmatrix}=
+\begin{bmatrix}\frac12E_u\\F_u-\frac12E_v\end{bmatrix},\quad
+\mathcal G\begin{bmatrix}\Gamma^1_{12}\\\Gamma^2_{12}\end{bmatrix}=
+\begin{bmatrix}\frac12E_v\\\frac12G_u\end{bmatrix},\quad
+\mathcal G\begin{bmatrix}\Gamma^1_{22}\\\Gamma^2_{22}\end{bmatrix}=
+\begin{bmatrix}F_v-\frac12G_u\\\frac12G_v\end{bmatrix}.
 \]
 \end{essdef}
 
@@ -254,8 +254,8 @@ with unit normal $\Nsurf$, coefficients $E,F,G$ and $L,M,N$ of the
 first and second fundamental forms, Christoffel symbols
 $\Gamma^k_{ij}$ and Gaussian curvature $K$.
 \emph{Step 1.} Write $\Nsurf_u$, $\Nsurf_v$ in the basis $(\sigma_u,
-\sigma_v)$ with $\mathcal W=\begin{psmallmatrix}E&F\\F&G\end{psmallmatrix}
-^{-1}\begin{psmallmatrix}L&M\\M&N\end{psmallmatrix}$. \emph{Step 2.}
+\sigma_v)$ with $\mathcal W=\begin{bsmallmatrix}E&F\\F&G\end{bsmallmatrix}
+^{-1}\begin{bsmallmatrix}L&M\\M&N\end{bsmallmatrix}$. \emph{Step 2.}
 Differentiate
 the Christoffel expansions of $\sigma_{uu}$ in $v$ and of $\sigma_{uv}$
 in $u$, and keep the coefficient of $\sigma_v$; equating them gives
@@ -278,8 +278,8 @@ curvatures.
         dotting with $\Nsurf$.
   \item $K=(LN-M^2)/(EG-F^2)$, $H=(EN-2FM+GL)/(2(EG-F^2))$; the principal
         curvatures are the eigenvalues of $\mathcal W=
-        \begin{psmallmatrix}E&F\\F&G\end{psmallmatrix}^{-1}
-        \begin{psmallmatrix}L&M\\M&N\end{psmallmatrix}$.
+        \begin{bsmallmatrix}E&F\\F&G\end{bsmallmatrix}^{-1}
+        \begin{bsmallmatrix}L&M\\M&N\end{bsmallmatrix}$.
   \item For a surface of revolution $(f(v)\cos u,f(v)\sin u,g(v))$, $f>0$,
         with $(f,g)$ at unit speed, use $E=f^2$, $F=0$, $G=1$ and $K=-f''/f$
         (\exr{surfaces:exr:revolution}).

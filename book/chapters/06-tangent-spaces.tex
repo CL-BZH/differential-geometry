@@ -1092,14 +1092,14 @@ instance with a permutation of the coordinates.
 injective, $A$ has rank $m$, so $m$ of its $n$ rows are linearly
 independent. After permuting the coordinates of $\R^n$, these are the
 first $m$ rows:
-$A=\begin{psmallmatrix}A_1\\A_2\end{psmallmatrix}$ with $A_1$ an
+$A=\begin{bsmallmatrix}A_1\\A_2\end{bsmallmatrix}$ with $A_1$ an
 invertible $m\times m$ matrix.
 
 \emph{Step 2: completing $F$ to a local diffeomorphism.} Define
 $G(x,y)=F(x)+(0,y)$ for $x\in\varphi(U)\subset\R^m$ and
 $y\in\R^{n-m}$. The map $G$ is smooth with values in $\R^n$, $G(0,0)=0$,
 and its derivative at $(0,0)$ is the $n\times n$ matrix
-$\begin{psmallmatrix}A_1&0\\A_2&I\end{psmallmatrix}$, whose determinant
+$\begin{bsmallmatrix}A_1&0\\A_2&I\end{bsmallmatrix}$, whose determinant
 is $\det A_1\cdot\det I=\det A_1\neq0$ (the matrix is block triangular).
 By the inverse function theorem (\cref{analysis:thm:inverse}), $G$ is a
 diffeomorphism from an open set $W\ni(0,0)$ onto an open set $W'\ni0$ of
@@ -1116,13 +1116,13 @@ $x\mapsto(x,0)$.
 (ii) \emph{Step 1: a square invertible block.} Since $\de F_p$ is
 surjective, $A$ has rank $n$, so $n$ of its $m$ columns are linearly
 independent. After permuting the coordinates of $\R^m$, these are the
-first $n$ columns: $A=\begin{psmallmatrix}A_1&A_2\end{psmallmatrix}$
+first $n$ columns: $A=\begin{bsmallmatrix}A_1&A_2\end{bsmallmatrix}$
 with $A_1$ an invertible $n\times n$ matrix.
 
 \emph{Step 2: completing $F$ to a local diffeomorphism.} Define
 $H(x)=(F(x),x^{n+1},\dots,x^m)$ for $x\in\varphi(U)$. The map $H$ is
 smooth with values in $\R^m$, $H(0)=0$, and its derivative at $0$ is the
-$m\times m$ matrix $\begin{psmallmatrix}A_1&A_2\\0&I\end{psmallmatrix}$,
+$m\times m$ matrix $\begin{bsmallmatrix}A_1&A_2\\0&I\end{bsmallmatrix}$,
 whose determinant is $\det A_1\neq0$. By the inverse function theorem,
 $H$ is a diffeomorphism from an open set $W\ni0$ of $\varphi(U)$ onto an
 open set $W'\ni0$ of $\R^m$.

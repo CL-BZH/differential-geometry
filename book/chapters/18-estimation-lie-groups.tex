@@ -52,11 +52,11 @@ function theorem $\Exp$ maps a neighbourhood of $0$ diffeomorphically
 onto a neighbourhood of $I$, and $\Log$ is the inverse on it; for
 $\SO(3)$ we take the principal logarithm of \cref{lie-groups:prop:log},
 defined for $\tr R\neq-1$. For $\SO(3)$, $\tau^\wedge=\sk\tau$; for
-$\SE(3)$, $\tau=(\rho,\omega)$ and $\tau^\wedge=\begin{psmallmatrix}
-\sk\omega&\rho\\0&0\end{psmallmatrix}$ (\cref{lie-groups:prop:se3-exp});
+$\SE(3)$, $\tau=(\rho,\omega)$ and $\tau^\wedge=\begin{bsmallmatrix}
+\sk\omega&\rho\\0&0\end{bsmallmatrix}$ (\cref{lie-groups:prop:se3-exp});
 for $\SE(2)$, $\tau=(\rho_1,\rho_2,\theta)$ and $\tau^\wedge=
-\begin{psmallmatrix}\theta J&\rho\\0&0\end{psmallmatrix}$ with $J=
-\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$, the twist $(v,\omega)
+\begin{bsmallmatrix}\theta J&\rho\\0&0\end{bsmallmatrix}$ with $J=
+\begin{bsmallmatrix}0&-1\\1&0\end{bsmallmatrix}$, the twist $(v,\omega)
 =(\rho,\theta)$ of \cref{lie-groups:ex:se2}. With a
 bi-invariant metric, as on $\SO(3)$, $\Exp$ is the Riemannian
 exponential at $I$ (\cref{ch:geodesics}). We use the same letter $\Ad_X$
@@ -231,18 +231,18 @@ basic tool for moving perturbations around. For $\SO(2)$, where
 $\Ad_X=1$, (i) says that inverting a rotation changes the sign of a
 perturbation of its angle, and (ii) that the angle of a product depends
 on the angle of each factor with derivative $1$. For $\SE(2)$, with
-$X=\begin{psmallmatrix}R&t\\0&1\end{psmallmatrix}$ and
+$X=\begin{bsmallmatrix}R&t\\0&1\end{bsmallmatrix}$ and
 $\tau=(\rho,\theta)$, the adjoint is
 (\cref{lie-groups:exr:ad-se2})
 \begin{equation}
 \label{estimation:eq:ad-se2}
   \Ad_X(\rho,\theta)=(R\rho-\theta Jt,\ \theta),\qquad
-  \Ad_X=\begin{pmatrix}R&-Jt\\0&1\end{pmatrix} ,
+  \Ad_X=\begin{bmatrix}R&-Jt\\0&1\end{bmatrix} ,
 \end{equation}
-because $X\tau^\wedge X^{-1}=\begin{psmallmatrix}R\theta J&R\rho\\0&0
-\end{psmallmatrix}\begin{psmallmatrix}R\tp&-R\tp t\\0&1
-\end{psmallmatrix}=\begin{psmallmatrix}\theta J&R\rho-\theta Jt\\0&0
-\end{psmallmatrix}$, as $RJR\tp=J$ in the plane. The term $-\theta Jt$
+because $X\tau^\wedge X^{-1}=\begin{bsmallmatrix}R\theta J&R\rho\\0&0
+\end{bsmallmatrix}\begin{bsmallmatrix}R\tp&-R\tp t\\0&1
+\end{bsmallmatrix}=\begin{bsmallmatrix}\theta J&R\rho-\theta Jt\\0&0
+\end{bsmallmatrix}$, as $RJR\tp=J$ in the plane. The term $-\theta Jt$
 is the lever arm: a rotation seen from a frame at distance $\norm t$
 has a translation part proportional to that distance.
 
@@ -337,15 +337,15 @@ For a rotation about the third axis, $\omega=(0,0,\theta)$, the formula
 gives $J_r(\omega)e_3=e_3$ and, on the plane of $e_1,e_2$,
 \[
   J_r(\omega)\big|_{\text{plane}}
-  =\frac{\sin\theta}\theta\begin{pmatrix}1&0\\0&1\end{pmatrix}
-  +\frac{1-\cos\theta}\theta\begin{pmatrix}0&1\\-1&0\end{pmatrix} ,
+  =\frac{\sin\theta}\theta\begin{bmatrix}1&0\\0&1\end{bmatrix}
+  +\frac{1-\cos\theta}\theta\begin{bmatrix}0&1\\-1&0\end{bmatrix} ,
 \]
-since $\sk\omega$ acts on this plane as $\theta\begin{psmallmatrix}0&-1
-\\1&0\end{psmallmatrix}$ and $\sk\omega^2$ as $-\theta^2I$, so that the
+since $\sk\omega$ acts on this plane as $\theta\begin{bsmallmatrix}0&-1
+\\1&0\end{bsmallmatrix}$ and $\sk\omega^2$ as $-\theta^2I$, so that the
 coefficient of $I$ is $1-\frac{\theta-\sin\theta}\theta
 =\frac{\sin\theta}\theta$. For small $\theta$ this block is close to
-$I$; at $\theta=\pi$ it is $\frac2\pi\begin{psmallmatrix}0&1\\-1&0
-\end{psmallmatrix}$; at $\theta=2\pi$ it is $0$.
+$I$; at $\theta=\pi$ it is $\frac2\pi\begin{bsmallmatrix}0&1\\-1&0
+\end{bsmallmatrix}$; at $\theta=2\pi$ it is $0$.
 
 \begin{intuition}
 $J_r(\tau)\delta$ answers the question: if I change the parameters of a
@@ -503,10 +503,9 @@ straight, $u=(\ell,0,0)$. Then $\Exp(u)^{-1}$ is the translation by
 $t=(-\ell,0)$, with $R=I$, and \eqref{estimation:eq:ad-se2} gives
 $-Jt=(0,\ell)$, so
 \[
-  \Ad_{\Exp(u)^{-1}}=\begin{pmatrix}1&0&0\\0&1&\ell\\0&0&1\end{pmatrix},
+  \Ad_{\Exp(u)^{-1}}=\begin{bmatrix}1&0&0\\0&1&\ell\\0&0&1\end{bmatrix},
   \qquad
-  \Ad_{\Exp(u)^{-1}}\begin{pmatrix}0\\0\\\theta\end{pmatrix}
-  =\begin{pmatrix}0\\\ell\theta\\\theta\end{pmatrix} .
+  \Ad_{\Exp(u)^{-1}}(0,0,\theta)=(0,\ell\theta,\theta) .
 \]
 A heading error $\theta$ before the step has become, after the step, the
 same heading error plus a sideways error $\ell\theta$: the robot was

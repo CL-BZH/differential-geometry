@@ -148,7 +148,7 @@ $D(p\,\|\,q)=\mathbb E_p[\ell_y(p)-\ell_y(q)]=\sum_y\rho(y;p)\ln
 \frac{\rho(y;p)}{\rho(y;q)}$. The \emph{natural
 gradient} of a function $L$ on a regular model is its Riemannian
 gradient for the Fisher metric; in a chart its components are
-$F^{-1}\nabla_\theta L$, with $F=(g_{ij})$ the \emph{Fisher matrix}
+$F^{-1}\nabla_\theta L$, with $F=[g_{ij}]$ the \emph{Fisher matrix}
 (\cref{riemannian:def:gradient}).
 \end{definition}
 
@@ -157,7 +157,7 @@ $F^{-1}\nabla_\theta L$, with $F=(g_{ij})$ the \emph{Fisher matrix}
 $D(p\,\|\,q)\ge0$, with equality if and only if the distributions at
 $p$ and $q$ coincide. For fixed $p$, the function $q\mapsto D(p\,\|\,
 q)$ has zero differential at $q=p$, and in a chart its Hessian there is
-$(g_{ij}(p))$.
+$[g_{ij}(p)]$.
 \end{proposition}
 
 \begin{proof}
@@ -249,7 +249,7 @@ A$, whose mean is zero (\cref{information:lem:score}): $\partial_iA=
 \mathbb E[T_i]$. Then $\partial_i\partial_j\ell=-\partial_i\partial_jA$
 does not depend on $y$, so $g_{ij}=-\mathbb E[\partial_i\partial_j\ell]
 =\partial_i\partial_jA$; and $g_{ij}=\mathbb E[(T_i-\mathbb E T_i)(T_j-
-\mathbb ET_j)]$ is the covariance. $u\tp(g_{ij})u$ is the variance of
+\mathbb ET_j)]$ is the covariance. $u\tp[g_{ij}]u$ is the variance of
 $u\tp T$, zero only when $u\tp T$ is constant.
 
 (ii) The difference of the log-likelihoods is
@@ -836,7 +836,7 @@ $\eta_j=\partial_j\psi$ for some $\psi$. Hence $\partial_j\partial_k\psi
 convex domain.
 
 \emph{Step 3: a chart.} The Jacobian matrix of $\theta\mapsto\eta$ is
-$(\partial_k\eta_j)=(g_{jk})$, invertible, so by the inverse function
+$[\partial_k\eta_j]=[g_{jk}]$, invertible, so by the inverse function
 theorem (\cref{analysis:thm:inverse}) this map is a local
 diffeomorphism. It is also injective. For $\theta\neq\theta'$ in the
 convex domain, let $\theta_t=\theta'+t(\theta-\theta')$ and
@@ -846,7 +846,7 @@ $\delta=\theta-\theta'$; then
   =\int_0^1\frac{\de}{\de t}\,\eta_j(\theta_t)\,\delta^j\dd t
   =\int_0^1g_{jk}(\theta_t)\,\delta^j\delta^k\dd t>0 ,
 \]
-because $(g_{jk})$ is positive definite; so $\eta(\theta)\neq\eta(
+because $[g_{jk}]$ is positive definite; so $\eta(\theta)\neq\eta(
 \theta')$. An injective local diffeomorphism is a diffeomorphism onto
 its image, which is open: $\eta$ is a chart.
 
@@ -873,7 +873,7 @@ vanish in the chart $\eta$.
 so $\partial\varphi/\partial\eta_i=\theta^i$. Differentiating once
 more, $\partial^2\varphi/\partial\eta_i\partial\eta_j=\partial\theta^i/
 \partial\eta_j$, the entry of the inverse of the Jacobian matrix
-$(\partial\eta_j/\partial\theta^k)=(g_{jk})$ of Step~3, that is
+$[\partial\eta_j/\partial\theta^k]=[g_{jk}]$ of Step~3, that is
 $g^{ij}$.
 \end{proof}
 
@@ -881,7 +881,7 @@ The symmetry between the two charts is complete: $\theta$ and $\eta$
 are affine for $\nabla$ and $\nabla^*$, the potentials $\psi$ and
 $\varphi$ generate each chart from the other ($\eta=\de\psi$,
 $\theta=\de\varphi$), and the matrices of the metric in the two charts,
-$(g_{ij})$ and $(g^{ij})$, are inverse to each other.
+$[g_{ij}]$ and $[g^{ij}]$, are inverse to each other.
 
 For a regular exponential family with a convex parameter set $\Theta$
 (for instance $\Theta=\R^d$; the theorem applies with $\nabla=
@@ -985,7 +985,7 @@ choice of the affine chart $\theta$.
 \end{lemma}
 
 \begin{proof}
-\emph{Step 1: the potential.} Two functions with Hessian $(g_{ij})$ in
+\emph{Step 1: the potential.} Two functions with Hessian $[g_{ij}]$ in
 the chart $\theta$ differ by a function with zero Hessian on a convex
 set, that is, by an affine function $a+b_i\theta^i$. In the Bregman
 expression above, the affine part cancels: $(a+b_i\theta_q^i)-(a+b_i
@@ -997,7 +997,7 @@ $\partial'_j=J^i_j\partial_i$ with $J^i_j=\partial\theta^i/\partial
 \theta'^j$. So $0=\nabla_X\partial'_j=X(J^i_j)\,\partial_i$ for all $X$:
 the Jacobian is constant on the connected set $M$, and $\theta=B\theta'
 +c$ is an affine function of $\theta'$. Then $\psi\circ\theta$, written
-as a function of $\theta'$, has Hessian $B\tp(g_{ij})B=(g'_{ij})$: it is
+as a function of $\theta'$, has Hessian $B\tp[g_{ij}]B=[g'_{ij}]$: it is
 a potential for the chart $\theta'$. And the Bregman expression is
 unchanged by an affine change of variables, since
 $\partial_i\psi(\theta_q-\theta_p)^i$ is the derivative of $\psi$ in the
@@ -1344,9 +1344,9 @@ $F(\theta)^{-1}\nabla_\theta L=\nabla_\eta L$.
 \begin{proof}
 By the chain rule, $\partial L/\partial\theta^i=(\partial\eta_j/
 \partial\theta^i)\,\partial L/\partial\eta_j=g_{ij}\,\partial L/
-\partial\eta_j$, since $\eta=\de A$ has Jacobian $(\partial_i\partial_jA)
-=(g_{ij})$ (\cref{information:prop:e-flat}). Multiply by $F^{-1}=
-(g^{ij})$.
+\partial\eta_j$, since $\eta=\de A$ has Jacobian $[\partial_i\partial_jA]
+=[g_{ij}]$ (\cref{information:prop:e-flat}). Multiply by $F^{-1}=
+[g^{ij}]$.
 \end{proof}
 
 So natural gradient descent in $\theta$, with step size $\eps$, is

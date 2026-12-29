@@ -53,7 +53,7 @@ choice of the non-zero elements of the line $\Ext^nV^*$ that are called
 positive: $\mu(e_1,\dots,e_n)>0$ on positive bases. For $\R^n$ the
 standard orientation is the class of $(e_1,\dots,e_n)$. In $\R^2$, the
 basis $(e_2,e_1)$ is negative: the matrix passing from $(e_1,e_2)$ to
-$(e_2,e_1)$ is $\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$, of
+$(e_2,e_1)$ is $\begin{bsmallmatrix}0&1\\1&0\end{bsmallmatrix}$, of
 determinant $-1$; correspondingly
 $(\de x\wedge\de y)(e_2,e_1)=-1$. Exchanging two vectors of a basis, or
 replacing one of them by its opposite, changes the class; a cyclic
@@ -360,7 +360,7 @@ image lies in $\{x^n>0\}$, an open subset of $\mathbb H^n$.
 $\varphi(p)=0$, and let $h=c-f\circ\varphi^{-1}$. Then $Dh(0)\neq0$
 (it is the matrix of $-\de f_p$); after permuting the coordinates,
 $\partial_nh(0)\neq0$. The map $H(x)=(x^1,\dots,x^{n-1},h(x))$ has the
-derivative $\begin{psmallmatrix}I&0\\ *&\partial_nh(0)\end{psmallmatrix}$
+derivative $\begin{bsmallmatrix}I&0\\ *&\partial_nh(0)\end{bsmallmatrix}$
 at $0$, of determinant $\partial_nh(0)\neq0$, so by the inverse function
 theorem it is a diffeomorphism from an open $W\ni0$ onto an open $W'$. The chart
 $\tilde\varphi=H\circ\varphi$ on $\varphi^{-1}(W)$ has $n$-th
@@ -418,7 +418,8 @@ $\mathbb H^n$, $\tau^n\ge0$, and $\tau^n(a)=0$; so
   \partial_n\tau^n(a)=\lim_{h\to0^+}\frac{\tau^n(a+he_n)-\tau^n(a)}h
   \ge0 .
 \]
-The last row of $D\tau(a)$ is therefore $(0,\dots,0,\partial_n\tau^n(a))$,
+The last row of $D\tau(a)$ is therefore
+$\begin{bmatrix}0&\cdots&0&\partial_n\tau^n(a)\end{bmatrix}$,
 and it is not zero because $D\tau(a)$ is invertible; so
 $\partial_n\tau^n(a)>0$. Hence $w^n=\partial_n\tau^n(a)\,v^n$ has the
 sign of $v^n$.

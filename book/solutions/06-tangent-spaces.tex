@@ -52,7 +52,7 @@ With $f=x^k$, $g=x^l$ this is $a_{kl}+a_{lk}$. So $D$ is a derivation
 if and only if $a_{kl}+a_{lk}=0$ for all $k,l$ (the condition is also
 sufficient, since then the sum vanishes for all $f,g$). But then
 $D(f)=\sum_{ij}a_{ij}\partial_i\partial_jf(0)=0$ for every $f$, because
-the matrix $(a_{ij})$ is antisymmetric and the Hessian symmetric. So
+the matrix $[a_{ij}]$ is antisymmetric and the Hessian symmetric. So
 the only derivation made of second derivatives is $0$: derivations are
 first-order, as Theorem~\ref*{book-tangent:thm:derivations} says.
 
@@ -106,7 +106,7 @@ product chart $\varphi\times\psi$ of $M\times N$ around $(p,F(p))$
 (Example~\ref*{book-manifolds:ex:products}), $G$ reads
 $x\mapsto(x,\hat F(x))$ with $\hat F=\psi\circ F\circ\varphi^{-1}$; so
 $G$ is smooth. The Jacobian matrix of $x\mapsto(x,\hat F(x))$ is
-$\begin{psmallmatrix}I\\D\hat F(x)\end{psmallmatrix}$, whose columns are
+$\begin{bsmallmatrix}I\\D\hat F(x)\end{bsmallmatrix}$, whose columns are
 independent because of the block $I$; by
 Proposition~\ref*{book-tangent:prop:differential}, $\de G_p$ is
 injective, and $G$ is an immersion. The map $G$ is a bijection from $M$

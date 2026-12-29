@@ -40,7 +40,7 @@ log-likelihood $\ell_y(p)=\ln\rho(y;p)$. The Kullback--Leibler divergence of
 $p,q\in M$ is $D(p\,\|\,q)=\mathbb E_p [\ell_y(p)-\ell_y(q)]$. The natural
 gradient of a smooth function $L$ on a regular model is its Riemannian
 gradient for the Fisher metric, with components $F^{-1}\nabla_\theta L$ in a
-chart $\theta$, for the Fisher matrix $F=(g_{ij})$.
+chart $\theta$, for the Fisher matrix $F=[g_{ij}]$.
 \end{essdef}
 
 \begin{essthm}[3]{The divergence and the metric}{information:prop:kl}
@@ -49,7 +49,7 @@ $g$ and Kullback--Leibler divergence $D(p\,\|\,q)=\mathbb E_p[
 \ln\rho(y;p)-\ln\rho(y;q)]$. For $p,q\in M$, $D(p\,\|\,q)\ge0$, with equality
 if and only if the distributions at $p$ and $q$ coincide. For fixed $p$,
 $q\mapsto D(p\,\|\,q)$ has zero differential at $q=p$, and in a chart its
-Hessian there is $(g_{ij}(p))$.
+Hessian there is $[g_{ij}(p)]$.
 \end{essthm}
 
 \begin{essdef}[3]{Exponential family}{information:def:exponential}

@@ -15,8 +15,8 @@ all $t$: the fields are complete.
 
 \emph{Brackets}, with $[A,B]=DB\cdot A-DA\cdot B$ and the fields as
 maps $\R^2\to\R^2$: $X=(x,y)$, $DX=I$; $Y=(x,-y)$,
-$DY=\diag(1,-1)$; $Z=(1,x)$, $DZ=\begin{psmallmatrix}0&0\\1&0
-\end{psmallmatrix}$. Then
+$DY=\diag(1,-1)$; $Z=(1,x)$, $DZ=\begin{bsmallmatrix}0&0\\1&0
+\end{bsmallmatrix}$. Then
 \begin{align*}
   [X,Y]&=(x,-y)-(x,-y)=0,\\
   [X,Z]&=(0,x)-(1,x)=(-1,0)=-\partial_x,\\
@@ -40,8 +40,8 @@ maps $R_1\to R_2\to R_3\to R_1$: $[R_2,R_3]=-R_1$ and $[R_3,R_1]=-R_2$.
 Each $R_i(v)=e_i\cross v$ is orthogonal to $v$, so tangent to the
 sphere through $v$. The flow of $R_i$ is $v\mapsto e^{tA_i}v$ with
 $A_i$ the matrix of $v\mapsto e_i\cross v$: the rotation by the angle
-$t$ about the axis $e_i$ (for $R_3$, $e^{tA_3}=\begin{psmallmatrix}
-\cos t&-\sin t&0\\\sin t&\cos t&0\\0&0&1\end{psmallmatrix}$). The sign
+$t$ about the axis $e_i$ (for $R_3$, $e^{tA_3}=\begin{bsmallmatrix}
+\cos t&-\sin t&0\\\sin t&\cos t&0\\0&0&1\end{bsmallmatrix}$). The sign
 in $[R_1,R_2]=-R_3$ is a convention-dependent artefact: the matrices
 $A_i$ satisfy $[A_1,A_2]=A_1A_2-A_2A_1=A_3$, and the map from matrices
 to linear vector fields reverses brackets (Chapter~\ref*{book-ch:lie-groups}).

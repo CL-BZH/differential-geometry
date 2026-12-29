@@ -16,7 +16,7 @@ by the enclosed curvature.}
 A Riemannian metric on a smooth manifold $M$ is a symmetric $2$-tensor field
 $g$ that is an inner product on each $T_pM$; $\inner vw=g_p(v,w)$, $\norm
 v=\sqrt{ \inner vv}$. In a chart $g=g_{ij}\,\de x^i\de x^j$ (summed over
-$i,j$) with $g_{ij}=\inner{\partial_i}{\partial_j}$ and $(g_{ij})$ symmetric
+$i,j$) with $g_{ij}=\inner{\partial_i}{\partial_j}$ and $[g_{ij}]$ symmetric
 positive definite. Every smooth manifold has one, by a partition of unity
 (\bk{riemannian:thm:existence}).
 \end{essdef}
@@ -52,7 +52,7 @@ is a metric whose topology is the manifold topology.
 On a Riemannian manifold $(M,g)$, the metric identifies $T_pM$ with its
 dual: $v^\flat=\inner v\cdot$, $v_i=g_{ij}v^j$, with inverse $\alpha\mapsto
 \alpha^\sharp$, $\alpha^i=g^{ij}\alpha_j$ (in a chart, with $g_{ij}=
-\inner{\partial_i}{\partial_j}$, $(g^{ij})$ the inverse matrix, and
+\inner{\partial_i}{\partial_j}$, $[g^{ij}]$ the inverse matrix, and
 summation over repeated indices). The gradient of $f\in\Cinf M$ is
 the vector field $\grad f=(\de f)^\sharp$, that is
 $\inner{\grad f}v=\de f(v)$ for all $v$; in coordinates $\grad f=g^{ij}
@@ -124,7 +124,7 @@ vector fields $X,Y,Z$ on $M$, by the Koszul formula
 \]
 and in coordinates by $\Gamma^k_{ij}=\frac12g^{kl}(\partial_ig_{jl}+
 \partial_jg_{il}-\partial_lg_{ij})$, symmetric in $i,j$, where $g_{ij}=
-\inner{\partial_i}{\partial_j}$, $(g^{kl})$ is the inverse matrix and
+\inner{\partial_i}{\partial_j}$, $[g^{kl}]$ is the inverse matrix and
 $l$ is summed.
 \end{essthm}
 
@@ -203,7 +203,7 @@ and comes back unchanged only on the equator.
 
 \begin{essmethod}[3]{compute a Levi-Civita connection}
 Let $(M,g)$ be a Riemannian manifold with a chart $(x^i)$; $g_{ij}=
-\inner{\partial_i}{\partial_j}$, $(g^{ij})$ is the inverse matrix, and
+\inner{\partial_i}{\partial_j}$, $[g^{ij}]$ is the inverse matrix, and
 repeated indices are summed.
 \begin{steps}
   \item Write $g_{ij}$ in the chart and invert it.

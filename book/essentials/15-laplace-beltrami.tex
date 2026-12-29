@@ -22,7 +22,7 @@ g_{ij})}$ and $g_{ij}=\inner{\partial_i}{\partial_j}$.
 Let $(M,g)$ be an oriented Riemannian manifold with volume form $\dd V$. The
 divergence of a vector field $X$ on $M$ is the function with $\Lie_X\dd V=
 (\divg X)\dd V$ (\bk{laplacian:def:divergence}). In positive coordinates, with
-$\sqrt g=\sqrt{\det(g_{ij})}$ and summation over $i$, $\divg X =\frac1{\sqrt
+$\sqrt g=\sqrt{\det[g_{ij}]}$ and summation over $i$, $\divg X =\frac1{\sqrt
 g}\partial_i(\sqrt g\,X^i)$, and $\divg(fX)=f\divg X+\inner {\grad f}X$ for
 $f\in\Cinf M$.
 \end{essthm}
@@ -39,7 +39,7 @@ M=\emptyset$.
 \begin{essdef}[3]{Laplace--Beltrami operator}{laplacian:def:laplacian}
 Let $(M,g)$ be an oriented Riemannian manifold. The Laplace--Beltrami operator
 of $f\in\Cinf M$ is $\Delta f=\divg(\grad f)$; in positive coordinates, with
-$\sqrt g=\sqrt{ \det(g_{ij})}$, $(g^{ij})$ the inverse matrix of $(g_{ij})$
+$\sqrt g=\sqrt{ \det[g_{ij}]}$, $[g^{ij}]$ the inverse matrix of $[g_{ij}]$
 and summation over $i,j$, $\Delta f=\frac1{\sqrt g} \partial_i(\sqrt
 g\,g^{ij}\partial_jf)$, which is $\sum_i\partial_i^2f$ for the Euclidean
 metric.
@@ -95,7 +95,7 @@ $2l+1$.
 \begin{essthm}[2]{Graph Laplacian}{laplacian:sec:discrete}
 For a finite graph with symmetric weights $w_{ij}\ge0$, $w_{ij}>0$ exactly
 when the vertices $i$ and $j$ are joined by an edge, and degrees $d_i=\sum_j
-w_{ij}$, the graph Laplacian is $L=D-W$ with $W=(w_{ij})$ and $D=\diag(d_i)$.
+w_{ij}$, the graph Laplacian is $L=D-W$ with $W=[w_{ij}]$ and $D=\diag(d_i)$.
 Then, for a function $f=(f_i)$ on the vertices, $f\tp
 Lf=\frac12\sum_{i,j}w_{ij} (f_i-f_j)^2\ge0$, and the kernel of $L$ is the
 functions constant on each connected component: $L$ is the discrete analogue
@@ -121,7 +121,7 @@ Let $(M,g)$ be an oriented Riemannian manifold with positive
 coordinates $(x^i)$, $g_{ij}=\inner{\partial_i}{\partial_j}$ and
 $\Delta=\divg\grad$ its Laplace--Beltrami operator.
 \begin{steps}
-  \item Write $g_{ij}$, its inverse $(g^{ij})$ and $\sqrt g=\sqrt{\det(
+  \item Write $g_{ij}$, its inverse $[g^{ij}]$ and $\sqrt g=\sqrt{\det(
         g_{ij})}$.
   \item $\Delta f=\frac1{\sqrt g}\partial_i(\sqrt g\,g^{ij}\partial_jf)$,
         summed over $i,j$; for a diagonal metric, $\frac1{\sqrt
