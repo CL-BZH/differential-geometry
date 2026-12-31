@@ -38,7 +38,7 @@ Nothing is copied: statements, proofs, examples and exercises are our own.
   other book of the series proves.
 - *Measure Theory*: integrals, differentiation under the integral sign
   (the change of variables formula is taken from *Advanced Calculus for
-  ML*, Theorem 20.1).
+  Machine Learning*, Theorem 20.1).
 
 ## Design decisions
 

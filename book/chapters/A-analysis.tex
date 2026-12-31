@@ -11,7 +11,7 @@ change of variables formula, differentiation under the integral sign,
 and the basic theory of ordinary differential equations. This appendix
 states them in the form in which the book uses them, and says where
 they are proved in the series: \acmlbook{}
-(Chapters~9, 10, 17, 20 and~26), \measurebook{} (Chapter~6) and
+(Chapters~9, 10, 17, 20 and~26), \measurebook{} (Chapters~6 and~8) and
 \linalgbook{} (Chapter~8).
 
 One result is proved here in full, because the series does not prove
@@ -39,7 +39,7 @@ are open sets $V\ni a$ and $W\ni f(a)$ such that $f$ restricts to a
 bijection $V\to W$ whose inverse is smooth.
 \end{theorem}
 
-This is \acml{Theorem~10.2}, with \acml{Proposition~10.4} for the
+This is \acml{Theorem~10.2}, with \acml{Proposition~10.5} for the
 smoothness of the inverse.
 
 \begin{pitfall}[Two limits of the inverse function theorem]
@@ -69,7 +69,7 @@ respect to the first variable $x\in\R^k$ and the second variable
 $y\in\R^m$: an $m\times k$ and an $m\times m$ matrix. The theorem says
 that the $m$ equations $G(x,y)=0$ determine the $m$ unknowns $y$ as a
 smooth function of $x$, near a solution where the square matrix
-$D_2G$ is invertible. \acml{Theorem~10.6} gives $\varphi$ of class
+$D_2G$ is invertible. \acml{Theorem~10.7} gives $\varphi$ of class
 $C^1$, with
 \[
   D\varphi(x)=-D_2G\bigl(x,\varphi(x)\bigr)^{-1}D_1G\bigl(x,\varphi(x)
@@ -107,7 +107,7 @@ compact, and contained in $U$; let $M$ bound $\norm{DF}$ on it.
 
 \emph{Step 2: near points.} If $x,y\in K$ and $\abs{x-y}\le\rho$, the
 segment $[x,y]$ lies in the ball $\bar B(x,\rho)\subset K_\rho$, and the
-mean value inequality (\acml{Theorem~9.3}) gives $\abs{F(x)-F(y)}\le
+mean value inequality (\acml{Theorem~9.4}) gives $\abs{F(x)-F(y)}\le
 M\abs{x-y}$.
 
 \emph{Step 3: far points.} If $\abs{x-y}>\rho$, then $\abs{F(x)-F(y)}
@@ -141,7 +141,8 @@ $(f\circ g)\abs{\det Dg}$ is integrable on $U$, the formula then
 holding.
 \end{theorem}
 
-This is \acml{Theorem~20.1}. The standard example is polar coordinates,
+This is \acml{Theorem~20.1}, for Borel functions; \measure{Theorem~8.22}
+extends it to Lebesgue measurable functions. The standard example is polar coordinates,
 $g(r,\theta)=(r\cos\theta,r\sin\theta)$ from $\left]0,\infty\right[
 \times\left]-\pi,\pi\right[$ onto the plane minus the half-line
 $\{y=0,\ x\le0\}$ (a set of measure zero), with
@@ -160,7 +161,7 @@ f(x,t)}\le h(x)$ for an integrable $h$, then $F(t)=\int f(x,t)
 \dd\mu(x)$ is differentiable, with $F'(t)=\int\partial_tf(x,t)\dd\mu(x)$.
 \end{theorem}
 
-This is \measure{Theorem~6.25}; see also \acml{Theorem~17.29}. We use
+This is \measure{Theorem~6.25}; see also \acml{Theorem~17.31}. We use
 it through the following corollary.
 
 \begin{corollary}[Integrals depending on a parameter]
@@ -232,8 +233,8 @@ $t\in I$.
 \end{enumerate}
 \end{theorem}
 
-Parts (i)--(iii) are \acml{Theorem~26.2 and Corollary~26.7}. Part (iv)
-is \acml{Corollary~26.7}(iv), applied on each open interval $J'$ whose
+Parts (i)--(iii) are \acml{Theorem~26.3 and Corollary~26.8}. Part (iv)
+is \acml{Corollary~26.8}(4), applied on each open interval $J'$ whose
 closure is a compact subset of $J$: there $X$ is Lipschitz in $x$ with
 constant $\sup_{J'}\norm A$, so the maximal solutions are defined on
 $J'$. By (i), the maximal solution on $J$ extends each of them, so it
@@ -266,7 +267,7 @@ $u(t)\le c+L\int_0^tu(s)\dd s$ for all $t$, then $u(t)\le ce^{Lt}$ for
 all $t$.
 \end{lemma}
 
-This is \acml{Lemma~26.4}.
+This is \acml{Lemma~26.5}.
 
 \begin{theorem}[The matrix exponential]
 \label{analysis:thm:exp}
@@ -281,7 +282,7 @@ t^kA^k/k!$ converges for every $t$, and:
 \end{enumerate}
 \end{theorem}
 
-This is \acml{Theorem~26.8}; the convergence of the series is also
+This is \acml{Theorem~26.9}; the convergence of the series is also
 \linalg{Lemma~8.24}. Parts (i) and~(ii) hold for complex matrices too,
 by viewing $\C^n$ as $\R^{2n}$.
 
@@ -526,7 +527,8 @@ smooth.
 \begin{sources}
 \textbf{Lafontaine.} Sections~1.9 and~3.6 (flows of vector fields).
 \textbf{Lee}, \emph{Introduction to Smooth Manifolds}, Appendix~D
-(the same theorem with a different proof). \acml{Theorem~26.13} proves,
-for a globally Lipschitz field, that each $\varphi_t$ is $C^1$, with
+(the same theorem with a different proof). \acml{Theorem~26.15} proves,
+for a field of class $C^1$ on $\R^n$ that is globally Lipschitz, with a
+globally Lipschitz differential, that each $\varphi_t$ is $C^1$, with
 $D\varphi_t$ solving the variational equation.
 \end{sources}
